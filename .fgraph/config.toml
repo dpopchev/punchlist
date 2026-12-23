@@ -2,11 +2,11 @@
 # Commit each write of the record; the development needs it.
 # commit = true
 
-# [development]
+[development]
 # Turn the development on: a branch and a worktree per work item.
 # enabled = false
 # The most work items started at once; none until set with fgraph config set.
-# parallel = none
+parallel = 1
 # How a landing merges: merge-commit, squash, fast-forward, pull-request.
 # merge = "merge-commit"
 # The command line a landing runs before main moves; none until set with fgraph config set.
