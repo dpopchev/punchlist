@@ -1,0 +1,20 @@
+id = "S-0004"
+state = "backlog"
+title = "gtasks logout disconnects the account"
+parent = "F-0001"
+realizes = 4
+about = [
+    "token",
+    "account",
+    "login",
+]
+complexity = "low"
+created = 2026-12-23 19:48:29+00:00
+depends_on = [
+    "S-0002",
+]
+
+[criterion]
+given = "a stored token"
+when = "gtasks logout runs"
+then = "the token is revoked at Google and removed from this machine, and the next run of gtasks starts the login again"
