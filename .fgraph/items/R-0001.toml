@@ -1,0 +1,15 @@
+id = "R-0001"
+state = "backlog"
+title = "The token expires 7 days after each login"
+description = "Source: https://developers.google.com/identity/protocols/oauth2 -- \"a publishing status of \"Testing\" is issued a refresh token expiring in 7 days.\""
+parent = "F-0001"
+about = [
+    "token",
+    "client",
+]
+created = 2026-12-23 19:48:34+00:00
+
+[criterion]
+trigger = "a week after a login, gtasks reports that Google refused the refresh of the token, while the consent screen of the Google Cloud project is in the publishing status Testing"
+impact = "the login repeats every week instead of holding until the account revokes it"
+response = "the developer publishes the consent screen to In production in the Google Cloud console; S-0003 names this cause in the message of a refused refresh"
