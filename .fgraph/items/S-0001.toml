@@ -34,3 +34,9 @@ description = "Add the entry point of gtasks as a stub that warns, test first. T
 check = "bash -c 'out=$(uv run --locked gtasks 2>&1) && [ \"$out\" = \"[WARN] not implemented yet: login\" ]'"
 expected_output = "src/gtasks/login.py, the runnable stub behind the console script gtasks"
 created = 2026-12-23 20:01:43+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A file at the repository root that does not exist yet is named in a Task description as ./NAME alone on its own line, since fgraph 0.77.0 warns \"names no file\" for it after a path in one comma or space group. Seen in a throwaway record: the group forms warned, one file per line did not, and fgraph commit then accepted a commit changing ./pyproject.toml and ./uv.lock. Not taken: bare names, which warn the same. Found by the coordinator on 2026-12-23."
+noted = 2026-12-23 20:03:43+00:00
+side = "process"
