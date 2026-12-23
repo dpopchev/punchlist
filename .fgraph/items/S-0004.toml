@@ -45,3 +45,10 @@ description = "The command line of gtasks is declared with argparse of the stand
 check = "bash -c 'd=$(mktemp -d); GTASKS_TOKEN_PATH=\"$d/token.json\" GTASKS_CLIENT_PATH=\"$d/client.json\" uv run gtasks logout 2>/dev/null > \"$d/out\"; s=$?; grep -qx \"No account is connected.\" \"$d/out\" && [ \"$s\" -eq 0 ]'"
 expected_output = "src/gtasks/login.py, main reading the command logout and exiting with its status"
 created = 2026-12-23 20:38:26+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0014 to T-0016 of S-0004 were filed from a draft whose three checks the drafter haiku-s0004 saw failing on main at c877ed7 (exit 1, exit 2, exit 1) and passing after its sample edits in a plain clone, with make check green (131 passed). The coordinator changed four things that no one ran before the lane: the token of the revoke request goes as the query parameter token, the form Google's page shows (https://developers.google.com/identity/protocols/oauth2/native-app, Token revocation: endpoint https://oauth2.googleapis.com/revoke, 200 on success, 400 on an error), where the draft posted it as a form field; the function is named disconnect_account, not logout; a token file whose text holds no token is removed, where the draft left it; the check of T-0016 is wrapped in bash -c. Not confirmed by the page: the HTTP method, taken as POST from its curl example, and whether the body of a success is empty. The draft proposed the word revocation as a term; none was added, and the Tasks do not use it. While drafting, the drafter issued one `uv run gtasks logout` with the default token path; the permission classifier refused it and it did not run, and no token file existed. The complexity of S-0004 was raised from low to medium for the lane on that account. Agreed by the coordinator on 2026-12-23, for the review of the developer at the close of F-0001."
+noted = 2026-12-23 20:38:32+00:00
+mark = "open"
+side = "process"
