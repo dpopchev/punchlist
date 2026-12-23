@@ -101,12 +101,13 @@ commit = "5c24f47431b7b179ceb149b714b996b01203fcc4"
 
 [[tasks]]
 id = "T-0009"
-state = "backlog"
+state = "started"
 title = "Add the HTTP helpers of the login"
 description = "The two requests the login makes, on urllib.request of the standard library, each with a timeout. post_form(url, data) posts the fields as a form and returns the JSON of the answer. get_json(url, bearer) gets the URL with the bearer as its Authorization header and returns the JSON of the answer. An answer outside 2xx raises HttpError with the status and the error text of the body, and neither function logs or returns the bearer or the fields of the form. The module imports no other module of gtasks, so the login can import it with no cycle. Tests, marked edge, against an http.server thread on 127.0.0.1 that the test starts: the form arrives as posted, the header arrives as given, and a 400 answer is refused with its status. No test reaches Google.\nFiles it changes:\nsrc/gtasks/http_json.py\ntests/http_json/test_http_json.py\nOut of bounds: retries and the refresh of a token."
 check = "uv run pytest tests/http_json/test_http_json.py -q"
 expected_output = "src/gtasks/http_json.py, the adapters post_form and get_json"
 created = 2026-12-23 20:12:30+00:00
+started = 2026-12-23 20:19:01+00:00
 
 [[tasks]]
 id = "T-0010"
