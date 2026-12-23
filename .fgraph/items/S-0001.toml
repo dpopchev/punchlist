@@ -56,3 +56,10 @@ side = "project"
 about = [
     "login",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The python lines the add-python procedure appends to .gitignore hold no __pycache__/ line, so a bare uv run leaves src/gtasks/__pycache__ untracked and fgraph commit refuses the commit. The lane added the line to .gitignore of this repository in T-0002, within the files that Task names; the template of the procedure lives in ~/.claude and is not changed from here. Open: whether the developer fixes the template there. Reported by the lane sonnet-s0001 on 2026-12-23."
+noted = 2026-12-23 20:08:38+00:00
+mark = "open"
+side = "process"
