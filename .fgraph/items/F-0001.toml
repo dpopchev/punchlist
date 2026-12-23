@@ -1,5 +1,5 @@
 id = "F-0001"
-state = "backlog"
+state = "started"
 title = "gtasks stays connected to one Google account across runs"
 description = "The login of gtasks to Google Tasks: authorization code with PKCE over a loopback redirect, a Desktop app client of the developer's own Google Cloud project, the scope https://www.googleapis.com/auth/tasks, the token kept on this machine and refreshed silently.\nLeft out: the TUI itself, the offline store of tasks and their sync with the account."
 about = [
@@ -9,6 +9,7 @@ about = [
     "client",
 ]
 created = 2026-12-23 19:47:59+00:00
+started = 2026-12-23 20:03:34+00:00
 criteria = [
     "The gtasks command runs from a fresh clone after make sync",
     "The first run of gtasks opens the browser and, once the account approves, prints the titles of its task lists",
