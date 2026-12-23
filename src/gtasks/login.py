@@ -1,5 +1,6 @@
 """The login of gtasks -- connects an account to Google Tasks through the browser."""
 
+import argparse
 import base64
 import hashlib
 import logging
@@ -7,11 +8,12 @@ import secrets
 import sys
 import time
 import webbrowser
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode
 
+from gtasks.account import disconnect_account
 from gtasks.client import Client, ClientError, parse_client, setup_steps
 from gtasks.config import get_settings
 from gtasks.http_json import HttpError, get_json, post_form
@@ -306,11 +308,35 @@ def read_client_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def main() -> None:
-    """Console entry point: configure logging, wire the real effects, exit with the status."""
+def read_token_text(path: Path) -> str:
+    """Read the token file as text; raises FileNotFoundError naming the path when it is absent."""
+    return path.read_text(encoding="utf-8")
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Console entry point: configure logging, wire the real effects, exit with the status.
+
+    `gtasks` runs the login; `gtasks logout` disconnects the account. Any other argument is a
+    usage error (exit 2).
+    """
+    parser = argparse.ArgumentParser(prog="gtasks")
+    parser.add_subparsers(dest="command").add_parser(
+        "logout", help="revoke the token at Google and remove it from this machine"
+    )
+    command = parser.parse_args(argv).command
     logging.addLevelName(logging.WARNING, "WARN")
     logging.basicConfig(level=get_settings().log_level, format="[%(levelname)s] %(message)s")
     settings = get_settings()
+    if command == "logout":
+        sys.exit(
+            disconnect_account(
+                token_path=settings.token_path,
+                read_text=read_token_text,
+                post_form=post_form,
+                remove_token=remove_token,
+                out=print,
+            )
+        )
     status = run(
         client_path=settings.client_path,
         token_path=settings.token_path,
