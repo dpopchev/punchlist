@@ -1,0 +1,16 @@
+id = "S-0001"
+state = "backlog"
+title = "The gtasks command runs from a fresh clone"
+description = "The skeleton of the Feature: the Python layer at the PACKAGE level (skills/add-python, package gtasks under src/) and the gtasks entry point as a stub that warns. No call to Google yet."
+parent = "F-0001"
+realizes = 1
+about = [
+    "login",
+]
+complexity = "medium"
+created = 2026-12-23 19:48:16+00:00
+
+[criterion]
+given = "a fresh clone of the repository with make sync run"
+when = "uv run gtasks"
+then = "it prints `[WARN] not implemented yet: login` and exits 0"
