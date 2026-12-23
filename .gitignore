@@ -15,3 +15,6 @@ local/
 
 # --- hatchling writes no egg-info; a setuptools layout would, so it is ignored too
 *.egg-info/
+
+# --- bytecode written beside the sources by a bare `uv run` (make exports a prefix in local/)
+__pycache__/

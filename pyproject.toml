@@ -16,6 +16,9 @@ dependencies = [
   "pydantic-settings>=2",   # src/gtasks/config.py -> Settings + get_settings()
 ]
 
+[project.scripts]
+gtasks = "gtasks.login:main"
+
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
