@@ -37,6 +37,33 @@ def token_from_response(body: Mapping[str, object], now: float) -> Token:
     return Token(access, refresh, now + lifetime)
 
 
+def token_is_expired(token: Token, now: float) -> bool:
+    """True once `now` reaches the expiry of the access part, with no margin."""
+    return now >= token.expires_at
+
+
+def refreshed_token(token: Token, body: Mapping[str, object], now: float) -> Token:
+    """The token with the new access part and expiry of a refresh answer.
+
+    Keeps the stored refresh part unless the answer carries one. Raises TokenError when the
+    answer holds no access part or no lifetime.
+    """
+    access = body.get("access_token")
+    lifetime = body.get("expires_in")
+    refresh = body.get("refresh_token")
+    if not isinstance(access, str) or not access:
+        raise TokenError("the answer holds no access token")
+    if isinstance(lifetime, bool) or not isinstance(lifetime, int | float):
+        raise TokenError("the answer holds no lifetime for the access token")
+    new_refresh = refresh if isinstance(refresh, str) and refresh else token.refresh_token
+    return Token(access, new_refresh, now + lifetime)
+
+
+def remove_token(path: Path) -> None:
+    """Remove the file at `path`; a missing file is accepted."""
+    path.unlink(missing_ok=True)
+
+
 def token_to_text(token: Token) -> str:
     """The JSON text of the token."""
     return json.dumps(

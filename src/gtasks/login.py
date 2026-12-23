@@ -17,10 +17,26 @@ from gtasks.config import get_settings
 from gtasks.http_json import HttpError, get_json, post_form
 from gtasks.loopback import LoopbackTimeout, Wait, open_loopback
 from gtasks.task_list import list_titles
-from gtasks.token import TokenError, token_from_response, token_to_text, write_token
+from gtasks.token import (
+    Token,
+    TokenError,
+    refreshed_token,
+    remove_token,
+    token_from_response,
+    token_from_text,
+    token_is_expired,
+    token_to_text,
+    write_token,
+)
 
 SCOPE = "https://www.googleapis.com/auth/tasks"
 _LISTS_URL = "https://tasks.googleapis.com/tasks/v1/users/@me/lists"
+_REFUSAL_CAUSES = (
+    "Google refuses a renewal when:",
+    "- the account revoked the access;",
+    "- the token went unused for six months;",
+    "- the consent screen is in the publishing status Testing, which ends a login after 7 days.",
+)
 _WAIT_SECONDS = 300.0  # how long the login waits for the account to approve in the browser
 
 
@@ -77,6 +93,16 @@ def exchange_form(client: Client, code: str, verifier: str, redirect_uri: str) -
     }
 
 
+def refresh_form(client: Client, refresh_token: str) -> dict[str, str]:
+    """The fields of the refresh_token grant at the token endpoint."""
+    return {
+        "grant_type": "refresh_token",
+        "refresh_token": refresh_token,
+        "client_id": client.client_id,
+        "client_secret": client.client_secret,
+    }
+
+
 def parse_callback(query: Mapping[str, str], state: str) -> str:
     """The code of the redirect, once its state matches the one sent.
 
@@ -106,6 +132,8 @@ PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
 GetJson = Callable[[str, str], dict[str, object]]
 # Writes the text of the token, privately, at a path.
 WriteToken = Callable[[Path, str], None]
+# Removes the stored token at a path; a missing file is accepted.
+RemoveToken = Callable[[Path], None]
 # The time now, in epoch seconds.
 Now = Callable[[], float]
 # Gives one line to the console.
@@ -122,6 +150,7 @@ def run(
     post_form: PostForm,
     get_json: GetJson,
     write_token: WriteToken,
+    remove_token: RemoveToken,
     now: Now,
     rand: Rand,
     out: Out,
@@ -129,7 +158,9 @@ def run(
     """Connect the account: return the exit status, 0 when connected, 1 otherwise.
 
     With no usable client file at `client_path` it gives the steps to make one to `out` and
-    opens neither the loopback nor the browser.
+    opens neither the loopback nor the browser. With a stored token it lists the task lists
+    with it, renewing it first when expired, and starts no login; a refusal of the renewal
+    removes the stored token. With no stored token it logs in.
     """
     try:
         client = parse_client(read_text(client_path))
@@ -137,6 +168,22 @@ def run(
         for line in setup_steps(client_path):
             out(line)
         return 1
+    try:
+        stored = token_from_text(read_text(token_path))
+    except FileNotFoundError, TokenError:
+        stored = None
+    if stored is not None:
+        return _use_stored(
+            client,
+            stored,
+            token_path=token_path,
+            post_form=post_form,
+            get_json=get_json,
+            write_token=write_token,
+            remove_token=remove_token,
+            now=now,
+            out=out,
+        )
     try:
         titles = _connect(
             client,
@@ -152,6 +199,64 @@ def run(
         )
     except (LoginError, LoopbackTimeout, HttpError, TokenError) as error:
         out(f"The login failed: {error}")
+        return 1
+    for title in titles:
+        out(title)
+    return 0
+
+
+def _is_refusal(error: HttpError) -> bool:
+    """True for the answer of Google that refuses a refresh: status 400 with invalid_grant."""
+    return error.status == 400 and "invalid_grant" in str(error)
+
+
+def _use_stored(
+    client: Client,
+    stored: Token,
+    *,
+    token_path: Path,
+    post_form: PostForm,
+    get_json: GetJson,
+    write_token: WriteToken,
+    remove_token: RemoveToken,
+    now: Now,
+    out: Out,
+) -> int:
+    """List the task lists with the stored token, renewed first when expired; the status.
+
+    A refusal removes the stored token; any other failure keeps it. Nothing of the token, the
+    client secret or the form is given to `out`.
+    """
+    token = stored
+    if token_is_expired(stored, now()):
+        try:
+            answer = post_form(client.token_uri, refresh_form(client, stored.refresh_token))
+            token = refreshed_token(stored, answer, now())
+        except HttpError as error:
+            if not _is_refusal(error):
+                out(f"The renewal of the login failed: {error}")
+                return 1
+            remove_token(token_path)
+            out(
+                "The login is needed again: Google refused to renew it. "
+                "Run gtasks again to log in."
+            )
+            for cause in _REFUSAL_CAUSES:
+                out(cause)
+            return 1
+        except TokenError as error:
+            out(f"The renewal of the login failed: {error}")
+            return 1
+        write_token(token_path, token_to_text(token))
+
+    def get_page(page_token: str | None) -> Mapping[str, object]:
+        suffix = "" if page_token is None else "?" + urlencode({"pageToken": page_token})
+        return get_json(_LISTS_URL + suffix, token.access_token)
+
+    try:
+        titles = list_titles(get_page)
+    except HttpError as error:
+        out(f"The task lists could not be read: {error}")
         return 1
     for title in titles:
         out(title)
@@ -215,6 +320,7 @@ def main() -> None:
         post_form=post_form,
         get_json=get_json,
         write_token=write_token,
+        remove_token=remove_token,
         now=time.time,
         rand=secrets.token_urlsafe,
         out=print,

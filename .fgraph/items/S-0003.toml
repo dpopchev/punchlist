@@ -27,21 +27,27 @@ invariants = [
 
 [[tasks]]
 id = "T-0012"
-state = "backlog"
+state = "completed"
 title = "Add the token refresh functions"
 description = "The pure pieces of a refresh, test first; nothing calls them yet, so the command behaves as before. In the token module: token_is_expired(token, now) is true once now reaches expires_at, with no margin; refreshed_token(token, body, now) returns the token with the new access part and now plus expires_in, keeps the stored refresh part unless the answer carries one, and raises TokenError when the answer has no access part or no lifetime; remove_token(path) unlinks the file and accepts a missing one, the adapter of the new effect. In the login module: refresh_form(client, refresh_token) returns the fields grant_type refresh_token, refresh_token, client_id and client_secret. Name each new test after the function it proves -- refresh_form, refreshed_token, token_is_expired, remove_token -- so the check selects them and none of the old ones. Tests: marked model for the pure functions, the refusals included; marked edge with tmp_path for remove_token, a file removed and a missing one accepted.\nFiles it changes:\nsrc/gtasks/token.py\nsrc/gtasks/login.py\ntests/token/test_token.py\ntests/login/test_login_flow.py\nRead only: src/gtasks/client.py\nOut of bounds: run and main of the login."
 check = "bash -c 'uv run pytest -q tests/token tests/login -k \"refresh_form or refreshed_token or token_is_expired or remove_token\" 2>/dev/null'"
 expected_output = "src/gtasks/token.py, the functions token_is_expired, refreshed_token and remove_token, with refresh_form in the login module"
 created = 2026-12-23 20:28:50+00:00
+started = 2026-12-23 20:29:26+00:00
+completed = 2026-12-23 20:30:07+00:00
+commit = "ac61585fd3185223c5f010e7ff81fcafeb72c57e"
 
 [[tasks]]
 id = "T-0013"
-state = "backlog"
+state = "completed"
 title = "Renew the stored token in the run of gtasks"
 description = "Both invariants of S-0003, test first. run gains one keyword effect, remove_token, and reads the stored token through the read_text it already takes, at token_path. With no file there, or text that holds no token, it goes on to the login as today. With an access part still valid it lists the titles directly. With an expired one it posts refresh_form to the token_uri of the client, stores the renewed token with write_token and lists the titles; it opens neither the loopback nor the browser and returns 0. A refusal is an HttpError of status 400 whose text holds invalid_grant: run then calls remove_token on token_path, gives to out the line \"The login is needed again: Google refused to renew it. Run gtasks again to log in.\" and the three causes -- the account revoked the access; the token went unused for six months; the consent screen is in the publishing status Testing, which ends a login after 7 days -- and returns 1 without starting a login in the same run. A refresh that fails any other way (another status, an answer with no access part) gives \"The renewal of the login failed:\" with the reason to out, keeps the stored token and returns 1. A listing that fails on this path gives \"The task lists could not be read:\" with the reason and returns 1. No part of the token, the client secret or the form reaches out or a log. main wires remove_token of the token module. Tests in the functional test file, marked functional, through run() with a fake for every effect and never main(), one assert per test, in the classes TestWhenTheStoredAccessPartIsStillValid, TestWhenTheRefreshIsAccepted, TestWhenTheRefreshIsRefused and TestWhenTheRefreshFailsForAnotherReason: the titles reach out and the status is 0 when accepted; the stored token keeps its refresh part; the browser is never opened; on a refusal the token is removed once, the lines hold the sentence on the publishing status Testing, no line holds Traceback, no login starts and the status is 1; another failure keeps the token and returns 1. The existing classes of that file call run with no remove_token and are updated to pass one.\nAs the last Task of the work item it may also change, only to fix a failure of the gate make check landing, the files of the Task before it, in the list below.\nFiles it changes:\nsrc/gtasks/login.py\ntests/functional/test_login.py\nsrc/gtasks/token.py\ntests/token/test_token.py\ntests/login/test_login_flow.py\nRead only: src/gtasks/task_list.py, src/gtasks/http_json.py, src/gtasks/client.py, src/gtasks/config.py\nOut of bounds: the behavior of B-0001 and U-0001 on the login path, logout (S-0004), any test that reaches Google or opens a browser."
 check = "bash -c 'uv run pytest -q tests/functional/test_login.py -k \"TestWhenTheRefresh or TestWhenTheStored\" 2>/dev/null'"
 expected_output = "src/gtasks/login.py, run reading the stored token and renewing it with no browser"
 created = 2026-12-23 20:29:01+00:00
+started = 2026-12-23 20:30:07+00:00
+completed = 2026-12-23 20:31:51+00:00
+commit = "5c78ab821188950d528a8b5852c9ca094f7257bd"
 
 [[knowledge]]
 kind = "finding"
@@ -49,3 +55,13 @@ text = "The Tasks T-0012 and T-0013 of S-0003 were filed from a draft whose two 
 noted = 2026-12-23 20:29:06+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "A refused refresh is recognized by the status 400 of the HttpError and the word invalid_grant in its message, since HttpError of src/gtasks/http_json.py keeps the status and one message `HTTP STATUS: TEXT` and no error text of its own. A change to the shape of HttpError therefore has to follow in the refusal test of the login module. Also seen: a stored token file whose text holds no token is not removed; the run goes on to a new login, which overwrites it. Reported by the lane sonnet-s0003 on 2026-12-23."
+noted = 2026-12-23 20:32:40+00:00
+side = "project"
+about = [
+    "token",
+    "login",
+]
