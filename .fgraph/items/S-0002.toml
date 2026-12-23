@@ -24,3 +24,12 @@ invariants = [
     "with the client file in place, the browser opens the consent page of Google and, once the account approves, the command prints the titles of the task lists of the account, stores the token and exits 0",
     "with no client file, the command prints the steps to make one and where to put it, opens no browser and exits non-zero",
 ]
+
+[[tasks]]
+id = "T-0003"
+state = "backlog"
+title = "Add the client and token paths to the settings"
+description = "Settings gets two Path fields with the defaults the description of S-0002 gives, the home expanded: client_path (client.json in the gtasks folder of the user's config folder) and token_path (token.json in the gtasks folder of the user's state folder). The environment variables GTASKS_CLIENT_PATH and GTASKS_TOKEN_PATH override them, and the env example restates both. Tests, marked edge: each default ends in its folder and file name, and each variable overrides its field; the tests clear both variables first.\nFiles it changes:\nsrc/gtasks/config.py\ntests/config/test_settings.py\n./.env.example\nRead only: src/gtasks/config.toml\nOut of bounds: reading either file."
+check = "uv run python -c \"from gtasks.config import Settings; s = Settings(); assert s.client_path.name == 'client.json' and s.token_path.name == 'token.json'\""
+expected_output = "src/gtasks/config.py, the fields client_path and token_path of Settings"
+created = 2026-12-23 20:11:56+00:00
