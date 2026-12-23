@@ -150,3 +150,10 @@ side = "project"
 about = [
     "login",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The conftest.py that the add-python procedure writes is reported as unformatted by a bare `ruff format --check .` under Python 3.14, which wants `except A, B:` with no parentheses, while make check passes and the gate is not held. Not touched in S-0002, since no gate failed on it; the template lives in ~/.claude and is not changed from here. Open: whether the developer reformats the template there. Reported by the lane sonnet-s0002 on 2026-12-23."
+noted = 2026-12-23 20:25:42+00:00
+mark = "open"
+side = "process"
