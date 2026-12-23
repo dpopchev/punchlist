@@ -27,12 +27,13 @@ invariants = [
 
 [[tasks]]
 id = "T-0012"
-state = "backlog"
+state = "started"
 title = "Add the token refresh functions"
 description = "The pure pieces of a refresh, test first; nothing calls them yet, so the command behaves as before. In the token module: token_is_expired(token, now) is true once now reaches expires_at, with no margin; refreshed_token(token, body, now) returns the token with the new access part and now plus expires_in, keeps the stored refresh part unless the answer carries one, and raises TokenError when the answer has no access part or no lifetime; remove_token(path) unlinks the file and accepts a missing one, the adapter of the new effect. In the login module: refresh_form(client, refresh_token) returns the fields grant_type refresh_token, refresh_token, client_id and client_secret. Name each new test after the function it proves -- refresh_form, refreshed_token, token_is_expired, remove_token -- so the check selects them and none of the old ones. Tests: marked model for the pure functions, the refusals included; marked edge with tmp_path for remove_token, a file removed and a missing one accepted.\nFiles it changes:\nsrc/gtasks/token.py\nsrc/gtasks/login.py\ntests/token/test_token.py\ntests/login/test_login_flow.py\nRead only: src/gtasks/client.py\nOut of bounds: run and main of the login."
 check = "bash -c 'uv run pytest -q tests/token tests/login -k \"refresh_form or refreshed_token or token_is_expired or remove_token\" 2>/dev/null'"
 expected_output = "src/gtasks/token.py, the functions token_is_expired, refreshed_token and remove_token, with refresh_form in the login module"
 created = 2026-12-23 20:28:50+00:00
+started = 2026-12-23 20:29:26+00:00
 
 [[tasks]]
 id = "T-0013"
