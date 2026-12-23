@@ -1,0 +1,16 @@
+id = "R-0002"
+state = "backlog"
+title = "The browser on Windows cannot finish the login started from WSL2"
+parent = "F-0001"
+about = [
+    "login",
+]
+created = 2026-12-23 19:48:37+00:00
+depends_on = [
+    "S-0002",
+]
+
+[criterion]
+trigger = "gtasks starts the login and no browser opens, or the consent page ends on a connection error at the loopback address"
+impact = "the login never finishes and no token is stored"
+response = "S-0002 prints the consent URL beside opening the browser, and its run on this machine shows whether the Windows browser reaches the loopback port"
