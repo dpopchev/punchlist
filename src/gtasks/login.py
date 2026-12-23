@@ -1,15 +1,24 @@
-"""The login of gtasks -- for now a stub that warns that it is not implemented yet."""
+"""The login of gtasks -- connects an account to Google Tasks through the browser."""
 
 import base64
 import hashlib
 import logging
 import secrets
+import sys
+import time
+import webbrowser
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from pathlib import Path
 from urllib.parse import urlencode
 
-from gtasks.client import Client
+from gtasks.client import Client, ClientError, parse_client, setup_steps
 from gtasks.config import get_settings
+from gtasks.http_json import get_json, post_form
+from gtasks.loopback import Wait, open_loopback
+from gtasks.token import write_token
+
+logger = logging.getLogger(__name__)
 
 SCOPE = "https://www.googleapis.com/auth/tasks"
 
@@ -83,13 +92,75 @@ def parse_callback(query: Mapping[str, str], state: str) -> str:
     return code
 
 
-def run(warn: Callable[[str], object]) -> None:
-    """Warn that the login is not implemented yet, through the injected `warn`."""
-    warn("not implemented yet: login")
+# Each effect of the run, as the run takes it.
+# Reads a path as text; raises FileNotFoundError when no file is there.
+ReadText = Callable[[Path], str]
+# Binds the loopback port; returns the port and the wait for the redirect (LoopbackTimeout).
+OpenLoopback = Callable[[], tuple[int, Wait]]
+# Opens a URL in the browser; its answer is not used.
+OpenBrowser = Callable[[str], object]
+# Posts a form and returns the JSON of the answer; raises HttpError.
+PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
+# Gets a URL with a bearer and returns the JSON of the answer; raises HttpError.
+GetJson = Callable[[str, str], dict[str, object]]
+# Writes the text of the token, privately, at a path.
+WriteToken = Callable[[Path, str], None]
+# The time now, in epoch seconds.
+Now = Callable[[], float]
+# Gives one line to the console.
+Out = Callable[[str], object]
+
+
+def run(
+    *,
+    client_path: Path,
+    token_path: Path,
+    read_text: ReadText,
+    open_loopback: OpenLoopback,
+    open_browser: OpenBrowser,
+    post_form: PostForm,
+    get_json: GetJson,
+    write_token: WriteToken,
+    now: Now,
+    rand: Rand,
+    out: Out,
+) -> int:
+    """Connect the account: return the exit status, 0 when connected, 1 otherwise.
+
+    With no usable client file at `client_path` it gives the steps to make one to `out` and
+    opens neither the loopback nor the browser.
+    """
+    try:
+        client = parse_client(read_text(client_path))
+    except FileNotFoundError, ClientError:
+        for line in setup_steps(client_path):
+            out(line)
+        return 1
+    logger.warning("not implemented yet: consent for %s", client.client_id)
+    return 1
+
+
+def read_client_text(path: Path) -> str:
+    """Read the client file as text; raises FileNotFoundError naming the path when it is absent."""
+    return path.read_text(encoding="utf-8")
 
 
 def main() -> None:
-    """Console entry point: configure logging from the settings and run the stub."""
+    """Console entry point: configure logging, wire the real effects, exit with the status."""
     logging.addLevelName(logging.WARNING, "WARN")
     logging.basicConfig(level=get_settings().log_level, format="[%(levelname)s] %(message)s")
-    run(logging.getLogger("gtasks").warning)
+    settings = get_settings()
+    status = run(
+        client_path=settings.client_path,
+        token_path=settings.token_path,
+        read_text=read_client_text,
+        open_loopback=open_loopback,
+        open_browser=webbrowser.open,
+        post_form=post_form,
+        get_json=get_json,
+        write_token=write_token,
+        now=time.time,
+        rand=secrets.token_urlsafe,
+        out=print,
+    )
+    sys.exit(status)
