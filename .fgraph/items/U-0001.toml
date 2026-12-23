@@ -1,0 +1,15 @@
+id = "U-0001"
+state = "backlog"
+title = "The wait of the login for the consent is read from the settings"
+description = "Reported by the lane sonnet-s0002: _WAIT_SECONDS in src/gtasks/login.py is a knob, and a knob comes from a setting (the shipped config.toml and the Settings), which no Task of S-0002 named."
+about = [
+    "login",
+]
+complexity = "low"
+created = 2026-12-23 20:25:38+00:00
+filed_during = "S-0002"
+
+[criterion]
+given = "the login waits for the redirect of Google for 300 seconds, a constant of the login module"
+when = "make check runs"
+then = "it passes with the wait taken from the settings, its shipped default 300 seconds, and the login behaves as before"
