@@ -55,6 +55,9 @@ class Settings(BaseSettings):
     input_dir: Path = Path("local/inputs")
     build_dir: Path = Path("build")
     local_dir: Path = Path("local")
+    # The Google client file and the stored token live in the user's own folders.
+    client_path: Path = Path("~/.config/gtasks/client.json").expanduser()
+    token_path: Path = Path("~/.local/state/gtasks/token.json").expanduser()
 
     @classmethod
     def settings_customise_sources(
