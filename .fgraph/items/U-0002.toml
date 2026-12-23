@@ -1,0 +1,16 @@
+id = "U-0002"
+state = "backlog"
+title = "A listing that fails on a stored token is held by a test"
+description = "Reported by the lane sonnet-s0003: the behavior is implemented in the login module and the brief of T-0013 named no test for it, so none was added."
+about = [
+    "token",
+    "task-list",
+]
+complexity = "low"
+created = 2026-12-23 20:32:40+00:00
+filed_during = "S-0003"
+
+[criterion]
+given = "a stored token and a lists request that Google refuses, a path of the run that S-0003 landed with no test"
+when = "make check runs"
+then = "it passes with a functional test that holds the line `The task lists could not be read:` with the reason and the status 1, and the command behaves as before"
