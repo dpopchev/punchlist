@@ -46,3 +46,13 @@ kind = "finding"
 text = "A file at the repository root that does not exist yet is named in a Task description as ./NAME alone on its own line, since fgraph 0.77.0 warns \"names no file\" for it after a path in one comma or space group. Seen in a throwaway record: the group forms warned, one file per line did not, and fgraph commit then accepted a commit changing ./pyproject.toml and ./uv.lock. Not taken: bare names, which warn the same. Found by the coordinator on 2026-12-23."
 noted = 2026-12-23 20:03:43+00:00
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "The first uv run of gtasks after a new commit may print build output on stderr before the warning line. The lane reports that the version comes from git (hatch-vcs), so a new commit makes uv rebuild the editable install once, and the check of T-0002, which compares both streams with the one expected line, exited 1 on that first run and 0 on the next. Not yet seen by the coordinator; the run of the criterion on main shows whether a fresh clone after make sync prints it. Reported by the lane sonnet-s0001 on 2026-12-23."
+noted = 2026-12-23 20:08:38+00:00
+mark = "open"
+side = "project"
+about = [
+    "login",
+]
