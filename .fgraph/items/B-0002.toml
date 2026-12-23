@@ -1,0 +1,15 @@
+id = "B-0002"
+state = "backlog"
+title = "An answer that is not JSON is refused as an HttpError"
+about = [
+    "login",
+]
+complexity = "low"
+created = 2026-12-23 20:38:02+00:00
+filed_during = "S-0004"
+
+[criterion]
+observed = "Read from src/gtasks/http_json.py at c877ed7, line 29, and seen by the drafter haiku-s0004 for the empty body: a 2xx answer whose body is not JSON makes post_form and get_json raise json.decoder.JSONDecodeError, which no caller catches, so the command ends in a traceback. The empty body is fixed by S-0004; a body of other text, as an HTML page of a proxy, is not."
+expected = "post_form and get_json raise HttpError naming that the answer is not JSON, and the command prints its usual failure line and exits 1 with no traceback."
+steps = "No recipe of commands from an empty repository reaches it through the command, since it needs a server that answers 200 with a body that is not JSON. In words, as an edge test: start an http.server thread on 127.0.0.1 that answers a POST with the status 200 and the body `<html>`, call post_form on its URL, and read the exception raised."
+seen_on = "c877ed7"
