@@ -31,12 +31,13 @@ commit = "e9a6b001614ba274831ea80d530c9dc9b21de1a4"
 
 [[tasks]]
 id = "T-0002"
-state = "backlog"
+state = "started"
 title = "Add the gtasks login stub entry point"
 description = "Add the entry point of gtasks as a stub that warns, test first. The login module: run(warn) calls warn(\"not implemented yet: login\"); main() reads get_settings(), names the WARNING level \"WARN\", configures logging with the format \"[%(levelname)s] %(message)s\" at the level of the settings and calls run(logger.warning); the warning goes to stderr. The project file gets the table [project.scripts] with gtasks = \"gtasks.login:main\". The lockfile is committed if make sync changes it. The functional test is marked functional and holds one test that passes the append of a list as warn to run and asserts the list holds \"not implemented yet: login\"; it never calls main().\nFiles it changes:\nsrc/gtasks/login.py\ntests/functional/test_login.py\n./pyproject.toml\n./uv.lock\nAs the last Task of the work item it may also change, only to fix a failure of the gate make check landing:\n./.python-version\n./.gitignore\n./conftest.py\n./.env.example\n./README.md\nmk/python.mk\nmk/wheel.mk\nsrc/gtasks/__init__.py\nsrc/gtasks/config.py\nsrc/gtasks/config.toml\ntests/config/test_settings.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: any call to Google, the client file, the token."
 check = "bash -c 'out=$(uv run --locked gtasks 2>&1) && [ \"$out\" = \"[WARN] not implemented yet: login\" ]'"
 expected_output = "src/gtasks/login.py, the runnable stub behind the console script gtasks"
 created = 2026-12-23 20:01:43+00:00
+started = 2026-12-23 20:06:55+00:00
 
 [[knowledge]]
 kind = "finding"
