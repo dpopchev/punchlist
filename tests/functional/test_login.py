@@ -11,7 +11,9 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
+from gtasks.http_json import HttpError
 from gtasks.login import run
+from gtasks.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 
@@ -49,6 +51,10 @@ class _Effects:
     redirect_state: str | None = None  # None: the redirect carries the state the run sent
     states: list[str] = field(default_factory=list)
     status: int | None = None  # the status of the run, once the fixture has run it
+    token_text: str | None = None  # the stored token; None: no file at the token path
+    post_answer: dict[str, object] | None = None  # None: the answer of an accepted exchange
+    post_error: HttpError | None = None  # raised by the post instead of an answer
+    removed: list[Path] = field(default_factory=list)
 
     def rand(self, size: int) -> str:
         value = _RANDOM[len(self.states)]
@@ -56,9 +62,13 @@ class _Effects:
         return value
 
     def read_text(self, path: Path) -> str:
-        if self.client_text is None:
+        text = self.token_text if path == _TOKEN_PATH else self.client_text
+        if text is None:
             raise FileNotFoundError(path)
-        return self.client_text
+        return text
+
+    def remove_token(self, path: Path) -> None:
+        self.removed.append(path)
 
     def open_loopback(self) -> tuple[int, Callable[[float], dict[str, str]]]:
         self.loopbacks_opened.append(True)
@@ -67,6 +77,10 @@ class _Effects:
 
     def post_form(self, url: str, data: Mapping[str, str]) -> dict[str, object]:
         self.posts.append((url, data))
+        if self.post_error is not None:
+            raise self.post_error
+        if self.post_answer is not None:
+            return self.post_answer
         return {"access_token": _ACCESS, "refresh_token": _REFRESH, "expires_in": 3600}
 
     def get_json(self, url: str, bearer: str) -> dict[str, object]:
@@ -86,6 +100,7 @@ class _Effects:
             post_form=self.post_form,
             get_json=self.get_json,
             write_token=self.write_token,
+            remove_token=self.remove_token,
             now=lambda: 1000.0,
             rand=self.rand,
             out=self.lines.append,
@@ -191,6 +206,134 @@ class TestWhenTheRedirectCarriesAnotherState:
 
     def test_the_code_is_not_exchanged(self, effects: _Effects) -> None:
         assert effects.posts == []
+
+    def test_the_status_is_1(self, effects: _Effects) -> None:
+        assert effects.status == 1
+
+
+_STORED_ACCESS = "stored-access-part"
+_STORED_REFRESH = "stored-refresh-part"
+_NEW_ACCESS = "renewed-access-part"
+_PUBLISHING_TESTING = "publishing status Testing"
+
+
+def _stored(expires_at: float) -> str:
+    return token_to_text(Token(_STORED_ACCESS, _STORED_REFRESH, expires_at))
+
+
+class TestWhenTheStoredAccessPartIsStillValid:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(client_text=_CLIENT_TEXT, token_text=_stored(5000.0))
+        effects.status = effects.run()
+        return effects
+
+    def test_the_titles_reach_the_console(self, effects: _Effects) -> None:
+        assert [line for line in effects.lines if line in ("Home", "Work")] == ["Home", "Work"]
+
+    def test_the_lists_are_read_with_the_stored_access_part(self, effects: _Effects) -> None:
+        assert effects.bearers == [_STORED_ACCESS]
+
+    def test_nothing_is_posted(self, effects: _Effects) -> None:
+        assert effects.posts == []
+
+    def test_the_browser_is_never_opened(self, effects: _Effects) -> None:
+        assert effects.opened_urls == []
+
+    def test_the_status_is_0(self, effects: _Effects) -> None:
+        assert effects.status == 0
+
+
+class TestWhenTheRefreshIsAccepted:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(
+            client_text=_CLIENT_TEXT,
+            token_text=_stored(500.0),
+            post_answer={"access_token": _NEW_ACCESS, "expires_in": 3600},
+        )
+        effects.status = effects.run()
+        return effects
+
+    def test_the_titles_reach_the_console(self, effects: _Effects) -> None:
+        assert [line for line in effects.lines if line in ("Home", "Work")] == ["Home", "Work"]
+
+    def test_the_refresh_is_posted_to_the_token_uri(self, effects: _Effects) -> None:
+        assert effects.posts[0][0] == "https://oauth.example/token"
+
+    def test_the_form_is_a_refresh_with_the_stored_refresh_part(self, effects: _Effects) -> None:
+        form = effects.posts[0][1]
+        assert (form["grant_type"], form["refresh_token"]) == ("refresh_token", _STORED_REFRESH)
+
+    def test_the_lists_are_read_with_the_renewed_access_part(self, effects: _Effects) -> None:
+        assert effects.bearers == [_NEW_ACCESS]
+
+    def test_the_stored_token_keeps_its_refresh_part(self, effects: _Effects) -> None:
+        assert _STORED_REFRESH in effects.written[0][1]
+
+    def test_the_renewed_token_is_written_at_the_token_path(self, effects: _Effects) -> None:
+        assert [path for path, _ in effects.written] == [_TOKEN_PATH]
+
+    def test_the_browser_is_never_opened(self, effects: _Effects) -> None:
+        assert effects.opened_urls == []
+
+    def test_no_loopback_is_opened(self, effects: _Effects) -> None:
+        assert effects.loopbacks_opened == []
+
+    def test_no_secret_reaches_the_console(self, effects: _Effects) -> None:
+        secrets = (_STORED_ACCESS, _STORED_REFRESH, _NEW_ACCESS, "secret-1")
+        assert [s for s in secrets if any(s in line for line in effects.lines)] == []
+
+    def test_the_status_is_0(self, effects: _Effects) -> None:
+        assert effects.status == 0
+
+
+class TestWhenTheRefreshIsRefused:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(
+            client_text=_CLIENT_TEXT,
+            token_text=_stored(500.0),
+            post_error=HttpError(400, '{"error": "invalid_grant"}'),
+        )
+        effects.status = effects.run()
+        return effects
+
+    def test_the_token_is_removed_once(self, effects: _Effects) -> None:
+        assert effects.removed == [_TOKEN_PATH]
+
+    def test_the_lines_hold_the_cause_of_the_publishing_status(self, effects: _Effects) -> None:
+        assert any(_PUBLISHING_TESTING in line for line in effects.lines)
+
+    def test_the_lines_say_the_login_is_needed_again(self, effects: _Effects) -> None:
+        assert any(line.startswith("The login is needed again") for line in effects.lines)
+
+    def test_no_line_holds_a_traceback(self, effects: _Effects) -> None:
+        assert not any("Traceback" in line for line in effects.lines)
+
+    def test_no_login_starts(self, effects: _Effects) -> None:
+        assert (effects.loopbacks_opened, effects.opened_urls) == ([], [])
+
+    def test_the_status_is_1(self, effects: _Effects) -> None:
+        assert effects.status == 1
+
+
+class TestWhenTheRefreshFailsForAnotherReason:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(
+            client_text=_CLIENT_TEXT,
+            token_text=_stored(500.0),
+            post_error=HttpError(500, "backend error"),
+        )
+        effects.status = effects.run()
+        return effects
+
+    def test_the_token_is_kept(self, effects: _Effects) -> None:
+        assert effects.removed == []
+
+    def test_the_failure_is_given_to_the_console(self, effects: _Effects) -> None:
+        assert any(line.startswith("The renewal of the login failed:") for line in effects.lines)
 
     def test_the_status_is_1(self, effects: _Effects) -> None:
         assert effects.status == 1

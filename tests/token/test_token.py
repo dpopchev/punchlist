@@ -9,10 +9,10 @@ import pytest
 from gtasks.token import (
     Token,
     TokenError,
-    token_from_response,
-    token_from_text,
     refreshed_token,
     remove_token,
+    token_from_response,
+    token_from_text,
     token_is_expired,
     token_to_text,
     write_token,
