@@ -41,12 +41,13 @@ commit = "ebbc0cb8dab78fb234add2a3d2da271f44ba885f"
 
 [[tasks]]
 id = "T-0004"
-state = "backlog"
+state = "started"
 title = "Add the client file parser and its setup steps"
 description = "Model the client. Client is a frozen dataclass with client_id, client_secret, auth_uri and token_uri. parse_client(text) reads the JSON of a Google Desktop app client, whose top key is installed, and raises ClientError on text that is no JSON or lacks a key. setup_steps(path) returns the numbered steps to make the client -- a project in the Google Cloud console at console.cloud.google.com, the Google Tasks API enabled, the consent screen, a client of the type Desktop app, its JSON downloaded -- and ends by naming the path to put the file at. Pure: no file is read here. Tests, marked model: a valid file parses, a missing key and a broken JSON are each refused, and the steps name the console, the Desktop app type and the given path.\nFiles it changes:\nsrc/gtasks/client.py\ntests/client/test_client.py\nOut of bounds: reading the file from disk, which the login run does through an injected reader."
 check = "uv run pytest tests/client/test_client.py -q"
 expected_output = "src/gtasks/client.py, the Client type, parse_client and setup_steps"
 created = 2026-12-23 20:12:04+00:00
+started = 2026-12-23 20:14:14+00:00
 
 [[tasks]]
 id = "T-0005"
