@@ -23,12 +23,13 @@ then = "the token is revoked at Google and removed from this machine, and the ne
 
 [[tasks]]
 id = "T-0014"
-state = "backlog"
+state = "started"
 title = "Accept the empty answer of a request"
 description = "post_form and get_json read a 2xx answer with no body as an empty object, test first. Today the JSON parse of an empty body raises JSONDecodeError out of both, which no caller catches; the revoke request of the logout may be answered with no body. The change is one guard before the parse: a body that is empty or blank returns an empty dict. Test, marked edge: an http.server thread on 127.0.0.1 that answers a POST with the status 200 and a Content-Length of 0, asserting post_form returns an empty dict. No test reaches Google.\nFiles it changes:\nsrc/gtasks/http_json.py\ntests/http_json/test_empty_answer.py\nOut of bounds: a body that is other text than JSON, which is B-0002."
 check = "uv run pytest tests/http_json/test_empty_answer.py -q"
 expected_output = "src/gtasks/http_json.py, a 2xx answer with an empty body read as an empty object"
 created = 2026-12-23 20:38:07+00:00
+started = 2026-12-23 20:38:54+00:00
 
 [[tasks]]
 id = "T-0015"
