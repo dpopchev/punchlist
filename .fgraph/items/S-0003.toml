@@ -55,3 +55,13 @@ text = "The Tasks T-0012 and T-0013 of S-0003 were filed from a draft whose two 
 noted = 2026-12-23 20:29:06+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "A refused refresh is recognized by the status 400 of the HttpError and the word invalid_grant in its message, since HttpError of src/gtasks/http_json.py keeps the status and one message `HTTP STATUS: TEXT` and no error text of its own. A change to the shape of HttpError therefore has to follow in the refusal test of the login module. Also seen: a stored token file whose text holds no token is not removed; the run goes on to a new login, which overwrites it. Reported by the lane sonnet-s0003 on 2026-12-23."
+noted = 2026-12-23 20:32:40+00:00
+side = "project"
+about = [
+    "token",
+    "login",
+]
