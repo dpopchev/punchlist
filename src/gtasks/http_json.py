@@ -26,6 +26,8 @@ def _json_of(request: urllib.request.Request) -> dict[str, object]:
         raise HttpError(error.code, error.read().decode("utf-8", "replace")) from None
     except urllib.error.URLError as error:
         raise HttpError(0, str(error.reason)) from None
+    if not body.strip():
+        return {}
     parsed = json.loads(body)
     if not isinstance(parsed, dict):
         raise HttpError(0, "the answer is not a JSON object")
