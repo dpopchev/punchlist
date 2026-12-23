@@ -19,18 +19,47 @@ then = "it prints `[WARN] not implemented yet: login` and exits 0"
 
 [[tasks]]
 id = "T-0001"
-state = "backlog"
+state = "completed"
 title = "Add the Python package layer of gtasks"
 description = "Run the add-python procedure at the PACKAGE level: package gtasks, env prefix GTASKS_, python 3.14 (the newest installed CPython), description \"Offline TUI for Google Tasks\". Write the README before the first make sync. Prune the example [model] knob and the example secret fields (api_key, ssh_key_file) as Step 2 of the procedure says, in the config module, its TOML, the env example and the config test together; keep the three directory fields and the TOML sources. The .gitignore gets the python lines appended.\nFiles it changes:\n./.python-version\n./pyproject.toml\n./uv.lock\n./.gitignore\n./conftest.py\n./.env.example\n./README.md\nmk/python.mk\nmk/wheel.mk\nsrc/gtasks/__init__.py\nsrc/gtasks/config.py\nsrc/gtasks/config.toml\ntests/config/test_settings.py\nRead only: /home/dimitar/.claude/skills/add-python/SKILL.md, /home/dimitar/.claude/skills/add-python/assets/\nOut of bounds: the gtasks entry point and tests/functional/, which are the next Task; any CI pipeline (Step 3b is offered to the developer, not written)."
 check = "bash -c 'test -f pyproject.toml && make check'"
 expected_output = "./uv.lock, the lockfile that make check accepts with the layer in place"
 created = 2026-12-23 20:01:28+00:00
+started = 2026-12-23 20:04:06+00:00
+completed = 2026-12-23 20:06:55+00:00
+commit = "e9a6b001614ba274831ea80d530c9dc9b21de1a4"
 
 [[tasks]]
 id = "T-0002"
-state = "backlog"
+state = "completed"
 title = "Add the gtasks login stub entry point"
 description = "Add the entry point of gtasks as a stub that warns, test first. The login module: run(warn) calls warn(\"not implemented yet: login\"); main() reads get_settings(), names the WARNING level \"WARN\", configures logging with the format \"[%(levelname)s] %(message)s\" at the level of the settings and calls run(logger.warning); the warning goes to stderr. The project file gets the table [project.scripts] with gtasks = \"gtasks.login:main\". The lockfile is committed if make sync changes it. The functional test is marked functional and holds one test that passes the append of a list as warn to run and asserts the list holds \"not implemented yet: login\"; it never calls main().\nFiles it changes:\nsrc/gtasks/login.py\ntests/functional/test_login.py\n./pyproject.toml\n./uv.lock\nAs the last Task of the work item it may also change, only to fix a failure of the gate make check landing:\n./.python-version\n./.gitignore\n./conftest.py\n./.env.example\n./README.md\nmk/python.mk\nmk/wheel.mk\nsrc/gtasks/__init__.py\nsrc/gtasks/config.py\nsrc/gtasks/config.toml\ntests/config/test_settings.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: any call to Google, the client file, the token."
 check = "bash -c 'out=$(uv run --locked gtasks 2>&1) && [ \"$out\" = \"[WARN] not implemented yet: login\" ]'"
 expected_output = "src/gtasks/login.py, the runnable stub behind the console script gtasks"
 created = 2026-12-23 20:01:43+00:00
+started = 2026-12-23 20:06:55+00:00
+completed = 2026-12-23 20:08:08+00:00
+commit = "41c557731a62236ea48ea50c55076b23c6a1d8a5"
+
+[[knowledge]]
+kind = "finding"
+text = "A file at the repository root that does not exist yet is named in a Task description as ./NAME alone on its own line, since fgraph 0.77.0 warns \"names no file\" for it after a path in one comma or space group. Seen in a throwaway record: the group forms warned, one file per line did not, and fgraph commit then accepted a commit changing ./pyproject.toml and ./uv.lock. Not taken: bare names, which warn the same. Found by the coordinator on 2026-12-23."
+noted = 2026-12-23 20:03:43+00:00
+side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "The first uv run of gtasks after a new commit may print build output on stderr before the warning line. The lane reports that the version comes from git (hatch-vcs), so a new commit makes uv rebuild the editable install once, and the check of T-0002, which compares both streams with the one expected line, exited 1 on that first run and 0 on the next. Not yet seen by the coordinator; the run of the criterion on main shows whether a fresh clone after make sync prints it. Reported by the lane sonnet-s0001 on 2026-12-23."
+noted = 2026-12-23 20:08:38+00:00
+mark = "open"
+side = "project"
+about = [
+    "login",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "The python lines the add-python procedure appends to .gitignore hold no __pycache__/ line, so a bare uv run leaves src/gtasks/__pycache__ untracked and fgraph commit refuses the commit. The lane added the line to .gitignore of this repository in T-0002, within the files that Task names; the template of the procedure lives in ~/.claude and is not changed from here. Open: whether the developer fixes the template there. Reported by the lane sonnet-s0001 on 2026-12-23."
+noted = 2026-12-23 20:08:38+00:00
+mark = "open"
+side = "process"
