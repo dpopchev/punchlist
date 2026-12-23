@@ -23,3 +23,12 @@ description = "Run the add-python procedure at the PACKAGE level: package gtasks
 check = "bash -c 'test -f pyproject.toml && make check'"
 expected_output = "./uv.lock, the lockfile that make check accepts with the layer in place"
 created = 2026-12-23 20:01:28+00:00
+
+[[tasks]]
+id = "T-0002"
+state = "backlog"
+title = "Add the gtasks login stub entry point"
+description = "Add the entry point of gtasks as a stub that warns, test first.\nFiles it changes: src/gtasks/login.py -- run(warn) calls warn(\"not implemented yet: login\"); main() reads get_settings(), names the WARNING level \"WARN\", configures logging with the format \"[%(levelname)s] %(message)s\" at the level of the settings and calls run(logger.warning); the warning goes to stderr. ./pyproject.toml -- the table [project.scripts] with gtasks = \"gtasks.login:main\". ./uv.lock -- committed if make sync changes it. tests/functional/test_login.py -- marked functional, one test that passes a list's append as warn to run and asserts the list holds \"not implemented yet: login\"; it never calls main().\nAs the last Task of the work item it may also change, only to fix a failure of the gate make check landing: ./.python-version, mk/python.mk, mk/wheel.mk, ./.gitignore, ./conftest.py, ./.env.example, ./README.md, src/gtasks/__init__.py, src/gtasks/config.py, src/gtasks/config.toml, tests/config/test_settings.py.\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: any call to Google, the client file, the token."
+check = "bash -c 'out=$(uv run --locked gtasks 2>&1) && [ \"$out\" = \"[WARN] not implemented yet: login\" ]'"
+expected_output = "src/gtasks/login.py, the runnable stub behind the console script gtasks"
+created = 2026-12-23 20:01:43+00:00
