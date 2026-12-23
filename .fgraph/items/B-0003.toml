@@ -1,0 +1,17 @@
+id = "B-0003"
+state = "backlog"
+title = "A logout that Google refuses for another reason than an invalid token says the access was not revoked"
+description = "The rule \"a 400 counts as already invalid\" was written into T-0015 by the coordinator; the lane built it as written. It matters most because the form of the revoke request (the token as a query parameter) is taken from Google's page and was not run against Google before the landing."
+about = [
+    "account",
+    "token",
+]
+complexity = "low"
+created = 2026-12-23 20:41:34+00:00
+filed_during = "S-0004"
+
+[criterion]
+observed = "Read from src/gtasks/account.py at f8f68b7, line 52, not yet run against Google: every answer of status 400 to the revoke request removes the token file, prints `The account is disconnected.` and exits 0, whatever its error text. A 400 for a request Google does not accept, as a wrong form of the token parameter, is therefore reported as a disconnected account while the access at Google stays."
+expected = "Only a 400 whose error text holds invalid_token counts as already revoked. Any other 400 removes the token file, prints `The access could not be revoked at Google.` with the line on the third-party access of the Google account, and exits 1."
+steps = "No recipe of commands from an empty repository reaches it through the command, since it needs an answer of Google. In words, as a command test with fakes: call disconnect_account with a stored token and a post_form that raises HttpError of status 400 with the text invalid_request, and read the lines given to out and the status returned."
+seen_on = "f8f68b7"
