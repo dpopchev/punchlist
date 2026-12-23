@@ -77,6 +77,16 @@ def exchange_form(client: Client, code: str, verifier: str, redirect_uri: str) -
     }
 
 
+def refresh_form(client: Client, refresh_token: str) -> dict[str, str]:
+    """The fields of the refresh_token grant at the token endpoint."""
+    return {
+        "grant_type": "refresh_token",
+        "refresh_token": refresh_token,
+        "client_id": client.client_id,
+        "client_secret": client.client_secret,
+    }
+
+
 def parse_callback(query: Mapping[str, str], state: str) -> str:
     """The code of the redirect, once its state matches the one sent.
 
