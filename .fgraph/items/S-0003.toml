@@ -1,5 +1,5 @@
 id = "S-0003"
-state = "backlog"
+state = "started"
 title = "A later run of gtasks needs no browser"
 description = "The token is refreshed silently. Google refuses a refresh when the account revoked the access, when the token went unused for six months, and 7 days after a login while the consent screen is in the publishing status Testing; the message of the refusal names that last cause."
 parent = "F-0001"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-23 19:48:26+00:00
+started = 2026-12-23 20:29:08+00:00
+agent = "sonnet-s0003"
 depends_on = [
     "S-0002",
 ]
