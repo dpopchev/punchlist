@@ -1,0 +1,52 @@
+"""The two requests of the login -- a form posted, a JSON got -- on the standard library."""
+
+import json
+import urllib.error
+import urllib.request
+from collections.abc import Mapping
+from urllib.parse import urlencode
+
+_TIMEOUT_SECONDS = 30.0
+
+
+class HttpError(RuntimeError):
+    """An answer outside 2xx, or none; it holds the status and the error text, no secret."""
+
+    def __init__(self, status: int, text: str) -> None:
+        super().__init__(f"HTTP {status}: {text}")
+        self.status = status
+
+
+def _json_of(request: urllib.request.Request) -> dict[str, object]:
+    """Send the request; return the JSON object of the answer or raise HttpError."""
+    try:
+        with urllib.request.urlopen(request, timeout=_TIMEOUT_SECONDS) as answer:
+            body = answer.read()
+    except urllib.error.HTTPError as error:
+        raise HttpError(error.code, error.read().decode("utf-8", "replace")) from None
+    except urllib.error.URLError as error:
+        raise HttpError(0, str(error.reason)) from None
+    parsed = json.loads(body)
+    if not isinstance(parsed, dict):
+        raise HttpError(0, "the answer is not a JSON object")
+    return parsed
+
+
+def post_form(url: str, data: Mapping[str, str]) -> dict[str, object]:
+    """Post the fields as a form; return the JSON of the answer. Raises HttpError outside 2xx."""
+    request = urllib.request.Request(
+        url,
+        data=urlencode(data).encode(),
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+        method="POST",
+    )
+    return _json_of(request)
+
+
+def get_json(url: str, bearer: str) -> dict[str, object]:
+    """Get the URL with the bearer as its Authorization; return the JSON of the answer.
+
+    Raises HttpError outside 2xx.
+    """
+    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {bearer}"})
+    return _json_of(request)

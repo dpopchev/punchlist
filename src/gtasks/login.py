@@ -1,18 +1,222 @@
-"""The login of gtasks -- for now a stub that warns that it is not implemented yet."""
+"""The login of gtasks -- connects an account to Google Tasks through the browser."""
 
+import base64
+import hashlib
 import logging
-from collections.abc import Callable
+import secrets
+import sys
+import time
+import webbrowser
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import urlencode
 
+from gtasks.client import Client, ClientError, parse_client, setup_steps
 from gtasks.config import get_settings
+from gtasks.http_json import HttpError, get_json, post_form
+from gtasks.loopback import LoopbackTimeout, Wait, open_loopback
+from gtasks.task_list import list_titles
+from gtasks.token import TokenError, token_from_response, token_to_text, write_token
+
+SCOPE = "https://www.googleapis.com/auth/tasks"
+_LISTS_URL = "https://tasks.googleapis.com/tasks/v1/users/@me/lists"
+_WAIT_SECONDS = 300.0  # how long the login waits for the account to approve in the browser
 
 
-def run(warn: Callable[[str], object]) -> None:
-    """Warn that the login is not implemented yet, through the injected `warn`."""
-    warn("not implemented yet: login")
+class LoginError(RuntimeError):
+    """The login cannot go on; its message is safe to show, it holds no secret."""
+
+
+@dataclass(frozen=True)
+class Pkce:
+    """A PKCE verifier and its S256 challenge."""
+
+    verifier: str
+    challenge: str
+
+
+# Returns random URL-safe text from a count of bytes of randomness.
+Rand = Callable[[int], str]
+
+
+def pkce_pair(rand: Rand) -> Pkce:
+    """The verifier from `rand` and its challenge: SHA-256 in base64url, no padding."""
+    verifier = rand(32)
+    digest = hashlib.sha256(verifier.encode("ascii")).digest()
+    return Pkce(verifier, base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii"))
+
+
+def consent_url(client: Client, redirect_uri: str, challenge: str, state: str) -> str:
+    """The URL of the consent page: a code with PKCE, offline access, a consent at every login."""
+    query = urlencode(
+        {
+            "client_id": client.client_id,
+            "redirect_uri": redirect_uri,
+            "response_type": "code",
+            "scope": SCOPE,
+            "code_challenge": challenge,
+            "code_challenge_method": "S256",
+            "state": state,
+            "access_type": "offline",
+            "prompt": "consent",
+        }
+    )
+    return f"{client.auth_uri}?{query}"
+
+
+def exchange_form(client: Client, code: str, verifier: str, redirect_uri: str) -> dict[str, str]:
+    """The fields of the authorization_code exchange at the token endpoint."""
+    return {
+        "grant_type": "authorization_code",
+        "code": code,
+        "code_verifier": verifier,
+        "redirect_uri": redirect_uri,
+        "client_id": client.client_id,
+        "client_secret": client.client_secret,
+    }
+
+
+def parse_callback(query: Mapping[str, str], state: str) -> str:
+    """The code of the redirect, once its state matches the one sent.
+
+    Raises LoginError when the state differs, when the query holds an error or no code. The
+    state is checked first, so no code of a foreign redirect is ever used.
+    """
+    if not secrets.compare_digest(query.get("state", "").encode(), state.encode()):
+        raise LoginError("the redirect carries another state than the login sent")
+    if "error" in query:
+        raise LoginError(f"the account refused the consent: {query['error']}")
+    code = query.get("code")
+    if not code:
+        raise LoginError("the redirect carries no code")
+    return code
+
+
+# Each effect of the run, as the run takes it.
+# Reads a path as text; raises FileNotFoundError when no file is there.
+ReadText = Callable[[Path], str]
+# Binds the loopback port; returns the port and the wait for the redirect (LoopbackTimeout).
+OpenLoopback = Callable[[], tuple[int, Wait]]
+# Opens a URL in the browser; its answer is not used.
+OpenBrowser = Callable[[str], object]
+# Posts a form and returns the JSON of the answer; raises HttpError.
+PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
+# Gets a URL with a bearer and returns the JSON of the answer; raises HttpError.
+GetJson = Callable[[str, str], dict[str, object]]
+# Writes the text of the token, privately, at a path.
+WriteToken = Callable[[Path, str], None]
+# The time now, in epoch seconds.
+Now = Callable[[], float]
+# Gives one line to the console.
+Out = Callable[[str], object]
+
+
+def run(
+    *,
+    client_path: Path,
+    token_path: Path,
+    read_text: ReadText,
+    open_loopback: OpenLoopback,
+    open_browser: OpenBrowser,
+    post_form: PostForm,
+    get_json: GetJson,
+    write_token: WriteToken,
+    now: Now,
+    rand: Rand,
+    out: Out,
+) -> int:
+    """Connect the account: return the exit status, 0 when connected, 1 otherwise.
+
+    With no usable client file at `client_path` it gives the steps to make one to `out` and
+    opens neither the loopback nor the browser.
+    """
+    try:
+        client = parse_client(read_text(client_path))
+    except FileNotFoundError, ClientError:
+        for line in setup_steps(client_path):
+            out(line)
+        return 1
+    try:
+        titles = _connect(
+            client,
+            token_path=token_path,
+            open_loopback=open_loopback,
+            open_browser=open_browser,
+            post_form=post_form,
+            get_json=get_json,
+            write_token=write_token,
+            now=now,
+            rand=rand,
+            out=out,
+        )
+    except (LoginError, LoopbackTimeout, HttpError, TokenError) as error:
+        out(f"The login failed: {error}")
+        return 1
+    for title in titles:
+        out(title)
+    return 0
+
+
+def _connect(
+    client: Client,
+    *,
+    token_path: Path,
+    open_loopback: OpenLoopback,
+    open_browser: OpenBrowser,
+    post_form: PostForm,
+    get_json: GetJson,
+    write_token: WriteToken,
+    now: Now,
+    rand: Rand,
+    out: Out,
+) -> list[str]:
+    """Take the consent of the account, store the token, return the titles of its task lists.
+
+    Raises LoginError, LoopbackTimeout, HttpError or TokenError; no token is stored then. The
+    code, the verifier and the token are never given to `out`.
+    """
+    state = rand(16)
+    pkce = pkce_pair(rand)
+    port, wait = open_loopback()
+    redirect_uri = f"http://127.0.0.1:{port}"
+    url = consent_url(client, redirect_uri, pkce.challenge, state)
+    out("Open this URL in a browser if none appears:")
+    out(url)
+    open_browser(url)
+    code = parse_callback(wait(_WAIT_SECONDS), state)
+    answer = post_form(client.token_uri, exchange_form(client, code, pkce.verifier, redirect_uri))
+    token = token_from_response(answer, now())
+    write_token(token_path, token_to_text(token))
+
+    def get_page(page_token: str | None) -> Mapping[str, object]:
+        suffix = "" if page_token is None else "?" + urlencode({"pageToken": page_token})
+        return get_json(_LISTS_URL + suffix, token.access_token)
+
+    return list_titles(get_page)
+
+
+def read_client_text(path: Path) -> str:
+    """Read the client file as text; raises FileNotFoundError naming the path when it is absent."""
+    return path.read_text(encoding="utf-8")
 
 
 def main() -> None:
-    """Console entry point: configure logging from the settings and run the stub."""
+    """Console entry point: configure logging, wire the real effects, exit with the status."""
     logging.addLevelName(logging.WARNING, "WARN")
     logging.basicConfig(level=get_settings().log_level, format="[%(levelname)s] %(message)s")
-    run(logging.getLogger("gtasks").warning)
+    settings = get_settings()
+    status = run(
+        client_path=settings.client_path,
+        token_path=settings.token_path,
+        read_text=read_client_text,
+        open_loopback=open_loopback,
+        open_browser=webbrowser.open,
+        post_form=post_form,
+        get_json=get_json,
+        write_token=write_token,
+        now=time.time,
+        rand=secrets.token_urlsafe,
+        out=print,
+    )
+    sys.exit(status)

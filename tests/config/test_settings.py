@@ -18,6 +18,8 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("GTASKS_CONFIG_FILE", raising=False)
     monkeypatch.delenv("GTASKS_LOG_LEVEL", raising=False)
+    monkeypatch.delenv("GTASKS_CLIENT_PATH", raising=False)
+    monkeypatch.delenv("GTASKS_TOKEN_PATH", raising=False)
     get_settings.cache_clear()
 
 
@@ -53,6 +55,28 @@ def test_built_artifacts_live_under_build_dir() -> None:
 def test_runtime_state_lives_under_local_dir() -> None:
     settings = Settings()
     assert settings.state_dir == settings.local_dir / "state"
+
+
+def test_client_path_defaults_to_client_json_in_the_gtasks_config_folder() -> None:
+    assert Settings().client_path.parts[-2:] == ("gtasks", "client.json")
+
+
+def test_token_path_defaults_to_token_json_in_the_gtasks_state_folder() -> None:
+    assert Settings().token_path.parts[-2:] == ("gtasks", "token.json")
+
+
+def test_client_path_variable_overrides_the_field(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("GTASKS_CLIENT_PATH", str(tmp_path / "other.json"))
+    assert Settings().client_path == tmp_path / "other.json"
+
+
+def test_token_path_variable_overrides_the_field(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("GTASKS_TOKEN_PATH", str(tmp_path / "other.json"))
+    assert Settings().token_path == tmp_path / "other.json"
 
 
 def test_inputs_default_under_local_dir_and_never_a_tracked_folder() -> None:
