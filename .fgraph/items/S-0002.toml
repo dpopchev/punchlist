@@ -105,3 +105,10 @@ description = "The first invariant of S-0002, test first; it replaces the branch
 check = "uv run pytest tests/functional/test_login.py -q -k AccountApproves"
 expected_output = "src/gtasks/login.py, the branch of run for a client file in place"
 created = 2026-12-23 20:12:48+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0003 to T-0011 of S-0002 were filed from a draft whose checks were seen failing on main and never seen passing, since the drafter sonnet-s0002 made no sample edit. Its runs: the settings check exit 1, each pytest path exit 4 (no such file), each selection by -k exit 5 (no test selected), the real command check exit 1. The coordinator reordered the draft from 10 Tasks to 9 -- the loopback receiver and the HTTP helpers before the run that uses them, the wiring of main folded into the Task of the missing-client refusal, the HTTP helpers in a module of their own with an error of their own so no import cycle forms -- and those changed Tasks were run by no one before the lane. Agreed by the coordinator on 2026-12-23, for the review of the developer at the close of F-0001."
+noted = 2026-12-23 20:12:58+00:00
+mark = "open"
+side = "process"
