@@ -1,0 +1,26 @@
+id = "S-0002"
+state = "backlog"
+title = "The first run of gtasks connects an account through the browser"
+description = "Authorization code with PKCE, redirect to 127.0.0.1 on a free port, scope https://www.googleapis.com/auth/tasks. The client file at ~/.config/gtasks/client.json and the token at ~/.local/state/gtasks/token.json, mode 0600; neither is tracked. The consent URL is printed beside the browser being opened, since the run may be on WSL2. The run of the first invariant needs the client file the developer makes in the Google Cloud console."
+parent = "F-0001"
+realizes = 2
+about = [
+    "login",
+    "client",
+    "token",
+    "task-list",
+    "account",
+]
+complexity = "medium"
+created = 2026-12-23 19:48:22+00:00
+depends_on = [
+    "S-0001",
+]
+
+[criterion]
+given = "no stored token"
+when = "gtasks runs"
+invariants = [
+    "with the client file in place, the browser opens the consent page of Google and, once the account approves, the command prints the titles of the task lists of the account, stores the token and exits 0",
+    "with no client file, the command prints the steps to make one and where to put it, opens no browser and exits non-zero",
+]
