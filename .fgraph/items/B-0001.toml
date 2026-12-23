@@ -1,0 +1,16 @@
+id = "B-0001"
+state = "backlog"
+title = "A login whose listing fails says what failed and what was stored"
+about = [
+    "login",
+    "token",
+]
+complexity = "low"
+created = 2026-12-23 20:25:37+00:00
+filed_during = "S-0002"
+
+[criterion]
+observed = "Read from src/gtasks/login.py at 65567b4, not yet run: the token is written before the task lists are read, so when the exchange succeeds and the lists request is refused (as a 403 while the Google Tasks API is not enabled in the project of the client), the command prints `The login failed: ...`, exits 1, and the token file exists at the token path."
+expected = "The command exits 1 and its lines say that the account is connected and the token stored, and that reading the task lists failed with the reason; or no token file exists after a run that prints `The login failed`."
+steps = "No recipe of commands from an empty repository reaches it, since it needs an answer of Google: a consent that succeeds followed by a refused lists request. In words: run gtasks with a client file whose project has the Google Tasks API disabled, approve the consent in the browser, then read the lines printed, the exit status and whether the token file exists. A functional test reaches it with fakes: post_form returns a valid token answer and get_json raises HttpError."
+seen_on = "65567b4"
