@@ -47,13 +47,15 @@ commit = "fde559ab3ef6e0b1956d9ba1f2328fb190c9afb8"
 
 [[tasks]]
 id = "T-0016"
-state = "started"
+state = "completed"
 title = "Wire the logout into the gtasks command"
 description = "The command line of gtasks is declared with argparse of the standard library: gtasks alone runs the login as today, gtasks logout runs disconnect_account of the account module with token_path from the settings, a named adapter that reads a file as text beside read_client_text, post_form, remove_token and print, and exits with its status. An argument that is no command becomes a usage error, exit 2, where it was ignored before. The lines the login prints stay as they are. Every run of the real command in this Task, the check included, sets GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH to paths in a fresh temporary folder, so it can never revoke or remove a real token of the developer.\nAs the last Task of the work item it may also change, only to fix a failure of the gate make check landing, the files of the Tasks before it, in the list below.\nFiles it changes:\nsrc/gtasks/login.py\nsrc/gtasks/http_json.py\ntests/http_json/test_empty_answer.py\nsrc/gtasks/account.py\ntests/account/test_logout.py\ntests/functional/test_logout.py\nRead only: src/gtasks/config.py, src/gtasks/token.py\nOut of bounds: B-0001, B-0002, U-0001 and U-0002; any test that reaches Google or opens a browser."
 check = "bash -c 'd=$(mktemp -d); GTASKS_TOKEN_PATH=\"$d/token.json\" GTASKS_CLIENT_PATH=\"$d/client.json\" uv run gtasks logout 2>/dev/null > \"$d/out\"; s=$?; grep -qx \"No account is connected.\" \"$d/out\" && [ \"$s\" -eq 0 ]'"
 expected_output = "src/gtasks/login.py, main reading the command logout and exiting with its status"
 created = 2026-12-23 20:38:26+00:00
 started = 2026-12-23 20:40:12+00:00
+completed = 2026-12-23 20:40:47+00:00
+commit = "f8f68b766257025ef044e6e6dd8804f8443676a5"
 
 [[knowledge]]
 kind = "finding"
