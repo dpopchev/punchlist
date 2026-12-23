@@ -12,7 +12,7 @@ parallel = 1
 # The command line a landing runs before main moves; none until set with fgraph config set.
 gate = "make check landing"
 # Who drives the development: developer or agent.
-# driver = "developer"
+driver = "agent"
 # Where a work item is developed: branch, or trunk (one started item).
 # mode = "branch"
 # The age, as 1d, a branch passes before status says so; none until set with fgraph config set.
