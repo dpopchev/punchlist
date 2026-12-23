@@ -77,13 +77,15 @@ commit = "bfd145431d6f51f0ba6e2d73e07b7d30d45cf316"
 
 [[tasks]]
 id = "T-0007"
-state = "started"
+state = "completed"
 title = "Add the PKCE and consent URL builders to the login"
 description = "The pure part of the login, beside run and main, which stay as they are in this Task. pkce_pair(rand) returns a verifier and its challenge, the challenge being the SHA-256 of the verifier in base64url with no padding. consent_url(client, redirect_uri, challenge, state) builds the URL at the auth_uri of the client with response_type code, the scope the description of S-0002 gives, code_challenge_method S256, access_type offline and prompt consent, so that Google issues a refresh part at every login. exchange_form(client, code, verifier, redirect_uri) returns the fields of the authorization_code exchange. parse_callback(query, state) returns the code and raises LoginError when the state differs, when the query holds an error or when it holds no code. Tests, marked model: the challenge is pinned to the vector of RFC 7636 appendix B, the URL holds each parameter, and each refusal of parse_callback.\nFiles it changes:\nsrc/gtasks/login.py\ntests/login/test_login_flow.py\nRead only: src/gtasks/client.py\nOut of bounds: run and main."
 check = "uv run pytest tests/login/test_login_flow.py -q"
 expected_output = "src/gtasks/login.py, the pure functions pkce_pair, consent_url, exchange_form and parse_callback"
 created = 2026-12-23 20:12:19+00:00
 started = 2026-12-23 20:16:50+00:00
+completed = 2026-12-23 20:17:57+00:00
+commit = "fbc6b4a3f15f4c51d3ec73539ca59ec70f51bcdc"
 
 [[tasks]]
 id = "T-0008"
