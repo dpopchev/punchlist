@@ -14,6 +14,11 @@ completed = 2026-12-23 20:08:47+00:00
 agent = "sonnet-s0001"
 commit = "1eb6155"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0001 in a fresh clone of main at 3041925 (the merge 1eb6155 plus one commit of the record), make sync exit 0. Run 1, uv run gtasks straight after make sync: exit 0, stdout empty, stderr the one line `[WARN] not implemented yet: login`. Run 2, straight after run 1: exit 0, stdout empty, stderr the same one line. The coordinator read the kept err1 and out1 of run 1 and they match. The line is printed on stderr."
+on = 2026-12-23 20:09:39+00:00
+
 [criterion]
 given = "a fresh clone of the repository with make sync run"
 when = "uv run gtasks"
