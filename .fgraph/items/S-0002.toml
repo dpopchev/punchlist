@@ -112,3 +112,12 @@ text = "The Tasks T-0003 to T-0011 of S-0002 were filed from a draft whose check
 noted = 2026-12-23 20:12:58+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "decision"
+text = "The login is built on the standard library of Python alone -- urllib.request, http.server, hashlib, secrets, webbrowser -- with no Google library. Why: the installed-app flow of google-auth-oauthlib opens the browser, runs the loopback server and exchanges the code inside one call, so its effects cannot be injected as callables and faked in a functional test, and the pure PKCE, URL and token logic is small. Not taken: google-auth-oauthlib, which the coordinator had named to the developer as its assumption at the plan; google-api-python-client, heavier still. S-0002 also replaces the line `[WARN] not implemented yet: login` that S-0001 landed, as planned for a stub. Decided by the coordinator on the proposal of the drafter sonnet-s0002 on 2026-12-23, told to the developer in the same turn."
+noted = 2026-12-23 20:12:59+00:00
+side = "project"
+about = [
+    "login",
+]
