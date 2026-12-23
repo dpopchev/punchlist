@@ -40,3 +40,10 @@ description = "Both invariants of S-0003, test first. run gains one keyword effe
 check = "bash -c 'uv run pytest -q tests/functional/test_login.py -k \"TestWhenTheRefresh or TestWhenTheStored\" 2>/dev/null'"
 expected_output = "src/gtasks/login.py, run reading the stored token and renewing it with no browser"
 created = 2026-12-23 20:29:01+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0012 and T-0013 of S-0003 were filed from a draft whose two checks the drafter sonnet-s0003 saw failing on main at edf37f3 (exit 5, no test selected) and passing after its sample edits in a plain clone (10 passed, then 19 passed), with make check green on the whole sample (114 passed) and make landing not run. The coordinator widened the selection of the check of T-0013 from \"TestWhenTheRefresh or TestWhenTheStoredToken\" to \"TestWhenTheRefresh or TestWhenTheStored\", so that it also selects the class of the still-valid access part; that form was run by no one before the lane. Not shown by any test: the answer of the real Google to a refused refresh, taken as status 400 with invalid_grant in its text. Agreed by the coordinator on 2026-12-23, for the review of the developer at the close of F-0001."
+noted = 2026-12-23 20:29:06+00:00
+mark = "open"
+side = "process"
