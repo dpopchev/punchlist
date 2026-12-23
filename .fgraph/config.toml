@@ -26,7 +26,7 @@ gate = "make check landing"
 # The command a completion runs, a Task's files in {files}; none until set with fgraph config set.
 # lint = none
 
-# [delivery]
+[delivery]
 # Push main once a landing is whole.
 # push = false
 # Tag main with its version at feature-close, close, or never (none).
@@ -40,7 +40,7 @@ gate = "make check landing"
 # How the remote main takes main: push, or pull-request (fgraph record push).
 # main = "push"
 # Who approves a release: agent, or developer (fgraph release --approved).
-# approver = "agent"
+approver = "developer"
 
 # [about]
 # The folders of the repository fgraph about reads, separated by commas.
