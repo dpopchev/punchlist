@@ -10,7 +10,7 @@ parallel = 1
 # How a landing merges: merge-commit, squash, fast-forward, pull-request.
 # merge = "merge-commit"
 # The command line a landing runs before main moves; none until set with fgraph config set.
-# gate = none
+gate = "make check landing"
 # Who drives the development: developer or agent.
 # driver = "developer"
 # Where a work item is developed: branch, or trunk (one started item).
