@@ -65,13 +65,15 @@ commit = "54f37967566a506c78f66dcf0d79c6faa749f898"
 
 [[tasks]]
 id = "T-0006"
-state = "started"
+state = "completed"
 title = "Add the task-list titles reader"
 description = "A view over the task lists of the account. list_titles(get_page) takes a callable that returns one page of the lists answer of the Google Tasks API for a page token, None for the first page; it returns the title of every item in order and follows nextPageToken until a page has none. Pure: the callable is injected, no request is made here. Tests, marked view: an answer with no items key gives an empty list, one page gives its titles, and two pages give the titles of both in order.\nFiles it changes:\nsrc/gtasks/task_list.py\ntests/task_list/test_task_list.py\nOut of bounds: the tasks inside a list."
 check = "uv run pytest tests/task_list/test_task_list.py -q"
 expected_output = "src/gtasks/task_list.py, the view list_titles"
 created = 2026-12-23 20:12:14+00:00
 started = 2026-12-23 20:16:07+00:00
+completed = 2026-12-23 20:16:50+00:00
+commit = "bfd145431d6f51f0ba6e2d73e07b7d30d45cf316"
 
 [[tasks]]
 id = "T-0007"
