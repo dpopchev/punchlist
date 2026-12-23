@@ -89,12 +89,13 @@ commit = "fbc6b4a3f15f4c51d3ec73539ca59ec70f51bcdc"
 
 [[tasks]]
 id = "T-0008"
-state = "backlog"
+state = "started"
 title = "Add the loopback receiver of the login"
 description = "The adapter that receives the redirect of Google. open_loopback() binds 127.0.0.1 on a free port and returns the port and a wait callable; wait(timeout) blocks for one GET, answers the browser with a short page saying the tab can be closed, closes the socket and returns the query parameters of that GET as a dict of strings; with no GET within the timeout it closes the socket and raises LoopbackTimeout. Standard library only. The module imports no other module of gtasks. Tests, marked edge, against the real local socket: the test sends its own GET to the port and reads back its parameters, and a wait with a short timeout and no GET is refused. No test reaches Google or opens a browser.\nFiles it changes:\nsrc/gtasks/loopback.py\ntests/loopback/test_loopback.py\nOut of bounds: the check of the state parameter, which is parse_callback of the login."
 check = "uv run pytest tests/loopback/test_loopback.py -q"
 expected_output = "src/gtasks/loopback.py, the adapter open_loopback"
 created = 2026-12-23 20:12:25+00:00
+started = 2026-12-23 20:17:57+00:00
 
 [[tasks]]
 id = "T-0009"
