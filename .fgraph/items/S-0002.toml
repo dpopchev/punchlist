@@ -42,3 +42,12 @@ description = "Model the client. Client is a frozen dataclass with client_id, cl
 check = "uv run pytest tests/client/test_client.py -q"
 expected_output = "src/gtasks/client.py, the Client type, parse_client and setup_steps"
 created = 2026-12-23 20:12:04+00:00
+
+[[tasks]]
+id = "T-0005"
+state = "backlog"
+title = "Add the token with its text form and its private file write"
+description = "Model the token. Token is a frozen dataclass with access_token, refresh_token and expires_at. token_from_response(body, now) builds it from the answer of the token endpoint, expires_at being now plus expires_in, and raises TokenError when the answer holds no access_token or no refresh_token. token_to_text and token_from_text round-trip a token as JSON. write_token(path, text) is the one effect: it makes the parent folders and writes the file with the mode 0600 from its creation, through os.open with that mode, so the file is never readable by others even for an instant, and an existing file is replaced with the same mode. Tests: marked model for the pure functions, the refusals included; marked edge with tmp_path for write_token, asserting the mode of the written file is 0600.\nFiles it changes:\nsrc/gtasks/token.py\ntests/token/test_token.py\nOut of bounds: reading a stored token and refreshing it, which are S-0003."
+check = "uv run pytest tests/token/test_token.py -q"
+expected_output = "src/gtasks/token.py, the Token type, its text round trip and write_token"
+created = 2026-12-23 20:12:09+00:00
