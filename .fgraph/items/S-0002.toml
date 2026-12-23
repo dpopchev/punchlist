@@ -87,3 +87,12 @@ description = "The two requests the login makes, on urllib.request of the standa
 check = "uv run pytest tests/http_json/test_http_json.py -q"
 expected_output = "src/gtasks/http_json.py, the adapters post_form and get_json"
 created = 2026-12-23 20:12:30+00:00
+
+[[tasks]]
+id = "T-0010"
+state = "backlog"
+title = "Add the missing-client refusal to the gtasks command"
+description = "The second invariant of S-0002, test first. run takes its effects as keyword callables and returns the exit status: run(*, client_path, token_path, read_text, open_loopback, open_browser, post_form, get_json, write_token, now, rand, out). When read_text finds no file at client_path, or parse_client refuses its text, run gives the lines of setup_steps(client_path) to out, calls neither open_loopback nor open_browser and returns 1. With a valid client file it warns \"not implemented yet: consent\" and returns 1 in this Task; the next Task replaces that branch. main reads the two paths from get_settings(), wires the real effects -- the read of a path as text, open_loopback, webbrowser.open, post_form, get_json, write_token, time.time, secrets.token_urlsafe, print -- and ends with sys.exit of what run returns; the steps go to stdout, diagnostics stay on stderr through logging. The functional test of S-0001 in the functional test file is replaced, since the stub line goes away: a class TestWithNoClientFile, marked functional, through run() with a fake for every effect and never main(), one assert per test -- the steps are given to out, the browser is not opened, the status is 1. The check runs the real command with a client path that does not exist and reads stdout alone, so build output of uv on stderr cannot disturb it.\nFiles it changes:\nsrc/gtasks/login.py\ntests/functional/test_login.py\nRead only: src/gtasks/client.py, src/gtasks/config.py, src/gtasks/loopback.py, src/gtasks/http_json.py, src/gtasks/token.py\nOut of bounds: the consent path, which is the next Task."
+check = "bash -c 'd=$(mktemp -d); out=$(GTASKS_CLIENT_PATH=$d/none.json uv run gtasks 2>/dev/null); [ $? -ne 0 ] && echo \"$out\" | grep -q console.cloud.google.com'"
+expected_output = "src/gtasks/login.py, run with its injected effects and main wiring the real ones"
+created = 2026-12-23 20:12:39+00:00
