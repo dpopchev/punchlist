@@ -14,13 +14,14 @@ from urllib.parse import urlencode
 
 from gtasks.client import Client, ClientError, parse_client, setup_steps
 from gtasks.config import get_settings
-from gtasks.http_json import get_json, post_form
-from gtasks.loopback import Wait, open_loopback
-from gtasks.token import write_token
-
-logger = logging.getLogger(__name__)
+from gtasks.http_json import HttpError, get_json, post_form
+from gtasks.loopback import LoopbackTimeout, Wait, open_loopback
+from gtasks.task_list import list_titles
+from gtasks.token import TokenError, token_from_response, token_to_text, write_token
 
 SCOPE = "https://www.googleapis.com/auth/tasks"
+_LISTS_URL = "https://tasks.googleapis.com/tasks/v1/users/@me/lists"
+_WAIT_SECONDS = 300.0  # how long the login waits for the account to approve in the browser
 
 
 class LoginError(RuntimeError):
@@ -136,8 +137,63 @@ def run(
         for line in setup_steps(client_path):
             out(line)
         return 1
-    logger.warning("not implemented yet: consent for %s", client.client_id)
-    return 1
+    try:
+        titles = _connect(
+            client,
+            token_path=token_path,
+            open_loopback=open_loopback,
+            open_browser=open_browser,
+            post_form=post_form,
+            get_json=get_json,
+            write_token=write_token,
+            now=now,
+            rand=rand,
+            out=out,
+        )
+    except (LoginError, LoopbackTimeout, HttpError, TokenError) as error:
+        out(f"The login failed: {error}")
+        return 1
+    for title in titles:
+        out(title)
+    return 0
+
+
+def _connect(
+    client: Client,
+    *,
+    token_path: Path,
+    open_loopback: OpenLoopback,
+    open_browser: OpenBrowser,
+    post_form: PostForm,
+    get_json: GetJson,
+    write_token: WriteToken,
+    now: Now,
+    rand: Rand,
+    out: Out,
+) -> list[str]:
+    """Take the consent of the account, store the token, return the titles of its task lists.
+
+    Raises LoginError, LoopbackTimeout, HttpError or TokenError; no token is stored then. The
+    code, the verifier and the token are never given to `out`.
+    """
+    state = rand(16)
+    pkce = pkce_pair(rand)
+    port, wait = open_loopback()
+    redirect_uri = f"http://127.0.0.1:{port}"
+    url = consent_url(client, redirect_uri, pkce.challenge, state)
+    out("Open this URL in a browser if none appears:")
+    out(url)
+    open_browser(url)
+    code = parse_callback(wait(_WAIT_SECONDS), state)
+    answer = post_form(client.token_uri, exchange_form(client, code, pkce.verifier, redirect_uri))
+    token = token_from_response(answer, now())
+    write_token(token_path, token_to_text(token))
+
+    def get_page(page_token: str | None) -> Mapping[str, object]:
+        suffix = "" if page_token is None else "?" + urlencode({"pageToken": page_token})
+        return get_json(_LISTS_URL + suffix, token.access_token)
+
+    return list_titles(get_page)
 
 
 def read_client_text(path: Path) -> str:
