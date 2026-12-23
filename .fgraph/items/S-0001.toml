@@ -14,3 +14,12 @@ created = 2026-12-23 19:48:16+00:00
 given = "a fresh clone of the repository with make sync run"
 when = "uv run gtasks"
 then = "it prints `[WARN] not implemented yet: login` and exits 0"
+
+[[tasks]]
+id = "T-0001"
+state = "backlog"
+title = "Add the Python package layer of gtasks"
+description = "Run the add-python procedure at the PACKAGE level: package gtasks, env prefix GTASKS_, python 3.14 (the newest installed CPython), description \"Offline TUI for Google Tasks\". Write README.md before the first make sync. Prune the example [model] knob and the example secret fields (api_key, ssh_key_file) as Step 2 of the procedure says, in src/gtasks/config.py, src/gtasks/config.toml, .env.example and tests/config/test_settings.py together; keep the three directory fields and the TOML sources.\nFiles it changes: .python-version, pyproject.toml, uv.lock, mk/python.mk, mk/wheel.mk, .gitignore (append the python lines), conftest.py, .env.example, README.md, src/gtasks/__init__.py, src/gtasks/config.py, src/gtasks/config.toml, tests/config/test_settings.py.\nRead only: /home/dimitar/.claude/skills/add-python/SKILL.md, /home/dimitar/.claude/skills/add-python/assets/\nOut of bounds: the gtasks entry point and tests/functional/, which are the next Task; any CI pipeline (Step 3b is offered to the developer, not written)."
+check = "bash -c 'test -f pyproject.toml && make check'"
+expected_output = "uv.lock, the lockfile that make check accepts with the layer in place"
+created = 2026-12-23 20:01:28+00:00
