@@ -53,13 +53,15 @@ commit = "2b75a7222aad5ea0ee7cabbad1881a28d3937767"
 
 [[tasks]]
 id = "T-0074"
-state = "started"
+state = "completed"
 title = "Add the app of the view"
 description = "Add the Textual shell of the view: three columns side by side from the first frame, the task lists on the left, the tasks in the middle and the detail on the right, each drawn from the lines of the model, the focused column marked by a class that gives it the accent border. Markup is off, so square brackets stay whole, and q leaves with the exit status 0. The pushed screens and the command stay as they are in this Task. It carries the first invariant of the Story as functional tests driven by the test driver of Textual, the q part of the third, and the test of the square brackets rewritten for three columns. Red first for its own reason: the shell is added first drawing three empty columns, so each test fails on its assert.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/functional/test_view.py\ntests/view_app/test_brackets.py\nRead only: src/punchlist/view.py, src/punchlist/overview_app.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the command, the pushed screens and their tests, the pure modules; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_view.py tests/view_app/test_brackets.py -k \"TestTheThreeColumns or test_brackets\" -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the three columns drawn side by side"
 created = 2026-12-24 13:27:48+00:00
 started = 2026-12-24 13:32:26+00:00
+completed = 2026-12-24 13:33:52+00:00
+commit = "1b73c54ff828ab19c7ba59f88412f69321b00822"
 
 [[tasks]]
 id = "T-0075"
