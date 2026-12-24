@@ -22,7 +22,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 
 def test_store_path_defaults_to_store_json_in_the_gtasks_state_folder() -> None:
-    assert Settings().store_path.parts[-2:] == ("gtasks", "store.json")
+    assert Settings().store_path.parts[-2:] == ("punchlist", "store.json")
 
 
 def test_tasks_api_url_defaults_to_the_google_tasks_address() -> None:

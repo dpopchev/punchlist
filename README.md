@@ -4,8 +4,8 @@ Offline TUI for Google Tasks.
 
 ## Settings
 
-gtasks reads its settings from `config.toml` in the folder `gtasks` under `$XDG_CONFIG_HOME`
-(`~/.config/gtasks/config.toml` when the variable is unset, empty or not an absolute path). A key
+gtasks reads its settings from `config.toml` in the folder `punchlist` under `$XDG_CONFIG_HOME`
+(`~/.config/punchlist/config.toml` when the variable is unset, empty or not an absolute path). A key
 you leave out keeps its shipped default:
 
 ```toml
@@ -23,11 +23,11 @@ with one line that names the file or the variable and the setting, and exit stat
 
 ## Files
 
-The Google client file is `client.json` in the same folder `gtasks` under `$XDG_CONFIG_HOME`
-(`~/.config/gtasks/client.json` when the variable is unset, empty or not an absolute path).
+The Google client file is `client.json` in the same folder `punchlist` under `$XDG_CONFIG_HOME`
+(`~/.config/punchlist/client.json` when the variable is unset, empty or not an absolute path).
 `PUNCHLIST_CLIENT_PATH`, or `client_path` in your config file, names another file.
 
-The stored login `token.json` and the store `store.json` of the pull are in the folder `gtasks`
-under `$XDG_STATE_HOME` (`~/.local/state/gtasks` when the variable is unset, empty or not an
+The stored login `token.json` and the store `store.json` of the pull are in the folder `punchlist`
+under `$XDG_STATE_HOME` (`~/.local/state/punchlist` when the variable is unset, empty or not an
 absolute path). `PUNCHLIST_TOKEN_PATH` and `PUNCHLIST_STORE_PATH`, or `token_path` and `store_path` in
 your config file, name other files.

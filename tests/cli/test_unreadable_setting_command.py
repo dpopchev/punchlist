@@ -49,7 +49,7 @@ def _write(path: Path, text: str) -> Path:
 class TestAFileOfTheUserThatIsNoToml:
     @pytest.fixture
     def path(self, tmp_path: Path) -> Path:
-        return _write(tmp_path / "xdg" / "gtasks" / "config.toml", "log_level = \n")
+        return _write(tmp_path / "xdg" / "punchlist" / "config.toml", "log_level = \n")
 
     @pytest.fixture
     def ran(self, tmp_path: Path, path: Path) -> subprocess.CompletedProcess[str]:
@@ -73,7 +73,7 @@ class TestAFileOfTheUserThatIsNoToml:
 class TestAValueOfTheWrongTypeInTheFileOfTheUser:
     @pytest.fixture
     def path(self, tmp_path: Path) -> Path:
-        return _write(tmp_path / "xdg" / "gtasks" / "config.toml", 'open_browser = "maybe"\n')
+        return _write(tmp_path / "xdg" / "punchlist" / "config.toml", 'open_browser = "maybe"\n')
 
     @pytest.fixture
     def ran(self, tmp_path: Path, path: Path) -> subprocess.CompletedProcess[str]:
@@ -128,6 +128,6 @@ class TestTheLocalFileOfTheWorkingFolder:
 
 class TestNothingElseIsDone:
     def test_no_state_folder_is_made(self, tmp_path: Path) -> None:
-        _write(tmp_path / "xdg" / "gtasks" / "config.toml", 'open_browser = "maybe"\n')
+        _write(tmp_path / "xdg" / "punchlist" / "config.toml", 'open_browser = "maybe"\n')
         _login(tmp_path)
         assert not (tmp_path / "state").exists()

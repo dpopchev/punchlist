@@ -49,8 +49,8 @@ def _login(folder: Path, wait_variable: str | None) -> subprocess.CompletedProce
 
 
 def _write_user_file(folder: Path, seconds: int) -> None:
-    (folder / ".config" / "gtasks").mkdir(parents=True)
-    (folder / ".config" / "gtasks" / "config.toml").write_text(
+    (folder / ".config" / "punchlist").mkdir(parents=True)
+    (folder / ".config" / "punchlist" / "config.toml").write_text(
         f"login_wait_seconds = {seconds}\n", encoding="utf-8"
     )
 

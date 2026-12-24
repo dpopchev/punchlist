@@ -6,7 +6,7 @@ Two kinds of values, two homes (rules/python.md -> Configuration):
   (thresholds, feature flags, model parameters): the tracked TOML file
   `config.toml` next to this module, shipped inside the wheel. A deployment may
   point `PUNCHLIST_CONFIG_FILE` at another file; the user may write their own knobs in
-  `config.toml` of the folder `gtasks` under `$XDG_CONFIG_HOME` (else `~/.config`); a developer
+  `config.toml` of the folder `punchlist` under `$XDG_CONFIG_HOME` (else `~/.config`); a developer
   may override knobs in the untracked `local/config.toml`.
 - ENVIRONMENT configuration -- what differs between machines and deployments
   (hosts, input and build roots, credentials): environment variables, read from
@@ -75,20 +75,20 @@ def _state_folder() -> Path:
 
 
 def _client_path() -> Path:
-    return _config_folder() / "gtasks" / "client.json"
+    return _config_folder() / "punchlist" / "client.json"
 
 
 def _token_path() -> Path:
-    return _state_folder() / "gtasks" / "token.json"
+    return _state_folder() / "punchlist" / "token.json"
 
 
 def _store_path() -> Path:
-    return _state_folder() / "gtasks" / "store.json"
+    return _state_folder() / "punchlist" / "store.json"
 
 
 def _user_config() -> Path:
-    """The config.toml of the user: in `gtasks` under the config folder of the user."""
-    return _config_folder() / "gtasks" / "config.toml"
+    """The config.toml of the user: in `punchlist` under the config folder of the user."""
+    return _config_folder() / "punchlist" / "config.toml"
 
 
 def _program_files() -> tuple[Path, Path, Path]:

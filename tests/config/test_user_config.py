@@ -34,8 +34,8 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 def _write(folder: Path, text: str) -> None:
     """Write the config.toml of the user under the gtasks folder of folder."""
-    (folder / "gtasks").mkdir(parents=True, exist_ok=True)
-    (folder / "gtasks" / "config.toml").write_text(text, encoding="utf-8")
+    (folder / "punchlist").mkdir(parents=True, exist_ok=True)
+    (folder / "punchlist" / "config.toml").write_text(text, encoding="utf-8")
 
 
 def _user(tmp_path: Path, text: str) -> None:
@@ -140,7 +140,7 @@ class TestWithNoFile:
         )
 
     def test_the_three_defaults_hold_with_an_empty_gtasks_folder(self, tmp_path: Path) -> None:
-        (tmp_path / "xdg" / "gtasks").mkdir(parents=True)
+        (tmp_path / "xdg" / "punchlist").mkdir(parents=True)
         settings = Settings()
         assert (settings.log_level, settings.open_browser, settings.login_wait_seconds) == (
             "INFO",

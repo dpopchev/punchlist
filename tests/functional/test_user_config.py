@@ -25,8 +25,8 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 
 def _write_user_file(tmp_path: Path, text: str) -> None:
-    (tmp_path / "xdg" / "gtasks").mkdir(parents=True)
-    (tmp_path / "xdg" / "gtasks" / "config.toml").write_text(text, encoding="utf-8")
+    (tmp_path / "xdg" / "punchlist").mkdir(parents=True)
+    (tmp_path / "xdg" / "punchlist" / "config.toml").write_text(text, encoding="utf-8")
 
 
 def _login_browser() -> bool:

@@ -60,11 +60,11 @@ def test_runtime_state_lives_under_local_dir() -> None:
 
 
 def test_client_path_defaults_to_client_json_in_the_gtasks_config_folder() -> None:
-    assert Settings().client_path.parts[-2:] == ("gtasks", "client.json")
+    assert Settings().client_path.parts[-2:] == ("punchlist", "client.json")
 
 
 def test_token_path_defaults_to_token_json_in_the_gtasks_state_folder() -> None:
-    assert Settings().token_path.parts[-2:] == ("gtasks", "token.json")
+    assert Settings().token_path.parts[-2:] == ("punchlist", "token.json")
 
 
 def test_client_path_variable_overrides_the_field(

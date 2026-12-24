@@ -35,7 +35,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 def _user(tmp_path: Path, text: str) -> Path:
     """Write the config.toml of the user and return its path."""
-    path = tmp_path / "xdg" / "gtasks" / "config.toml"
+    path = tmp_path / "xdg" / "punchlist" / "config.toml"
     path.parent.mkdir(parents=True)
     path.write_text(text, encoding="utf-8")
     return path
@@ -70,7 +70,7 @@ class TestAFileOfTheUserThatIsNoToml:
 
 class TestAFileOfTheUserThatIsNoText:
     def test_the_path_of_the_file_is_named(self, tmp_path: Path) -> None:
-        path = tmp_path / "xdg" / "gtasks" / "config.toml"
+        path = tmp_path / "xdg" / "punchlist" / "config.toml"
         path.parent.mkdir(parents=True)
         path.write_bytes(b"\xff\xfe\x00")
         assert _failure().where == str(path)
@@ -139,7 +139,7 @@ class TestTwoSourcesHoldTheSameSetting:
     ) -> None:
         _user(tmp_path, 'open_browser = "maybe"\n')
         _local(tmp_path, "config.toml", 'log_level = "DEBUG"\n')
-        assert _failure().where == str(tmp_path / "xdg" / "gtasks" / "config.toml")
+        assert _failure().where == str(tmp_path / "xdg" / "punchlist" / "config.toml")
 
 
 class TestSeveralWrongSettings:

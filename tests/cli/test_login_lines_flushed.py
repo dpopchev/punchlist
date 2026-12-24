@@ -85,7 +85,7 @@ def _collect(lines: queue.Queue[str], process: subprocess.Popen[str], started: f
 def outcome(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Outcome]:
     """Run the login once; the process is ended in the finally, by its own handle."""
     folder = tmp_path_factory.mktemp("login")
-    client = folder / "config" / "gtasks" / "client.json"
+    client = folder / "config" / "punchlist" / "client.json"
     client.parent.mkdir(parents=True)
     client.write_text(_client_text(), encoding="utf-8")
     command = [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"]

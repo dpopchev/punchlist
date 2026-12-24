@@ -26,10 +26,10 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 class TestUnderTheStateFolderOfTheUser:
     def test_the_token_is_in_the_folder_gtasks_under_the_variable(self, tmp_path: Path) -> None:
-        assert Settings().token_path == tmp_path / "state" / "gtasks" / "token.json"
+        assert Settings().token_path == tmp_path / "state" / "punchlist" / "token.json"
 
     def test_the_store_is_in_the_folder_gtasks_under_the_variable(self, tmp_path: Path) -> None:
-        assert Settings().store_path == tmp_path / "state" / "gtasks" / "store.json"
+        assert Settings().store_path == tmp_path / "state" / "punchlist" / "store.json"
 
     def test_the_paths_are_absolute(self) -> None:
         assert Settings().store_path.is_absolute()
@@ -39,7 +39,7 @@ class TestUnderTheStateFolderOfTheUser:
     ) -> None:
         Settings()
         monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "other"))
-        assert Settings().token_path == tmp_path / "other" / "gtasks" / "token.json"
+        assert Settings().token_path == tmp_path / "other" / "punchlist" / "token.json"
 
 
 class TestUnderTheHomeFolder:
@@ -47,28 +47,28 @@ class TestUnderTheHomeFolder:
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.delenv("XDG_STATE_HOME")
-        expected = tmp_path / "home" / ".local" / "state" / "gtasks" / "token.json"
+        expected = tmp_path / "home" / ".local" / "state" / "punchlist" / "token.json"
         assert Settings().token_path == expected
 
     def test_the_store_when_the_variable_is_unset(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.delenv("XDG_STATE_HOME")
-        expected = tmp_path / "home" / ".local" / "state" / "gtasks" / "store.json"
+        expected = tmp_path / "home" / ".local" / "state" / "punchlist" / "store.json"
         assert Settings().store_path == expected
 
     def test_the_token_when_the_variable_is_empty(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setenv("XDG_STATE_HOME", "")
-        expected = tmp_path / "home" / ".local" / "state" / "gtasks" / "token.json"
+        expected = tmp_path / "home" / ".local" / "state" / "punchlist" / "token.json"
         assert Settings().token_path == expected
 
     def test_the_store_when_the_variable_is_a_relative_path(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setenv("XDG_STATE_HOME", "relative/folder")
-        expected = tmp_path / "home" / ".local" / "state" / "gtasks" / "store.json"
+        expected = tmp_path / "home" / ".local" / "state" / "punchlist" / "store.json"
         assert Settings().store_path == expected
 
 
@@ -89,7 +89,7 @@ class TestWhatReplacesTheDefault:
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
-        folder = tmp_path / "xdg" / "gtasks"
+        folder = tmp_path / "xdg" / "punchlist"
         folder.mkdir(parents=True)
         (folder / "config.toml").write_text(
             f'store_path = "{tmp_path / "written.json"}"\n', encoding="utf-8"
