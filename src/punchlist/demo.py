@@ -146,7 +146,8 @@ def _full_task() -> StoredList:
                 1,
                 "A task with it all",
                 "A task can carry notes, like this text.\n"
-                "Below them the detail shows the due date and the status.",
+                "Below them the detail shows the due date and the status.\n"
+                "Press j to go on to its subtask.",
                 due=_FULL_DUE,
             ),
             _step(
@@ -157,7 +158,13 @@ def _full_task() -> StoredList:
                 "It is read like any other: j and k move onto it.",
                 parent=1,
             ),
-            _step(key, 3, "A done task", "[x] marks a task that is done.", done_at=_DONE_AT),
+            _step(
+                key,
+                3,
+                "A done task",
+                "[x] marks a task that is done.\nPress j to go on to the next task.",
+                done_at=_DONE_AT,
+            ),
             _step(
                 key,
                 4,
