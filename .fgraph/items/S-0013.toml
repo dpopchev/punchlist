@@ -41,12 +41,13 @@ commit = "e3bf87ca8fe31396e98ae1fc96ca7d069def3749"
 
 [[tasks]]
 id = "T-0078"
-state = "backlog"
+state = "started"
 title = "Add the adapter that says whether a token is stored"
 description = "Add to the token module the named adapter that says whether a file is at the path of the token. It reads nothing, so a token that cannot be used still counts as stored; a missing file, a folder at the path and a path whose folder may not be searched give false. Red first for its own reason: the adapter is added first always giving false, so the test of a file at the path fails on its assert; the three tests of false are guards that pass on their first run. The test that takes the permissions of a folder away gives them back and is skipped when the tests run as root.\nFiles it changes:\nsrc/punchlist/token.py\ntests/token/test_token_is_stored.py\nRead only: src/punchlist/overview.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: reading or checking what the token file holds; the entry module; the view."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/token/test_token_is_stored.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/token.py, the adapter that says whether a file is at the path of the token"
 created = 2026-12-24 14:03:08+00:00
+started = 2026-12-24 14:05:10+00:00
 
 [[tasks]]
 id = "T-0079"
