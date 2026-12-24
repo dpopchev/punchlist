@@ -69,3 +69,15 @@ description = "The run of the overview opens the view for a store with no task l
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview/test_run.py tests/cli/test_view_command.py tests/functional/test_local_first.py -q && ! grep -q NOTHING_PULLED src/punchlist/overview.py && ! grep -q xfail tests/functional/test_local_first.py; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/overview.py, the run that opens the view for a store with no task list"
 created = 2026-12-24 14:03:09+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0077 to T-0081 of S-0013 were filed from the draft of the drafter sonnet-s0013, made in a clone of main at 9072ac3: make check passed after each of its five sample commits (639, 643, 659, 662 and 676 tests) and make check landing after the last, and two runs of the real punch in tmux with no store drew three empty columns with the line of the sync on the bottom row, local only with no token file and Google Tasks with an invented one, and left with the exit status 0 on q. The draft found that the fifth invariant did not hold on main: punch pull with a token stored and no client file prints the six setup steps; the fourth Task replaces them with one line that points at punch login, by the criterion. Changed by the coordinator and not run by the draft: the line of Google Tasks reads \"Sync: Google Tasks.\" where the draft wrote \"Google Tasks is the sync that is set up.\"; the checks of the fourth and the last Task also ask that the pull no longer names the setup steps, that the constant of the old line is gone and that no xfail mark is left, since the draft's checks passed before their Task; the fourth Task holds a guard that the login with a token stored and no client file gives the setup steps. Choices the developer may change: a token counts as stored when a file is at its path, read and checked by nothing, so a token that cannot be used still shows Google Tasks; the wording of the two lines of the view and of the line of the pull; the line on the bottom row. Proposed term, not added: sync -- the exchange of task lists and tasks between the store on this machine and a server such as Google Tasks; the developer was asked on 2026-12-24. Not observable as the criterion is written: that no request is sent, held by a test that no module of the view imports a module that sends one and by the view being given no such effect. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 14:03:17+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "token",
+    "pull",
+]
