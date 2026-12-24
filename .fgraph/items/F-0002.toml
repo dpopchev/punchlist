@@ -44,3 +44,12 @@ side = "project"
 about = [
     "store",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The store lives under the state folder of the user, ~/.local/state/gtasks by default, while it only mirrors Google. Why: the developer named ~/.local/state, the folder the XDG rules give for state. Not taken now: ~/.local/share, the XDG folder for the data of the user, where the store belongs once tasks are changed on this machine; that move is for the modification work. Recommended by the coordinator and agreed by the developer at the intake of 2026-12-24."
+noted = 2026-12-24 06:43:39+00:00
+side = "project"
+about = [
+    "store",
+]
