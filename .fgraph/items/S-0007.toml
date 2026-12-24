@@ -50,12 +50,13 @@ commit = "3c08689bba81b6d97f5fa1b28ef4613c85ff428a"
 
 [[tasks]]
 id = "T-0037"
-state = "backlog"
+state = "started"
 title = "Add the overview app to a new module"
 description = "The thin shell of the view on Textual, bound to the pure functions of the overview module. Textual becomes a dependency of the package: uv add textual changes the project file and the lockfile, then make sync. OverviewApp, an App of Textual with no result, takes a loaded Store when it is built and keeps the overview of it; the store is injected and never read inside a widget. Its bindings are j for the next title, k for the previous one and q to quit, annotated as a class variable of a list of the binding type of Textual, which pyright needs. It composes one Static with the id lists that holds the lines of the overview joined by a line break; each action calls select_next or select_previous and updates that Static. show_overview(store) is the named adapter that runs the app until the user leaves it.\nTests, a new file marked edge, with no terminal and no plugin: a helper runs the scenario with asyncio.run, the test driver of Textual (run_test) and the key presses of its pilot, and returns a frozen value with the text of the Static and the return code of the app; each test is a plain function with one assert on that value. Over a store of two invented task lists: the first screen marks the first title; j marks the second; j twice stops at the last; j then k returns to the first; k alone stays on the first; q leaves with the return code 0.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only; no test opens a real terminal.\nFiles it changes:\n./pyproject.toml\n./uv.lock\nsrc/gtasks/overview_app.py\ntests/overview_app/test_keys.py\nRead only: src/gtasks/overview.py, src/gtasks/store.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md, /home/dimitar/.claude/rules/python-project.md\nOut of bounds: the command line, any real terminal."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview_app/test_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/overview_app.py, the Textual app OverviewApp and the adapter show_overview"
 created = 2026-12-24 07:31:17+00:00
+started = 2026-12-24 07:33:38+00:00
 
 [[tasks]]
 id = "T-0038"
