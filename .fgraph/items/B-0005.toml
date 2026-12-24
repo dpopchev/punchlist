@@ -13,6 +13,11 @@ agent = "haiku-b0005"
 commit = "49dca39"
 filed_during = "S-0007"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0005 with the real `uv run gtasks` under env -i in a fresh clone of main at 858e87f, which holds the landing 49dca39, with a temporary folder as HOME, XDG_CONFIG_HOME inside it and a local server on 127.0.0.1 with invented data. With a store file holding the text x: stdout \"The store could not be read: it holds no store. Run gtasks pull to write it again.\", stderr empty, so no Traceback and no frame of a view, exit 1, and the store file still held x. The repair the line names holds: `uv run gtasks pull` over that file printed \"Stored 1 task lists and 1 tasks.\" and exited 0, and the view then drew its frame with the one task list and exited 0 on the key q. With the store file removed: \"Nothing is pulled yet. Run gtasks pull to store your task lists.\", exit 1. The coordinator read the kept stdout and exit status of the first run and the kept stdout of the pull. Limits: a folder at the path of the store and a store file that is no UTF-8 still end in a Traceback by the reading of the code, which is B-0009; no run reached Google."
+on = 2026-12-24 09:35:01+00:00
+
 [criterion]
 observed = "Read from src/gtasks/cli.py at fa417ad, lines 80 to 82, not yet run: with no command main calls load_store, which raises StoreError for a file that holds no store, and nothing catches it, so `gtasks` ends in a Traceback of StoreError and exit 1, and opens no view."
 expected = "`gtasks` prints one line that says the store could not be read and to run `gtasks pull` to write it again, prints no Traceback, opens no view and exits 1."
