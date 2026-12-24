@@ -17,7 +17,7 @@ from punchlist.login import run
 from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
 from punchlist.pull import run as run_pull
-from punchlist.store import load_store, save_store, write_store_text
+from punchlist.store import load_store, save_store, store_file_exists, write_store_text
 from punchlist.text_file import read_text_file
 from punchlist.token import remove_token, token_is_stored, write_token
 from punchlist.view_app import show_view
@@ -56,11 +56,11 @@ def build_parser(open_browser: bool) -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
-    `punch` opens the view of the store, empty when nothing is pulled and with no login, and
-    saves the store when the user moves a task list; `punch login` runs the login;
-    `punch logout` disconnects the account; `punch pull` stores the task lists and tasks of the
-    account, the task lists in the order the store holds. Any other argument is a usage error
-    (exit 2).
+    `punch` opens the view of the store and saves it when the user moves a task list; with no
+    store file it first writes the demo, a tour of the view, and opens the view on it. `punch
+    login` runs the login; `punch logout` disconnects the account; `punch pull` stores the task
+    lists and tasks of the account, the task lists in the order the store holds, and replaces the
+    demo by them. Any other argument is a usage error (exit 2).
     """
     out = partial(print, flush=True)
     settings = load_settings_or_exit(get_settings, out)
@@ -96,14 +96,14 @@ def main(argv: Sequence[str] | None = None) -> None:
             )
         )
     if command is None:
+        save = partial(save_store, settings.store_path, write_text=write_store_text)
         sys.exit(
             run_overview(
                 lambda: load_store(settings.store_path, read_text=read_text_file),
+                store_exists=partial(store_file_exists, settings.store_path),
+                save=save,
                 token_is_stored=partial(token_is_stored, settings.token_path),
-                show=partial(
-                    show_view,
-                    save=partial(save_store, settings.store_path, write_text=write_store_text),
-                ),
+                show=partial(show_view, save=save),
                 out=out,
             )
         )

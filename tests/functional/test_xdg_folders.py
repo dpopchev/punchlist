@@ -104,6 +104,8 @@ class _Machine:
         shown: list[Store] = []
         run_overview(
             lambda: load_store(settings.store_path, read_text=self.read_text),
+            store_exists=lambda: settings.store_path in self.files,
+            save=lambda store: self.write_text(settings.store_path, store_to_text(store)),
             token_is_stored=lambda: settings.token_path in self.files,
             show=lambda store, sync: shown.append(store),
             out=self.lines.append,
@@ -162,9 +164,15 @@ class TestUnderTheFoldersTheUserSet:
         assert tmp_path / "state" / "punchlist" / "token.json" in machine.writes
 
     def test_the_overview_reads_the_store_under_the_data_folder(self, tmp_path: Path) -> None:
+        held = tmp_path / "data" / "punchlist" / "store.json"
+        machine = _Machine(files={held: store_to_text(Store())})
+        machine.overview(get_settings())
+        assert machine.reads == [held]
+
+    def test_the_first_run_writes_the_demo_under_the_data_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.overview(get_settings())
-        assert machine.reads == [tmp_path / "data" / "punchlist" / "store.json"]
+        assert machine.writes == [tmp_path / "data" / "punchlist" / "store.json"]
 
 
 class TestWithNeitherVariableSetOrWithOneSetToNothing:

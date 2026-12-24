@@ -1,4 +1,4 @@
-"""The real punch command with no argument: the view of the store, empty with no store file.
+"""The real punch command with no argument: the view of the store, the demo with no store file.
 
 The command runs in a subprocess with HOME, the working folder and every path inside tmp_path;
 it has no address to reach and opens no browser. Textual sends its frame to stderr when stdout
@@ -58,10 +58,6 @@ class TestWithNoStoreFile:
 
     def test_the_view_says_no_sync_is_set_up(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert "Local only: no sync is set up." in ran.stderr
-
-    def test_no_store_file_is_written(self, tmp_path: Path) -> None:
-        _punch(tmp_path, "q")
-        assert not (tmp_path / "state" / "store.json").exists()
 
 
 class TestWithNoStoreFileAndATokenFile:

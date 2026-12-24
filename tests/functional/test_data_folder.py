@@ -80,6 +80,8 @@ class _Machine:
     def overview(self, settings: Settings) -> None:
         run_overview(
             lambda: load_store(settings.store_path, read_text=self.read_text),
+            store_exists=lambda: settings.store_path in self.files,
+            save=lambda store: self.write_text(settings.store_path, store_to_text(store)),
             token_is_stored=lambda: settings.token_path in self.files,
             show=lambda store, sync: None,
             out=self.lines.append,
@@ -122,9 +124,15 @@ class TestWithTheDataFolderSetToAnAbsolutePath:
         assert machine.writes == [tmp_path / "data" / "punchlist" / "store.json"]
 
     def test_the_overview_reads_the_store_under_the_data_folder(self, tmp_path: Path) -> None:
+        held = tmp_path / "data" / "punchlist" / "store.json"
+        machine = _Machine(files={held: store_to_text(Store())})
+        machine.overview(get_settings())
+        assert machine.reads == [held]
+
+    def test_the_first_run_writes_the_demo_under_the_data_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.overview(get_settings())
-        assert machine.reads == [tmp_path / "data" / "punchlist" / "store.json"]
+        assert machine.writes == [tmp_path / "data" / "punchlist" / "store.json"]
 
     def test_pull_does_not_write_the_store_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _connected(get_settings())
@@ -135,9 +143,10 @@ class TestWithTheDataFolderSetToAnAbsolutePath:
         self, tmp_path: Path
     ) -> None:
         left = tmp_path / "state" / "punchlist" / "store.json"
-        machine = _Machine(files={left: store_to_text(Store())})
+        held = tmp_path / "data" / "punchlist" / "store.json"
+        machine = _Machine(files={left: store_to_text(Store()), held: store_to_text(Store())})
         machine.overview(get_settings())
-        assert machine.reads == [tmp_path / "data" / "punchlist" / "store.json"]
+        assert machine.reads == [held]
 
     def test_the_token_is_read_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _Machine()

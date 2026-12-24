@@ -5,9 +5,11 @@ from dataclasses import dataclass
 from typing import assert_never
 
 from punchlist.console import Out
-from punchlist.store import Store, StoreError, StoreFault
+from punchlist.demo import demo_store
+from punchlist.store import SaveStore, Store, StoreError, StoreFault
 from punchlist.sync import Sync, make_sync
 
+DEMO_NOT_WRITTEN = "The demo could not be written: {error}. No store file was made."
 STORE_NOT_READ = "The store could not be read: it holds no store. Run punch pull to write it again."
 STORE_NOT_TEXT = (
     "The store could not be read: its file holds bytes that are no UTF-8 text. "
@@ -61,6 +63,9 @@ def overview_lines(overview: Overview) -> list[str]:
 # Loads the store; raises StoreError for a store that cannot be read, with its cause.
 Load = Callable[[], Store]
 
+# Whether anything is at the path of the store, whatever it holds; reads nothing.
+StoreExists = Callable[[], bool]
+
 # Whether a token is stored; reads no token and sends no request.
 TokenIsStored = Callable[[], bool]
 
@@ -85,20 +90,38 @@ def unread_store_line(error: StoreError) -> str:
             assert_never(error.cause)
 
 
-def run(load: Load, *, token_is_stored: TokenIsStored, show: Show, out: Out) -> int:
+def run(
+    load: Load,
+    *,
+    store_exists: StoreExists,
+    save: SaveStore,
+    token_is_stored: TokenIsStored,
+    show: Show,
+    out: Out,
+) -> int:
     """Open the view of the store with the sync set up and return 0; otherwise return 1.
 
-    A missing store file and a store with no task list open the view all the same, its columns
-    empty: punchlist is local first, so no pull and no login come before the view. A store
-    that cannot be read gives one line by its cause and no view is shown: a file that
-    holds no store, a file of bytes that are no UTF-8 text, a folder at the path, which the
+    With no store file this is the first run: the demo is saved, so the next run shows it again,
+    and the view opens on it; a demo that cannot be written gives one line and no view. A store
+    file that exists is never given the demo: one with no task list opens the view all the same,
+    its columns empty, since punchlist is local first and no pull and no login come before the
+    view. A store that cannot be read gives one line by its cause and no view is shown: a file
+    that holds no store, a file of bytes that are no UTF-8 text, a folder at the path, which the
     line names and asks the user to remove or move, or a file that may not be read or cannot be
     opened, whose line names the path.
     """
-    try:
-        store = load()
-    except StoreError as error:
-        out(unread_store_line(error))
-        return 1
+    if store_exists():
+        try:
+            store = load()
+        except StoreError as error:
+            out(unread_store_line(error))
+            return 1
+    else:
+        store = demo_store()
+        try:
+            save(store)
+        except (OSError, StoreError) as error:
+            out(DEMO_NOT_WRITTEN.format(error=error))
+            return 1
     show(store, make_sync(token_is_stored()))
     return 0

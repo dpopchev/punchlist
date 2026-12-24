@@ -2,6 +2,15 @@
 
 Offline TUI for Google Tasks.
 
+## The first run
+
+With no store file, `punch` writes a small demo store and opens the view on it: its task lists
+(`Start here`, `Arrange`, `Full task`, `Empty`) are a tour, and their tasks are its steps, each
+naming a key of the view and what it does. Press `l` to step into the first one. The demo is
+saved like any store, so the next run shows it again and the order you give it holds. A store
+file that exists is never given the demo, an empty one included. `punch pull` replaces the demo
+by the task lists of your account; `punch login` and `punch logout` never write it.
+
 ## The order of the task lists
 
 In the view, with the focus on the task lists, `J` moves the selected task list one place down and

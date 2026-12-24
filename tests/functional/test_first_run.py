@@ -4,16 +4,14 @@ of a tour of the view.
 The run of the overview is called with a fake per effect and drives ViewApp with the test driver
 of Textual, never main(); the pull, the login and the logout run through their own run with a
 fake per effect over the same fake files. The data is invented, so no test reaches Google, opens
-a browser or touches a file. Every class that needs the first run is under a strict xfail mark
-until the Task that makes it hold.
+a browser or touches a file.
 """
 
 import asyncio
 import json
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import cast
 
 import pytest
 from textual.widgets import Static
@@ -32,8 +30,6 @@ from punchlist.token import Token, token_to_text
 from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
-
-_FIRST_RUN = pytest.mark.xfail(strict=True, reason="S-0018: the first run is not built yet")
 
 _CLIENT_PATH = Path("/fake/config/client.json")
 _TOKEN_PATH = Path("/fake/state/token.json")
@@ -63,11 +59,6 @@ _START_STEPS = (
     "  [ ] Press q: leave\n"
     "  [ ] Get your own tasks"
 )
-
-# The run of the overview as it is called once the first run is built: the store file is told
-# by `store_exists`, the demo is written by `save`.
-_RunOverview = Callable[..., int]
-_run_overview = cast("_RunOverview", run_overview)
 
 
 @dataclass(frozen=True)
@@ -130,7 +121,7 @@ class _Machine:
 
             asyncio.run(drive())
 
-        status = _run_overview(
+        status = run_overview(
             self.load,
             store_exists=self.store_exists,
             save=self.save,
@@ -184,7 +175,6 @@ class _Machine:
         return [stored.task_list.id for stored in self.load().lists]
 
 
-@_FIRST_RUN
 class TestWithNoStoreFileTheViewOpensOnTheDemo:
     @pytest.fixture
     def seen(self) -> _Seen:
@@ -206,7 +196,6 @@ class TestWithNoStoreFileTheViewOpensOnTheDemo:
         assert seen.said == ()
 
 
-@_FIRST_RUN
 class TestTheStepsNameTheKeysAndWhatTheyDo:
     def test_a_step_says_that_l_moves_the_focus_to_the_right(self) -> None:
         assert "moves the focus" in _Machine().punch(["l"]).detail
@@ -245,7 +234,6 @@ class TestTheStepsNameTheKeysAndWhatTheyDo:
         assert _Machine().punch(["j", "j", "j"]).detail == ""
 
 
-@_FIRST_RUN
 class TestTheDemoIsWrittenAtTheFirstRun:
     def test_one_store_is_written(self) -> None:
         assert _Machine().punch().writes == 1
@@ -279,7 +267,6 @@ class TestTheDemoIsWrittenAtTheFirstRun:
         assert _Machine().punch(["J"]).writes == 2
 
 
-@_FIRST_RUN
 class TestAStoreFileThatExistsIsNeverGivenTheDemo:
     @pytest.fixture
     def machine(self) -> _Machine:
@@ -383,7 +370,6 @@ class TestPullLoginAndLogoutNeverWriteTheDemo:
         assert _STORE_PATH not in machine.files
 
 
-@_FIRST_RUN
 class TestAPullReplacesTheDemoByTheTaskListsOfTheAccount:
     def test_the_demo_is_gone_after_the_pull(self) -> None:
         machine = _Machine(google=["l1", "l2"])
