@@ -59,3 +59,14 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "data-folder -- the folder of the user for the data of the user, XDG_DATA_HOME when it is an absolute path, else the share folder under the local folder of the home folder. Proposed as a term by the lane haiku-u0008 in its hand-back of 2026-12-24; not added. The coordinator filed no Spike for it and asked the developer for his word instead, with the word sync of S-0013#1."
+noted = 2026-12-24 14:44:24+00:00
+mark = "open"
+side = "project"
+about = [
+    "store",
+    "setting",
+]
