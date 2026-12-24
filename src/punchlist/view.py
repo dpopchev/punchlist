@@ -28,6 +28,8 @@ from punchlist.store import (
     StoreError,
     moved_down_store,
     moved_up_store,
+    with_moved_down_task,
+    with_moved_up_task,
 )
 from punchlist.task import Task
 
@@ -104,6 +106,67 @@ def move_task_list_up(view: View, store: Store, save: SaveStore) -> Arrangement:
     As `move_task_list_down`, the first place being the one it leaves alone.
     """
     return _moved_task_list(view, store, save, moved_up_store, -1)
+
+
+def _row_of(store: Store, list_index: int, task_id: str) -> int:
+    """The row of the column of the tasks of that task list where the task of that id stands."""
+    return [task.id for task in outline_tasks(store.lists[list_index].tasks)].index(task_id)
+
+
+def _moved_task(
+    view: View,
+    store: Store,
+    save: SaveStore,
+    moved: Callable[[Store, int, int], Store],
+) -> Arrangement:
+    """The arrangement after the selected task moved by `moved`, saved when it moved.
+
+    The selection follows the task to the row where it stands after the move.
+    """
+    task = _selected_task(view, store)
+    arranged = moved(store, view.list_selected, view.task_selected)
+    if task is None or arranged == store:
+        return Arrangement(view, store)
+    save(arranged)
+    selected = _row_of(arranged, view.list_selected, task.id)
+    return Arrangement(replace(view, task_selected=selected), arranged)
+
+
+def move_selected_down(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Move the selected entry of the focused column one place down: change, save whole, follow.
+
+    With the focus on the tasks it is the selected task, one place down among the tasks under its
+    parent, its subtasks with it; with the focus on the task lists it is the selected task list,
+    as `move_task_list_down`; with the focus on the detail nothing moves. On the last place and
+    with nothing selected nothing changes and nothing is saved. The moved entry stays selected,
+    and the other selections and the scroll of the detail are kept. Raises what `save` raises,
+    StoreError or OSError; the caller then goes on with the view and the store it had.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return move_task_list_down(view, store, save)
+        case Column.TASKS:
+            return _moved_task(view, store, save, with_moved_down_task)
+        case Column.DETAIL:
+            return Arrangement(view, store)
+        case _:
+            assert_never(view.focus)
+
+
+def move_selected_up(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Move the selected entry of the focused column one place up: change, save whole, follow.
+
+    As `move_selected_down`, the first place being the one it leaves alone.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return move_task_list_up(view, store, save)
+        case Column.TASKS:
+            return _moved_task(view, store, save, with_moved_up_task)
+        case Column.DETAIL:
+            return Arrangement(view, store)
+        case _:
+            assert_never(view.focus)
 
 
 def unsaved_line(error: OSError | StoreError) -> str:
