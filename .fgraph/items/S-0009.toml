@@ -19,13 +19,15 @@ then = "the title, the notes, the due date, the status and the links of that tas
 
 [[tasks]]
 id = "T-0044"
-state = "started"
+state = "completed"
 title = "Add the lines of the detail of one task to a new module"
 description = "The pure part of the detail of one task: the lines its screen shows, with no Textual import and no I/O. detail_lines(task) gives, in this order: the line \"Title: \" and the title as it is stored; when the notes are not empty, the line \"Notes:\" and each line of the notes indented by two spaces; when the due date is given, the line \"Due: \" and its first ten characters, the date alone, since Google discards the time; the line \"Status: open\", or \"Status: done\" followed, when the completed time is given, by \", completed \" and that time as it is stored; when there are links, the line \"Links:\" and each link on a line of its own indented by two spaces, as its description, a colon, a space and its address, or the address alone when the description is empty. A part the task lacks is left out, as the criterion of S-0009 says, and no value is cut. Every label is plain ASCII.\nTests, a new file marked view, one assert each, over invented tasks built by a helper: every part in its order; no notes; no due date; no link; several links; a link with no description; notes of several lines; a title with square brackets; the due date cut to ten characters; a done task with its completed time; a done task with none.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/detail.py\ntests/detail/test_detail.py\nRead only: src/gtasks/task.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: Textual, the outline, the overview, the command line, any file access."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/detail/test_detail.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/detail.py, the pure lines of the detail of one task"
 created = 2026-12-24 08:10:00+00:00
 started = 2026-12-24 08:11:23+00:00
+completed = 2026-12-24 08:12:02+00:00
+commit = "5756a9c4fb761d51c4ae30be4c476275a27e7f26"
 
 [[tasks]]
 id = "T-0045"
