@@ -26,12 +26,13 @@ invariants = [
 
 [[tasks]]
 id = "T-0035"
-state = "backlog"
+state = "started"
 title = "Add the overview model to a new module"
 description = "The pure part of the view of the task lists, with no Textual import and no I/O. A frozen dataclass Overview(titles: tuple of str, empty by default; selected: int, 0 by default). overview_of(store) gives the titles of the task lists of the store in their order, the first selected. select_next and select_previous each return a new Overview with the selection moved by one, kept on the last and on the first title, and kept at 0 on an empty overview. overview_lines(overview) gives one line per title, the selected one as \"> \" and the title, the others as two spaces and the title.\nTests, a new file marked view, one assert each, over invented data: the titles in order; the first selected; next moves by one; next stays on the last; next on an empty overview stays at 0; previous moves by one; previous stays on the first; the lines.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/overview.py\ntests/overview/test_overview.py\nRead only: src/gtasks/store.py, src/gtasks/task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: Textual, the command line, any file access."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview/test_overview.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/overview.py, the pure model of what the view shows for a store and a selection"
 created = 2026-12-24 07:31:01+00:00
+started = 2026-12-24 07:32:31+00:00
 
 [[tasks]]
 id = "T-0036"
