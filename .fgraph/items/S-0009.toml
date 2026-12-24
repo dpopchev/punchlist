@@ -31,12 +31,13 @@ commit = "5756a9c4fb761d51c4ae30be4c476275a27e7f26"
 
 [[tasks]]
 id = "T-0045"
-state = "backlog"
+state = "started"
 title = "Add the detail screen of one task to a new module"
 description = "The thin shell of the detail of one task on Textual. DetailScreen, a Screen of Textual with no result, takes the task when it is built and composes one Static with the id detail that holds the lines of detail_lines joined by a line break, built with the markup of Textual off, so the square brackets of a title stay. Its bindings, annotated as a class variable of a list of the binding type of Textual: h dismisses the screen, which pops it; j, k and Enter are bound to an action that does nothing, since the bindings of the app below would otherwise move its selection or open a screen behind the detail; q stays with the app. The screen must not keep the task in an attribute named _task, which Textual uses on every App and Screen for its own message pump; the draft failed at compose that way.\nTests, a new file marked edge, with no terminal and no plugin: a host app local to the test, with a j binding of its own that counts its calls, pushes the screen of one invented task when it mounts; a helper under asyncio.run, with the test driver of Textual and the key presses of its pilot, returns a frozen value with the text of the Static of the screen in front, the count of screens on the stack and the count of the host; each test is a plain function with one assert: the screen shows the lines of the task; h leaves the screen; j on the detail does not reach the host.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only; no test opens a real terminal.\nFiles it changes:\nsrc/gtasks/detail_screen.py\ntests/detail_screen/test_keys.py\nRead only: src/gtasks/detail.py, src/gtasks/task.py, src/gtasks/outline_screen.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the outline, the overview, the command line, any real terminal."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/detail_screen/test_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/detail_screen.py, the Textual screen DetailScreen"
 created = 2026-12-24 08:10:09+00:00
+started = 2026-12-24 08:12:03+00:00
 
 [[tasks]]
 id = "T-0046"
