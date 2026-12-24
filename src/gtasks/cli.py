@@ -1,0 +1,78 @@
+"""The command line of gtasks -- the one entry point: parse, wire the real effects, dispatch."""
+
+import argparse
+import logging
+import secrets
+import sys
+import time
+import webbrowser
+from collections.abc import Sequence
+
+from gtasks.account import disconnect_account
+from gtasks.config import get_settings
+from gtasks.http_json import get_json, post_form
+from gtasks.login import read_client_text, read_token_text, run
+from gtasks.loopback import open_loopback
+from gtasks.token import remove_token, write_token
+
+logger = logging.getLogger(__name__)
+
+
+def build_parser(open_browser: bool) -> argparse.ArgumentParser:
+    """The parser of the command; --browser defaults to the setting, overriding it for one run."""
+    parser = argparse.ArgumentParser(prog="gtasks")
+    parser.add_argument(
+        "--browser",
+        action="store_true",
+        default=open_browser,
+        help="open the consent link in the browser for this run",
+    )
+    commands = parser.add_subparsers(dest="command")
+    commands.add_parser("logout", help="revoke the token at Google and remove it from this machine")
+    commands.add_parser(
+        "pull", help="store the task lists and tasks of the account on this machine"
+    )
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Console entry point: configure logging, wire the real effects, exit with the status.
+
+    `gtasks` runs the login; `gtasks logout` disconnects the account; `gtasks pull` is a stub
+    that warns. Any other argument is a usage error (exit 2).
+    """
+    settings = get_settings()
+    args = build_parser(settings.open_browser).parse_args(argv)
+    command = args.command
+    logging.addLevelName(logging.WARNING, "WARN")
+    logging.basicConfig(level=settings.log_level, format="[%(levelname)s] %(message)s")
+    if command == "pull":
+        logger.warning("not implemented yet: pull")
+        sys.exit(0)
+    if command == "logout":
+        sys.exit(
+            disconnect_account(
+                token_path=settings.token_path,
+                read_text=read_token_text,
+                post_form=post_form,
+                remove_token=remove_token,
+                out=print,
+            )
+        )
+    status = run(
+        client_path=settings.client_path,
+        token_path=settings.token_path,
+        read_text=read_client_text,
+        open_loopback=open_loopback,
+        opens_browser=args.browser,
+        wait_seconds=settings.login_wait_seconds,
+        open_browser=webbrowser.open,
+        post_form=post_form,
+        get_json=get_json,
+        write_token=write_token,
+        remove_token=remove_token,
+        now=time.time,
+        rand=secrets.token_urlsafe,
+        out=print,
+    )
+    sys.exit(status)
