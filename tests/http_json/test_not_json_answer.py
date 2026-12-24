@@ -1,4 +1,4 @@
-"""Tests for gtasks.http_json -- a 2xx answer whose body is not JSON, on a local http.server."""
+"""Tests for punchlist.http_json -- a 2xx answer whose body is not JSON, on a local http.server."""
 
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, HTTPServer

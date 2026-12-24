@@ -21,7 +21,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     get_settings.cache_clear()
 
 
-def test_store_path_defaults_to_store_json_in_the_gtasks_state_folder() -> None:
+def test_store_path_defaults_to_store_json_in_the_punchlist_state_folder() -> None:
     assert Settings().store_path.parts[-2:] == ("punchlist", "store.json")
 
 

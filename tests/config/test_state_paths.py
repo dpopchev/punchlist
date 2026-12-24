@@ -1,4 +1,4 @@
-"""The token and the store are found in the folder gtasks under the state folder of the user.
+"""The token and the store are found in the folder punchlist under the state folder of the user.
 
 Hermetic: the working folder, HOME and XDG_STATE_HOME are all under tmp_path, so no file of a
 real user is read.
@@ -25,10 +25,10 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 
 class TestUnderTheStateFolderOfTheUser:
-    def test_the_token_is_in_the_folder_gtasks_under_the_variable(self, tmp_path: Path) -> None:
+    def test_the_token_is_in_the_folder_punchlist_under_the_variable(self, tmp_path: Path) -> None:
         assert Settings().token_path == tmp_path / "state" / "punchlist" / "token.json"
 
-    def test_the_store_is_in_the_folder_gtasks_under_the_variable(self, tmp_path: Path) -> None:
+    def test_the_store_is_in_the_folder_punchlist_under_the_variable(self, tmp_path: Path) -> None:
         assert Settings().store_path == tmp_path / "state" / "punchlist" / "store.json"
 
     def test_the_paths_are_absolute(self) -> None:

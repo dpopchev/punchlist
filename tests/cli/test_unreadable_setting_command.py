@@ -1,4 +1,4 @@
-"""The real gtasks command meeting a setting that cannot be read.
+"""The real punch command meeting a setting that cannot be read.
 
 The command runs in a subprocess with HOME, XDG_CONFIG_HOME, the working folder and every path
 inside tmp_path. The settings are read before anything else, so the command stops with its one

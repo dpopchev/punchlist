@@ -1,4 +1,4 @@
-"""Tests for gtasks.token -- the credential Google issues, its text form and its private write."""
+"""Tests for punchlist.token -- the credential Google issues, its text form and private write."""
 
 import os
 import stat

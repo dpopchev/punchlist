@@ -1,4 +1,4 @@
-"""The criterion of S-0010: a setting written in the config file of the user is used by gtasks.
+"""The criterion of S-0010: a setting written in the config file of the user is used by punch.
 
 Through get_settings and the parser of the command; main() is never run.
 """

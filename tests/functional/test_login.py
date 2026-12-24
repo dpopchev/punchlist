@@ -1,4 +1,4 @@
-"""The criterion of S-0002: the first run of gtasks connects an account through the browser.
+"""The criterion of S-0002: the first run of punch connects an account through the browser.
 
 Every effect of `run` is a fake: no test reaches Google, opens a browser or binds a port.
 """
@@ -380,8 +380,8 @@ class TestWhenTheRefreshIsRefused:
     def test_the_lines_say_the_login_is_needed_again(self, effects: _Effects) -> None:
         assert any(line.startswith("The login is needed again") for line in effects.lines)
 
-    def test_the_first_line_ends_with_run_gtasks_login_again(self, effects: _Effects) -> None:
-        assert effects.lines[0].endswith("Run gtasks login again.")
+    def test_the_first_line_ends_with_run_punch_login_again(self, effects: _Effects) -> None:
+        assert effects.lines[0].endswith("Run punch login again.")
 
     def test_no_line_holds_a_traceback(self, effects: _Effects) -> None:
         assert not any("Traceback" in line for line in effects.lines)

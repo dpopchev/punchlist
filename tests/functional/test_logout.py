@@ -1,4 +1,4 @@
-"""The criterion of S-0004: gtasks logout disconnects the account, and the next run logs in again.
+"""The criterion of S-0004: punch logout disconnects the account, and the next run logs in again.
 
 Every effect is a fake: no test reaches Google, opens a browser or binds a port.
 """

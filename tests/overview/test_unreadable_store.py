@@ -13,7 +13,7 @@ pytestmark = pytest.mark.command
 _PATH = Path("store.json")
 _NOT_TEXT_LINE = (
     "The store could not be read: its file holds bytes that are no UTF-8 text. "
-    "Run gtasks pull to write it again."
+    "Run punch pull to write it again."
 )
 _FOLDER_LINE = (
     "The store could not be read: a folder is at its path, store.json. Remove or move the folder."

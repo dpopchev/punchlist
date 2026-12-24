@@ -1,4 +1,4 @@
-"""The real gtasks login command, run only up to the missing client file.
+"""The real punch login command, run only up to the missing client file.
 
 The command runs in a subprocess with HOME, the working folder and every path inside tmp_path;
 it stops at the missing client file before any request and opens no browser.

@@ -1,4 +1,4 @@
-"""The real gtasks pull command against a local server on 127.0.0.1 with invented data.
+"""The real punch pull command against a local server on 127.0.0.1 with invented data.
 
 The command runs in a subprocess with HOME and every path inside tmp_path; the only address it
 can reach is the loopback one of the test. No test reaches Google or opens a browser.

@@ -1,4 +1,4 @@
-"""The criterion of S-0007: gtasks opens the task lists from the store in the terminal.
+"""The criterion of S-0007: punch opens the task lists from the store in the terminal.
 
 Through OverviewApp with the test driver of Textual, the run of the overview with fakes and the
 parser, never main(); the data is invented, so no test reaches Google or opens a browser.

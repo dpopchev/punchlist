@@ -1,4 +1,4 @@
-"""Tests for gtasks.config -- the first RED of a fresh repository.
+"""Tests for punchlist.config -- the first RED of a fresh repository.
 
 Hermetic: every test runs from an empty directory, so no developer's local/.env
 or local/config.toml leaks in; only the shipped config.toml and tmp files are read.
@@ -59,11 +59,11 @@ def test_runtime_state_lives_under_local_dir() -> None:
     assert settings.state_dir == settings.local_dir / "state"
 
 
-def test_client_path_defaults_to_client_json_in_the_gtasks_config_folder() -> None:
+def test_client_path_defaults_to_client_json_in_the_punchlist_config_folder() -> None:
     assert Settings().client_path.parts[-2:] == ("punchlist", "client.json")
 
 
-def test_token_path_defaults_to_token_json_in_the_gtasks_state_folder() -> None:
+def test_token_path_defaults_to_token_json_in_the_punchlist_state_folder() -> None:
     assert Settings().token_path.parts[-2:] == ("punchlist", "token.json")
 
 

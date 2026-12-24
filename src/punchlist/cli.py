@@ -1,4 +1,4 @@
-"""The command line of gtasks -- the one entry point: parse, wire the real effects, dispatch."""
+"""The command line of punchlist -- the one entry point: parse, wire the real effects, dispatch."""
 
 import argparse
 import logging
@@ -37,7 +37,7 @@ def load_settings_or_exit(load: LoadSettings, out: Out) -> Settings:
 
 def build_parser(open_browser: bool) -> argparse.ArgumentParser:
     """The parser of the command; --browser defaults to the setting, overriding it for one run."""
-    parser = argparse.ArgumentParser(prog="gtasks")
+    parser = argparse.ArgumentParser(prog="punch")
     commands = parser.add_subparsers(dest="command")
     login = commands.add_parser("login", help="connect the account of Google to this machine")
     login.add_argument(
@@ -56,8 +56,8 @@ def build_parser(open_browser: bool) -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
-    `gtasks` opens the view of the store; `gtasks login` runs the login; `gtasks logout`
-    disconnects the account; `gtasks pull` stores the task lists and tasks of the account. Any
+    `punch` opens the view of the store; `punch login` runs the login; `punch logout`
+    disconnects the account; `punch pull` stores the task lists and tasks of the account. Any
     other argument is a usage error (exit 2).
     """
     out = partial(print, flush=True)

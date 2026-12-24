@@ -1,4 +1,4 @@
-"""The client file is found in the folder gtasks under the config folder of the user.
+"""The client file is found in the folder punchlist under the config folder of the user.
 
 Hermetic: the working folder, HOME and XDG_CONFIG_HOME are all under tmp_path, so no file of a
 real user is read.
@@ -26,7 +26,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 
 class TestUnderTheConfigFolderOfTheUser:
-    def test_the_client_file_is_in_the_folder_gtasks_under_the_variable(
+    def test_the_client_file_is_in_the_folder_punchlist_under_the_variable(
         self, tmp_path: Path
     ) -> None:
         assert Settings().client_path == tmp_path / "xdg" / "punchlist" / "client.json"

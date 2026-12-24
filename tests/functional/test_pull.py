@@ -1,4 +1,4 @@
-"""The criterion of S-0006: gtasks pull stores the task lists and tasks of the account.
+"""The criterion of S-0006: punch pull stores the task lists and tasks of the account.
 
 Through the run of the pull, never main(); every effect is a fake over invented data, so no
 test reaches Google, opens a browser or binds a port.
@@ -166,7 +166,7 @@ class TestPullWithNoStoredToken:
         return machine
 
     def test_the_line_says_to_log_in_first(self, machine: _Machine) -> None:
-        assert machine.lines == ["No login is stored. Run gtasks login first."]
+        assert machine.lines == ["No login is stored. Run punch login first."]
 
     def test_no_store_is_written(self, machine: _Machine) -> None:
         assert machine.files[_STORE_PATH] == _OLD_STORE

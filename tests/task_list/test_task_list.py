@@ -1,4 +1,4 @@
-"""Tests for gtasks.task_list -- the titles of the task lists of an account."""
+"""Tests for punchlist.task_list -- the titles of the task lists of an account."""
 
 from collections.abc import Mapping
 

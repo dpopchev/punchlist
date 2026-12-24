@@ -1,4 +1,4 @@
-"""The real gtasks command with no argument: the view of the store, or the line for no store.
+"""The real punch command with no argument: the view of the store, or the line for no store.
 
 The command runs in a subprocess with HOME, the working folder and every path inside tmp_path;
 it has no address to reach and opens no browser. Textual sends its frame to stderr when stdout
@@ -25,7 +25,7 @@ _NOTES = "Ask for the barista blend"
 _NOT_A_STORE = "this text is not a store\n"
 
 
-def _gtasks(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
+def _punch(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
     env = {
         "PATH": os.environ.get("PATH", ""),
         "HOME": str(folder),
@@ -48,7 +48,7 @@ def _gtasks(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
 class TestWithNoStoreFile:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
-        return _gtasks(tmp_path, "")
+        return _punch(tmp_path, "")
 
     def test_stdout_is_the_line_nothing_is_pulled(
         self, ran: subprocess.CompletedProcess[str]
@@ -65,7 +65,7 @@ class TestWithAStoreFileThatHoldsNoStore:
         store = tmp_path / "state" / "store.json"
         store.parent.mkdir(parents=True)
         store.write_text(_NOT_A_STORE, encoding="utf-8")
-        return _gtasks(tmp_path, "")
+        return _punch(tmp_path, "")
 
     def test_stdout_is_the_line_the_store_could_not_be_read(
         self, ran: subprocess.CompletedProcess[str]
@@ -89,7 +89,7 @@ class TestWithAStoreFileAndTheKeyQ:
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
         store = Store((StoredList(TaskList("l1", _TITLE, ""), ()),))
         write_store_text(tmp_path / "state" / "store.json", store_to_text(store))
-        return _gtasks(tmp_path, "q")
+        return _punch(tmp_path, "q")
 
     def test_the_exit_status_is_0(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert ran.returncode == 0
@@ -106,7 +106,7 @@ class TestWithAStoreFileAndTheKeysEnterEnterAndQ:
         )
         store = Store((StoredList(TaskList("l1", _TITLE, ""), (task,)),))
         write_store_text(tmp_path / "state" / "store.json", store_to_text(store))
-        return _gtasks(tmp_path, "\r\rq")
+        return _punch(tmp_path, "\r\rq")
 
     def test_the_exit_status_is_0(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert ran.returncode == 0
@@ -123,7 +123,7 @@ class TestWithAStoreFileAndTheKeysEnterAndQ:
         task = Task("t1", _TASK, "", TaskStatus.NEEDS_ACTION, None, None, "", None, "1", False, ())
         store = Store((StoredList(TaskList("l1", _TITLE, ""), (task,)),))
         write_store_text(tmp_path / "state" / "store.json", store_to_text(store))
-        return _gtasks(tmp_path, "\rq")
+        return _punch(tmp_path, "\rq")
 
     def test_the_exit_status_is_0(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert ran.returncode == 0

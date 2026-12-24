@@ -1,10 +1,10 @@
-# gtasks
+# punchlist
 
 Offline TUI for Google Tasks.
 
 ## Settings
 
-gtasks reads its settings from `config.toml` in the folder `punchlist` under `$XDG_CONFIG_HOME`
+punch reads its settings from `config.toml` in the folder `punchlist` under `$XDG_CONFIG_HOME`
 (`~/.config/punchlist/config.toml` when the variable is unset, empty or not an absolute path). A key
 you leave out keeps its shipped default:
 
@@ -18,7 +18,7 @@ The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`, `PUN
 `PUNCHLIST_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file `local/config.toml` of the working
 folder, your config file, the file `PUNCHLIST_CONFIG_FILE` names or the shipped one, and the defaults.
 
-A config file that is no TOML, or a value of the wrong type in a file or a variable, ends gtasks
+A config file that is no TOML, or a value of the wrong type in a file or a variable, ends punch
 with one line that names the file or the variable and the setting, and exit status 1.
 
 ## Files

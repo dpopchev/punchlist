@@ -1,4 +1,4 @@
-"""The account of gtasks -- disconnecting it: the token revoked at Google, then removed here."""
+"""The account of punchlist -- disconnecting it: the token revoked at Google, then removed here."""
 
 from pathlib import Path
 from urllib.parse import urlencode
@@ -51,7 +51,7 @@ def disconnect_account(
             out("The account is disconnected.")
             return 0
         out("The access could not be revoked at Google.")
-        out("Remove gtasks under the third-party access of the Google account to end it.")
+        out("Remove punch under the third-party access of the Google account to end it.")
         return 1
     remove_token(token_path)
     out("The account is disconnected.")

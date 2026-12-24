@@ -1,4 +1,4 @@
-"""The real gtasks login command reading the config file of the user.
+"""The real punch login command reading the config file of the user.
 
 The command runs in a subprocess with HOME and every path inside tmp_path and no XDG_CONFIG_HOME.
 It binds one port of 127.0.0.1, visits no address and opens no browser: the file never sets

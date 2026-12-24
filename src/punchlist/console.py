@@ -1,4 +1,4 @@
-"""The console of gtasks -- the one line a command gives to the user, the program's only output."""
+"""The console of punchlist -- the one line a command gives to the user, its only output."""
 
 from collections.abc import Callable
 

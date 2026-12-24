@@ -33,7 +33,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 
 def _write(folder: Path, text: str) -> None:
-    """Write the config.toml of the user under the gtasks folder of folder."""
+    """Write the config.toml of the user under the punchlist folder of folder."""
     (folder / "punchlist").mkdir(parents=True, exist_ok=True)
     (folder / "punchlist" / "config.toml").write_text(text, encoding="utf-8")
 
@@ -139,7 +139,7 @@ class TestWithNoFile:
             300.0,
         )
 
-    def test_the_three_defaults_hold_with_an_empty_gtasks_folder(self, tmp_path: Path) -> None:
+    def test_the_three_defaults_hold_with_an_empty_punchlist_folder(self, tmp_path: Path) -> None:
         (tmp_path / "xdg" / "punchlist").mkdir(parents=True)
         settings = Settings()
         assert (settings.log_level, settings.open_browser, settings.login_wait_seconds) == (

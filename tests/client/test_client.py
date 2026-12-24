@@ -1,4 +1,4 @@
-"""Tests for gtasks.client -- the Google Desktop app client file and its setup steps."""
+"""Tests for punchlist.client -- the Google Desktop app client file and its setup steps."""
 
 import json
 from pathlib import Path

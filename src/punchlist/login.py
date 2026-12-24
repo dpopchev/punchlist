@@ -1,4 +1,4 @@
-"""The login of gtasks -- connects an account to Google Tasks through the browser."""
+"""The login of punchlist -- connects an account to Google Tasks through the browser."""
 
 import base64
 import hashlib
@@ -204,7 +204,7 @@ def _use_stored(
             now=now,
         )
     except RenewalRefusedError:
-        out("The login is needed again: Google refused to renew it. Run gtasks login again.")
+        out("The login is needed again: Google refused to renew it. Run punch login again.")
         for cause in REFUSAL_CAUSES:
             out(cause)
         return 1

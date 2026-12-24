@@ -1,4 +1,4 @@
-"""The store of gtasks -- the copy of the task lists and tasks kept on this machine."""
+"""The store of punchlist -- the copy of the task lists and tasks kept on this machine."""
 
 import json
 import os

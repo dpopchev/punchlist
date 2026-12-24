@@ -1,4 +1,4 @@
-"""Tests for gtasks.account -- the disconnect of the account, every effect a fake."""
+"""Tests for punchlist.account -- the disconnect of the account, every effect a fake."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
@@ -107,7 +107,7 @@ class TestWhenGoogleRefusesForAnotherReason:
     def test_the_lines_tell_how_to_end_the_access(self, effects: _Effects) -> None:
         assert effects.lines == [
             "The access could not be revoked at Google.",
-            "Remove gtasks under the third-party access of the Google account to end it.",
+            "Remove punch under the third-party access of the Google account to end it.",
         ]
 
     def test_the_status_is_1(self, effects: _Effects) -> None:
@@ -125,7 +125,7 @@ class TestWhenTheRevokeFails:
     def test_the_lines_tell_how_to_end_the_access(self, effects: _Effects) -> None:
         assert effects.lines == [
             "The access could not be revoked at Google.",
-            "Remove gtasks under the third-party access of the Google account to end it.",
+            "Remove punch under the third-party access of the Google account to end it.",
         ]
 
     def test_the_status_is_1(self, effects: _Effects) -> None:

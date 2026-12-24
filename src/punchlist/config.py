@@ -1,4 +1,4 @@
-"""Settings for gtasks -- the ONE place configuration and the environment are read.
+"""Settings for punchlist -- the ONE place configuration and the environment are read.
 
 Two kinds of values, two homes (rules/python.md -> Configuration):
 
@@ -182,7 +182,7 @@ def _written_in(field: str) -> str:
     for path in _program_files():
         if field in TomlConfigSettingsSource(Settings, toml_file=path)():
             return str(path)
-    return "the defaults of gtasks"
+    return "the defaults of punch"
 
 
 def _unreadable_setting(error: ValidationError) -> ConfigError:

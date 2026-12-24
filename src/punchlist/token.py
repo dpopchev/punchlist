@@ -1,4 +1,4 @@
-"""The token of gtasks -- the credential Google issues, its text form and its private write."""
+"""The token of punchlist -- the credential Google issues, its text form and its private write."""
 
 import json
 import os

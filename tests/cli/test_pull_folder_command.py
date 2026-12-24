@@ -1,4 +1,4 @@
-"""The real gtasks pull command finding its files under the config and state folders of the user.
+"""The real punch pull command finding its files under the config and state folders of the user.
 
 The command runs in a subprocess with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and the working folder
 all inside tmp_path, and no variable for a path; invented data throughout. The only address it can

@@ -1,4 +1,4 @@
-"""The real gtasks command over a store that cannot be read: no Traceback, exit status 1.
+"""The real punch command over a store that cannot be read: no Traceback, exit status 1.
 
 The command runs in a subprocess with HOME, both XDG folders and every path inside tmp_path; it
 has no address to reach and opens no browser. Invented data throughout.
@@ -16,7 +16,7 @@ pytestmark = pytest.mark.edge
 
 _NOT_TEXT_LINE = (
     "The store could not be read: its file holds bytes that are no UTF-8 text. "
-    "Run gtasks pull to write it again."
+    "Run punch pull to write it again."
 )
 
 
@@ -40,7 +40,7 @@ def _cannot_open_line(store: Path) -> str:
     )
 
 
-def _gtasks(folder: Path, store: Path | None = None) -> subprocess.CompletedProcess[str]:
+def _punch(folder: Path, store: Path | None = None) -> subprocess.CompletedProcess[str]:
     if store is None:
         store = folder / "store.json"
     env = {
@@ -68,7 +68,7 @@ class TestWithAFolderAtTheStorePath:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
         (tmp_path / "store.json").mkdir()
-        return _gtasks(tmp_path)
+        return _punch(tmp_path)
 
     def test_stdout_is_the_line_naming_the_folder(
         self, tmp_path: Path, ran: subprocess.CompletedProcess[str]
@@ -92,7 +92,7 @@ class TestWithAStoreFileThatMayNotBeRead:
         store.write_text("{}", encoding="utf-8")
         os.chmod(store, 0o000)
         try:
-            yield _gtasks(tmp_path)
+            yield _punch(tmp_path)
         finally:
             os.chmod(store, 0o600)
 
@@ -112,7 +112,7 @@ class TestWithAStoreFileOfBytesThatAreNoText:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
         (tmp_path / "store.json").write_bytes(b"\xff")
-        return _gtasks(tmp_path)
+        return _punch(tmp_path)
 
     def test_stdout_is_the_line_the_bytes_are_no_text(
         self, ran: subprocess.CompletedProcess[str]
@@ -131,7 +131,7 @@ class TestCannotOpenALinkToItself:
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
         store = tmp_path / "store.json"
         os.symlink(store, store)
-        return _gtasks(tmp_path, store)
+        return _punch(tmp_path, store)
 
     def test_stdout_is_the_line_naming_the_path(
         self, tmp_path: Path, ran: subprocess.CompletedProcess[str]
@@ -149,7 +149,7 @@ class TestCannotOpenAPathUnderAFile:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
         (tmp_path / "state").write_text("not a folder", encoding="utf-8")
-        return _gtasks(tmp_path, tmp_path / "state" / "store.json")
+        return _punch(tmp_path, tmp_path / "state" / "store.json")
 
     def test_stdout_is_the_line_naming_the_path(
         self, tmp_path: Path, ran: subprocess.CompletedProcess[str]

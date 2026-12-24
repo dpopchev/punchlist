@@ -1,4 +1,4 @@
-"""The pull of gtasks -- the task lists and tasks of the account, read from Google into a store."""
+"""The pull of punchlist -- the task lists and tasks of the account, read from Google to a store."""
 
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -123,7 +123,7 @@ def run(
     try:
         stored = token_from_text(read_text(token_path))
     except FileNotFoundError, TokenError:
-        out("No login is stored. Run gtasks login first.")
+        out("No login is stored. Run punch login first.")
         return 1
     try:
         client = parse_client(read_text(client_path))
@@ -142,7 +142,7 @@ def run(
             now=now,
         )
     except RenewalRefusedError:
-        out("The login is needed again: Google refused to renew it. Run gtasks login.")
+        out("The login is needed again: Google refused to renew it. Run punch login.")
         for cause in REFUSAL_CAUSES:
             out(cause)
         return 1

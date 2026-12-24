@@ -1,4 +1,4 @@
-"""The real gtasks login command finding the client file under the config folder of the user.
+"""The real punch login command finding the client file under the config folder of the user.
 
 The command runs in a subprocess with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and the working folder
 all inside tmp_path, and no variable for a path. It stops at the missing client file before any

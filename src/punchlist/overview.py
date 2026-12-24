@@ -1,4 +1,4 @@
-"""The overview of gtasks -- the full-screen display of the task lists of the store."""
+"""The overview of punchlist -- the full-screen display of the task lists of the store."""
 
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -7,13 +7,11 @@ from typing import assert_never
 from punchlist.console import Out
 from punchlist.store import Store, StoreError, StoreFault
 
-NOTHING_PULLED = "Nothing is pulled yet. Run gtasks pull to store your task lists."
-STORE_NOT_READ = (
-    "The store could not be read: it holds no store. Run gtasks pull to write it again."
-)
+NOTHING_PULLED = "Nothing is pulled yet. Run punch pull to store your task lists."
+STORE_NOT_READ = "The store could not be read: it holds no store. Run punch pull to write it again."
 STORE_NOT_TEXT = (
     "The store could not be read: its file holds bytes that are no UTF-8 text. "
-    "Run gtasks pull to write it again."
+    "Run punch pull to write it again."
 )
 STORE_IS_FOLDER = (
     "The store could not be read: a folder is at its path, {path}. Remove or move the folder."
