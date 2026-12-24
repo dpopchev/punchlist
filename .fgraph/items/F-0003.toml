@@ -17,3 +17,14 @@ criteria = [
     "a task list is moved up or down in the view, and its place holds after quitting and after a pull",
     "a task is moved up or down inside its task list, and its place holds after quitting",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The view of punch is always three columns, as in ranger: the task lists on the left, the titles of the tasks of the selected task list in the middle, the detail of the selected task on the right with its fields fixed; h and l move between the columns, j and k inside one. The login is secondary: the view opens without it and says that no sync is set up, and the setup steps of the client file are printed by punch login alone. Why: the application is local first and Google Tasks one target of a sync added later. Not taken: one screen at a time, as S-0008 and S-0009 landed it; a client that punch ships so the login needs no setup, as hyprtask does, which waits for the sync work. Decided by the developer on 2026-12-24."
+noted = 2026-12-24 12:30:55+00:00
+side = "project"
+about = [
+    "view",
+    "column",
+    "login",
+]
