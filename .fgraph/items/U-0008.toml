@@ -39,3 +39,13 @@ description = "The settings module gains one private function for the data folde
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/config/test_data_path.py tests/functional/test_data_folder.py tests/config/test_store_settings.py tests/config/test_state_paths.py tests/config/test_user_folders.py tests/functional/test_xdg_folders.py tests/cli/test_pull_folder_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/config.py, the default path of the store under the data folder of the user"
 created = 2026-12-24 14:31:24+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0082 and T-0083 of U-0008 were filed from the draft of the drafter haiku-u0008, made in a clone of main at 89415a2: the check of the first exits 5 on main, no test selected, and that of the second exits 4 on its parent, a test file missing; the new tests were seen failing and then passing after the sample edits; make check passed after each of the two sample commits (679 and 692 tests, 677 on main) and make check landing after the last. One red of the first Task was a missing folder and not an assert, so the coordinator wrote into the Task that both fail on their asserts. Not held by a test of the draft: the real view reading the store at its default path, held only through the run of the overview with a fake opener; the criterion run on main covers it. The drafter ran each check without its cleanup step, since the harness of its session refuses a script that removes a folder, and left its clone and its temporary folders behind for the same reason; the coordinator did not remove them for it. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 14:31:31+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
