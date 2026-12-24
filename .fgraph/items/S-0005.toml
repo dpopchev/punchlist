@@ -21,12 +21,13 @@ invariants = [
 
 [[tasks]]
 id = "T-0017"
-state = "backlog"
+state = "started"
 title = "Add the open_browser setting to the settings"
 description = "Settings gets the field open_browser: bool, false by default, read from GTASKS_OPEN_BROWSER; the shipped config.toml holds open_browser = false, and the env example restates the variable as a commented line in its override section. Tests, marked edge, in the settings test file, their names holding open_browser so the check selects them: the default is false, and the variable turns it on; the autouse fixture clears GTASKS_OPEN_BROWSER first. Nothing reads the setting until the next Task.\nFiles it changes:\nsrc/gtasks/config.py\nsrc/gtasks/config.toml\ntests/config/test_settings.py\n./.env.example\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the login module, its caption and its browser call, which are the next Task."
 check = "bash -c 'uv run pytest tests/config -q -k open_browser'"
 expected_output = "src/gtasks/config.py, the field open_browser of Settings"
 created = 2026-12-24 06:19:48+00:00
+started = 2026-12-24 06:20:24+00:00
 
 [[tasks]]
 id = "T-0018"
