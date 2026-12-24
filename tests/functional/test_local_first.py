@@ -15,6 +15,8 @@ from textual.widgets import Static
 
 from punchlist.client import setup_steps
 from punchlist.http_json import HttpError
+from punchlist.login import run as run_login
+from punchlist.loopback import Wait
 from punchlist.overview import run
 from punchlist.pull import run as run_pull
 from punchlist.store import Store
@@ -162,9 +164,52 @@ class TestPunchPullWithNoClientFile:
     def pull(self) -> _PullWithNoClient:
         return _PullWithNoClient()
 
-    @pytest.mark.xfail(strict=True, reason="S-0013: punch pull prints no setup step")
     def test_no_setup_step_is_printed(self, pull: _PullWithNoClient) -> None:
         assert not set(_STEPS[:5]) & set(pull.lines)
 
     def test_the_status_is_1(self, pull: _PullWithNoClient) -> None:
         assert pull.status == 1
+
+
+class TestPunchLoginWithATokenAndNoClientFile:
+    """The login alone gives the setup steps the line of the pull points at."""
+
+    @pytest.fixture
+    def lines(self) -> list[str]:
+        said: list[str] = []
+        files = {_TOKEN_PATH: token_to_text(Token("access-1", "refresh-1", _NOW + 60))}
+
+        def read_text(path: Path) -> str:
+            if path not in files:
+                raise FileNotFoundError(path)
+            return files[path]
+
+        def no_post(url: str, form: Mapping[str, str]) -> dict[str, object]:
+            raise HttpError(500, "no request is sent")
+
+        def no_get(url: str, bearer: str) -> dict[str, object]:
+            raise HttpError(500, "no request is sent")
+
+        def no_loopback() -> tuple[int, Wait]:
+            raise AssertionError("no loopback is opened")
+
+        run_login(
+            client_path=Path("client.json"),
+            token_path=_TOKEN_PATH,
+            read_text=read_text,
+            open_loopback=no_loopback,
+            opens_browser=False,
+            wait_seconds=0,
+            open_browser=lambda url: None,
+            post_form=no_post,
+            get_json=no_get,
+            write_token=lambda path, text: None,
+            remove_token=lambda path: None,
+            now=lambda: _NOW,
+            rand=lambda size: "r" * size,
+            out=said.append,
+        )
+        return said
+
+    def test_the_setup_steps_are_given(self, lines: list[str]) -> None:
+        assert lines == _STEPS
