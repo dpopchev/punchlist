@@ -13,6 +13,17 @@ import pytest
 
 pytestmark = pytest.mark.edge
 
+_NOT_TEXT_LINE = (
+    "The store could not be read: its file holds bytes that are no UTF-8 text. "
+    "Run gtasks pull to write it again."
+)
+
+
+def _folder_line(store: Path) -> str:
+    return (
+        f"The store could not be read: a folder is at its path, {store}. Remove or move the folder."
+    )
+
 
 def _gtasks(folder: Path) -> subprocess.CompletedProcess[str]:
     env = {
@@ -42,6 +53,11 @@ class TestWithAFolderAtTheStorePath:
         (tmp_path / "store.json").mkdir()
         return _gtasks(tmp_path)
 
+    def test_stdout_is_the_line_naming_the_folder(
+        self, tmp_path: Path, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert ran.stdout == _folder_line(tmp_path / "store.json") + "\n"
+
     def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert ran.returncode == 1
 
@@ -54,6 +70,11 @@ class TestWithAStoreFileOfBytesThatAreNoText:
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
         (tmp_path / "store.json").write_bytes(b"\xff")
         return _gtasks(tmp_path)
+
+    def test_stdout_is_the_line_the_bytes_are_no_text(
+        self, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert ran.stdout == _NOT_TEXT_LINE + "\n"
 
     def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert ran.returncode == 1
