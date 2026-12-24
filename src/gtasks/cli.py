@@ -21,13 +21,14 @@ from gtasks.token import remove_token, write_token
 def build_parser(open_browser: bool) -> argparse.ArgumentParser:
     """The parser of the command; --browser defaults to the setting, overriding it for one run."""
     parser = argparse.ArgumentParser(prog="gtasks")
-    parser.add_argument(
+    commands = parser.add_subparsers(dest="command")
+    login = commands.add_parser("login", help="connect the account of Google to this machine")
+    login.add_argument(
         "--browser",
         action="store_true",
         default=open_browser,
         help="open the consent link in the browser for this run",
     )
-    commands = parser.add_subparsers(dest="command")
     commands.add_parser("logout", help="revoke the token at Google and remove it from this machine")
     commands.add_parser(
         "pull", help="store the task lists and tasks of the account on this machine"
@@ -38,8 +39,9 @@ def build_parser(open_browser: bool) -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
-    `gtasks` runs the login; `gtasks logout` disconnects the account; `gtasks pull` stores the
-    task lists and tasks of the account. Any other argument is a usage error (exit 2).
+    `gtasks` and `gtasks login` run the login; `gtasks logout` disconnects the account;
+    `gtasks pull` stores the task lists and tasks of the account. Any other argument is a
+    usage error (exit 2).
     """
     settings = get_settings()
     args = build_parser(settings.open_browser).parse_args(argv)
@@ -78,7 +80,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         token_path=settings.token_path,
         read_text=read_client_text,
         open_loopback=open_loopback,
-        opens_browser=args.browser,
+        opens_browser=args.browser if command == "login" else settings.open_browser,
         wait_seconds=settings.login_wait_seconds,
         open_browser=webbrowser.open,
         post_form=post_form,

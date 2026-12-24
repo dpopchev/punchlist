@@ -1,4 +1,4 @@
-"""The parser of the gtasks command: the browser option and the pull command."""
+"""The parser of the gtasks command: the login and its browser option, and the pull command."""
 
 import pytest
 
@@ -9,15 +9,24 @@ pytestmark = pytest.mark.command
 
 class TestBrowserOptionWithTheSettingOff:
     def test_the_option_is_off_when_not_given(self) -> None:
-        assert build_parser(False).parse_args([]).browser is False
+        assert build_parser(False).parse_args(["login"]).browser is False
 
     def test_the_option_is_on_when_given(self) -> None:
-        assert build_parser(False).parse_args(["--browser"]).browser is True
+        assert build_parser(False).parse_args(["login", "--browser"]).browser is True
 
 
 class TestBrowserOptionWithTheSettingOn:
     def test_the_option_is_on_when_not_given(self) -> None:
-        assert build_parser(True).parse_args([]).browser is True
+        assert build_parser(True).parse_args(["login"]).browser is True
+
+
+class TestTheLoginCommand:
+    def test_the_command_is_login_when_given(self) -> None:
+        assert build_parser(False).parse_args(["login"]).command == "login"
+
+    def test_the_option_at_the_top_level_is_a_usage_error(self) -> None:
+        with pytest.raises(SystemExit):
+            build_parser(False).parse_args(["--browser"])
 
 
 class TestThePullCommand:
