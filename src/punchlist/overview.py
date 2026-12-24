@@ -8,7 +8,6 @@ from punchlist.console import Out
 from punchlist.store import Store, StoreError, StoreFault
 from punchlist.sync import Sync, make_sync
 
-NOTHING_PULLED = "Nothing is pulled yet. Run punch pull to store your task lists."
 STORE_NOT_READ = "The store could not be read: it holds no store. Run punch pull to write it again."
 STORE_NOT_TEXT = (
     "The store could not be read: its file holds bytes that are no UTF-8 text. "
@@ -87,20 +86,19 @@ def unread_store_line(error: StoreError) -> str:
 
 
 def run(load: Load, *, token_is_stored: TokenIsStored, show: Show, out: Out) -> int:
-    """Open the view of the store and return 0; otherwise say why there is none and return 1.
+    """Open the view of the store with the sync set up and return 0; otherwise return 1.
 
-    A store that cannot be read gives one line by its cause and no view is shown: a file that
+    A missing store file and a store with no task list open the view all the same, its columns
+    empty: punchlist is local first, so no pull and no login come before the view. A store
+    that cannot be read gives one line by its cause and no view is shown: a file that
     holds no store, a file of bytes that are no UTF-8 text, a folder at the path, which the
     line names and asks the user to remove or move, or a file that may not be read or cannot be
-    opened, whose line names the path. A store with no task list says nothing is pulled.
+    opened, whose line names the path.
     """
     try:
         store = load()
     except StoreError as error:
         out(unread_store_line(error))
-        return 1
-    if store.list_count == 0:
-        out(NOTHING_PULLED)
         return 1
     show(store, make_sync(token_is_stored()))
     return 0

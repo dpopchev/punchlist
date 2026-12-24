@@ -2,7 +2,7 @@
 
 import pytest
 
-from punchlist.overview import NOTHING_PULLED, STORE_NOT_READ, run
+from punchlist.overview import STORE_NOT_READ, run
 from punchlist.store import Store, StoredList, StoreError
 from punchlist.sync import Sync
 from punchlist.task_list import TaskList
@@ -69,17 +69,20 @@ class TestTheSyncGivenToTheView:
 
 
 class TestWithNoTaskList:
-    def test_the_line_is_said(self) -> None:
-        assert Run(Store()).said == [NOTHING_PULLED]
+    def test_the_view_is_shown_with_the_store(self) -> None:
+        assert Run(Store()).shown == [Store()]
 
-    def test_the_line_names_punch_pull(self) -> None:
-        assert "punch pull" in NOTHING_PULLED
+    def test_nothing_is_said(self) -> None:
+        assert Run(Store()).said == []
 
-    def test_no_view_is_shown(self) -> None:
-        assert Run(Store()).shown == []
+    def test_the_status_is_0(self) -> None:
+        assert Run(Store()).status == 0
 
-    def test_the_status_is_1(self) -> None:
-        assert Run(Store()).status == 1
+    def test_with_no_token_stored_the_view_is_given_local_only(self) -> None:
+        assert Run(Store(), token_stored=False).syncs == [Sync.LOCAL_ONLY]
+
+    def test_with_a_token_stored_the_view_is_given_google_tasks(self) -> None:
+        assert Run(Store(), token_stored=True).syncs == [Sync.GOOGLE_TASKS]
 
 
 class TestWithAStoreThatHoldsNoStore:

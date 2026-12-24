@@ -1,4 +1,4 @@
-"""The real punch command with no argument: the view of the store, or the line for no store.
+"""The real punch command with no argument: the view of the store, empty with no store file.
 
 The command runs in a subprocess with HOME, the working folder and every path inside tmp_path;
 it has no address to reach and opens no browser. Textual sends its frame to stderr when stdout
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from punchlist.overview import NOTHING_PULLED, STORE_NOT_READ
+from punchlist.overview import STORE_NOT_READ
 from punchlist.store import Store, StoredList, store_to_text, write_store_text
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -48,15 +48,36 @@ def _punch(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
 class TestWithNoStoreFile:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
-        return _punch(tmp_path, "")
+        return _punch(tmp_path, "q")
 
-    def test_stdout_is_the_line_nothing_is_pulled(
+    def test_the_exit_status_is_0(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 0
+
+    def test_stdout_is_empty(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.stdout == ""
+
+    def test_the_view_says_no_sync_is_set_up(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert "Local only: no sync is set up." in ran.stderr
+
+    def test_no_store_file_is_written(self, tmp_path: Path) -> None:
+        _punch(tmp_path, "q")
+        assert not (tmp_path / "state" / "store.json").exists()
+
+
+class TestWithNoStoreFileAndATokenFile:
+    @pytest.fixture
+    def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
+        (tmp_path / "state").mkdir()
+        (tmp_path / "state" / "token.json").write_text("invented, never read", encoding="utf-8")
+        return _punch(tmp_path, "q")
+
+    def test_the_exit_status_is_0(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 0
+
+    def test_the_view_names_google_tasks_as_the_sync(
         self, ran: subprocess.CompletedProcess[str]
     ) -> None:
-        assert ran.stdout == NOTHING_PULLED + "\n"
-
-    def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
-        assert ran.returncode == 1
+        assert "Sync: Google Tasks." in ran.stderr
 
 
 class TestWithAStoreFileThatHoldsNoStore:

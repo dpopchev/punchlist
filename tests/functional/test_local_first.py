@@ -64,10 +64,6 @@ class _Opened:
         asyncio.run(drive())
 
 
-_UNTIL_T5 = pytest.mark.xfail(strict=True, reason="S-0013: the empty store opens the view")
-
-
-@_UNTIL_T5
 class TestWithNoStoreFileAndNoToken:
     @pytest.fixture
     def opened(self) -> _Opened:
@@ -101,7 +97,6 @@ class TestWithNoStoreFileAndNoToken:
         assert _FIRST_STEP not in opened.column("sync")
 
 
-@_UNTIL_T5
 class TestWithNoStoreFileAndAToken:
     @pytest.fixture
     def opened(self) -> _Opened:
