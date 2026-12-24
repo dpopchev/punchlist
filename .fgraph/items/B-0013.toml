@@ -21,12 +21,13 @@ seen_on = "76df851"
 
 [[tasks]]
 id = "T-0094"
-state = "backlog"
+state = "started"
 title = "Name a key in the notes of the two demo tasks that name none"
 description = "In the module of the demo the notes of the two tasks that name no key each gain one last line: for A task with it all the line Press j to go on to its subtask. and for A done task the line Press j to go on to the next task. No title, id, date or other note of the demo changes. The test module of the demo gains one test, named with the words every_task, parametrized over every task of the demo store by its id, with one assert: a key of the view stands alone in the title or in the notes of the task, a key being one of j, k, h, l, Enter, q, J and K with no letter, digit or underscore on either side, the case kept. The test is written first and seen failing on its assert for exactly the two tasks, the other thirteen passing; then the two lines are added.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_demo.py\nRead only: src/punchlist/view_app.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the titles, the ids and the dates of the demo; every other note of the demo; the form of the store; the README; the view; every other test."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_demo.py -k every_task -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the notes of the two tasks each ending with a line that names a key and what it does"
 created = 2026-12-24 16:53:45+00:00
+started = 2026-12-24 16:54:05+00:00
 
 [[knowledge]]
 kind = "finding"
