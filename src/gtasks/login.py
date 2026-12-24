@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from gtasks.client import Client, ClientError, parse_client, setup_steps
+from gtasks.console import Out
 from gtasks.http_json import HttpError
 from gtasks.loopback import LoopbackTimeout, Wait
 from gtasks.task_list import list_titles
@@ -113,8 +114,6 @@ WriteToken = Callable[[Path, str], None]
 RemoveToken = Callable[[Path], None]
 # The time now, in epoch seconds.
 Now = Callable[[], float]
-# Gives one line to the console.
-Out = Callable[[str], object]
 
 
 def run(

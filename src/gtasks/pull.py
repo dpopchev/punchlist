@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from gtasks.client import ClientError, parse_client, setup_steps
+from gtasks.console import Out
 from gtasks.http_json import HttpError
 from gtasks.store import Store, StoredList, StoreError, WriteStoreText, save_store
 from gtasks.task import Task, TaskError, task_from_json
@@ -28,8 +29,6 @@ _TASKS_PAGE_SIZE = 100  # the most Google gives a page of tasks
 
 # Gets a URL with a bearer and returns the JSON of the answer; raises HttpError.
 GetJson = Callable[[str, str], Mapping[str, object]]
-# Gives one line to the console.
-Out = Callable[[str], object]
 
 
 class PageError(ValueError):

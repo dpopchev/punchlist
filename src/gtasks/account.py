@@ -4,6 +4,7 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from urllib.parse import urlencode
 
+from gtasks.console import Out
 from gtasks.http_json import HttpError
 from gtasks.text_file import ReadText
 from gtasks.token import TokenError, token_from_text
@@ -15,8 +16,6 @@ _ALREADY_INVALID = "invalid_token"  # the error text Google answers for a token 
 PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
 # Removes the stored token at a path; a missing file is accepted.
 RemoveToken = Callable[[Path], None]
-# Gives one line to the console.
-Out = Callable[[str], object]
 
 
 def _is_already_invalid(error: HttpError) -> bool:
