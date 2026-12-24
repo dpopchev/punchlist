@@ -61,3 +61,13 @@ description = "The run of the overview takes two more keyword arguments, a test 
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview/test_first_run.py tests/cli/test_first_run_command.py tests/functional/test_first_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/overview.py, the run that saves the demo and shows it when no store file is there"
 created = 2026-12-24 16:13:31+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The four Tasks of S-0018 were filed from the draft of the drafter sonnet-s0018, made in a clone of main at d5fba0c: each check exits 4 on the commit before its Task, a new test file missing; the new tests were seen failing on asserts and then passing after the sample edits, the first Task being a guard of functional tests under strict xfail marks; make check passed on the sample with 886 tests, 779 on main, and the landing gate after the last; the real punch in tmux in an empty home folder drew the four task lists of the demo, wrote a store file of mode 600 and nothing else, kept a task list moved by J, and showed the same on a second run. The coordinator read the drafted test file that runs the real command: its login runs with no client file and its logout with no token, so neither reaches an address. The coordinator rewrote the prose of the descriptions and changed no check and no file list. Choices the draft made, open for the developer: the titles and notes of the demo, four task lists named Start here, Arrange, Full task and Empty with steps of the form Press l: go right, cut to stand on one line at 80 columns; a demo that cannot be written ends in one line and the exit status 1 with no view, where opening the view on an unsaved demo was not taken; anything at the path of the store, a folder or a broken link included, counts as a store file and gets no demo; the due date of the demo task is the fixed day 2030-01-01. Not observed: a login that succeeds and a pull from real Google leaving the demo alone or replacing it, held through fakes. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 16:13:32+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
