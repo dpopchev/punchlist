@@ -1,0 +1,17 @@
+id = "B-0004"
+state = "backlog"
+title = "A page whose items are no list is refused by the pull"
+description = "Found by the coordinator reading the hand-back of S-0006. An absent items key is the way Google gives an empty page and stays accepted; only a present key of another type is the defect."
+about = [
+    "pull",
+    "store",
+]
+complexity = "low"
+created = 2026-12-24 07:23:09+00:00
+filed_during = "S-0006"
+
+[criterion]
+observed = "Read from src/gtasks/pull.py at 04790c1, lines 66 to 68, not yet run: when a page of the lists or of the tasks answer holds items that are no list, the private page reader of the pull yields nothing for that page and goes on, so the pull stores fewer task lists or tasks than the account holds, prints its counts line and exits 0."
+expected = "The pull prints `The answer of Google could not be read: ...` with `The store is as it was.`, leaves the store as it was and exits 1, as it does for an item its model refuses."
+steps = "No recipe of commands from an empty repository reaches it, since it needs an answer of that shape. In words, as a view test with a fake: call read_account with a get_json whose lists answer holds the key items with a text in place of a list, and read what it returns; it returns an empty Store where a refusal is expected."
+seen_on = "04790c1"
