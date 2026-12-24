@@ -1,4 +1,4 @@
-"""The detail of one task -- the lines its screen shows, a part the task lacks left out."""
+"""The detail of one task -- the lines its column shows, a part the task lacks left out."""
 
 from punchlist.task import Link, Task, TaskStatus
 

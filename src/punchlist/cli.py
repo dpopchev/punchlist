@@ -16,11 +16,11 @@ from punchlist.http_json import get_json, post_form
 from punchlist.login import run
 from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
-from punchlist.overview_app import show_overview
 from punchlist.pull import run as run_pull
 from punchlist.store import load_store, write_store_text
 from punchlist.text_file import read_text_file
 from punchlist.token import remove_token, write_token
+from punchlist.view_app import show_view
 
 # Gives the settings of the process; raises ConfigError for a setting that cannot be read.
 LoadSettings = Callable[[], Settings]
@@ -97,7 +97,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         sys.exit(
             run_overview(
                 lambda: load_store(settings.store_path, read_text=read_text_file),
-                show=show_overview,
+                show=show_view,
                 out=out,
             )
         )

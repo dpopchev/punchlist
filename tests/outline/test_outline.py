@@ -1,9 +1,8 @@
-"""The pure model of the outline: the tasks of one task list as the screen shows them."""
+"""The pure model of the outline: the tasks of one task list as the middle column shows them."""
 
 import pytest
 
 from punchlist.outline import (
-    NO_TASKS,
     Outline,
     Row,
     moved_down_outline,
@@ -116,5 +115,5 @@ def test_the_lines_hold_the_selection_the_depth_and_the_done_mark() -> None:
     assert outline_lines(outline) == ["  [x] a", ">   [ ] b", "  [ ] c"]
 
 
-def test_an_empty_outline_says_the_task_list_holds_none() -> None:
-    assert outline_lines(Outline()) == [NO_TASKS]
+def test_an_empty_outline_gives_no_line() -> None:
+    assert outline_lines(Outline()) == []

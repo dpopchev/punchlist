@@ -1,4 +1,4 @@
-"""The pure model of the overview: what the screen shows for a store and a selection."""
+"""The pure model of the overview: what the left column shows for a store and a selection."""
 
 import pytest
 

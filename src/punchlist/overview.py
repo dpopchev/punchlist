@@ -1,4 +1,4 @@
-"""The overview of punchlist -- the full-screen display of the task lists of the store."""
+"""The overview of punchlist -- the task lists of the store as the left column shows them."""
 
 from collections.abc import Callable
 from dataclasses import dataclass

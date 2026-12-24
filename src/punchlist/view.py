@@ -177,8 +177,7 @@ def column_lines(view: View, store: Store, column: Column) -> list[str]:
         case Column.LISTS:
             return overview_lines(_overview(view, store))
         case Column.TASKS:
-            outline = _outline(view, store)
-            return outline_lines(outline) if outline.rows else []
+            return outline_lines(_outline(view, store))
         case Column.DETAIL:
             task = _selected_task(view, store)
             return [] if task is None else detail_lines(task)[view.detail_scrolled :]
