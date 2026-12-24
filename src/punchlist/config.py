@@ -74,6 +74,11 @@ def _state_folder() -> Path:
     return _xdg_folder("XDG_STATE_HOME", ".local/state")
 
 
+def _data_folder() -> Path:
+    """The data folder of the user: XDG_DATA_HOME, else ~/.local/share."""
+    return _xdg_folder("XDG_DATA_HOME", ".local/share")
+
+
 def _client_path() -> Path:
     return _config_folder() / "punchlist" / "client.json"
 
@@ -83,7 +88,7 @@ def _token_path() -> Path:
 
 
 def _store_path() -> Path:
-    return _state_folder() / "punchlist" / "store.json"
+    return _data_folder() / "punchlist" / "store.json"
 
 
 def _user_config() -> Path:
@@ -131,7 +136,8 @@ class Settings(BaseSettings):
     build_dir: Path = Path("build")
     local_dir: Path = Path("local")
     # The Google client file, the stored token and the store live in the user's own folders,
-    # found when the settings are built: under the config and state folders of the user.
+    # found when the settings are built: the client file under the config folder, the token
+    # under the state folder, the store under the data folder of the user.
     client_path: Path = Field(default_factory=_client_path)
     token_path: Path = Field(default_factory=_token_path)
     # The store of the pull, and the address of the Google Tasks API it reads.

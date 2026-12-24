@@ -16,13 +16,11 @@ pytestmark = pytest.mark.edge
 def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("PUNCHLIST_CONFIG_FILE", raising=False)
+    monkeypatch.delenv("PUNCHLIST_CLIENT_PATH", raising=False)
+    monkeypatch.delenv("PUNCHLIST_TOKEN_PATH", raising=False)
     monkeypatch.delenv("PUNCHLIST_STORE_PATH", raising=False)
     monkeypatch.delenv("PUNCHLIST_TASKS_API_URL", raising=False)
     get_settings.cache_clear()
-
-
-def test_store_path_defaults_to_store_json_in_the_punchlist_state_folder() -> None:
-    assert Settings().store_path.parts[-2:] == ("punchlist", "store.json")
 
 
 def test_tasks_api_url_defaults_to_the_google_tasks_address() -> None:

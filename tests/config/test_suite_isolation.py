@@ -32,6 +32,18 @@ def test_state_folder_of_the_user_holds_no_file() -> None:
     assert list(Path(os.environ["XDG_STATE_HOME"]).iterdir()) == []
 
 
+def test_data_folder_of_the_user_is_under_the_base_temp_folder(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> None:
+    folder = Path(os.environ["XDG_DATA_HOME"])
+    assert folder.is_relative_to(tmp_path_factory.getbasetemp())
+
+
+def test_data_folder_of_the_user_holds_no_file() -> None:
+    folder = Path(os.environ["XDG_DATA_HOME"])
+    assert (folder.is_dir(), list(folder.iterdir()) if folder.is_dir() else None) == (True, [])
+
+
 def test_home_folder_of_the_user_is_under_the_base_temp_folder(
     tmp_path_factory: pytest.TempPathFactory,
 ) -> None:

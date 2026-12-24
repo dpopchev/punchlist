@@ -27,7 +27,12 @@ The Google client file is `client.json` in the same folder `punchlist` under `$X
 (`~/.config/punchlist/client.json` when the variable is unset, empty or not an absolute path).
 `PUNCHLIST_CLIENT_PATH`, or `client_path` in your config file, names another file.
 
-The stored login `token.json` and the store `store.json` of the pull are in the folder `punchlist`
-under `$XDG_STATE_HOME` (`~/.local/state/punchlist` when the variable is unset, empty or not an
-absolute path). `PUNCHLIST_TOKEN_PATH` and `PUNCHLIST_STORE_PATH`, or `token_path` and `store_path` in
-your config file, name other files.
+The stored login `token.json` is in the folder `punchlist` under `$XDG_STATE_HOME`
+(`~/.local/state/punchlist` when the variable is unset, empty or not an absolute path). The store
+`store.json` of the pull is in the folder `punchlist` under `$XDG_DATA_HOME`
+(`~/.local/share/punchlist` when the variable is unset, empty or not an absolute path).
+`PUNCHLIST_TOKEN_PATH` and `PUNCHLIST_STORE_PATH`, or `token_path` and `store_path` in your config
+file, name other files.
+
+A store left under the state folder by an earlier version is neither read nor written: run
+`punch pull` again to store your task lists.
