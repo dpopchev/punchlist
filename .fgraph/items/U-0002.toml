@@ -24,3 +24,10 @@ check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_C
 guard = true
 expected_output = "tests/functional/test_login.py, the class TestListingRefusedOnAStoredToken"
 created = 2026-12-24 06:51:59+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Task T-0023 of U-0002 was filed as a guard from the draft of the drafter haiku-u0002: its check exits 5 on main, the class being absent, and its seven tests passed on their first run in a clone (7 passed; the suite 168 passed; make check and make landing exit 0), so the behavior already holds and no defect was found. The drafter found no earlier test of a stored, still valid token with a refused lists read. It also noted that the Then of U-0002 joins two states, the test passing and the command behaving as before; the criterion stays as filed. Agreed by the coordinator on 2026-12-24, for the review of the developer."
+noted = 2026-12-24 06:52:04+00:00
+mark = "open"
+side = "process"
