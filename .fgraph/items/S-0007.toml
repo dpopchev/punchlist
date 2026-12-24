@@ -75,3 +75,10 @@ description = "The three invariants of S-0007; this Task first changes what gtas
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_overview.py tests/cli/test_view_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/cli.py, the branch of main where gtasks with no command loads the store and runs the overview"
 created = 2026-12-24 07:31:47+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0035 to T-0040 of S-0007 were filed as the drafter sonnet-s0007 drafted them, with Textual 8.2.8 resolved by uv: five checks exit 4 on main for a missing test file and the check of T-0039 exits 1 there on its grep alone, its three test files passing; each passed after its sample edit in a clone, the suite stood at 339 passed and make check landing exited 0. Shown by its runs: the test driver of Textual runs under the test rules with no plugin, each test a plain function over asyncio.run; and the real command draws and takes the key q with no terminal, the frame going to stderr when stdout is piped, 8 runs of 8. Not shown by any run: that the view makes no request to Google, which holds by construction alone since its run takes no network effect; a real terminal by hand; and the edge test of the real view leans on where Textual sends its frame, which a later version may change. The overview module defines the alias of the console line once more, which U-0003 covers. Agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 07:31:59+00:00
+mark = "open"
+side = "process"
