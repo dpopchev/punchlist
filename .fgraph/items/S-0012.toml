@@ -41,13 +41,15 @@ commit = "cb12efedd7110c43a30cdcd9609a4dc46c7c59d9"
 
 [[tasks]]
 id = "T-0073"
-state = "started"
+state = "completed"
 title = "Add the lines of the columns to the model of the view"
 description = "Add to the model of the view the lines of each column: those of the overview with its selection, those of the outline of the selected task list with its selected task, and those of the detail of the selected task from the line it is scrolled to. A task list with no task gives no line of tasks and none of detail. The order, the marks and the indentation of the tasks, and the fields of the detail, are those the outline and the detail already compute. Red first for its own reason: the function is added first returning no line, so each test fails on its assert.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_columns.py\nRead only: src/punchlist/overview.py, src/punchlist/outline.py, src/punchlist/detail.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the overview, outline and detail modules, the app, the command; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_columns.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the lines of each of the three columns"
 created = 2026-12-24 13:27:48+00:00
 started = 2026-12-24 13:30:43+00:00
+completed = 2026-12-24 13:32:09+00:00
+commit = "2b75a7222aad5ea0ee7cabbad1881a28d3937767"
 
 [[tasks]]
 id = "T-0074"
