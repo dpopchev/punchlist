@@ -1,0 +1,21 @@
+id = "S-0008"
+state = "backlog"
+title = "Enter on a task list shows its tasks in their order"
+parent = "F-0002"
+realizes = 3
+about = [
+    "task",
+    "task-list",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-24 06:43:02+00:00
+
+[criterion]
+given = "the view of the task lists open on a store whose task list holds tasks, a subtask and a completed task"
+when = "Enter is pressed on that task list"
+invariants = [
+    "the tasks of that task list are shown in the order of their position, each subtask under its parent, and a completed task is marked as done",
+    "j and k move the selection among the tasks, and h returns to the task lists",
+    "a task list with no task says that it holds none",
+]
