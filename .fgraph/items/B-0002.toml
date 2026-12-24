@@ -12,6 +12,11 @@ agent = "haiku-b0002"
 commit = "6354655"
 filed_during = "S-0004"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0002 in a fresh clone of main at 6354655, after make sync. Run A: `uv run pytest tests/http_json/test_not_json_answer.py -v` exit 0, \"4 passed in 0.16s\" -- post_form and get_json each refuse a body that is not JSON as HttpError, the refusal holds the status 200 and no part of the body. Run B, the real command: `uv run gtasks` with an invented client file whose token_uri is a local server on 127.0.0.1 answering 200 with the body <html>, and an invented expired token, both in a mktemp folder: stdout \"The renewal of the login failed: HTTP 200: the answer is not JSON\", stderr empty, exit 1, no Traceback, the token file unchanged; the log of the local server holds one request of the command, POST /token, so nothing reached Google. The coordinator read the kept runB.out and server-requests.log."
+on = 2026-12-24 06:53:23+00:00
+
 [criterion]
 observed = "Read from src/gtasks/http_json.py at c877ed7, line 29, and seen by the drafter haiku-s0004 for the empty body: a 2xx answer whose body is not JSON makes post_form and get_json raise json.decoder.JSONDecodeError, which no caller catches, so the command ends in a traceback. The empty body is fixed by S-0004; a body of other text, as an HTML page of a proxy, is not."
 expected = "post_form and get_json raise HttpError naming that the answer is not JSON, and the command prints its usual failure line and exits 1 with no traceback."
