@@ -46,3 +46,10 @@ description = "The three invariants of S-0008; this Task first changes what gtas
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_outline.py tests/overview_app/test_open.py tests/cli/test_view_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/overview_app.py, the binding of Enter that opens the outline of the selected task list"
 created = 2026-12-24 07:49:29+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0041 to T-0043 of S-0008 were filed as the drafter sonnet-s0008 drafted them: each check exits 4 on main and on the state the Task before it leaves, for a missing test file, and passed after its sample edit in a clone of main at 582bb6b; the suite went from 339 to 382 passed and make check landing exited 0. Shown by its runs: a pushed Screen keeps the selection of the task lists on return and lets j and k act on the screen in front alone; the Static of the tasks needs the markup of Textual off or the mark [x] is dropped; and the real command takes Enter as a carriage return on piped input, 10 runs of 10. Not shown by any run: a real terminal by hand and the look of the indent and of the selection. Left out on purpose: a cycle of parents, which the one level of subtasks of Google cannot make, would be dropped from the outline with no line saying so. The criterion of F-0002 for this story says the order Google gives them while the invariant and the tests use the order of position, and the docstring of StoredList does not say which the store keeps. Changed by the coordinator, in words alone: the descriptions name no rule file in their prose. Agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 07:49:54+00:00
+mark = "open"
+side = "process"
