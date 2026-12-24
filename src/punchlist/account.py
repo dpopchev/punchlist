@@ -1,12 +1,12 @@
-"""The account of gtasks -- disconnecting it: the token revoked at Google, then removed here."""
+"""The account of punchlist -- disconnecting it: the token revoked at Google, then removed here."""
 
 from pathlib import Path
 from urllib.parse import urlencode
 
-from gtasks.console import Out
-from gtasks.http_json import HttpError, PostForm
-from gtasks.text_file import ReadText
-from gtasks.token import RemoveToken, TokenError, token_from_text
+from punchlist.console import Out
+from punchlist.http_json import HttpError, PostForm
+from punchlist.text_file import ReadText
+from punchlist.token import RemoveToken, TokenError, token_from_text
 
 _REVOKE_URL = "https://oauth2.googleapis.com/revoke"
 _ALREADY_INVALID = "invalid_token"  # the error text Google answers for a token it holds invalid
@@ -51,7 +51,7 @@ def disconnect_account(
             out("The account is disconnected.")
             return 0
         out("The access could not be revoked at Google.")
-        out("Remove gtasks under the third-party access of the Google account to end it.")
+        out("Remove punch under the third-party access of the Google account to end it.")
         return 1
     remove_token(token_path)
     out("The account is disconnected.")

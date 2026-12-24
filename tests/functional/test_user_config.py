@@ -1,4 +1,4 @@
-"""The criterion of S-0010: a setting written in the config file of the user is used by gtasks.
+"""The criterion of S-0010: a setting written in the config file of the user is used by punch.
 
 Through get_settings and the parser of the command; main() is never run.
 """
@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.cli import build_parser
-from gtasks.config import get_settings
+from punchlist.cli import build_parser
+from punchlist.config import get_settings
 
 pytestmark = pytest.mark.functional
 
@@ -19,14 +19,14 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.chdir(tmp_path / "work")
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
-    for variable in ("GTASKS_CONFIG_FILE", "GTASKS_OPEN_BROWSER"):
+    for variable in ("PUNCHLIST_CONFIG_FILE", "PUNCHLIST_OPEN_BROWSER"):
         monkeypatch.delenv(variable, raising=False)
     get_settings.cache_clear()
 
 
 def _write_user_file(tmp_path: Path, text: str) -> None:
-    (tmp_path / "xdg" / "gtasks").mkdir(parents=True)
-    (tmp_path / "xdg" / "gtasks" / "config.toml").write_text(text, encoding="utf-8")
+    (tmp_path / "xdg" / "punchlist").mkdir(parents=True)
+    (tmp_path / "xdg" / "punchlist" / "config.toml").write_text(text, encoding="utf-8")
 
 
 def _login_browser() -> bool:
@@ -44,7 +44,7 @@ def test_the_environment_beats_the_file_on_the_option(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_user_file(tmp_path, "open_browser = true\n")
-    monkeypatch.setenv("GTASKS_OPEN_BROWSER", "false")
+    monkeypatch.setenv("PUNCHLIST_OPEN_BROWSER", "false")
     assert _login_browser() is False
 
 

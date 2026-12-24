@@ -4,7 +4,7 @@ from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qsl, urlsplit
 
-_PAGE = b"<html><body><p>gtasks is connected. You can close this tab.</p></body></html>"
+_PAGE = b"<html><body><p>punch is connected. You can close this tab.</p></body></html>"
 
 
 class LoopbackTimeout(TimeoutError):  # noqa: N818 -- the name the login run and its tests use

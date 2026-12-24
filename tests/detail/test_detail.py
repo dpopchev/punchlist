@@ -2,8 +2,8 @@
 
 import pytest
 
-from gtasks.detail import detail_lines
-from gtasks.task import Link, Task, TaskStatus
+from punchlist.detail import detail_lines
+from punchlist.task import Link, Task, TaskStatus
 
 pytestmark = pytest.mark.view
 

@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.http_json import HttpError
-from gtasks.pull import run
-from gtasks.token import Token, token_to_text
+from punchlist.http_json import HttpError
+from punchlist.pull import run
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.command
 
@@ -151,7 +151,7 @@ class TestNoStoredToken:
         assert pull.status == 1
 
     def test_the_line_says_to_log_in_first(self, pull: Pull) -> None:
-        assert pull.lines == ["No login is stored. Run gtasks login first."]
+        assert pull.lines == ["No login is stored. Run punch login first."]
 
     def test_nothing_of_the_account_is_read(self, pull: Pull) -> None:
         assert pull.bearers == []
@@ -159,7 +159,7 @@ class TestNoStoredToken:
 
 def test_a_token_file_that_holds_no_token_says_to_log_in_first() -> None:
     pull = Pull(files={_CLIENT_PATH: _CLIENT_TEXT, _TOKEN_PATH: "not a token"})
-    assert pull.lines == ["No login is stored. Run gtasks login first."]
+    assert pull.lines == ["No login is stored. Run punch login first."]
 
 
 class TestAMissingClient:
@@ -244,7 +244,7 @@ class TestARefusedRenewal:
 
     def test_the_line_says_to_log_in_again(self, pull: Pull) -> None:
         assert pull.lines[0] == (
-            "The login is needed again: Google refused to renew it. Run gtasks login."
+            "The login is needed again: Google refused to renew it. Run punch login."
         )
 
 

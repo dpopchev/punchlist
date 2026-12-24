@@ -2,7 +2,7 @@
 
 import pytest
 
-from gtasks.task_list import TaskList, TaskListError, task_list_from_json, task_list_to_json
+from punchlist.task_list import TaskList, TaskListError, task_list_from_json, task_list_to_json
 
 pytestmark = pytest.mark.model
 

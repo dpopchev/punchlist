@@ -2,9 +2,9 @@
 
 import pytest
 
-from gtasks.overview import NOTHING_PULLED, STORE_NOT_READ, run
-from gtasks.store import Store, StoredList, StoreError
-from gtasks.task_list import TaskList
+from punchlist.overview import NOTHING_PULLED, STORE_NOT_READ, run
+from punchlist.store import Store, StoredList, StoreError
+from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.command
 
@@ -48,8 +48,8 @@ class TestWithNoTaskList:
     def test_the_line_is_said(self) -> None:
         assert Run(Store()).said == [NOTHING_PULLED]
 
-    def test_the_line_names_gtasks_pull(self) -> None:
-        assert "gtasks pull" in NOTHING_PULLED
+    def test_the_line_names_punch_pull(self) -> None:
+        assert "punch pull" in NOTHING_PULLED
 
     def test_no_view_is_shown(self) -> None:
         assert Run(Store()).shown == []

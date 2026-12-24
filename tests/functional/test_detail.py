@@ -11,10 +11,10 @@ from dataclasses import dataclass
 import pytest
 from textual.widgets import Static
 
-from gtasks.overview_app import OverviewApp
-from gtasks.store import Store, StoredList
-from gtasks.task import Link, Task, TaskStatus
-from gtasks.task_list import TaskList
+from punchlist.overview_app import OverviewApp
+from punchlist.store import Store, StoredList
+from punchlist.task import Link, Task, TaskStatus
+from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 

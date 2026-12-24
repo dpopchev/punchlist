@@ -1,11 +1,11 @@
-"""Tests for the pure part of gtasks.login -- PKCE, the consent URL, the exchange, the callback."""
+"""Tests for the pure part of punchlist.login -- PKCE, the consent URL, the exchange, callback."""
 
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from gtasks.client import Client
-from gtasks.login import (
+from punchlist.client import Client
+from punchlist.login import (
     LoginError,
     consent_url,
     exchange_form,

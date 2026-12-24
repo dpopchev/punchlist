@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.client import Client
-from gtasks.http_json import HttpError
-from gtasks.token import (
+from punchlist.client import Client
+from punchlist.http_json import HttpError
+from punchlist.token import (
     RenewalError,
     RenewalRefusedError,
     Token,

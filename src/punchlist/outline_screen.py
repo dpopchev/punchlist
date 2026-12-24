@@ -8,15 +8,15 @@ from textual.binding import Binding, BindingType
 from textual.screen import Screen
 from textual.widgets import Static
 
-from gtasks.detail_screen import DetailScreen
-from gtasks.outline import (
+from punchlist.detail_screen import DetailScreen
+from punchlist.outline import (
     Outline,
     moved_down_outline,
     moved_up_outline,
     outline_lines,
     selected_task,
 )
-from gtasks.task import Task
+from punchlist.task import Task
 
 
 def _text(outline: Outline) -> str:

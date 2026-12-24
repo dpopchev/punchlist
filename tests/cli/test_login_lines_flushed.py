@@ -46,7 +46,7 @@ def _environment(folder: Path) -> dict[str, str]:
         "HOME": str(folder),
         "XDG_CONFIG_HOME": str(folder / "config"),
         "XDG_STATE_HOME": str(folder / "state"),
-        "GTASKS_LOGIN_WAIT_SECONDS": _WAIT_SECONDS,
+        "PUNCHLIST_LOGIN_WAIT_SECONDS": _WAIT_SECONDS,
     }
 
 
@@ -85,10 +85,10 @@ def _collect(lines: queue.Queue[str], process: subprocess.Popen[str], started: f
 def outcome(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Outcome]:
     """Run the login once; the process is ended in the finally, by its own handle."""
     folder = tmp_path_factory.mktemp("login")
-    client = folder / "config" / "gtasks" / "client.json"
+    client = folder / "config" / "punchlist" / "client.json"
     client.parent.mkdir(parents=True)
     client.write_text(_client_text(), encoding="utf-8")
-    command = [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"]
+    command = [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"]
     with (folder / "stderr.txt").open("w", encoding="utf-8") as errors:
         started = time.monotonic()
         with subprocess.Popen(

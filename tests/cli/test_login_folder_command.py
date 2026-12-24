@@ -1,4 +1,4 @@
-"""The real gtasks login command finding the client file under the config folder of the user.
+"""The real punch login command finding the client file under the config folder of the user.
 
 The command runs in a subprocess with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and the working folder
 all inside tmp_path, and no variable for a path. It stops at the missing client file before any
@@ -24,7 +24,7 @@ def ran(tmp_path: Path) -> subprocess.CompletedProcess[str]:
         "XDG_STATE_HOME": str(tmp_path / "state"),
     }
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"],
         cwd=tmp_path,
         env=env,
         capture_output=True,
@@ -37,7 +37,7 @@ def ran(tmp_path: Path) -> subprocess.CompletedProcess[str]:
 def test_the_steps_name_the_client_file_under_the_config_folder(
     ran: subprocess.CompletedProcess[str], tmp_path: Path
 ) -> None:
-    assert f"6. Save the file at {tmp_path / 'config' / 'gtasks' / 'client.json'}" in ran.stdout
+    assert f"6. Save the file at {tmp_path / 'config' / 'punchlist' / 'client.json'}" in ran.stdout
 
 
 def test_the_exit_status_is_one(ran: subprocess.CompletedProcess[str]) -> None:

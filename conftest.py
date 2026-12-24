@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.config import get_settings
+from punchlist.config import get_settings
 
 
 @pytest.fixture(autouse=True)

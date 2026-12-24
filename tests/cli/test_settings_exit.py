@@ -6,8 +6,8 @@ is never run.
 
 import pytest
 
-from gtasks.cli import load_settings_or_exit
-from gtasks.config import ConfigError, Settings
+from punchlist.cli import load_settings_or_exit
+from punchlist.config import ConfigError, Settings
 
 pytestmark = pytest.mark.command
 

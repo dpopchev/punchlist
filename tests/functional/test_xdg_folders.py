@@ -13,12 +13,12 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.config import Settings, get_settings
-from gtasks.login import run as run_login
-from gtasks.overview import run as run_overview
-from gtasks.pull import run as run_pull
-from gtasks.store import Store, load_store, store_to_text
-from gtasks.token import Token, token_to_text
+from punchlist.config import Settings, get_settings
+from punchlist.login import run as run_login
+from punchlist.overview import run as run_overview
+from punchlist.pull import run as run_pull
+from punchlist.store import Store, load_store, store_to_text
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 
@@ -129,10 +129,10 @@ def _folders(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     for variable in (
-        "GTASKS_CONFIG_FILE",
-        "GTASKS_CLIENT_PATH",
-        "GTASKS_TOKEN_PATH",
-        "GTASKS_STORE_PATH",
+        "PUNCHLIST_CONFIG_FILE",
+        "PUNCHLIST_CLIENT_PATH",
+        "PUNCHLIST_TOKEN_PATH",
+        "PUNCHLIST_STORE_PATH",
     ):
         monkeypatch.delenv(variable, raising=False)
     get_settings.cache_clear()
@@ -142,27 +142,27 @@ class TestUnderTheFoldersTheUserSet:
     def test_login_reads_the_client_file_under_the_config_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.login(get_settings())
-        assert machine.reads == [tmp_path / "config" / "gtasks" / "client.json"]
+        assert machine.reads == [tmp_path / "config" / "punchlist" / "client.json"]
 
     def test_pull_reads_the_token_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.pull(get_settings())
-        assert machine.reads == [tmp_path / "state" / "gtasks" / "token.json"]
+        assert machine.reads == [tmp_path / "state" / "punchlist" / "token.json"]
 
     def test_pull_writes_the_store_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _connected(get_settings())
         machine.pull(get_settings())
-        assert machine.writes == [tmp_path / "state" / "gtasks" / "store.json"]
+        assert machine.writes == [tmp_path / "state" / "punchlist" / "store.json"]
 
     def test_pull_writes_the_renewed_token_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _connected(get_settings(), expires_at=_NOW - 1)
         machine.pull(get_settings(), renewed={"access_token": "access-2", "expires_in": 3600})
-        assert tmp_path / "state" / "gtasks" / "token.json" in machine.writes
+        assert tmp_path / "state" / "punchlist" / "token.json" in machine.writes
 
     def test_the_overview_reads_the_store_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.overview(get_settings())
-        assert machine.reads == [tmp_path / "state" / "gtasks" / "store.json"]
+        assert machine.reads == [tmp_path / "state" / "punchlist" / "store.json"]
 
 
 class TestWithNeitherVariableSetOrWithOneSetToNothing:
@@ -178,26 +178,30 @@ class TestWithNeitherVariableSetOrWithOneSetToNothing:
     def test_login_reads_the_client_file_under_dot_config(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.login(get_settings())
-        assert machine.reads == [tmp_path / "home" / ".config" / "gtasks" / "client.json"]
+        assert machine.reads == [tmp_path / "home" / ".config" / "punchlist" / "client.json"]
 
     @pytest.mark.usefixtures("home_folders")
     def test_pull_reads_the_token_under_dot_local_state(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.pull(get_settings())
-        assert machine.reads == [tmp_path / "home" / ".local" / "state" / "gtasks" / "token.json"]
+        assert machine.reads == [
+            tmp_path / "home" / ".local" / "state" / "punchlist" / "token.json"
+        ]
 
     @pytest.mark.usefixtures("home_folders")
     def test_pull_writes_the_store_under_dot_local_state(self, tmp_path: Path) -> None:
         machine = _connected(get_settings())
         machine.pull(get_settings())
-        assert machine.writes == [tmp_path / "home" / ".local" / "state" / "gtasks" / "store.json"]
+        assert machine.writes == [
+            tmp_path / "home" / ".local" / "state" / "punchlist" / "store.json"
+        ]
 
 
 class TestWithAVariableForEachPath:
     def test_login_reads_the_client_file_the_variable_names(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_CLIENT_PATH", str(tmp_path / "mine" / "c.json"))
+        monkeypatch.setenv("PUNCHLIST_CLIENT_PATH", str(tmp_path / "mine" / "c.json"))
         machine = _Machine()
         machine.login(get_settings())
         assert machine.reads == [tmp_path / "mine" / "c.json"]
@@ -205,7 +209,7 @@ class TestWithAVariableForEachPath:
     def test_pull_reads_the_token_the_variable_names(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_TOKEN_PATH", str(tmp_path / "mine" / "t.json"))
+        monkeypatch.setenv("PUNCHLIST_TOKEN_PATH", str(tmp_path / "mine" / "t.json"))
         machine = _Machine()
         machine.pull(get_settings())
         assert machine.reads == [tmp_path / "mine" / "t.json"]
@@ -213,7 +217,7 @@ class TestWithAVariableForEachPath:
     def test_pull_writes_the_store_the_variable_names(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_STORE_PATH", str(tmp_path / "mine" / "s.json"))
+        monkeypatch.setenv("PUNCHLIST_STORE_PATH", str(tmp_path / "mine" / "s.json"))
         machine = _connected(get_settings())
         machine.pull(get_settings())
         assert machine.writes == [tmp_path / "mine" / "s.json"]

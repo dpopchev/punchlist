@@ -1,10 +1,10 @@
-"""Tests for gtasks.task_list -- the titles of the task lists of an account."""
+"""Tests for punchlist.task_list -- the titles of the task lists of an account."""
 
 from collections.abc import Mapping
 
 import pytest
 
-from gtasks.task_list import list_titles
+from punchlist.task_list import list_titles
 
 pytestmark = pytest.mark.view
 

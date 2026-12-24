@@ -1,11 +1,11 @@
-"""Tests for gtasks.loopback -- the receiver of the redirect, against the real local socket."""
+"""Tests for punchlist.loopback -- the receiver of the redirect, against the real local socket."""
 
 import urllib.request
 from threading import Thread
 
 import pytest
 
-from gtasks.loopback import LoopbackTimeout, open_loopback
+from punchlist.loopback import LoopbackTimeout, open_loopback
 
 pytestmark = pytest.mark.edge
 

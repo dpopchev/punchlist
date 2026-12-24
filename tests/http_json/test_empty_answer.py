@@ -1,4 +1,4 @@
-"""Tests for gtasks.http_json -- a 2xx answer with no body, against a local http.server."""
+"""Tests for punchlist.http_json -- a 2xx answer with no body, against a local http.server."""
 
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -6,7 +6,7 @@ from threading import Thread
 
 import pytest
 
-from gtasks.http_json import post_form
+from punchlist.http_json import post_form
 
 pytestmark = pytest.mark.edge
 

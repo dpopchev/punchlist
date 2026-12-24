@@ -1,4 +1,4 @@
-"""The real gtasks pull command finding its files under the config and state folders of the user.
+"""The real punch pull command finding its files under the config and state folders of the user.
 
 The command runs in a subprocess with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and the working folder
 all inside tmp_path, and no variable for a path; invented data throughout. The only address it can
@@ -18,9 +18,9 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.store import load_store
-from gtasks.text_file import read_text_file
-from gtasks.token import Token, token_to_text
+from punchlist.store import load_store
+from punchlist.text_file import read_text_file
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.edge
 
@@ -62,16 +62,16 @@ def ran(tmp_path: Path) -> Iterator[_Run]:
     thread.start()
     base = f"http://127.0.0.1:{httpd.server_address[1]}"
     config, state, home = tmp_path / "config", tmp_path / "state", tmp_path / "home"
-    (config / "gtasks").mkdir(parents=True)
-    (state / "gtasks").mkdir(parents=True)
+    (config / "punchlist").mkdir(parents=True)
+    (state / "punchlist").mkdir(parents=True)
     installed = {
         "client_id": "id-1",
         "client_secret": "secret-1",
         "auth_uri": f"{base}/auth",
         "token_uri": f"{base}/token",
     }
-    (config / "gtasks" / "client.json").write_text(json.dumps({"installed": installed}))
-    (state / "gtasks" / "token.json").write_text(
+    (config / "punchlist" / "client.json").write_text(json.dumps({"installed": installed}))
+    (state / "punchlist" / "token.json").write_text(
         token_to_text(Token("access-1", "refresh-1", time.time() + 3600))
     )
     env = {
@@ -79,11 +79,11 @@ def ran(tmp_path: Path) -> Iterator[_Run]:
         "HOME": str(home),
         "XDG_CONFIG_HOME": str(config),
         "XDG_STATE_HOME": str(state),
-        "GTASKS_TASKS_API_URL": f"{base}/tasks/v1",
+        "PUNCHLIST_TASKS_API_URL": f"{base}/tasks/v1",
     }
     try:
         result = subprocess.run(
-            [sys.executable, "-c", "from gtasks.cli import main; main(['pull'])"],
+            [sys.executable, "-c", "from punchlist.cli import main; main(['pull'])"],
             cwd=tmp_path,
             env=env,
             capture_output=True,
@@ -103,7 +103,7 @@ def test_the_exit_status_is_zero(ran: _Run) -> None:
 
 
 def test_the_store_under_the_state_folder_holds_the_tasks_of_the_server(ran: _Run) -> None:
-    store = load_store(ran.state / "gtasks" / "store.json", read_text=read_text_file)
+    store = load_store(ran.state / "punchlist" / "store.json", read_text=read_text_file)
     assert [t.id for t in store.lists[0].tasks] == ["t1"]
 
 

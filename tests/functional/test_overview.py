@@ -1,4 +1,4 @@
-"""The criterion of S-0007: gtasks opens the task lists from the store in the terminal.
+"""The criterion of S-0007: punch opens the task lists from the store in the terminal.
 
 Through OverviewApp with the test driver of Textual, the run of the overview with fakes and the
 parser, never main(); the data is invented, so no test reaches Google or opens a browser.
@@ -11,11 +11,11 @@ from dataclasses import dataclass
 import pytest
 from textual.widgets import Static
 
-from gtasks.cli import build_parser
-from gtasks.overview import NOTHING_PULLED, run
-from gtasks.overview_app import OverviewApp
-from gtasks.store import Store, StoredList
-from gtasks.task_list import TaskList
+from punchlist.cli import build_parser
+from punchlist.overview import NOTHING_PULLED, run
+from punchlist.overview_app import OverviewApp
+from punchlist.store import Store, StoredList
+from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 

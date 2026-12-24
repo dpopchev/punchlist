@@ -1,11 +1,11 @@
 # One pyproject.toml per repository, at the PACKAGE level (rules/python.md ->
-# Levels). It describes BOTH the shippable package (src/gtasks, built as a
+# Levels). It describes BOTH the shippable package (src/punchlist, built as a
 # wheel by `make dist`) and the developer environment (the `dev` group, synced
 # by `make sync`). Helpers under scripts/utils/ and tests/ are dev-side: tested,
 # linted and type-checked here, never inside the wheel.
 
 [project]
-name = "gtasks"
+name = "punchlist"
 # The version comes from the git tag (hatch-vcs): a build on tag v0.2.0 is
 # 0.2.0; a build after it is a dev version (0.2.1.devN+g<sha>).
 dynamic = ["version"]
@@ -13,12 +13,12 @@ description = "Offline TUI for Google Tasks"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-  "pydantic-settings>=2",   # src/gtasks/config.py -> Settings + get_settings()
+  "pydantic-settings>=2",   # src/punchlist/config.py -> Settings + get_settings()
   "textual>=8.2.8",
 ]
 
 [project.scripts]
-gtasks = "gtasks.cli:main"
+punch = "punchlist.cli:main"
 
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
@@ -32,8 +32,8 @@ source = "vcs"
 cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/gtasks"]
-# Everything under src/gtasks ships -- including config.toml, the program
+packages = ["src/punchlist"]
+# Everything under src/punchlist ships -- including config.toml, the program
 # configuration. `make dist` writes the wheel and sdist to build/dist.
 
 [dependency-groups]
@@ -82,7 +82,7 @@ cache-dir = "local/.ruff_cache"
 select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["gtasks"]
+known-first-party = ["punchlist"]
 
 [tool.pyright]
 include = ["src", "tests", "conftest.py"]

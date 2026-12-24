@@ -1,4 +1,4 @@
-"""The client of gtasks -- the Google Desktop app client file, parsed, and the steps to make one."""
+"""The client of punchlist -- the Google Desktop app client file, parsed, and its setup steps."""
 
 import json
 from dataclasses import dataclass
@@ -11,7 +11,7 @@ class ClientError(ValueError):
 
 @dataclass(frozen=True)
 class Client:
-    """What identifies gtasks to Google; built only by `parse_client`."""
+    """What identifies punchlist to Google; built only by `parse_client`."""
 
     client_id: str
     client_secret: str

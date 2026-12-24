@@ -7,7 +7,7 @@
 ### Package
 # ------------------------------------------------------------------------------
 
-PKG   ?= gtasks
+PKG   ?= punchlist
 SRC   := src/$(PKG)
 TESTS := tests
 DIST  := $(BUILD)/dist

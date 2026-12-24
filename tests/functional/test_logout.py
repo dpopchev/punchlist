@@ -1,4 +1,4 @@
-"""The criterion of S-0004: gtasks logout disconnects the account, and the next run logs in again.
+"""The criterion of S-0004: punch logout disconnects the account, and the next run logs in again.
 
 Every effect is a fake: no test reaches Google, opens a browser or binds a port.
 """
@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.account import disconnect_account
-from gtasks.login import run
-from gtasks.token import Token, token_to_text
+from punchlist.account import disconnect_account
+from punchlist.login import run
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 

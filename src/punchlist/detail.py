@@ -1,6 +1,6 @@
 """The detail of one task -- the lines its screen shows, a part the task lacks left out."""
 
-from gtasks.task import Link, Task, TaskStatus
+from punchlist.task import Link, Task, TaskStatus
 
 _DATE_LENGTH = 10
 

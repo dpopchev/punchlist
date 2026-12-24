@@ -1,4 +1,4 @@
-"""The real gtasks command meeting a setting that cannot be read.
+"""The real punch command meeting a setting that cannot be read.
 
 The command runs in a subprocess with HOME, XDG_CONFIG_HOME, the working folder and every path
 inside tmp_path. The settings are read before anything else, so the command stops with its one
@@ -23,14 +23,14 @@ def _login(
         "PATH": os.environ.get("PATH", ""),
         "HOME": str(folder),
         "XDG_CONFIG_HOME": str(folder / "xdg"),
-        "GTASKS_CLIENT_PATH": str(folder / "config" / "client.json"),
-        "GTASKS_TOKEN_PATH": str(folder / "state" / "token.json"),
-        "GTASKS_STORE_PATH": str(folder / "state" / "store.json"),
+        "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
+        "PUNCHLIST_TOKEN_PATH": str(folder / "state" / "token.json"),
+        "PUNCHLIST_STORE_PATH": str(folder / "state" / "store.json"),
     }
     if variable is not None:
         env[variable[0]] = variable[1]
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"],
         cwd=folder,
         env=env,
         capture_output=True,
@@ -49,7 +49,7 @@ def _write(path: Path, text: str) -> Path:
 class TestAFileOfTheUserThatIsNoToml:
     @pytest.fixture
     def path(self, tmp_path: Path) -> Path:
-        return _write(tmp_path / "xdg" / "gtasks" / "config.toml", "log_level = \n")
+        return _write(tmp_path / "xdg" / "punchlist" / "config.toml", "log_level = \n")
 
     @pytest.fixture
     def ran(self, tmp_path: Path, path: Path) -> subprocess.CompletedProcess[str]:
@@ -73,7 +73,7 @@ class TestAFileOfTheUserThatIsNoToml:
 class TestAValueOfTheWrongTypeInTheFileOfTheUser:
     @pytest.fixture
     def path(self, tmp_path: Path) -> Path:
-        return _write(tmp_path / "xdg" / "gtasks" / "config.toml", 'open_browser = "maybe"\n')
+        return _write(tmp_path / "xdg" / "punchlist" / "config.toml", 'open_browser = "maybe"\n')
 
     @pytest.fixture
     def ran(self, tmp_path: Path, path: Path) -> subprocess.CompletedProcess[str]:
@@ -94,13 +94,13 @@ class TestAValueOfTheWrongTypeInTheFileOfTheUser:
 class TestAValueOfTheWrongTypeInAVariable:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
-        return _login(tmp_path, ("GTASKS_LOGIN_WAIT_SECONDS", "soon"))
+        return _login(tmp_path, ("PUNCHLIST_LOGIN_WAIT_SECONDS", "soon"))
 
     def test_stdout_starts_with_the_variable_and_the_setting(
         self, ran: subprocess.CompletedProcess[str]
     ) -> None:
         assert ran.stdout.startswith(
-            "GTASKS_LOGIN_WAIT_SECONDS: the setting login_wait_seconds cannot be read: "
+            "PUNCHLIST_LOGIN_WAIT_SECONDS: the setting login_wait_seconds cannot be read: "
         )
 
     def test_stderr_holds_no_traceback(self, ran: subprocess.CompletedProcess[str]) -> None:
@@ -128,6 +128,6 @@ class TestTheLocalFileOfTheWorkingFolder:
 
 class TestNothingElseIsDone:
     def test_no_state_folder_is_made(self, tmp_path: Path) -> None:
-        _write(tmp_path / "xdg" / "gtasks" / "config.toml", 'open_browser = "maybe"\n')
+        _write(tmp_path / "xdg" / "punchlist" / "config.toml", 'open_browser = "maybe"\n')
         _login(tmp_path)
         assert not (tmp_path / "state").exists()

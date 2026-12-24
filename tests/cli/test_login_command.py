@@ -1,4 +1,4 @@
-"""The real gtasks login command, run only up to the missing client file.
+"""The real punch login command, run only up to the missing client file.
 
 The command runs in a subprocess with HOME, the working folder and every path inside tmp_path;
 it stops at the missing client file before any request and opens no browser.
@@ -18,12 +18,12 @@ def _login(folder: Path) -> subprocess.CompletedProcess[str]:
     env = {
         "PATH": os.environ.get("PATH", ""),
         "HOME": str(folder),
-        "GTASKS_CLIENT_PATH": str(folder / "config" / "client.json"),
-        "GTASKS_TOKEN_PATH": str(folder / "state" / "token.json"),
-        "GTASKS_STORE_PATH": str(folder / "state" / "store.json"),
+        "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
+        "PUNCHLIST_TOKEN_PATH": str(folder / "state" / "token.json"),
+        "PUNCHLIST_STORE_PATH": str(folder / "state" / "store.json"),
     }
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"],
         cwd=folder,
         env=env,
         capture_output=True,

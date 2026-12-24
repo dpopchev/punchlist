@@ -1,21 +1,21 @@
-"""Settings for gtasks -- the ONE place configuration and the environment are read.
+"""Settings for punchlist -- the ONE place configuration and the environment are read.
 
 Two kinds of values, two homes (rules/python.md -> Configuration):
 
 - PROGRAM configuration -- non-secret knobs that describe how the program behaves
   (thresholds, feature flags, model parameters): the tracked TOML file
   `config.toml` next to this module, shipped inside the wheel. A deployment may
-  point `GTASKS_CONFIG_FILE` at another file; the user may write their own knobs in
-  `config.toml` of the folder `gtasks` under `$XDG_CONFIG_HOME` (else `~/.config`); a developer
+  point `PUNCHLIST_CONFIG_FILE` at another file; the user may write their own knobs in
+  `config.toml` of the folder `punchlist` under `$XDG_CONFIG_HOME` (else `~/.config`); a developer
   may override knobs in the untracked `local/config.toml`.
 - ENVIRONMENT configuration -- what differs between machines and deployments
   (hosts, input and build roots, credentials): environment variables, read from
   the process and from the untracked `local/.env`.
 
 Precedence, highest first: explicit keyword arguments (tests) > environment
-variables > `local/.env` > `local/config.toml` > the config file of the user > `GTASKS_CONFIG_FILE`
-or the shipped `config.toml` > the field defaults below. Nothing outside this module
-reads `os.environ` or opens a configuration file.
+variables > `local/.env` > `local/config.toml` > the config file of the user >
+`PUNCHLIST_CONFIG_FILE` or the shipped `config.toml` > the field defaults below. Nothing outside
+this module reads `os.environ` or opens a configuration file.
 """
 
 import os
@@ -36,7 +36,7 @@ from pydantic_settings import (
 _SHIPPED_CONFIG = Path(__file__).resolve().with_name("config.toml")
 _LOCAL_CONFIG = Path("local/config.toml")
 _LOCAL_ENV = "local/.env"
-_PREFIX = "GTASKS_"
+_PREFIX = "PUNCHLIST_"
 
 
 class ConfigError(Exception):
@@ -75,25 +75,25 @@ def _state_folder() -> Path:
 
 
 def _client_path() -> Path:
-    return _config_folder() / "gtasks" / "client.json"
+    return _config_folder() / "punchlist" / "client.json"
 
 
 def _token_path() -> Path:
-    return _state_folder() / "gtasks" / "token.json"
+    return _state_folder() / "punchlist" / "token.json"
 
 
 def _store_path() -> Path:
-    return _state_folder() / "gtasks" / "store.json"
+    return _state_folder() / "punchlist" / "store.json"
 
 
 def _user_config() -> Path:
-    """The config.toml of the user: in `gtasks` under the config folder of the user."""
-    return _config_folder() / "gtasks" / "config.toml"
+    """The config.toml of the user: in `punchlist` under the config folder of the user."""
+    return _config_folder() / "punchlist" / "config.toml"
 
 
 def _program_files() -> tuple[Path, Path, Path]:
     """The files of program configuration, the highest first: local, of the user, deployed."""
-    deployed = Path(os.environ.get("GTASKS_CONFIG_FILE", _SHIPPED_CONFIG))
+    deployed = Path(os.environ.get("PUNCHLIST_CONFIG_FILE", _SHIPPED_CONFIG))
     return _LOCAL_CONFIG, _user_config(), deployed
 
 
@@ -109,7 +109,7 @@ class Settings(BaseSettings):
     """Every knob the repository reads, typed, with a code default."""
 
     model_config = SettingsConfigDict(
-        env_prefix="GTASKS_",
+        env_prefix="PUNCHLIST_",
         env_nested_delimiter="__",
         env_file=_LOCAL_ENV,  # environment configuration; git-ignored
         env_file_encoding="utf-8",
@@ -182,7 +182,7 @@ def _written_in(field: str) -> str:
     for path in _program_files():
         if field in TomlConfigSettingsSource(Settings, toml_file=path)():
             return str(path)
-    return "the defaults of gtasks"
+    return "the defaults of punch"
 
 
 def _unreadable_setting(error: ValidationError) -> ConfigError:

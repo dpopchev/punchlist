@@ -2,7 +2,7 @@
 
 import pytest
 
-from gtasks.outline import (
+from punchlist.outline import (
     NO_TASKS,
     Outline,
     Row,
@@ -11,7 +11,7 @@ from gtasks.outline import (
     outline_lines,
     outline_of,
 )
-from gtasks.task import Task, TaskStatus
+from punchlist.task import Task, TaskStatus
 
 pytestmark = pytest.mark.view
 

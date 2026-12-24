@@ -4,10 +4,10 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from gtasks.http_json import HttpError
-from gtasks.pull import PageError, read_account
-from gtasks.store import Store
-from gtasks.task import TaskError
+from punchlist.http_json import HttpError
+from punchlist.pull import PageError, read_account
+from punchlist.store import Store
+from punchlist.task import TaskError
 
 pytestmark = pytest.mark.view
 

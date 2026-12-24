@@ -1,9 +1,9 @@
-"""The outline of gtasks -- the tasks of one task list as the screen shows them, in their order."""
+"""The outline of punchlist -- the tasks of one task list as the screen shows them, in order."""
 
 from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 
-from gtasks.task import Task, TaskStatus
+from punchlist.task import Task, TaskStatus
 
 NO_TASKS = "This task list holds no task."
 

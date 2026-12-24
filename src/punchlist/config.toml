@@ -1,14 +1,14 @@
-# Program configuration for gtasks -- tracked, versioned with the code, shipped
+# Program configuration for punchlist -- tracked, versioned with the code, shipped
 # inside the wheel next to config.py (rules/python.md -> Configuration).
 #
 # Non-secret knobs only: how the program BEHAVES. What differs per machine or
 # deployment -- hosts, data roots, credentials -- is ENVIRONMENT and lives in
 # local/.env. Keys mirror the fields of config.py; a table mirrors a nested model.
 # Override while developing in the untracked local/config.toml; point
-# GTASKS_CONFIG_FILE at a deployment's own file. A user writes their own settings in
-# config.toml of the folder gtasks under $XDG_CONFIG_HOME (else ~/.config); it beats this
-# file and GTASKS_CONFIG_FILE, and local/config.toml beats it. Environment variables
-# beat every file: GTASKS_LOG_LEVEL=DEBUG overrides log_level.
+# PUNCHLIST_CONFIG_FILE at a deployment's own file. A user writes their own settings in
+# config.toml of the folder punchlist under $XDG_CONFIG_HOME (else ~/.config); it beats this
+# file and PUNCHLIST_CONFIG_FILE, and local/config.toml beats it. Environment variables
+# beat every file: PUNCHLIST_LOG_LEVEL=DEBUG overrides log_level.
 
 log_level = "INFO"
 open_browser = false

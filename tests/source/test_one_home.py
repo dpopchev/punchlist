@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-PACKAGE = Path(__file__).resolve().parents[2] / "src" / "gtasks"
+PACKAGE = Path(__file__).resolve().parents[2] / "src" / "punchlist"
 
 
 def _trees() -> dict[str, ast.Module]:

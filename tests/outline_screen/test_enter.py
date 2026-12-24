@@ -8,9 +8,9 @@ import pytest
 from textual.app import App
 from textual.widgets import Static
 
-from gtasks.outline import Outline, outline_of, outline_tasks
-from gtasks.outline_screen import OutlineScreen
-from gtasks.task import Link, Task, TaskStatus
+from punchlist.outline import Outline, outline_of, outline_tasks
+from punchlist.outline_screen import OutlineScreen
+from punchlist.task import Link, Task, TaskStatus
 
 pytestmark = pytest.mark.edge
 

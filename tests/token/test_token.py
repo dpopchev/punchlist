@@ -1,4 +1,4 @@
-"""Tests for gtasks.token -- the credential Google issues, its text form and its private write."""
+"""Tests for punchlist.token -- the credential Google issues, its text form and private write."""
 
 import os
 import stat
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.token import (
+from punchlist.token import (
     Token,
     TokenError,
     refreshed_token,
@@ -99,7 +99,7 @@ def test_text_that_is_no_token_is_refused() -> None:
 
 @pytest.mark.edge
 def test_write_token_makes_the_file_private(tmp_path: Path) -> None:
-    path = tmp_path / "state" / "gtasks" / "token.json"
+    path = tmp_path / "state" / "punchlist" / "token.json"
     write_token(path, "text")
     assert stat.S_IMODE(path.stat().st_mode) == 0o600
 

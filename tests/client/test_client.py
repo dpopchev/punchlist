@@ -1,11 +1,11 @@
-"""Tests for gtasks.client -- the Google Desktop app client file and its setup steps."""
+"""Tests for punchlist.client -- the Google Desktop app client file and its setup steps."""
 
 import json
 from pathlib import Path
 
 import pytest
 
-from gtasks.client import Client, ClientError, parse_client, setup_steps
+from punchlist.client import Client, ClientError, parse_client, setup_steps
 
 pytestmark = pytest.mark.model
 

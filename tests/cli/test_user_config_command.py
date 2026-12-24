@@ -1,4 +1,4 @@
-"""The real gtasks login command reading the config file of the user.
+"""The real punch login command reading the config file of the user.
 
 The command runs in a subprocess with HOME and every path inside tmp_path and no XDG_CONFIG_HOME.
 It binds one port of 127.0.0.1, visits no address and opens no browser: the file never sets
@@ -31,14 +31,14 @@ def _login(folder: Path, wait_variable: str | None) -> subprocess.CompletedProce
     env = {
         "PATH": os.environ.get("PATH", ""),
         "HOME": str(folder),
-        "GTASKS_CLIENT_PATH": str(folder / "config" / "client.json"),
-        "GTASKS_TOKEN_PATH": str(folder / "state" / "token.json"),
-        "GTASKS_STORE_PATH": str(folder / "state" / "store.json"),
+        "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
+        "PUNCHLIST_TOKEN_PATH": str(folder / "state" / "token.json"),
+        "PUNCHLIST_STORE_PATH": str(folder / "state" / "store.json"),
     }
     if wait_variable is not None:
-        env["GTASKS_LOGIN_WAIT_SECONDS"] = wait_variable
+        env["PUNCHLIST_LOGIN_WAIT_SECONDS"] = wait_variable
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"],
         cwd=folder,
         env=env,
         capture_output=True,
@@ -49,8 +49,8 @@ def _login(folder: Path, wait_variable: str | None) -> subprocess.CompletedProce
 
 
 def _write_user_file(folder: Path, seconds: int) -> None:
-    (folder / ".config" / "gtasks").mkdir(parents=True)
-    (folder / ".config" / "gtasks" / "config.toml").write_text(
+    (folder / ".config" / "punchlist").mkdir(parents=True)
+    (folder / ".config" / "punchlist" / "config.toml").write_text(
         f"login_wait_seconds = {seconds}\n", encoding="utf-8"
     )
 

@@ -1,8 +1,8 @@
-"""The parser of the gtasks command: the login and its browser option, and the pull command."""
+"""The parser of the punch command: the login and its browser option, and the pull command."""
 
 import pytest
 
-from gtasks.cli import build_parser
+from punchlist.cli import build_parser
 
 pytestmark = pytest.mark.command
 

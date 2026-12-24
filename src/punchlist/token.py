@@ -1,4 +1,4 @@
-"""The token of gtasks -- the credential Google issues, its text form and its private write."""
+"""The token of punchlist -- the credential Google issues, its text form and its private write."""
 
 import json
 import os
@@ -6,8 +6,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from gtasks.client import Client
-from gtasks.http_json import HttpError, PostForm
+from punchlist.client import Client
+from punchlist.http_json import HttpError, PostForm
 
 REFUSAL_CAUSES = (
     "Google refuses a renewal when:",

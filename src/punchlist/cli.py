@@ -1,4 +1,4 @@
-"""The command line of gtasks -- the one entry point: parse, wire the real effects, dispatch."""
+"""The command line of punchlist -- the one entry point: parse, wire the real effects, dispatch."""
 
 import argparse
 import logging
@@ -9,18 +9,18 @@ import webbrowser
 from collections.abc import Callable, Sequence
 from functools import partial
 
-from gtasks.account import disconnect_account
-from gtasks.config import ConfigError, Settings, get_settings
-from gtasks.console import Out
-from gtasks.http_json import get_json, post_form
-from gtasks.login import run
-from gtasks.loopback import open_loopback
-from gtasks.overview import run as run_overview
-from gtasks.overview_app import show_overview
-from gtasks.pull import run as run_pull
-from gtasks.store import load_store, write_store_text
-from gtasks.text_file import read_text_file
-from gtasks.token import remove_token, write_token
+from punchlist.account import disconnect_account
+from punchlist.config import ConfigError, Settings, get_settings
+from punchlist.console import Out
+from punchlist.http_json import get_json, post_form
+from punchlist.login import run
+from punchlist.loopback import open_loopback
+from punchlist.overview import run as run_overview
+from punchlist.overview_app import show_overview
+from punchlist.pull import run as run_pull
+from punchlist.store import load_store, write_store_text
+from punchlist.text_file import read_text_file
+from punchlist.token import remove_token, write_token
 
 # Gives the settings of the process; raises ConfigError for a setting that cannot be read.
 LoadSettings = Callable[[], Settings]
@@ -37,7 +37,7 @@ def load_settings_or_exit(load: LoadSettings, out: Out) -> Settings:
 
 def build_parser(open_browser: bool) -> argparse.ArgumentParser:
     """The parser of the command; --browser defaults to the setting, overriding it for one run."""
-    parser = argparse.ArgumentParser(prog="gtasks")
+    parser = argparse.ArgumentParser(prog="punch")
     commands = parser.add_subparsers(dest="command")
     login = commands.add_parser("login", help="connect the account of Google to this machine")
     login.add_argument(
@@ -56,8 +56,8 @@ def build_parser(open_browser: bool) -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
-    `gtasks` opens the view of the store; `gtasks login` runs the login; `gtasks logout`
-    disconnects the account; `gtasks pull` stores the task lists and tasks of the account. Any
+    `punch` opens the view of the store; `punch login` runs the login; `punch logout`
+    disconnects the account; `punch pull` stores the task lists and tasks of the account. Any
     other argument is a usage error (exit 2).
     """
     out = partial(print, flush=True)
