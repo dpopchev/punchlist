@@ -201,6 +201,21 @@ def save_store(path: Path, store: Store, *, write_text: WriteStoreText) -> None:
     write_text(path, store_to_text(store))
 
 
+def store_file_exists(path: Path) -> bool:
+    """Whether anything is at `path`: a file, a folder or a broken link; it reads nothing.
+
+    Only a path with nothing at it gives False. A path that cannot be looked at, as one under a
+    folder that may not be searched or under a file, gives True, so that the load names the cause.
+    """
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        return False
+    except OSError:
+        pass
+    return True
+
+
 def _stage(staged: Path, text: str) -> None:
     """Write the text at `staged`, created private, flushed and synced; read it back as a store."""
     staged.unlink(missing_ok=True)
