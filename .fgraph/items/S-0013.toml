@@ -1,0 +1,26 @@
+id = "S-0013"
+state = "backlog"
+title = "punch opens its view with no login and nothing pulled, and the view says that no sync is set up"
+description = "Asked by the developer on 2026-12-24: the login is secondary and the application local first, so the view opens without a login and tells in itself that no sync is set up; the wording changes once a sync exists. It replaces the part of S-0007#3 by which punch with an empty store says that nothing is pulled yet, opens no view and exits 1. The lines of a store that cannot be read stay as B-0005 and B-0009 to B-0011 landed them. Left out: adding a task list or a task in the view, so the view of an empty store stays empty until a pull; the time of the last pull in the line."
+parent = "F-0003"
+realizes = 2
+about = [
+    "view",
+    "login",
+    "store",
+    "token",
+]
+complexity = "low"
+created = 2026-12-24 12:30:41+00:00
+amends = "S-0007"
+
+[criterion]
+given = "a home folder with no store file"
+when = "punch runs"
+invariants = [
+    "the view opens with its three columns empty, q leaves it with the exit status 0, and no line asks for a pull or a login",
+    "with no token stored the view shows one line that says it is local only and no sync is set up",
+    "with a token stored that line names Google Tasks as the sync that is set up instead",
+    "the view sends no request to any server and reads no client file, with a token stored or without",
+    "the setup steps of the client file are printed by punch login alone: punch and punch pull never print them",
+]
