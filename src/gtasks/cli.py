@@ -13,9 +13,9 @@ from gtasks.config import get_settings
 from gtasks.http_json import get_json, post_form
 from gtasks.login import read_client_text, read_token_text, run
 from gtasks.loopback import open_loopback
+from gtasks.pull import run as run_pull
+from gtasks.store import write_store_text
 from gtasks.token import remove_token, write_token
-
-logger = logging.getLogger(__name__)
 
 
 def build_parser(open_browser: bool) -> argparse.ArgumentParser:
@@ -38,8 +38,8 @@ def build_parser(open_browser: bool) -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
-    `gtasks` runs the login; `gtasks logout` disconnects the account; `gtasks pull` is a stub
-    that warns. Any other argument is a usage error (exit 2).
+    `gtasks` runs the login; `gtasks logout` disconnects the account; `gtasks pull` stores the
+    task lists and tasks of the account. Any other argument is a usage error (exit 2).
     """
     settings = get_settings()
     args = build_parser(settings.open_browser).parse_args(argv)
@@ -47,8 +47,22 @@ def main(argv: Sequence[str] | None = None) -> None:
     logging.addLevelName(logging.WARNING, "WARN")
     logging.basicConfig(level=settings.log_level, format="[%(levelname)s] %(message)s")
     if command == "pull":
-        logger.warning("not implemented yet: pull")
-        sys.exit(0)
+        sys.exit(
+            run_pull(
+                client_path=settings.client_path,
+                token_path=settings.token_path,
+                store_path=settings.store_path,
+                api_url=settings.tasks_api_url,
+                read_text=read_token_text,
+                post_form=post_form,
+                get_json=get_json,
+                write_token=write_token,
+                remove_token=remove_token,
+                write_text=write_store_text,
+                now=time.time,
+                out=print,
+            )
+        )
     if command == "logout":
         sys.exit(
             disconnect_account(
