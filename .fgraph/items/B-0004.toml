@@ -1,5 +1,5 @@
 id = "B-0004"
-state = "backlog"
+state = "started"
 title = "A page whose items are no list is refused by the pull"
 description = "Found by the coordinator reading the hand-back of S-0006. An absent items key is the way Google gives an empty page and stays accepted; only a present key of another type is the defect."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-24 07:23:09+00:00
+started = 2026-12-24 08:47:26+00:00
+agent = "haiku-b0004"
 filed_during = "S-0006"
 
 [criterion]
