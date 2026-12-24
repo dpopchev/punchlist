@@ -148,6 +148,7 @@ def run(
     token_path: Path,
     read_text: ReadText,
     open_loopback: OpenLoopback,
+    opens_browser: bool,
     open_browser: OpenBrowser,
     post_form: PostForm,
     get_json: GetJson,
@@ -162,7 +163,8 @@ def run(
     With no usable client file at `client_path` it gives the steps to make one to `out` and
     opens neither the loopback nor the browser. With a stored token it lists the task lists
     with it, renewing it first when expired, and starts no login; a refusal of the renewal
-    removes the stored token. With no stored token it logs in.
+    removes the stored token. With no stored token it logs in, and opens the browser at the
+    consent link only when `opens_browser` is true.
     """
     try:
         client = parse_client(read_text(client_path))
@@ -191,6 +193,7 @@ def run(
             client,
             token_path=token_path,
             open_loopback=open_loopback,
+            opens_browser=opens_browser,
             open_browser=open_browser,
             post_form=post_form,
             get_json=get_json,
@@ -270,6 +273,7 @@ def _connect(
     *,
     token_path: Path,
     open_loopback: OpenLoopback,
+    opens_browser: bool,
     open_browser: OpenBrowser,
     post_form: PostForm,
     get_json: GetJson,
@@ -288,9 +292,10 @@ def _connect(
     port, wait = open_loopback()
     redirect_uri = f"http://127.0.0.1:{port}"
     url = consent_url(client, redirect_uri, pkce.challenge, state)
-    out("Open this URL in a browser if none appears:")
+    out("Open this URL in a browser to log in:")
     out(url)
-    open_browser(url)
+    if opens_browser:
+        open_browser(url)
     code = parse_callback(wait(_WAIT_SECONDS), state)
     answer = post_form(client.token_uri, exchange_form(client, code, pkce.verifier, redirect_uri))
     token = token_from_response(answer, now())
@@ -313,20 +318,32 @@ def read_token_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def build_parser(open_browser: bool) -> argparse.ArgumentParser:
+    """The parser of the command; --browser defaults to the setting, overriding it for one run."""
+    parser = argparse.ArgumentParser(prog="gtasks")
+    parser.add_argument(
+        "--browser",
+        action="store_true",
+        default=open_browser,
+        help="open the consent link in the browser for this run",
+    )
+    parser.add_subparsers(dest="command").add_parser(
+        "logout", help="revoke the token at Google and remove it from this machine"
+    )
+    return parser
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
     `gtasks` runs the login; `gtasks logout` disconnects the account. Any other argument is a
     usage error (exit 2).
     """
-    parser = argparse.ArgumentParser(prog="gtasks")
-    parser.add_subparsers(dest="command").add_parser(
-        "logout", help="revoke the token at Google and remove it from this machine"
-    )
-    command = parser.parse_args(argv).command
-    logging.addLevelName(logging.WARNING, "WARN")
-    logging.basicConfig(level=get_settings().log_level, format="[%(levelname)s] %(message)s")
     settings = get_settings()
+    args = build_parser(settings.open_browser).parse_args(argv)
+    command = args.command
+    logging.addLevelName(logging.WARNING, "WARN")
+    logging.basicConfig(level=settings.log_level, format="[%(levelname)s] %(message)s")
     if command == "logout":
         sys.exit(
             disconnect_account(
@@ -342,6 +359,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         token_path=settings.token_path,
         read_text=read_client_text,
         open_loopback=open_loopback,
+        opens_browser=args.browser,
         open_browser=webbrowser.open,
         post_form=post_form,
         get_json=get_json,

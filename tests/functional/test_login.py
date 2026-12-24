@@ -48,6 +48,7 @@ class _Effects:
     posts: list[tuple[str, Mapping[str, str]]] = field(default_factory=list)
     written: list[tuple[Path, str]] = field(default_factory=list)
     bearers: list[str] = field(default_factory=list)
+    opens_browser: bool = True  # the value the run is given for the browser option
     redirect_state: str | None = None  # None: the redirect carries the state the run sent
     states: list[str] = field(default_factory=list)
     status: int | None = None  # the status of the run, once the fixture has run it
@@ -96,6 +97,7 @@ class _Effects:
             token_path=_TOKEN_PATH,
             read_text=self.read_text,
             open_loopback=self.open_loopback,
+            opens_browser=self.opens_browser,
             open_browser=lambda url: self.opened_urls.append(url),
             post_form=self.post_form,
             get_json=self.get_json,
@@ -189,6 +191,54 @@ class TestOnceTheAccountApproves:
     def test_no_secret_is_given_to_the_console(self, effects: _Effects) -> None:
         secrets = (_CODE, _RANDOM[1], _ACCESS, _REFRESH, "secret-1")
         assert [s for s in secrets if any(s in line for line in effects.lines)] == []
+
+    def test_the_status_is_0(self, effects: _Effects) -> None:
+        assert effects.status == 0
+
+
+_CAPTION = "Open this URL in a browser to log in:"
+_LINK_PREFIX = "https://accounts.example/auth?"
+
+
+class TestWithNoBrowserOption:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(client_text=_CLIENT_TEXT, opens_browser=False)
+        effects.status = effects.run()
+        return effects
+
+    def test_the_caption_is_given_to_the_console(self, effects: _Effects) -> None:
+        assert _CAPTION in effects.lines
+
+    def test_the_link_is_given_on_a_line_of_its_own(self, effects: _Effects) -> None:
+        assert any(line.startswith(_LINK_PREFIX) for line in effects.lines)
+
+    def test_no_browser_is_opened(self, effects: _Effects) -> None:
+        assert effects.opened_urls == []
+
+    def test_the_token_is_stored(self, effects: _Effects) -> None:
+        assert len(effects.written) == 1
+
+    def test_the_titles_are_given_to_the_console(self, effects: _Effects) -> None:
+        assert [line for line in effects.lines if line in ("Home", "Work")] == ["Home", "Work"]
+
+    def test_the_status_is_0(self, effects: _Effects) -> None:
+        assert effects.status == 0
+
+
+class TestWithTheBrowserOption:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(client_text=_CLIENT_TEXT, opens_browser=True)
+        effects.status = effects.run()
+        return effects
+
+    def test_the_link_is_given_to_the_console(self, effects: _Effects) -> None:
+        assert any(line.startswith(_LINK_PREFIX) for line in effects.lines)
+
+    def test_the_browser_is_opened_with_that_same_link(self, effects: _Effects) -> None:
+        links = [line for line in effects.lines if line.startswith(_LINK_PREFIX)]
+        assert effects.opened_urls == links
 
     def test_the_status_is_0(self, effects: _Effects) -> None:
         assert effects.status == 0
