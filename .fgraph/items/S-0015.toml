@@ -50,13 +50,15 @@ commit = "d7f13f4cea5a0d5a6b05c79b73c9ac49a37e4f57"
 
 [[tasks]]
 id = "T-0097"
-state = "started"
+state = "completed"
 title = "Add the moves of a task to the store"
 description = "The model of the store gains two pure functions, with_moved_down_task and with_moved_up_task, that take a store, the index of a task list and the index of a row of its column of tasks, and return the store with that task one place down or up among its siblings, through the moves of the outline. Only the tasks of that task list change, and only two positions in them. The order of the task lists, the order of the tuple of the tasks, the titles and the form of the store file do not change, so an older file loads and draws as before. A task list or a row that is not there, and a task with no sibling there, give the store as it was. The docstring of the stored list says that the column orders the tasks by their position. Nothing calls them yet. The tests are seen failing first on their asserts: both names are added first returning the store unchanged. Guards that pass on that first run: the cases with nothing to move, the other task list left as it was, the task lists keeping their places and titles, the saved text holding every task once.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_move_tasks.py\nRead only: src/punchlist/outline.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the view; the pull; the form of the store file."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_move_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the two pure moves of a task of one task list"
 created = 2026-12-24 17:21:59+00:00
 started = 2026-12-24 17:30:20+00:00
+completed = 2026-12-24 17:33:50+00:00
+commit = "8db4bc17724be84e2bb1fc9f6abbea315e5f3964"
 
 [[tasks]]
 id = "T-0098"
