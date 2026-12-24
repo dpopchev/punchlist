@@ -93,3 +93,13 @@ side = "project"
 about = [
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The term task of the domain was added on 2026-12-24 with the meaning of one thing to do in a task-list, and fgraph answered that task is a term of the process: it stays on the side of the process and cannot be removed or renamed. So one word now names the Task of the record and the task of Google Tasks, and lines about it are listed on the process side. Open: whether the developer keeps the word or the domain takes another one for the thing to do."
+noted = 2026-12-24 06:43:52+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
