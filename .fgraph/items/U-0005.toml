@@ -21,6 +21,7 @@ then = "every screen shows and moves as before, with the keys of the task lists 
 kind = "decision"
 text = "The view of punch has no screen in front of another once S-0012 shows the task lists, the tasks and the detail as three columns, so no key can act behind a screen in front. Proposed by the coordinator and agreed by the developer on 2026-12-24. Not taken: keeping the pushed screens for a terminal too narrow for three columns."
 noted = 2026-12-24 12:30:55+00:00
+side = "project"
 about = [
     "view",
 ]
