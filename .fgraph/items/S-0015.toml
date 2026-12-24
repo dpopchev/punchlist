@@ -20,3 +20,14 @@ invariants = [
     "the order holds after q and a new run of punch",
     "K on the first task under a parent and J on the last change nothing, and a task never leaves its parent or its task list",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What a pull does with a task moved on this machine is not decided: Google keeps a position of its own for each task, so a pull after a local move either puts the tasks back in the order of Google or keeps the local order until a push. It is for the developer to decide when S-0015 is ordered or with the sync. Raised by the coordinator on 2026-12-24."
+noted = 2026-12-24 12:30:55+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "pull",
+]
