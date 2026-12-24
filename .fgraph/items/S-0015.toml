@@ -77,3 +77,13 @@ about = [
     "task",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The five Tasks of S-0015 were filed from the draft of the drafter sonnet-s0015, made in a clone of main at 0c461b6, before the landing of B-0013, which changed the demo module and its test alone: each check exits 4 on the commit before its Task, a new test file missing; the new tests were seen failing on asserts and then passing after the sample edits, the first Task being a guard of functional tests under strict xfail marks; make check passed after each sample commit, 981 tests after the last, 886 on main, and make check landing after the last; the real punch in tmux on the Given of the item showed the first task moved below the second by l and J with its two subtasks, still selected, and the order kept in a second run. The coordinator rewrote the prose of the descriptions and changed no check and no file list. Choices the draft made, open for the developer at the close of the Feature: the order of the tasks stays the position Google gives, so a move exchanges the positions of two siblings and the form of the store file is unchanged, where moving the tuple was not taken since the outline draws by position; two siblings of one position are not moved; the two commands of S-0014 are renamed, since one key now moves a task list or a task; a pull puts the tasks back as Google gives them, S-0015#1 staying open. Texts of the demo the change makes untrue, left for an item of their own: the notes of the task list Arrange say J and K work with the focus on the task lists. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 17:22:00+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
