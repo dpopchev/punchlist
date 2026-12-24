@@ -10,17 +10,30 @@ _TIMEOUT_SECONDS = 30.0
 
 
 class HttpError(RuntimeError):
-    """An answer outside 2xx, or none; it holds the status and the error text, no secret."""
+    """An answer outside 2xx, or none, or a 2xx body that is not JSON; it holds the status and
+    the error text, no secret."""
 
     def __init__(self, status: int, text: str) -> None:
         super().__init__(f"HTTP {status}: {text}")
         self.status = status
 
 
+def _object_of(body: bytes, status: int) -> dict[str, object]:
+    """Parse the body of a 2xx answer as a JSON object, or raise HttpError with its status."""
+    try:
+        parsed = json.loads(body)
+    except ValueError:
+        raise HttpError(status, "the answer is not JSON") from None
+    if not isinstance(parsed, dict):
+        raise HttpError(0, "the answer is not a JSON object")
+    return parsed
+
+
 def _json_of(request: urllib.request.Request) -> dict[str, object]:
     """Send the request; return the JSON object of the answer or raise HttpError."""
     try:
         with urllib.request.urlopen(request, timeout=_TIMEOUT_SECONDS) as answer:
+            status = answer.status
             body = answer.read()
     except urllib.error.HTTPError as error:
         raise HttpError(error.code, error.read().decode("utf-8", "replace")) from None
@@ -28,10 +41,7 @@ def _json_of(request: urllib.request.Request) -> dict[str, object]:
         raise HttpError(0, str(error.reason)) from None
     if not body.strip():
         return {}
-    parsed = json.loads(body)
-    if not isinstance(parsed, dict):
-        raise HttpError(0, "the answer is not a JSON object")
-    return parsed
+    return _object_of(body, status)
 
 
 def post_form(url: str, data: Mapping[str, str]) -> dict[str, object]:
