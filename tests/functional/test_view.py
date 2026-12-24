@@ -118,3 +118,100 @@ class TestTheThreeColumnsAreShownFromTheFirstFrame:
 
     def test_q_leaves_the_view_with_0(self) -> None:
         assert _scenario(["q"]).return_code == 0
+
+
+class TestJAndKMoveTheSelectionInTheFocusedColumnAndTheColumnsToItsRightFollow:
+    def test_j_selects_the_next_task_list(self) -> None:
+        assert _scenario(["j"]).lists == "  Trips\n> Errands\n  Nothing"
+
+    def test_another_task_list_shows_its_tasks(self) -> None:
+        assert _scenario(["j"]).tasks == "> [ ] Post letter"
+
+    def test_another_task_list_shows_the_detail_of_its_first_task(self) -> None:
+        assert _scenario(["j"]).detail == "Title: Post letter\nStatus: open"
+
+    def test_k_selects_the_previous_task_list(self) -> None:
+        assert _scenario(["j", "k"]).lists == "> Trips\n  Errands\n  Nothing"
+
+    def test_j_on_the_tasks_selects_the_next_task(self) -> None:
+        assert _scenario(["l", "j"]).tasks == (
+            "  [ ] Plan trip\n>   [ ] Book hotel\n  [ ] Buy milk\n  [x] Pay rent"
+        )
+
+    def test_another_task_shows_its_detail(self) -> None:
+        assert _scenario(["l", "j"]).detail == "Title: Book hotel\nStatus: open"
+
+    def test_k_on_the_tasks_selects_the_previous_task(self) -> None:
+        assert _scenario(["l", "j", "k"]).tasks == (
+            "> [ ] Plan trip\n    [ ] Book hotel\n  [ ] Buy milk\n  [x] Pay rent"
+        )
+
+    def test_j_on_the_tasks_leaves_the_selected_task_list_alone(self) -> None:
+        assert _scenario(["l", "j"]).lists == "> Trips\n  Errands\n  Nothing"
+
+
+class TestLAndEnterMoveTheFocusRightAndHLeft:
+    def test_l_focuses_the_tasks(self) -> None:
+        assert _scenario(["l"]).focused == ("tasks",)
+
+    def test_enter_focuses_the_tasks(self) -> None:
+        assert _scenario(["enter"]).focused == ("tasks",)
+
+    def test_l_twice_focuses_the_detail(self) -> None:
+        assert _scenario(["l", "l"]).focused == ("detail",)
+
+    def test_h_focuses_the_column_to_the_left(self) -> None:
+        assert _scenario(["l", "l", "h"]).focused == ("tasks",)
+
+    def test_the_selected_task_list_is_kept_when_the_focus_moves_back_and_forth(self) -> None:
+        assert _scenario(["j", "l", "h"]).lists == "  Trips\n> Errands\n  Nothing"
+
+    def test_the_selected_task_is_kept_when_the_focus_moves_back_and_forth(self) -> None:
+        assert _scenario(["l", "j", "h", "l"]).tasks == (
+            "  [ ] Plan trip\n>   [ ] Book hotel\n  [ ] Buy milk\n  [x] Pay rent"
+        )
+
+    def test_j_on_the_detail_scrolls_it_one_line(self) -> None:
+        assert _scenario(["l", "l", "j"]).detail == (
+            "Notes:\n  Book the hotel\n  Check the visa\nDue: 2026-12-31\nStatus: open\n"
+            "Links:\n  Map: http://x.test/map"
+        )
+
+    def test_k_on_the_detail_scrolls_it_one_line_back(self) -> None:
+        assert _scenario(["l", "l", "j", "k"]).detail == _scenario([]).detail
+
+    def test_j_on_the_detail_leaves_the_selected_task_alone(self) -> None:
+        assert _scenario(["l", "l", "j"]).tasks == _scenario([]).tasks
+
+    def test_q_leaves_from_the_tasks_with_0(self) -> None:
+        assert _scenario(["l", "q"]).return_code == 0
+
+    def test_q_leaves_from_the_detail_with_0(self) -> None:
+        assert _scenario(["l", "l", "q"]).return_code == 0
+
+
+# j twice: the last task list, which holds no task.
+_NONE = ("j", "j")
+
+
+class TestATaskListWithNoTask:
+    def test_the_middle_column_is_empty(self) -> None:
+        assert _scenario(_NONE).tasks == ""
+
+    def test_the_detail_is_empty(self) -> None:
+        assert _scenario(_NONE).detail == ""
+
+    def test_l_leaves_the_focus_on_the_task_lists(self) -> None:
+        assert _scenario([*_NONE, "l"]).focused == ("lists",)
+
+    def test_enter_leaves_the_focus_on_the_task_lists(self) -> None:
+        assert _scenario([*_NONE, "enter"]).focused == ("lists",)
+
+    def test_h_on_the_task_lists_does_nothing(self) -> None:
+        assert _scenario(["h"]) == _scenario([])
+
+    def test_l_on_the_detail_does_nothing(self) -> None:
+        assert _scenario(["l", "l", "l"]).focused == ("detail",)
+
+    def test_enter_on_the_detail_does_nothing(self) -> None:
+        assert _scenario(["l", "l", "enter"]).focused == ("detail",)

@@ -8,7 +8,15 @@ from textual.containers import Horizontal
 from textual.widgets import Static
 
 from punchlist.store import Store
-from punchlist.view import Column, View, column_lines
+from punchlist.view import (
+    Column,
+    View,
+    column_lines,
+    moved_down_view,
+    moved_left_view,
+    moved_right_view,
+    moved_up_view,
+)
 
 
 def _text(view: View, store: Store, column: Column) -> str:
@@ -24,7 +32,8 @@ def _classes(view: View, column: Column) -> str:
 class ViewApp(App[None]):
     """The task lists, the tasks of the selected task list and the detail of the selected task.
 
-    The three columns are always on the screen, side by side; q leaves.
+    The three columns are always on the screen, side by side. j and k move inside the focused
+    column, l and Enter move the focus to the right and h to the left, q leaves.
     """
 
     CSS = """
@@ -33,7 +42,14 @@ class ViewApp(App[None]):
     .column.focused { border: round $accent; }
     """
 
-    BINDINGS: ClassVar[list[BindingType]] = [Binding("q", "quit", "Quit")]
+    BINDINGS: ClassVar[list[BindingType]] = [
+        Binding("j", "down", "Down"),
+        Binding("k", "up", "Up"),
+        Binding("h", "left", "Left"),
+        Binding("l", "right", "Right"),
+        Binding("enter", "right", "Right", show=False),
+        Binding("q", "quit", "Quit"),
+    ]
 
     def __init__(self, store: Store) -> None:
         super().__init__()
@@ -50,6 +66,30 @@ class ViewApp(App[None]):
                     classes=_classes(self._view, column),
                     markup=False,
                 )
+
+    def _move(self, view: View) -> None:
+        """Keep the view and draw its columns: their lines, and `focused` on the one in focus."""
+        self._view = view
+        for column in Column:
+            widget = self.query_one(f"#{column.value}", Static)
+            widget.update(_text(view, self._store, column))
+            widget.set_class(column is view.focus, "focused")
+
+    def action_down(self) -> None:
+        """Move the selection of the focused column down, or scroll the detail."""
+        self._move(moved_down_view(self._view, self._store))
+
+    def action_up(self) -> None:
+        """Move the selection of the focused column up, or scroll the detail back."""
+        self._move(moved_up_view(self._view, self._store))
+
+    def action_right(self) -> None:
+        """Move the focus one column to the right."""
+        self._move(moved_right_view(self._view, self._store))
+
+    def action_left(self) -> None:
+        """Move the focus one column to the left."""
+        self._move(moved_left_view(self._view, self._store))
 
 
 def show_view(store: Store) -> None:
