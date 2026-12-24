@@ -53,3 +53,10 @@ text = "The Tasks T-0041 to T-0043 of S-0008 were filed as the drafter sonnet-s0
 noted = 2026-12-24 07:49:54+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "outline -- the screen of the tasks of one task list, the subtasks indented under their parent. Proposed by the drafter sonnet-s0008 as the word for the screen S-0008 adds, beside overview for the screen of the task lists (S-0007#2), and with detail suggested for the screen of one task that S-0009 adds; used as the name of its two modules, outline and outline_screen. Not added as a term: open for the developer, who may give other words. A rename of the two overview modules would touch eight files and two test folders, and the outline modules as many again."
+noted = 2026-12-24 07:49:55+00:00
+mark = "open"
+side = "project"
