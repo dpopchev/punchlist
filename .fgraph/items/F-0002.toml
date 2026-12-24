@@ -63,3 +63,13 @@ about = [
     "login",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The form of the store on disk is not decided: S-0006 writes one JSON file behind a load and a save, the simplest that runs. Open: whether the sync needs another form, such as a kept copy of the last pull beside the local changes, decided with the sync work."
+noted = 2026-12-24 06:43:42+00:00
+mark = "open"
+side = "project"
+about = [
+    "store",
+]
