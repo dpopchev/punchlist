@@ -1,5 +1,5 @@
 id = "S-0011"
-state = "backlog"
+state = "started"
 title = "The client file, the token and the store are found under the config and state folders of the user"
 description = "Found at the draft of S-0010 by the drafter sonnet-s0010: with S-0010 the config file of the user follows XDG_CONFIG_HOME while the client file beside it does not, so a user who sets the variable gets the two in different folders. The developer asked for the config under the config folder of the user and the state under the standard state folder. Left out: moving the store to the data folder of the user, which F-0002 leaves open until tasks are edited locally; moving files a user already has."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-24 08:31:46+00:00
+started = 2026-12-24 10:17:44+00:00
+agent = "sonnet-s0011"
 filed_during = "S-0010"
 amends = "S-0002"
 
