@@ -10,7 +10,7 @@ about = [
     "store",
     "token",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-24 12:30:41+00:00
 amends = "S-0007"
 
