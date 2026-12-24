@@ -43,7 +43,7 @@ class StoreError(ValueError):
 
 @dataclass(frozen=True)
 class StoredList:
-    """A task list with its tasks, in the order Google gave them."""
+    """A task list with its tasks, the tasks in the order Google gave them."""
 
     task_list: TaskList
     tasks: tuple[Task, ...]
@@ -51,7 +51,11 @@ class StoredList:
 
 @dataclass(frozen=True)
 class Store:
-    """The stored lists of the account, in the order Google gave them."""
+    """The stored lists of the account, in the order of this machine.
+
+    Google gives a task list no position, so the order of the tuple is the one place the order
+    of the task lists lives; it is the order of the file, and the user moves it.
+    """
 
     lists: tuple[StoredList, ...] = ()
 
@@ -64,6 +68,31 @@ class Store:
     def task_count(self) -> int:
         """How many tasks the store holds, in all its task lists."""
         return sum(len(stored.tasks) for stored in self.lists)
+
+
+def _swapped(lists: tuple[StoredList, ...], first: int) -> tuple[StoredList, ...]:
+    """The lists with the two at `first` and `first + 1` in each other's places."""
+    return (*lists[:first], lists[first + 1], lists[first], *lists[first + 2 :])
+
+
+def moved_down_store(store: Store, index: int) -> Store:
+    """The store with the task list at `index` one place down, holding what it held.
+
+    The last place, a place past it and a negative one leave the store as it is.
+    """
+    if not 0 <= index < store.list_count - 1:
+        return store
+    return Store(_swapped(store.lists, index))
+
+
+def moved_up_store(store: Store, index: int) -> Store:
+    """The store with the task list at `index` one place up, holding what it held.
+
+    The first place, a place past the last and a negative one leave the store as it is.
+    """
+    if not 1 <= index < store.list_count:
+        return store
+    return Store(_swapped(store.lists, index - 1))
 
 
 def store_to_text(store: Store) -> str:
