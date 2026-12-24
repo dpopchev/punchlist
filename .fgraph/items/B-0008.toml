@@ -1,0 +1,17 @@
+id = "B-0008"
+state = "backlog"
+title = "The login shows the consent link at once when its output is not a terminal"
+description = "Found by the criterion run of S-0010. In a terminal the lines show at once, since a terminal is line-buffered; the defect shows only with a pipe or a file, as in `gtasks login | tee`. The console line is the injected out of the run, print in main, so the fix belongs in the wiring or in the adapter that prints, not in the run."
+about = [
+    "login",
+]
+complexity = "low"
+created = 2026-12-24 08:42:17+00:00
+filed_during = "S-0010"
+amends = "S-0005"
+
+[criterion]
+observed = "Seen by the runner sonnet-s0010 on a clone of main at 6c10061: `timeout 6 uv run gtasks login`, with stdout sent to a file, an invented client, no token and no config file, ends with exit 124 and an empty stdout; the same command with PYTHONUNBUFFERED=1 in its environment ends with exit 124 and stdout holding `Open this URL in a browser to log in:` and the link. So while the login waits for the consent, the two lines sit in a buffer whenever stdout is a file or a pipe."
+expected = "The line `Open this URL in a browser to log in:` and the link are in stdout as soon as the login starts to wait, whatever stdout is, so a login run through a pipe or into a log shows the link while it can still be opened."
+steps = "In a clone of gtasks after make sync, with D a fresh folder of mktemp -d holding a client file of the installed form whose auth_uri and token_uri are on 127.0.0.1: run `timeout 6 uv run gtasks login` with stdout sent to a file, under env -i with PATH, HOME set to D and GTASKS_TOKEN_PATH, GTASKS_CLIENT_PATH and GTASKS_STORE_PATH set to paths inside D, then read the file. A recipe from an empty repository cannot be written, since the command is the one of this repository."
+seen_on = "6c10061"
