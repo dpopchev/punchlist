@@ -10,6 +10,11 @@ completed = 2026-12-24 08:39:58+00:00
 agent = "sonnet-s0010"
 commit = "57b6c93"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0010 with the real `uv run gtasks login` under env -i in a fresh clone of main at 6c10061, which holds the landing 57b6c93, with a temporary folder as HOME, an invented client on 127.0.0.1, no token and no store. Invariant 1: with login_wait_seconds = 2 in .config/gtasks/config.toml of that home, stdout was the link line, the link and \"The login failed: no redirect arrived within 2 seconds\", exit 1; the same with the file moved under a folder named by XDG_CONFIG_HOME. Invariant 2: with 600 in the file and GTASKS_LOGIN_WAIT_SECONDS=2 in the environment, the line named 2 seconds, exit 1. Invariant 3: with no config file, under timeout 6, the command was still waiting when timeout ended it, exit 124, with no failure line, as the shipped wait of 300 seconds gives. No Traceback and no browser in any run. In that last run the captured stdout was empty, against the prediction of the coordinator that the link would be in it; a follow-up of two runs showed the cause: with PYTHONUNBUFFERED=1 the link line and the link were in stdout at the same exit 124, and without it stdout was empty again, so the link is written and held in a buffer when stdout is no terminal. That is no part of this criterion and is filed as a Bug of its own. The coordinator read the kept stdout of the run of invariant 2 and of the unbuffered run, and the exit file of the other. Limits: the default was shown by one setting, the wait, over 6 seconds of 300; log_level and open_browser were not shown through the real command, the second since it would open a browser."
+on = 2026-12-24 08:42:17+00:00
+
 [criterion]
 given = "the file config.toml in the gtasks folder of the config folder of the user, ~/.config/gtasks by default"
 when = "gtasks runs"
