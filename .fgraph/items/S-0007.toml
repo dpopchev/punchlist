@@ -38,12 +38,13 @@ commit = "0b40d3b5e37ac22c94c0763f6a3342f9f88895db"
 
 [[tasks]]
 id = "T-0036"
-state = "backlog"
+state = "started"
 title = "Add the run of the overview to its module"
 description = "The command of the view, every effect injected. A public constant NOTHING_PULLED with the text \"Nothing is pulled yet. Run gtasks pull to store your task lists.\". Two named aliases, each with its comment line: Show, which takes a Store and opens the view of it until the user leaves it, and Out, which gives one line to the console. run(store, *, show, out) returns the exit status: a store that holds no task list gives NOTHING_PULLED to out, does not call show and returns 1; otherwise it calls show(store) and returns 0. A store with no task list covers both a missing store file, which the load of the store gives as the empty store, and a store written for an account with no task list.\nTests, a new file marked command, a fake per effect over invented data, one assert each: with a task list the store is shown, nothing is said and the status is 0; with none the line is said, the line names gtasks pull, no view is shown and the status is 1.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/overview.py\ntests/overview/test_run.py\nRead only: src/gtasks/store.py, src/gtasks/pull.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: Textual, the command line, the store file."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview/test_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/overview.py, the function run with the line it gives when nothing is pulled"
 created = 2026-12-24 07:31:08+00:00
+started = 2026-12-24 07:33:04+00:00
 
 [[tasks]]
 id = "T-0037"
