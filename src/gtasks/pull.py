@@ -33,6 +33,10 @@ ReadText = Callable[[Path], str]
 Out = Callable[[str], object]
 
 
+class PageError(ValueError):
+    """A page of the account answers an items key that is no list."""
+
+
 def lists_url(api_url: str, page_token: str | None) -> str:
     """The address of one page of the task lists of the account."""
     query = {"maxResults": str(_LISTS_PAGE_SIZE)}
@@ -59,13 +63,17 @@ def tasks_url(api_url: str, list_id: str, page_token: str | None) -> str:
 def _items(
     first_url: Callable[[str | None], str], bearer: str, get_json: GetJson
 ) -> Iterator[object]:
-    """Every item of every page, following nextPageToken; raises what get_json raises."""
+    """Every item of every page, following nextPageToken; raises what get_json raises.
+
+    An absent items key is an empty page; raises PageError when the items key is no list.
+    """
     token: str | None = None
     while True:
         page = get_json(first_url(token), bearer)
         items = page.get("items", [])
-        if isinstance(items, list):
-            yield from items
+        if not isinstance(items, list):
+            raise PageError("the page has an items key that is no list")
+        yield from items
         following = page.get("nextPageToken")
         if not isinstance(following, str) or not following:
             return
@@ -83,8 +91,8 @@ def _tasks(api_url: str, list_id: str, bearer: str, get_json: GetJson) -> tuple[
 def read_account(*, api_url: str, access_token: str, get_json: GetJson) -> Store:
     """Read every task list of the account and every task of each; write nothing.
 
-    Raises HttpError when a request fails, TaskListError or TaskError when an item is refused,
-    so the caller holds all or nothing.
+    Raises HttpError when a request fails, PageError when a page is no list of items,
+    TaskListError or TaskError when an item is refused, so the caller holds all or nothing.
     """
     task_lists: list[TaskList] = [
         task_list_from_json(item)
@@ -152,7 +160,7 @@ def run(
     except HttpError as error:
         out(f"The task lists and tasks could not be read: {error}. The store is as it was.")
         return 1
-    except (TaskListError, TaskError) as error:
+    except (TaskListError, TaskError, PageError) as error:
         out(f"The answer of Google could not be read: {error}. The store is as it was.")
         return 1
     try:

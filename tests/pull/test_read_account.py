@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 from gtasks.http_json import HttpError
-from gtasks.pull import read_account
+from gtasks.pull import PageError, read_account
 from gtasks.store import Store
 from gtasks.task import TaskError
 
@@ -144,4 +144,31 @@ def test_a_bad_item_is_raised() -> None:
         }
     )
     with pytest.raises(TaskError):
+        google.read()
+
+
+def test_a_tasks_page_with_no_items_key_holds_no_task() -> None:
+    google = Google(
+        {
+            (_LISTS_PATH, None): {"items": [_list("l1", "Home")]},
+            ("/tasks/v1/lists/l1/tasks", None): {},
+        }
+    )
+    assert google.read().lists[0].tasks == ()
+
+
+def test_lists_page_items_is_no_list_raises_page_error() -> None:
+    google = Google({(_LISTS_PATH, None): {"items": "not a list"}})
+    with pytest.raises(PageError):
+        google.read()
+
+
+def test_tasks_page_items_is_no_list_raises_page_error() -> None:
+    google = Google(
+        {
+            (_LISTS_PATH, None): {"items": [_list("l1", "Home")]},
+            ("/tasks/v1/lists/l1/tasks", None): {"items": "not a list"},
+        }
+    )
+    with pytest.raises(PageError):
         google.read()

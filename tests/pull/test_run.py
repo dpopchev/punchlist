@@ -193,6 +193,26 @@ class TestARefusedRequest:
         ]
 
 
+class TestAPageWhoseItemsIsNoList:
+    @pytest.fixture
+    def pull(self) -> Pull:
+        pages = _good_pages()
+        pages["/tasks/v1/lists/l1/tasks"] = {"items": "not a list"}
+        return Pull(pages=pages)
+
+    def test_items_is_no_list_status_is_one(self, pull: Pull) -> None:
+        assert pull.status == 1
+
+    def test_items_is_no_list_store_is_not_written(self, pull: Pull) -> None:
+        assert pull.store_writes == []
+
+    def test_items_is_no_list_reason_line_is_given(self, pull: Pull) -> None:
+        assert pull.lines == [
+            "The answer of Google could not be read: the page has an items key that is no list. "
+            "The store is as it was."
+        ]
+
+
 class TestAStoreThatCannotBeWritten:
     @pytest.fixture
     def pull(self) -> Pull:
