@@ -1,11 +1,13 @@
 id = "B-0002"
-state = "backlog"
+state = "started"
 title = "An answer that is not JSON is refused as an HttpError"
 about = [
     "login",
 ]
 complexity = "low"
 created = 2026-12-23 20:38:02+00:00
+started = 2026-12-24 06:48:53+00:00
+agent = "haiku-b0002"
 filed_during = "S-0004"
 
 [criterion]
