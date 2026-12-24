@@ -88,3 +88,13 @@ about = [
     "task",
     "task-list",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "On main at 4dba94c Enter pressed in the tasks of a task list pushes a second screen of the same tasks, and h then returns one screen at a time: the screen of the tasks binds no Enter, so the key reaches the binding of the app that opens the tasks of the selected task list. Read from the code by the coordinator and consistent with a run of the drafter haiku-s0009, not seen in the criterion run of S-0008, which pressed no Enter there. S-0009 ends it by binding Enter on that screen, and U-0005 is filed for the cause."
+noted = 2026-12-24 08:10:56+00:00
+mark = "open"
+side = "project"
+about = [
+    "task-list",
+]
