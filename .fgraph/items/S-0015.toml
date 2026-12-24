@@ -1,0 +1,22 @@
+id = "S-0015"
+state = "backlog"
+title = "A task is moved up or down inside its task list and keeps its place"
+description = "Asked by the developer on 2026-12-24 as a request for later. Google keeps the position of a task and changes it by its move method alone (F-0002#2). Left out, and not decided: what a pull does with a task moved on this machine, which is a question of the sync; moving a task under another parent or into another task list."
+parent = "F-0003"
+realizes = 5
+about = [
+    "task",
+    "view",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-24 12:30:42+00:00
+
+[criterion]
+given = "a store that holds a task list with three tasks, one of them with two subtasks"
+when = "J or K is pressed in the view with the focus on the tasks"
+invariants = [
+    "J moves the selected task one place down and K one place up among the tasks under the same parent, its subtasks moving with it, and it stays selected",
+    "the order holds after q and a new run of punch",
+    "K on the first task under a parent and J on the last change nothing, and a task never leaves its parent or its task list",
+]
