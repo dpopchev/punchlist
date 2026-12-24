@@ -4,6 +4,7 @@ import json
 import os
 from collections.abc import Callable
 from dataclasses import dataclass
+from enum import Enum
 from pathlib import Path
 
 from gtasks.task import Task, TaskError, task_from_json, task_to_json
@@ -13,8 +14,29 @@ from gtasks.text_file import ReadText, read_text_file
 _FORMAT = 1
 
 
+class StoreFault(Enum):
+    """The closed set of the reasons a store cannot be read."""
+
+    NOT_A_STORE = "not a store"
+    NOT_TEXT = "not text"
+    FOLDER = "folder"
+
+
 class StoreError(ValueError):
-    """A text does not hold a store."""
+    """A store cannot be read: its text holds no store, or its file is no text or a folder.
+
+    `cause` says which; `path` names the file for the two read causes and is None for a text.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        cause: StoreFault = StoreFault.NOT_A_STORE,
+        path: Path | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.cause = cause
+        self.path = path
 
 
 @dataclass(frozen=True)
@@ -96,12 +118,20 @@ WriteStoreText = Callable[[Path, str], None]
 def load_store(path: Path, *, read_text: ReadText) -> Store:
     """Load the store at `path`: the empty store for a missing file.
 
-    Raises StoreError for a file that holds no store.
+    Raises StoreError with the cause NOT_A_STORE for a file that holds no store, FOLDER when a
+    folder is at `path`, and NOT_TEXT when the file holds bytes that are no UTF-8 text. Any other
+    OSError of the read is raised as it is.
     """
     try:
         text = read_text(path)
     except FileNotFoundError:
         return Store()
+    except IsADirectoryError as error:
+        raise StoreError(f"a folder is at {path}", StoreFault.FOLDER, path) from error
+    except UnicodeDecodeError as error:
+        raise StoreError(
+            f"the file holds bytes that are no text: {error}", StoreFault.NOT_TEXT, path
+        ) from error
     return store_from_text(text)
 
 

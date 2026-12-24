@@ -2,13 +2,21 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import assert_never
 
 from gtasks.console import Out
-from gtasks.store import Store, StoreError
+from gtasks.store import Store, StoreError, StoreFault
 
 NOTHING_PULLED = "Nothing is pulled yet. Run gtasks pull to store your task lists."
 STORE_NOT_READ = (
     "The store could not be read: it holds no store. Run gtasks pull to write it again."
+)
+STORE_NOT_TEXT = (
+    "The store could not be read: its file holds bytes that are no UTF-8 text. "
+    "Run gtasks pull to write it again."
+)
+STORE_IS_FOLDER = (
+    "The store could not be read: a folder is at its path, {path}. Remove or move the folder."
 )
 
 
@@ -44,19 +52,39 @@ def overview_lines(overview: Overview) -> list[str]:
     ]
 
 
-# Loads the store.
+# Loads the store; raises StoreError for a store that cannot be read, with its cause, and the
+# OSError of any other read, which the run does not catch.
 Load = Callable[[], Store]
 
 # Opens the view of the store until the user leaves it.
 Show = Callable[[Store], object]
 
 
+def unread_store_line(error: StoreError) -> str:
+    """The line that says why the store could not be read, by the cause the load gave."""
+    match error.cause:
+        case StoreFault.NOT_A_STORE:
+            return STORE_NOT_READ
+        case StoreFault.NOT_TEXT:
+            return STORE_NOT_TEXT
+        case StoreFault.FOLDER:
+            return STORE_IS_FOLDER.format(path=error.path)
+        case _:
+            assert_never(error.cause)
+
+
 def run(load: Load, *, show: Show, out: Out) -> int:
-    """Open the view of the store and return 0; say nothing is pulled and return 1 when empty."""
+    """Open the view of the store and return 0; otherwise say why there is none and return 1.
+
+    A store that cannot be read gives one line by its cause and no view is shown: a file that
+    holds no store, a file of bytes that are no UTF-8 text, or a folder at the path, which the
+    line names and asks the user to remove or move. A store with no task list says nothing is
+    pulled. An OSError of the read other than those is not caught here.
+    """
     try:
         store = load()
-    except StoreError:
-        out(STORE_NOT_READ)
+    except StoreError as error:
+        out(unread_store_line(error))
         return 1
     if store.list_count == 0:
         out(NOTHING_PULLED)
