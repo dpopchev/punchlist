@@ -34,3 +34,12 @@ check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\
 guard = true
 expected_output = "tests/functional/test_first_run.py, the functional tests of the four invariants under strict xfail marks"
 created = 2026-12-24 16:13:30+00:00
+
+[[tasks]]
+id = "T-0091"
+state = "backlog"
+title = "Add the demo store"
+description = "A new pure module of the demo holds one function, demo_store, that returns a store of four task lists, the tour of the view, whose tasks are its steps: Start here, Arrange, Full task and Empty. Every step names a key of the view in its title, in the form Press, the key, a colon and what it does, with a note that says more; the keys named are j, k, h, l, Enter, q, J and K, and nothing names the move of a task. The store holds one task with notes, a due date and a subtask, one completed task, one task list with no task, and one step that says to run the login and then the pull, which replaces the tour. The titles are short enough to stand on one line in a terminal of 80 columns. The ids hold a colon, which no id of Google holds, and with the dates and the positions they are fixed, so the function gives the same store at every call. Plain ASCII. No effect and no clock. The tests are seen failing first on their asserts: the function is added first returning the empty store. Guards that pass on that first run: the tests of the ids, of the round trip through the text of the store, and of the ASCII text.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_demo.py\nRead only: src/punchlist/store.py, src/punchlist/task.py, src/punchlist/task_list.py, src/punchlist/outline.py, src/punchlist/detail.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the overview; the entry module; the view and its shell; the store module; any printed line."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_demo.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/demo.py, the pure function that gives the store of the tour"
+created = 2026-12-24 16:13:31+00:00
