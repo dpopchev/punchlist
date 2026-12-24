@@ -65,3 +65,13 @@ about = [
     "store",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0068 to T-0071 of U-0007 were filed from the draft of the drafter sonnet-u0007, made in a clone of main at cd155a7: each check exits 4 on main, its test file absent, and each new test was seen failing with the file present and passing after the sample edit; make check passed after each of the four commits of the sample (603, 607, 612 and 613 tests, 601 on main) and make check landing after the last. The coordinator read the file lists of the second, third and fourth Task and not that of the first, took the old paths of the package out of the list of the last Task, and reworded the prose so it names no dotted name. Three lines name the application where the criterion says punch -- the line of the logout about the third-party access of the Google account, the page of the loopback and the line of a setting that cannot be read -- and the draft writes punch in each, by the criterion; whether they should say punchlist is open for the developer. Not observed by the draft: the real login and logout, and that no command gtasks is installed, which its test reads from the project file since an environment synced before the rename keeps the old script until make sync. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 12:45:31+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
