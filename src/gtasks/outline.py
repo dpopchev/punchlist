@@ -1,6 +1,6 @@
 """The outline of gtasks -- the tasks of one task list as the screen shows them, in their order."""
 
-from collections.abc import Collection, Iterable
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 
 from gtasks.task import Task, TaskStatus
@@ -30,12 +30,14 @@ def _ordered(tasks: Iterable[Task]) -> list[Task]:
     return sorted(tasks, key=lambda task: (task.position, task.id))
 
 
-def _rows_under(parent: Task, depth: int, children: dict[str, list[Task]]) -> list[Row]:
-    """The row of the task, then those of its subtasks one level deeper."""
-    rows = [Row(parent.title, depth, parent.status is TaskStatus.COMPLETED)]
+def _placed_under(
+    parent: Task, depth: int, children: dict[str, list[Task]]
+) -> list[tuple[Task, int]]:
+    """The task with its depth, then its subtasks one level deeper."""
+    placed = [(parent, depth)]
     for child in _ordered(children.get(parent.id, [])):
-        rows.extend(_rows_under(child, depth + 1, children))
-    return rows
+        placed.extend(_placed_under(child, depth + 1, children))
+    return placed
 
 
 def _is_top(task: Task, ids: Collection[str]) -> bool:
@@ -43,8 +45,8 @@ def _is_top(task: Task, ids: Collection[str]) -> bool:
     return task.parent is None or task.parent not in ids
 
 
-def outline_of(tasks: Iterable[Task]) -> Outline:
-    """The outline of the tasks of one task list, the first row selected.
+def _arranged(tasks: Iterable[Task]) -> list[tuple[Task, int]]:
+    """Each task with its depth, in the order of the rows; the one arrangement of both views.
 
     A task whose parent is not among the tasks stands at the top level, so none is dropped.
     """
@@ -54,10 +56,35 @@ def outline_of(tasks: Iterable[Task]) -> Outline:
     for task in given:
         if not _is_top(task, ids) and task.parent is not None:
             children.setdefault(task.parent, []).append(task)
-    rows: list[Row] = []
+    placed: list[tuple[Task, int]] = []
     for top in _ordered(task for task in given if _is_top(task, ids)):
-        rows.extend(_rows_under(top, 0, children))
-    return Outline(tuple(rows))
+        placed.extend(_placed_under(top, 0, children))
+    return placed
+
+
+def outline_of(tasks: Iterable[Task]) -> Outline:
+    """The outline of the tasks of one task list, the first row selected.
+
+    A task whose parent is not among the tasks stands at the top level, so none is dropped.
+    """
+    return Outline(
+        tuple(
+            Row(task.title, depth, task.status is TaskStatus.COMPLETED)
+            for task, depth in _arranged(tasks)
+        )
+    )
+
+
+def outline_tasks(tasks: Iterable[Task]) -> tuple[Task, ...]:
+    """The tasks in the order of the rows, so the row at an index stands for the task there."""
+    return tuple(task for task, _ in _arranged(tasks))
+
+
+def selected_task(outline: Outline, tasks: Sequence[Task]) -> Task | None:
+    """The task at the selected index of the tasks, None when there is none there."""
+    if not outline.rows or outline.selected >= len(tasks):
+        return None
+    return tasks[outline.selected]
 
 
 def moved_down_outline(outline: Outline) -> Outline:
