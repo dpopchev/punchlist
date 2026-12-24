@@ -13,8 +13,10 @@ from gtasks.config import get_settings
 from gtasks.http_json import get_json, post_form
 from gtasks.login import read_client_text, read_token_text, run
 from gtasks.loopback import open_loopback
+from gtasks.overview import run as run_overview
+from gtasks.overview_app import show_overview
 from gtasks.pull import run as run_pull
-from gtasks.store import write_store_text
+from gtasks.store import load_store, read_store_text, write_store_text
 from gtasks.token import remove_token, write_token
 
 
@@ -39,9 +41,9 @@ def build_parser(open_browser: bool) -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
-    `gtasks` and `gtasks login` run the login; `gtasks logout` disconnects the account;
-    `gtasks pull` stores the task lists and tasks of the account. Any other argument is a
-    usage error (exit 2).
+    `gtasks` opens the view of the store; `gtasks login` runs the login; `gtasks logout`
+    disconnects the account; `gtasks pull` stores the task lists and tasks of the account. Any
+    other argument is a usage error (exit 2).
     """
     settings = get_settings()
     args = build_parser(settings.open_browser).parse_args(argv)
@@ -75,12 +77,15 @@ def main(argv: Sequence[str] | None = None) -> None:
                 out=print,
             )
         )
+    if command is None:
+        store = load_store(settings.store_path, read_text=read_store_text)
+        sys.exit(run_overview(store, show=show_overview, out=print))
     status = run(
         client_path=settings.client_path,
         token_path=settings.token_path,
         read_text=read_client_text,
         open_loopback=open_loopback,
-        opens_browser=args.browser if command == "login" else settings.open_browser,
+        opens_browser=args.browser,
         wait_seconds=settings.login_wait_seconds,
         open_browser=webbrowser.open,
         post_form=post_form,
