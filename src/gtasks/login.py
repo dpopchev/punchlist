@@ -39,7 +39,6 @@ _REFUSAL_CAUSES = (
     "- the token went unused for six months;",
     "- the consent screen is in the publishing status Testing, which ends a login after 7 days.",
 )
-_WAIT_SECONDS = 300.0  # how long the login waits for the account to approve in the browser
 
 
 class LoginError(RuntimeError):
@@ -149,6 +148,7 @@ def run(
     read_text: ReadText,
     open_loopback: OpenLoopback,
     opens_browser: bool,
+    wait_seconds: float,
     open_browser: OpenBrowser,
     post_form: PostForm,
     get_json: GetJson,
@@ -194,6 +194,7 @@ def run(
             token_path=token_path,
             open_loopback=open_loopback,
             opens_browser=opens_browser,
+            wait_seconds=wait_seconds,
             open_browser=open_browser,
             post_form=post_form,
             write_token=write_token,
@@ -283,6 +284,7 @@ def _connect(
     token_path: Path,
     open_loopback: OpenLoopback,
     opens_browser: bool,
+    wait_seconds: float,
     open_browser: OpenBrowser,
     post_form: PostForm,
     write_token: WriteToken,
@@ -304,7 +306,7 @@ def _connect(
     out(url)
     if opens_browser:
         open_browser(url)
-    code = parse_callback(wait(_WAIT_SECONDS), state)
+    code = parse_callback(wait(wait_seconds), state)
     answer = post_form(client.token_uri, exchange_form(client, code, pkce.verifier, redirect_uri))
     token = token_from_response(answer, now())
     write_token(token_path, token_to_text(token))
@@ -363,6 +365,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         read_text=read_client_text,
         open_loopback=open_loopback,
         opens_browser=args.browser,
+        wait_seconds=settings.login_wait_seconds,
         open_browser=webbrowser.open,
         post_form=post_form,
         get_json=get_json,

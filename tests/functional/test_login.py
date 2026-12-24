@@ -57,6 +57,8 @@ class _Effects:
     post_error: HttpError | None = None  # raised by the post instead of an answer
     lists_error: HttpError | None = None  # raised by the lists read instead of an answer
     removed: list[Path] = field(default_factory=list)
+    wait_seconds: float = 300.0  # the wait the run is given
+    waits: list[float] = field(default_factory=list)  # the timeouts the loopback was asked to wait
 
     def rand(self, size: int) -> str:
         value = _RANDOM[len(self.states)]
@@ -75,7 +77,12 @@ class _Effects:
     def open_loopback(self) -> tuple[int, Callable[[float], dict[str, str]]]:
         self.loopbacks_opened.append(True)
         state = self.states[0] if self.redirect_state is None else self.redirect_state
-        return 5000, lambda timeout: {"code": _CODE, "state": state}
+
+        def wait(timeout: float) -> dict[str, str]:
+            self.waits.append(timeout)
+            return {"code": _CODE, "state": state}
+
+        return 5000, wait
 
     def post_form(self, url: str, data: Mapping[str, str]) -> dict[str, object]:
         self.posts.append((url, data))
@@ -101,6 +108,7 @@ class _Effects:
             read_text=self.read_text,
             open_loopback=self.open_loopback,
             opens_browser=self.opens_browser,
+            wait_seconds=self.wait_seconds,
             open_browser=lambda url: self.opened_urls.append(url),
             post_form=self.post_form,
             get_json=self.get_json,
@@ -245,6 +253,17 @@ class TestWithTheBrowserOption:
 
     def test_the_status_is_0(self, effects: _Effects) -> None:
         assert effects.status == 0
+
+
+class TestTheWaitIsTheSettingGiven:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(client_text=_CLIENT_TEXT, wait_seconds=42.0)
+        effects.status = effects.run()
+        return effects
+
+    def test_the_loopback_is_asked_for_the_wait_given_to_run(self, effects: _Effects) -> None:
+        assert effects.waits == [42.0]
 
 
 class TestWhenTheRedirectCarriesAnotherState:
