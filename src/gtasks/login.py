@@ -12,6 +12,7 @@ from gtasks.client import Client, ClientError, parse_client, setup_steps
 from gtasks.http_json import HttpError
 from gtasks.loopback import LoopbackTimeout, Wait
 from gtasks.task_list import list_titles
+from gtasks.text_file import ReadText
 from gtasks.token import (
     REFUSAL_CAUSES,
     RenewalError,
@@ -98,8 +99,6 @@ def parse_callback(query: Mapping[str, str], state: str) -> str:
 
 
 # Each effect of the run, as the run takes it.
-# Reads a path as text; raises FileNotFoundError when no file is there.
-ReadText = Callable[[Path], str]
 # Binds the loopback port; returns the port and the wait for the redirect (LoopbackTimeout).
 OpenLoopback = Callable[[], tuple[int, Wait]]
 # Opens a URL in the browser; its answer is not used.
@@ -279,13 +278,3 @@ def _connect(
     token = token_from_response(answer, now())
     write_token(token_path, token_to_text(token))
     return token
-
-
-def read_client_text(path: Path) -> str:
-    """Read the client file as text; raises FileNotFoundError naming the path when it is absent."""
-    return path.read_text(encoding="utf-8")
-
-
-def read_token_text(path: Path) -> str:
-    """Read the token file as text; raises FileNotFoundError naming the path when it is absent."""
-    return path.read_text(encoding="utf-8")

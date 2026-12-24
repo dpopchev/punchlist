@@ -9,12 +9,12 @@ from gtasks.store import (
     StoredList,
     StoreError,
     load_store,
-    read_store_text,
     save_store,
     store_to_text,
     write_store_text,
 )
 from gtasks.task_list import TaskList
+from gtasks.text_file import read_text_file
 
 pytestmark = pytest.mark.edge
 
@@ -49,7 +49,7 @@ def test_the_save_puts_the_text_of_the_store_at_the_path() -> None:
 
 def test_the_reader_reads_the_text_of_the_file(tmp_path: Path) -> None:
     (tmp_path / "store.json").write_text("text", encoding="utf-8")
-    assert read_store_text(tmp_path / "store.json") == "text"
+    assert read_text_file(tmp_path / "store.json") == "text"
 
 
 def test_the_writer_puts_the_text_at_the_path(tmp_path: Path) -> None:

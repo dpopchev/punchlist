@@ -5,13 +5,12 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from gtasks.http_json import HttpError
+from gtasks.text_file import ReadText
 from gtasks.token import TokenError, token_from_text
 
 _REVOKE_URL = "https://oauth2.googleapis.com/revoke"
 _ALREADY_INVALID = "invalid_token"  # the error text Google answers for a token it holds invalid
 
-# Reads a path as text; raises FileNotFoundError when no file is there.
-ReadText = Callable[[Path], str]
 # Posts a form and returns the JSON of the answer; raises HttpError.
 PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
 # Removes the stored token at a path; a missing file is accepted.
