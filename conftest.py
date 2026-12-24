@@ -28,7 +28,7 @@ from gtasks.config import get_settings
 @pytest.fixture(autouse=True)
 def _isolated_config_folder(
     monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
-) -> Generator[None, None, None]:
+) -> Generator[None]:
     """Point the config folder of the user at an empty folder; clear the settings cache around."""
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path_factory.mktemp("xdg")))
     get_settings.cache_clear()
