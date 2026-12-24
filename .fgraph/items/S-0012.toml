@@ -77,13 +77,15 @@ commit = "2699f1f05817639a9ca63d48b538b21ce2970914"
 
 [[tasks]]
 id = "T-0076"
-state = "started"
+state = "completed"
 title = "Show the view in the command and remove the pushed screens"
 description = "Run the shell of the view where the command opened the overview app, and remove the three pushed screens -- the overview app, the outline screen and the detail screen -- with their tests. The command still prints its line and exits 1 for no store. The outline gives no line for no row, so the empty middle column needs no special case, and the constant of its old line goes. The docstrings that said screen say column. The functional tests of the pushed screens of S-0007, S-0008 and S-0009 are trimmed or removed, each assertion that still holds being in the tests of the view; the test of the real command sees the title, the task and the notes in the first frame. Two tests of the real command are seen failing first; its eight tests of the exit status and the title are guards that pass on their first run. Removed files are named below among the others: the three modules of the pushed screens, the functional tests of the outline and of the detail, and every test of the overview app, the outline screen and the detail screen. The files of the earlier Tasks are named as well and are changed only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/cli.py\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\nsrc/punchlist/outline.py\nsrc/punchlist/overview.py\nsrc/punchlist/detail.py\nsrc/punchlist/overview_app.py\nsrc/punchlist/outline_screen.py\nsrc/punchlist/detail_screen.py\ntests/cli/test_view_command.py\ntests/outline/test_outline.py\ntests/overview/test_overview.py\ntests/functional/test_overview.py\ntests/functional/test_outline.py\ntests/functional/test_detail.py\ntests/functional/test_view.py\ntests/overview_app/test_brackets.py\ntests/overview_app/test_keys.py\ntests/overview_app/test_open.py\ntests/outline_screen/test_enter.py\ntests/outline_screen/test_keys.py\ntests/detail_screen/test_keys.py\ntests/view/test_moves.py\ntests/view/test_focus.py\ntests/view/test_scroll.py\ntests/view/test_columns.py\ntests/view_app/test_brackets.py\nRead only: src/punchlist/store.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the store, the pull, the login, moving a task list or a task, the line of a store that holds no task list, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli/test_view_command.py -q && test ! -e src/punchlist/overview_app.py && test ! -e src/punchlist/outline_screen.py && test ! -e src/punchlist/detail_screen.py; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, the command opening the view of three columns"
 created = 2026-12-24 13:27:49+00:00
 started = 2026-12-24 13:36:17+00:00
+completed = 2026-12-24 13:39:40+00:00
+commit = "c241971d40941cbe8f0e50204d56e281aa0a8b98"
 
 [[knowledge]]
 kind = "finding"
