@@ -31,6 +31,15 @@ guard = true
 expected_output = "tests/functional/test_task_order.py, the functional tests of the three invariants under strict xfail marks"
 created = 2026-12-24 17:21:58+00:00
 
+[[tasks]]
+id = "T-0096"
+state = "backlog"
+title = "Add the moves of a task to the outline"
+description = "The model of the outline gains two pure functions, moved_down_tasks and moved_up_tasks, that take the tasks of a task list and the index of a row of the drawn column and return the tasks with that task one place down or up among the tasks under the same parent. The order of the tasks is the position Google gives each one, compared as text among its siblings, and the outline draws by it: so the task and the sibling next to it in the drawn order exchange their positions. The task thus goes past that sibling and the subtasks of that sibling, and its own subtasks go with it, since they stand under their parent. The tuple keeps its order and no other field changes, so the form of the store file is untouched. Where there is nothing to move -- no sibling there, two siblings of one position, an index past the rows, a negative one, no task -- they return the tasks as they were. A task whose parent is not among the tasks counts as a top-level one, as the outline draws it. Nothing calls them yet. The tests are seen failing first on their asserts: both names are added first returning the tasks unchanged. Guards that pass on that first run: the cases with nothing to move, the subtasks keeping their positions, the tuple keeping its order, a subtask keeping its parent, an up move undoing a down move.\nFiles it changes:\nsrc/punchlist/outline.py\ntests/outline/test_move_tasks.py\nRead only: src/punchlist/task.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the store; the view; the pull; the form of the store file."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/outline/test_move_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/outline.py, the two pure moves of a task among the tasks under its parent"
+created = 2026-12-24 17:21:59+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "What a pull does with a task moved on this machine is not decided: Google keeps a position of its own for each task, so a pull after a local move either puts the tasks back in the order of Google or keeps the local order until a push. It is for the developer to decide when S-0015 is ordered or with the sync. Raised by the coordinator on 2026-12-24."
