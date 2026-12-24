@@ -39,3 +39,10 @@ text = "S-0010 is about no term: no term of the record names a setting of gtasks
 noted = 2026-12-24 06:43:57+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0048 and T-0049 of S-0010 were filed as the drafter sonnet-s0010 drafted them, the coordinator changing words alone so their prose names no path they do not change; the complexity of S-0010 was raised from low to medium, since it changes what every run of the suite reads. Its runs, in a clone of main at fe3068a: the check of T-0048 failing with the old conftest (3 failed, 1 passed) and passing with the fixture (4 passed); the check of T-0049 failing on the old config module (12 failed, 15 passed, 2 errors) and passing after (48 passed); the suite from 418 to 451 passed and make check landing exit 0. The proof asked of it: the whole suite run with XDG_CONFIG_HOME and the home folder pointing at a temporary folder whose config file of the user held open_browser = true, a log level of DEBUG and a wait of 0.001 seconds passed with the fixture, 451 of 451, and failed without it, 10 failed, four of them earlier tests of the settings that read the file; so the fixture is what isolates the suite, and the subprocess tests of the real command stay isolated by their own environment. Not run: a config folder given as a relative path, which the XDG rule calls invalid and the draft does not refuse; the third invariant on the real command, since a default wait of 300 seconds cannot be waited out, so it is held by the functional test. The drafter ran the entry of the login once outside a test, with the home folder and XDG_CONFIG_HOME in a temporary folder, to see the Traceback that B-0007 records, and disclosed it. Agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 08:31:58+00:00
+mark = "open"
+side = "process"
