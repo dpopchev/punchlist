@@ -1,4 +1,4 @@
-"""The view of punchlist -- the focused column, what each column has selected, the lists moved."""
+"""The view of punchlist -- the focused column, what each column has selected, the moves."""
 
 from collections.abc import Callable
 from dataclasses import dataclass, replace
@@ -73,39 +73,13 @@ def _moved_task_list(
 ) -> Arrangement:
     """The arrangement after the selected task list moved by `moved`, saved when it moved.
 
-    Only with the focus on the task lists; the selection follows the task list by `step`.
+    The selection follows the task list by `step`.
     """
-    match view.focus:
-        case Column.LISTS:
-            pass
-        case Column.TASKS | Column.DETAIL:
-            return Arrangement(view, store)
-        case _:
-            assert_never(view.focus)
     arranged = moved(store, view.list_selected)
     if arranged == store:
         return Arrangement(view, store)
     save(arranged)
     return Arrangement(replace(view, list_selected=view.list_selected + step), arranged)
-
-
-def move_task_list_down(view: View, store: Store, save: SaveStore) -> Arrangement:
-    """Move the selected task list one place down: change the store, save it whole, follow it.
-
-    Only with the focus on the task lists. On the last place, with no task list, and with the
-    focus elsewhere nothing changes and nothing is saved. The task list stays selected, and the
-    selected task and the scroll of the detail are kept. Raises what `save` raises, StoreError
-    or OSError; the caller then goes on with the view and the store it had.
-    """
-    return _moved_task_list(view, store, save, moved_down_store, 1)
-
-
-def move_task_list_up(view: View, store: Store, save: SaveStore) -> Arrangement:
-    """Move the selected task list one place up: change the store, save it whole, follow it.
-
-    As `move_task_list_down`, the first place being the one it leaves alone.
-    """
-    return _moved_task_list(view, store, save, moved_up_store, -1)
 
 
 def _row_of(store: Store, list_index: int, task_id: str) -> int:
@@ -136,15 +110,15 @@ def move_selected_down(view: View, store: Store, save: SaveStore) -> Arrangement
     """Move the selected entry of the focused column one place down: change, save whole, follow.
 
     With the focus on the tasks it is the selected task, one place down among the tasks under its
-    parent, its subtasks with it; with the focus on the task lists it is the selected task list,
-    as `move_task_list_down`; with the focus on the detail nothing moves. On the last place and
-    with nothing selected nothing changes and nothing is saved. The moved entry stays selected,
-    and the other selections and the scroll of the detail are kept. Raises what `save` raises,
-    StoreError or OSError; the caller then goes on with the view and the store it had.
+    parent, its subtasks with it; with the focus on the task lists it is the selected task list;
+    with the focus on the detail nothing moves. On the last place and with nothing selected
+    nothing changes and nothing is saved. The moved entry stays selected, and the other
+    selections and the scroll of the detail are kept. Raises what `save` raises, StoreError or
+    OSError; the caller then goes on with the view and the store it had.
     """
     match view.focus:
         case Column.LISTS:
-            return move_task_list_down(view, store, save)
+            return _moved_task_list(view, store, save, moved_down_store, 1)
         case Column.TASKS:
             return _moved_task(view, store, save, with_moved_down_task)
         case Column.DETAIL:
@@ -160,7 +134,7 @@ def move_selected_up(view: View, store: Store, save: SaveStore) -> Arrangement:
     """
     match view.focus:
         case Column.LISTS:
-            return move_task_list_up(view, store, save)
+            return _moved_task_list(view, store, save, moved_up_store, -1)
         case Column.TASKS:
             return _moved_task(view, store, save, with_moved_up_task)
         case Column.DETAIL:

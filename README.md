@@ -19,6 +19,17 @@ so it holds after `q` and a new run. Google gives a task list no position, so th
 on this machine alone and no sync pushes it. `punch pull` keeps the places of the task lists the
 store holds, puts one new at Google last and drops one deleted there.
 
+## The order of the tasks
+
+With the focus on the tasks, `J` moves the selected task one place down and `K` one place up among
+the tasks under the same parent: the top-level tasks of the task list, or the subtasks of one
+task. Its subtasks move with it, it stays selected, and the order is saved to the store at once, so
+it holds after `q` and a new run. On the first task under a parent `K` changes nothing, nor `J` on
+the last, and a task never leaves its parent or its task list. A move exchanges the positions of
+the two tasks, which is how the column orders them. `punch pull` takes the tasks as Google gives
+them, so it puts the tasks back in the order of Google. With the focus on the detail `J` and `K`
+do nothing.
+
 ## Settings
 
 punch reads its settings from `config.toml` in the folder `punchlist` under `$XDG_CONFIG_HOME`

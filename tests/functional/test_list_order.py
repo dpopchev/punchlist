@@ -151,18 +151,20 @@ class TestKOnTheFirstAndJOnTheLastChangeNothing:
         assert _scenario(["j", "j", "J"]).saved == ()
 
 
-class TestJAndKWithTheFocusOnTheTasksOrTheDetailDoNothing:
-    def test_j_on_the_tasks_saves_nothing(self) -> None:
-        assert _scenario(["l", "J"]).saved == ()
-
-    def test_k_on_the_tasks_saves_nothing(self) -> None:
-        assert _scenario(["j", "l", "K"]).saved == ()
-
+class TestJAndKWithTheFocusOnTheDetailDoNothing:
     def test_j_on_the_detail_saves_nothing(self) -> None:
         assert _scenario(["l", "l", "J"]).saved == ()
 
+    def test_k_on_the_detail_saves_nothing(self) -> None:
+        assert _scenario(["j", "l", "l", "K"]).saved == ()
+
+
+class TestJAndKWithTheFocusOnTheTasksLeaveTheTaskListsInTheirPlaces:
     def test_j_on_the_tasks_leaves_the_task_lists_in_their_places(self) -> None:
         assert _scenario(["l", "J"]).lists == _FIRST_FRAME
+
+    def test_k_on_the_tasks_leaves_the_task_lists_in_their_places(self) -> None:
+        assert _scenario(["j", "l", "K"]).lists == "  Trips\n> Errands\n  Nothing"
 
 
 _CLIENT_PATH = Path("/fake/config/client.json")

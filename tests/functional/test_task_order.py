@@ -20,8 +20,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-_UNTIL_THE_VIEW = pytest.mark.xfail(strict=True, reason="S-0015: J and K move a task")
-
 
 def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
     """An invented task."""
@@ -124,7 +122,6 @@ def _parents(store: Store) -> dict[str, str | None]:
 
 
 class TestJMovesTheSelectedTaskDown:
-    @_UNTIL_THE_VIEW
     def test_a_task_goes_below_the_next_one_with_its_subtasks(self) -> None:
         assert _scenario([*_TO_PLAN_TRIP, "J"]).tasks == (
             "  [ ] Pack bags\n"
@@ -134,11 +131,9 @@ class TestJMovesTheSelectedTaskDown:
             "  [ ] Post letter"
         )
 
-    @_UNTIL_THE_VIEW
     def test_the_detail_is_still_its_own(self) -> None:
         assert _after_a_move([*_TO_PLAN_TRIP, "J"]).detail.startswith("Title: Plan trip")
 
-    @_UNTIL_THE_VIEW
     def test_a_subtask_goes_below_the_next_subtask(self) -> None:
         assert _scenario([*_TO_BOOK_HOTEL, "J"]).tasks == (
             "  [ ] Plan trip\n"
@@ -148,13 +143,11 @@ class TestJMovesTheSelectedTaskDown:
             "  [ ] Post letter"
         )
 
-    @_UNTIL_THE_VIEW
     def test_the_task_list_beside_it_is_the_same(self) -> None:
         assert _after_a_move([*_TO_PLAN_TRIP, "J"]).lists == _ERRANDS
 
 
 class TestKMovesTheSelectedTaskUp:
-    @_UNTIL_THE_VIEW
     def test_a_task_goes_above_the_one_before_with_its_subtasks(self) -> None:
         assert _scenario([*_TO_PACK_BAGS, "K"]).tasks == (
             "> [ ] Pack bags\n"
@@ -164,21 +157,17 @@ class TestKMovesTheSelectedTaskUp:
             "  [ ] Post letter"
         )
 
-    @_UNTIL_THE_VIEW
     def test_the_detail_is_still_its_own(self) -> None:
         assert _after_a_move([*_TO_PACK_BAGS, "K"]).detail.startswith("Title: Pack bags")
 
-    @_UNTIL_THE_VIEW
     def test_k_after_j_puts_the_task_back(self) -> None:
         assert _last_saved([*_TO_PLAN_TRIP, "J", "K"]).lists[:1] == _STORE.lists[:1]
 
 
 class TestTheOrderIsSavedAtOnce:
-    @_UNTIL_THE_VIEW
     def test_each_move_is_saved(self) -> None:
         assert len(_scenario([*_TO_PLAN_TRIP, "J", "K"]).saved) == 2
 
-    @_UNTIL_THE_VIEW
     def test_the_saved_store_draws_the_moved_order(self) -> None:
         assert _next_run([*_TO_PLAN_TRIP, "J"], _TO_PLAN_TRIP).tasks == (
             "> [ ] Pack bags\n"
@@ -188,27 +177,23 @@ class TestTheOrderIsSavedAtOnce:
             "  [ ] Post letter"
         )
 
-    @_UNTIL_THE_VIEW
     def test_the_other_task_list_is_saved_as_it_was(self) -> None:
         assert _last_saved([*_TO_PLAN_TRIP, "J"]).lists[1:] == _STORE.lists[1:]
 
 
 class TestTheOrderHoldsAfterQAndANewRun:
-    @_UNTIL_THE_VIEW
     def test_a_new_run_shows_the_moved_task_in_its_place(self) -> None:
         assert _next_run([*_TO_PLAN_TRIP, "J", "q"], _TO_PLAN_TRIP).tasks.splitlines()[:2] == [
             "> [ ] Pack bags",
             "  [ ] Plan trip",
         ]
 
-    @_UNTIL_THE_VIEW
     def test_a_new_run_shows_the_moved_subtask_in_its_place(self) -> None:
         assert _next_run([*_TO_BOOK_HOTEL, "J", "q"], _TO_PLAN_TRIP).tasks.splitlines()[1:3] == [
             "    [ ] Buy tickets",
             "    [ ] Book hotel",
         ]
 
-    @_UNTIL_THE_VIEW
     def test_a_new_run_shows_two_moves(self) -> None:
         assert _next_run([*_TO_PLAN_TRIP, "J", "J", "q"], _TO_PLAN_TRIP).tasks.splitlines()[0] == (
             "> [ ] Pack bags"
@@ -236,11 +221,9 @@ class TestKOnTheFirstAndJOnTheLastChangeNothing:
 
 
 class TestATaskNeverLeavesItsParentOrItsTaskList:
-    @_UNTIL_THE_VIEW
     def test_a_moved_subtask_keeps_its_parent(self) -> None:
         assert _parents(_last_saved([*_TO_BOOK_HOTEL, "J"])) == _parents(_STORE)
 
-    @_UNTIL_THE_VIEW
     def test_a_moved_task_keeps_its_task_list(self) -> None:
         assert sorted(_task_ids(_last_saved([*_TO_PLAN_TRIP, "J"]), 0)) == [
             "a",
@@ -250,7 +233,6 @@ class TestATaskNeverLeavesItsParentOrItsTaskList:
             "c",
         ]
 
-    @_UNTIL_THE_VIEW
     def test_a_moved_task_does_not_enter_the_other_task_list(self) -> None:
         assert _task_ids(_last_saved([*_TO_PLAN_TRIP, "J"]), 1) == ["e"]
 
