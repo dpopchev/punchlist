@@ -26,11 +26,13 @@ from gtasks.config import get_settings
 
 
 @pytest.fixture(autouse=True)
-def _isolated_config_folder(
+def _isolated_user_folders(
     monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
 ) -> Generator[None]:
-    """Point the config folder of the user at an empty folder; clear the settings cache around."""
+    """Point the config, state and home folders of the user at empty folders; clear the cache."""
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path_factory.mktemp("xdg")))
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path_factory.mktemp("xdgstate")))
+    monkeypatch.setenv("HOME", str(tmp_path_factory.mktemp("home")))
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()
@@ -158,7 +160,7 @@ def _private_imports(root: Path) -> list[str]:
     for path in files:
         try:
             tree = ast.parse(path.read_text(encoding="utf-8"))
-        except (SyntaxError, UnicodeDecodeError):
+        except SyntaxError, UnicodeDecodeError:
             continue
         for node in ast.walk(tree):
             if not isinstance(node, ast.ImportFrom):
