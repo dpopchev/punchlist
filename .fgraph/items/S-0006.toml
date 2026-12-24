@@ -1,5 +1,5 @@
 id = "S-0006"
-state = "started"
+state = "completed"
 title = "gtasks pull stores the task lists and tasks of the account on this machine"
 description = "The skeleton of the Feature, on the simplest real version of each step: a full pull at every run, with no changed-since filter, and one JSON file as the store behind a load and a save. Google gives 100 tasks a page and 1000 task lists a page, so both are read page by page. An expired access part of the token is renewed as the login renews it. Deleted tasks are not pulled. The developer runs the first invariant against Google; the two others are held by functional tests with fakes."
 parent = "F-0002"
@@ -14,7 +14,9 @@ about = [
 complexity = "medium"
 created = 2026-12-24 06:42:59+00:00
 started = 2026-12-24 07:08:46+00:00
+completed = 2026-12-24 07:22:16+00:00
 agent = "sonnet-s0006"
+commit = "04790c1"
 
 [criterion]
 given = "a stored token of a connected account"
