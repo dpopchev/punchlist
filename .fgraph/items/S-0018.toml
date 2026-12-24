@@ -1,0 +1,26 @@
+id = "S-0018"
+state = "backlog"
+title = "The first run of punch shows demo task lists whose tasks are the steps of a tour of the view"
+description = "Asked by the developer on 2026-12-24: put several demo lists and steps so that when it is initialized one can go over them. Read by the coordinator as: with no store yet, punch writes a small store of demo task lists and opens it, the tasks being the steps of a tour of the keys. It replaces the part of S-0013 by which the first run shows three empty columns. It waits for S-0014, so the tour can name the keys that move a task list. Open for the developer: whether the demo is written to the store, as filed, or only shown while no store exists and never written. Left out: a command that writes the demo again, a demo in another language, any task list added by hand."
+about = [
+    "view",
+    "store",
+    "task-list",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-24 14:49:02+00:00
+depends_on = [
+    "S-0014",
+]
+amends = "S-0013"
+
+[criterion]
+given = "a home folder with no store file"
+when = "punch runs"
+invariants = [
+    "the view opens on several demo task lists, the first selected, whose tasks read as the steps of a tour: each names a key of the view and what it does, and among them are a task with notes, a due date and a subtask, a completed task, and a task list with no task",
+    "the demo is written to the store at that first run, so the next run shows it again and its task lists are moved and kept like any other",
+    "a store file that exists is never given the demo: one with no task list shows empty columns, and one that cannot be read keeps its line and the exit status 1",
+    "punch pull, punch login and punch logout never write the demo, and a pull replaces the demo by the task lists of the account",
+]
