@@ -1,12 +1,14 @@
 id = "S-0010"
-state = "started"
+state = "completed"
 title = "A setting written in the config file of the user is used by gtasks"
 parent = "F-0002"
 realizes = 5
 complexity = "medium"
 created = 2026-12-24 06:43:05+00:00
 started = 2026-12-24 08:32:02+00:00
+completed = 2026-12-24 08:39:58+00:00
 agent = "sonnet-s0010"
+commit = "57b6c93"
 
 [criterion]
 given = "the file config.toml in the gtasks folder of the config folder of the user, ~/.config/gtasks by default"

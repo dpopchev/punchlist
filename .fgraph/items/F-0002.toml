@@ -1,5 +1,5 @@
 id = "F-0002"
-state = "started"
+state = "completed"
 title = "The task lists and tasks of the account are read in the terminal, offline, with vim-like keys"
 description = "The read-only first step of the local-first gtasks the developer asked for on 2026-12-24: the view reads the store alone, and Google is reached by the pull alone. Left out: the settling of the layout and the key map, local modification, the sync with its diffs and its push, and Google as an optional adapter."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 created = 2026-12-24 06:42:58+00:00
 started = 2026-12-24 07:08:46+00:00
+completed = 2026-12-24 08:39:58+00:00
+commit = "57b6c93"
 criteria = [
     "gtasks pull copies the task lists and tasks of the account to this machine and says how many of each it stored",
     "gtasks opens the task lists from the store in the terminal with the network off; j and k move, q quits",
