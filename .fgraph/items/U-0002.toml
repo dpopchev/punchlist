@@ -19,13 +19,16 @@ then = "it passes with a functional test that holds the line `The task lists cou
 
 [[tasks]]
 id = "T-0023"
-state = "backlog"
+state = "completed"
 title = "Add the functional test of a listing refused on a stored token"
 description = "Guard: the behavior already runs, so the new tests pass on their first run, and the check fails today only because the class is absent. With a stored token that is still valid and a lists read that raises HttpError(403, \"the Google Tasks API is not enabled\"), run gives the reason line, keeps the stored token, writes no token, opens no browser and no loopback, and returns 1. A class TestListingRefusedOnAStoredToken, placed after TestListingRefusedAfterTheExchange, through run() with the fakes of this file and never main(), one assert per test: the reason line \"The task lists could not be read: HTTP 403: the Google Tasks API is not enabled\" is given; the line \"The account is connected and the token is stored.\" is not given; the stored token is not removed; no token is written; no browser is opened; no loopback is opened; the status is 1. If one of them fails against the code as it is, that is a defect: stop, block the Task and hand back, never change the login to fit.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH pointing into a fresh folder of mktemp -d; never read, list, copy or remove the real token file or the real client file of the home folder. No test reaches Google or opens a browser.\nFiles it changes:\ntests/functional/test_login.py\nRead only: src/gtasks/login.py, src/gtasks/token.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file under src, the HTTP helper and its tests, the logout tests."
 check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/functional/test_login.py -q -k TestListingRefusedOnAStoredToken; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_login.py, the class TestListingRefusedOnAStoredToken"
 created = 2026-12-24 06:51:59+00:00
+started = 2026-12-24 06:52:48+00:00
+completed = 2026-12-24 06:53:28+00:00
+commit = "59d5f123e88e55bb2f761ce1b3a559fc6d03dcde"
 
 [[knowledge]]
 kind = "finding"
