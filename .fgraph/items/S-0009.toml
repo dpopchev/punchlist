@@ -43,12 +43,13 @@ commit = "5e23a12a41d6c4d94da2e9e1bfae5a640d86226d"
 
 [[tasks]]
 id = "T-0046"
-state = "backlog"
+state = "started"
 title = "Add the selected task to the outline model"
 description = "The pure selection of the outline. outline_of keeps its rows and what it returns; its rows and a new function share one arrangement, so the row at an index stands for the task at that index. outline_tasks(tasks) returns the tasks in the order of the rows, as a tuple. selected_task(outline, tasks) returns the task at the selected index of those tasks, and None when there is none there: an outline with no row, or tasks that hold fewer than the selected index needs, so it never raises. Row keeps its three fields, so the outline tests of the earlier story stay as they are and stay green, which the check also runs.\nTests, a new file marked view, one assert each, over invented tasks given out of their order, a subtask among them: the tasks stand in the order of the rows; there is one task for each row; no task gives no task; the first row selects the first task; an outline moved down selects the next task; an outline with no row selects no task; an outline with rows and no task given selects no task.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/outline.py\ntests/outline/test_selected_task.py\nRead only: src/gtasks/task.py, tests/outline/test_outline.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: Textual, the outline screen, the overview, the command line."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/outline/test_selected_task.py tests/outline/test_outline.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/outline.py, the tasks in the order of the rows and the task of the selected row"
 created = 2026-12-24 08:10:16+00:00
+started = 2026-12-24 08:12:36+00:00
 
 [[tasks]]
 id = "T-0047"
