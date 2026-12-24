@@ -53,3 +53,13 @@ side = "project"
 about = [
     "store",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "gtasks alone opens the view of the store, and the login becomes gtasks login; gtasks logout and gtasks pull stand beside it. Why: the view is what the developer opens every day, and the login is run once. Not taken: a subcommand for the view. It changes the When that S-0002, S-0003 and S-0005 landed, and S-0007 carries the change. Recommended by the coordinator and agreed by the developer at the intake of 2026-12-24."
+noted = 2026-12-24 06:43:40+00:00
+side = "project"
+about = [
+    "login",
+    "store",
+]
