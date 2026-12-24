@@ -1,5 +1,5 @@
 id = "B-0002"
-state = "started"
+state = "completed"
 title = "An answer that is not JSON is refused as an HttpError"
 about = [
     "login",
@@ -7,7 +7,9 @@ about = [
 complexity = "low"
 created = 2026-12-23 20:38:02+00:00
 started = 2026-12-24 06:48:53+00:00
+completed = 2026-12-24 06:51:29+00:00
 agent = "haiku-b0002"
+commit = "6354655"
 filed_during = "S-0004"
 
 [criterion]
