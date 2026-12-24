@@ -16,6 +16,11 @@ agent = "haiku-u0008"
 commit = "ee39ee6"
 amends = "S-0011"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0008, as a user who is not root (uid 1000), with the real `uv run punch pull` and `uv run punch` under env -i in a fresh clone of main at fcb833e, which holds the landing ee39ee6, each case in a fresh temporary folder D used as HOME with an invented token under D/.local/state/punchlist, an invented client file under D/.config/punchlist and a local server on 127.0.0.1 playing the Google Tasks API with one list and one task; the view in tmux on its own socket. Invariant 1: with XDG_DATA_HOME=D/data the pull prints \"Stored 1 task lists and 1 tasks.\", exit 0, the store is D/data/punchlist/store.json and nowhere else, and the view draws the title of the list and its task; with the variable unset, then empty, then the relative value rel, the store is D/.local/share/punchlist/store.json each time, no folder rel appears, and the view draws the title. Invariant 2: in each of those cases the token is the only file under D/.local/state and the client file the only one under D/.config. Invariant 3: with a store of another title placed under D/.local/state/punchlist, the view opened before any pull shows three empty columns and not that title; the pull leaves that file with the same sha256 and writes the new store under D/.local/share/punchlist; the view after it shows no word of the old title. Invariant 4: with PUNCHLIST_STORE_PATH=D/elsewhere/s.json the pull writes that file and nothing under D/.local/share or D/data, and the view draws the title from it. Every stderr empty, no Traceback, no process left. The coordinator read the kept list of files of the unset case, the kept first frame of the first case and the kept frame of the view before the pull. Limits: one extra run of the third case had a fault in the script of the runner and does not count; the key store_path of a config file was held by the tests of the lane and not by this run. Seen on the way: a title wider than the column of the task lists wraps, and its second line starts at the edge where a mark would stand, so it reads as another row; filed apart."
+on = 2026-12-24 14:48:03+00:00
+
 [criterion]
 given = "a home folder with a token under the state folder and no store"
 when = "punch pull runs, then punch"
