@@ -10,3 +10,4 @@
 
 log_level = "INFO"
 open_browser = false
+login_wait_seconds = 300.0

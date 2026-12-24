@@ -21,6 +21,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.delenv("GTASKS_CLIENT_PATH", raising=False)
     monkeypatch.delenv("GTASKS_TOKEN_PATH", raising=False)
     monkeypatch.delenv("GTASKS_OPEN_BROWSER", raising=False)
+    monkeypatch.delenv("GTASKS_LOGIN_WAIT_SECONDS", raising=False)
     get_settings.cache_clear()
 
 
@@ -94,3 +95,12 @@ def test_open_browser_variable_turns_the_browser_opening_on(
 ) -> None:
     monkeypatch.setenv("GTASKS_OPEN_BROWSER", "true")
     assert Settings().open_browser is True
+
+
+def test_login_wait_defaults_to_300_seconds() -> None:
+    assert Settings().login_wait_seconds == 300.0
+
+
+def test_login_wait_variable_overrides_the_field(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GTASKS_LOGIN_WAIT_SECONDS", "120")
+    assert Settings().login_wait_seconds == 120.0
