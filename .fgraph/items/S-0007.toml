@@ -82,3 +82,10 @@ text = "The Tasks T-0035 to T-0040 of S-0007 were filed as the drafter sonnet-s0
 noted = 2026-12-24 07:31:59+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "overview -- the full-screen display in the terminal of the task lists of the store, one selected, moved by keys. Proposed by the drafter sonnet-s0007 as the word for the screen S-0007 adds and used as the name of its two modules, overview and overview_app; no term of the record names the screen, and the word view is taken by the test marker of the reading side. Not added as a term: open for the developer, who may give another word, in which case the modules are renamed by an Upkeep. S-0008 and S-0009 add two more screens that will need their words too."
+noted = 2026-12-24 07:32:00+00:00
+mark = "open"
+side = "project"
