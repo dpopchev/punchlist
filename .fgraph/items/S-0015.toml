@@ -25,7 +25,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0095"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the order of the tasks"
 description = "A guard: one new test file, which passes on its first run through its marks. It holds the functional tests of the three invariants of the Story over its Given: one task list of three tasks, the first with two subtasks, and a second task list beside it. The view is driven by key presses through the Textual shell with a fake save that keeps each store it was given, and a new run starts from the last store kept. A test that a key which moves nothing could pass for the wrong reason reads its result through a helper that gives nothing drawn when nothing was saved. The tests of the cases with nothing to move and of the focus on the detail carry no mark, since they hold today, and are guards. Every other class is under a strict xfail mark until the Task that makes it hold. One assert per test, the functional marker, fakes and no mock, no call of the entry function.\nFiles it changes:\ntests/functional/test_task_order.py\nRead only: tests/functional/test_list_order.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source of the package; every other test."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_task_order.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -33,6 +33,8 @@ guard = true
 expected_output = "tests/functional/test_task_order.py, the functional tests of the three invariants under strict xfail marks"
 created = 2026-12-24 17:21:58+00:00
 started = 2026-12-24 17:22:44+00:00
+completed = 2026-12-24 17:26:46+00:00
+commit = "505f90724606d368026d3e2e23fd53de881b37eb"
 
 [[tasks]]
 id = "T-0096"
