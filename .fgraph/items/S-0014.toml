@@ -17,6 +17,11 @@ completed = 2026-12-24 15:39:45+00:00
 agent = "sonnet-s0014"
 commit = "d43c7e7"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0014, as a user who is not root (uid 1000), with the real `uv run punch` under env -i in a fresh clone of main at d5fba0c, which holds the landing d43c7e7, each case in a fresh temporary folder D used as HOME with a store of the three invented task lists Alpha, Bravo and Charlie under D/.local/share/punchlist, the view in tmux on its own socket in a pane of 110 by 24, the pane kept after each key. Invariant 1: after j then K the task lists read Bravo, selected, then Alpha, Charlie, with the task of Bravo in the column of the tasks and in the detail; after J they read Alpha, Bravo selected, Charlie, the task of Bravo still beside it. Invariant 2: after j, K and q the ids of the store file read b, a, c and its sha256 differs from the one before; a second run draws Bravo, Alpha, Charlie. Invariant 3: on that store, with an invented token and client file and a local server on 127.0.0.1 that answers the task lists c, a retitled Alpha Two, and a new d Delta, punch pull prints \"Stored 3 task lists and 3 tasks.\", exit 0, the store then reads a, c, d with the title Alpha Two, Bravo gone, and the view draws Alpha Two, Charlie, Delta. Invariant 4: K on the first task list and J on the last leave the order drawn as it was; J and K with the focus on the tasks and with the focus on the detail change nothing; the sha256 and the time of change of the store file are the same before and after that whole run. No Traceback, no process left. The coordinator read the kept frame after K, the kept frame of the second run and the kept frame after the pull. Limits: the exit status of the view was not read, only that q ended it; a save that fails was not run with the real command and is held by tests with a fake save; real Google was not run."
+on = 2026-12-24 15:43:02+00:00
+
 [criterion]
 given = "a store that holds three task lists"
 when = "J or K is pressed in the view with the focus on the task lists"
