@@ -1,0 +1,26 @@
+id = "S-0012"
+state = "backlog"
+title = "The view of punch shows the task lists, the tasks and the detail in three columns moved by h, j, k and l"
+description = "The three columns replace the screens pushed one over another that S-0008 and S-0009 landed: nothing is in front of anything, so there is no screen to return from. The order of the tasks, their marks and indentation, and the fields of the detail stay as S-0008#3 and S-0009#2 rule them. Left out: any change to the store, moving a task list or a task, the line that says no sync is set up, and a layout for a terminal too narrow for three columns."
+parent = "F-0003"
+realizes = 1
+about = [
+    "view",
+    "column",
+    "detail",
+    "task-list",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-24 12:30:41+00:00
+amends = "S-0008"
+
+[criterion]
+given = "a store that holds several task lists, one of them with no task, and tasks with notes, a due date and subtasks"
+when = "punch runs and the keys h, j, k, l and Enter are pressed"
+invariants = [
+    "the three columns are shown at once from the first frame: the task lists on the left with the first one selected, the titles of its tasks in the middle in the order and with the marks S-0008 landed, the detail of its first task on the right with the fields S-0009 landed",
+    "j and k move the selection inside the focused column and the columns to its right follow at once: another task list changes the tasks and the detail, another task changes the detail",
+    "l or Enter moves the focus one column to the right and h one to the left, the selection of every column kept; with the focus on the detail j and k scroll it; q leaves the view from any column with the exit status 0",
+    "a task list with no task shows an empty middle column and an empty detail, and l and Enter leave the focus on the task lists; h on the task lists and l on the detail do nothing",
+]
