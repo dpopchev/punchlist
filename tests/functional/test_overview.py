@@ -71,7 +71,7 @@ class _NoStore:
     def __init__(self) -> None:
         self.shown: list[Store] = []
         self.said: list[str] = []
-        self.status = run(Store(), show=self.shown.append, out=self.said.append)
+        self.status = run(lambda: Store(), show=self.shown.append, out=self.said.append)
 
 
 class TestWithNoStore:

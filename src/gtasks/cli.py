@@ -79,8 +79,13 @@ def main(argv: Sequence[str] | None = None) -> None:
             )
         )
     if command is None:
-        store = load_store(settings.store_path, read_text=read_text_file)
-        sys.exit(run_overview(store, show=show_overview, out=print))
+        sys.exit(
+            run_overview(
+                lambda: load_store(settings.store_path, read_text=read_text_file),
+                show=show_overview,
+                out=print,
+            )
+        )
     status = run(
         client_path=settings.client_path,
         token_path=settings.token_path,
