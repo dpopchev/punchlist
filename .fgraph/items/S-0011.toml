@@ -25,13 +25,15 @@ invariants = [
 
 [[tasks]]
 id = "T-0059"
-state = "started"
+state = "completed"
 title = "Isolate the state folder and the home folder of the user in the root conftest fixture"
 description = "The safety step of S-0011, first, before any default path follows a folder of the user: the autouse fixture of the root conftest, which already points the config folder of the user at an empty temporary folder, also points XDG_STATE_HOME and HOME at empty temporary folders of their own, so that no test reaches the state folder or the home folder of a real user through a default path, a test that unsets a variable included. The fixture is renamed for what it isolates and its docstring says it; nothing refers to its old name. No source of the package changes.\nTests, in the isolation test file of the config module, one assert each, each seen failing before the fixture changes: the state folder of the user is under the base temporary folder of pytest; it holds no file; the home folder of the user is under that base folder; it holds no file. Their names hold state_folder and home_folder, the two words the check selects by. The whole suite stays green: no earlier test changes.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\n./conftest.py\ntests/config/test_suite_isolation.py\nRead only: src/gtasks/config.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every other file; the config module, which the later Tasks change."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/config/test_suite_isolation.py -k \"state_folder or home_folder\" -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./conftest.py, whose autouse fixture points XDG_STATE_HOME and HOME at empty temporary folders for every test"
 created = 2026-12-24 10:17:25+00:00
 started = 2026-12-24 10:18:17+00:00
+completed = 2026-12-24 10:20:05+00:00
+commit = "621f32843e8508acd89e6767aff22e921b83ecf6"
 
 [[tasks]]
 id = "T-0060"
