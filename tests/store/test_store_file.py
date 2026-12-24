@@ -1,0 +1,94 @@
+"""Tests for the load, the save and the file write of the store, on tmp_path."""
+
+from pathlib import Path
+
+import pytest
+
+from gtasks.store import (
+    Store,
+    StoredList,
+    StoreError,
+    load_store,
+    read_store_text,
+    save_store,
+    store_to_text,
+    write_store_text,
+)
+from gtasks.task_list import TaskList
+
+pytestmark = pytest.mark.edge
+
+_STORE = Store((StoredList(TaskList("l1", "Home", "u1"), ()),))
+_OTHER = Store((StoredList(TaskList("l2", "Work", "u2"), ()),))
+
+
+def _missing(path: Path) -> str:
+    raise FileNotFoundError(path)
+
+
+def test_the_load_of_a_missing_file_is_the_empty_store() -> None:
+    assert load_store(Path("store.json"), read_text=_missing) == Store()
+
+
+def test_the_load_of_a_valid_file_is_its_store() -> None:
+    assert load_store(Path("store.json"), read_text=lambda path: store_to_text(_STORE)) == _STORE
+
+
+def test_the_load_of_a_file_that_holds_no_store_is_refused() -> None:
+    with pytest.raises(StoreError):
+        load_store(Path("store.json"), read_text=lambda path: "not a store")
+
+
+def test_the_save_puts_the_text_of_the_store_at_the_path() -> None:
+    written: list[tuple[Path, str]] = []
+    save_store(
+        Path("store.json"), _STORE, write_text=lambda path, text: written.append((path, text))
+    )
+    assert written == [(Path("store.json"), store_to_text(_STORE))]
+
+
+def test_the_reader_reads_the_text_of_the_file(tmp_path: Path) -> None:
+    (tmp_path / "store.json").write_text("text", encoding="utf-8")
+    assert read_store_text(tmp_path / "store.json") == "text"
+
+
+def test_the_writer_puts_the_text_at_the_path(tmp_path: Path) -> None:
+    write_store_text(tmp_path / "store.json", store_to_text(_STORE))
+    assert (tmp_path / "store.json").read_text(encoding="utf-8") == store_to_text(_STORE)
+
+
+def test_the_writer_makes_the_folder(tmp_path: Path) -> None:
+    write_store_text(tmp_path / "state" / "store.json", store_to_text(_STORE))
+    assert (tmp_path / "state" / "store.json").is_file()
+
+
+def test_the_file_is_private_to_its_owner(tmp_path: Path) -> None:
+    write_store_text(tmp_path / "store.json", store_to_text(_STORE))
+    assert (tmp_path / "store.json").stat().st_mode & 0o777 == 0o600
+
+
+def test_a_second_write_replaces_the_first(tmp_path: Path) -> None:
+    write_store_text(tmp_path / "store.json", store_to_text(_STORE))
+    write_store_text(tmp_path / "store.json", store_to_text(_OTHER))
+    assert (tmp_path / "store.json").read_text(encoding="utf-8") == store_to_text(_OTHER)
+
+
+def test_no_staged_file_is_left_after_a_write(tmp_path: Path) -> None:
+    write_store_text(tmp_path / "store.json", store_to_text(_STORE))
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["store.json"]
+
+
+class TestARefusedText:
+    @pytest.fixture
+    def path(self, tmp_path: Path) -> Path:
+        path = tmp_path / "store.json"
+        path.write_text(store_to_text(_STORE), encoding="utf-8")
+        with pytest.raises(StoreError):
+            write_store_text(path, "not a store")
+        return path
+
+    def test_the_old_file_is_as_it_was(self, path: Path) -> None:
+        assert path.read_text(encoding="utf-8") == store_to_text(_STORE)
+
+    def test_no_staged_file_is_left(self, path: Path) -> None:
+        assert sorted(entry.name for entry in path.parent.iterdir()) == ["store.json"]

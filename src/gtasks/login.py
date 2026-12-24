@@ -1,44 +1,31 @@
 """The login of gtasks -- connects an account to Google Tasks through the browser."""
 
-import argparse
 import base64
 import hashlib
-import logging
 import secrets
-import sys
-import time
-import webbrowser
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode
 
-from gtasks.account import disconnect_account
 from gtasks.client import Client, ClientError, parse_client, setup_steps
-from gtasks.config import get_settings
-from gtasks.http_json import HttpError, get_json, post_form
-from gtasks.loopback import LoopbackTimeout, Wait, open_loopback
+from gtasks.http_json import HttpError
+from gtasks.loopback import LoopbackTimeout, Wait
 from gtasks.task_list import list_titles
 from gtasks.token import (
+    REFUSAL_CAUSES,
+    RenewalError,
+    RenewalRefusedError,
     Token,
     TokenError,
-    refreshed_token,
-    remove_token,
     token_from_response,
     token_from_text,
-    token_is_expired,
     token_to_text,
-    write_token,
+    valid_token,
 )
 
 SCOPE = "https://www.googleapis.com/auth/tasks"
 _LISTS_URL = "https://tasks.googleapis.com/tasks/v1/users/@me/lists"
-_REFUSAL_CAUSES = (
-    "Google refuses a renewal when:",
-    "- the account revoked the access;",
-    "- the token went unused for six months;",
-    "- the consent screen is in the publishing status Testing, which ends a login after 7 days.",
-)
 
 
 class LoginError(RuntimeError):
@@ -89,16 +76,6 @@ def exchange_form(client: Client, code: str, verifier: str, redirect_uri: str) -
         "code": code,
         "code_verifier": verifier,
         "redirect_uri": redirect_uri,
-        "client_id": client.client_id,
-        "client_secret": client.client_secret,
-    }
-
-
-def refresh_form(client: Client, refresh_token: str) -> dict[str, str]:
-    """The fields of the refresh_token grant at the token endpoint."""
-    return {
-        "grant_type": "refresh_token",
-        "refresh_token": refresh_token,
         "client_id": client.client_id,
         "client_secret": client.client_secret,
     }
@@ -208,11 +185,6 @@ def run(
     return _print_lists(token, get_json=get_json, out=out, connected=True)
 
 
-def _is_refusal(error: HttpError) -> bool:
-    """True for the answer of Google that refuses a refresh: status 400 with invalid_grant."""
-    return error.status == 400 and "invalid_grant" in str(error)
-
-
 def _use_stored(
     client: Client,
     stored: Token,
@@ -230,28 +202,24 @@ def _use_stored(
     A refusal removes the stored token; any other failure keeps it. Nothing of the token, the
     client secret or the form is given to `out`.
     """
-    token = stored
-    if token_is_expired(stored, now()):
-        try:
-            answer = post_form(client.token_uri, refresh_form(client, stored.refresh_token))
-            token = refreshed_token(stored, answer, now())
-        except HttpError as error:
-            if not _is_refusal(error):
-                out(f"The renewal of the login failed: {error}")
-                return 1
-            remove_token(token_path)
-            out(
-                "The login is needed again: Google refused to renew it. "
-                "Run gtasks again to log in."
-            )
-            for cause in _REFUSAL_CAUSES:
-                out(cause)
-            return 1
-        except TokenError as error:
-            out(f"The renewal of the login failed: {error}")
-            return 1
-        write_token(token_path, token_to_text(token))
-
+    try:
+        token = valid_token(
+            client,
+            stored,
+            token_path=token_path,
+            post_form=post_form,
+            write_token=write_token,
+            remove_token=remove_token,
+            now=now,
+        )
+    except RenewalRefusedError:
+        out("The login is needed again: Google refused to renew it. Run gtasks again to log in.")
+        for cause in REFUSAL_CAUSES:
+            out(cause)
+        return 1
+    except RenewalError as error:
+        out(f"The renewal of the login failed: {error}")
+        return 1
     return _print_lists(token, get_json=get_json, out=out, connected=False)
 
 
@@ -321,58 +289,3 @@ def read_client_text(path: Path) -> str:
 def read_token_text(path: Path) -> str:
     """Read the token file as text; raises FileNotFoundError naming the path when it is absent."""
     return path.read_text(encoding="utf-8")
-
-
-def build_parser(open_browser: bool) -> argparse.ArgumentParser:
-    """The parser of the command; --browser defaults to the setting, overriding it for one run."""
-    parser = argparse.ArgumentParser(prog="gtasks")
-    parser.add_argument(
-        "--browser",
-        action="store_true",
-        default=open_browser,
-        help="open the consent link in the browser for this run",
-    )
-    parser.add_subparsers(dest="command").add_parser(
-        "logout", help="revoke the token at Google and remove it from this machine"
-    )
-    return parser
-
-
-def main(argv: Sequence[str] | None = None) -> None:
-    """Console entry point: configure logging, wire the real effects, exit with the status.
-
-    `gtasks` runs the login; `gtasks logout` disconnects the account. Any other argument is a
-    usage error (exit 2).
-    """
-    settings = get_settings()
-    args = build_parser(settings.open_browser).parse_args(argv)
-    command = args.command
-    logging.addLevelName(logging.WARNING, "WARN")
-    logging.basicConfig(level=settings.log_level, format="[%(levelname)s] %(message)s")
-    if command == "logout":
-        sys.exit(
-            disconnect_account(
-                token_path=settings.token_path,
-                read_text=read_token_text,
-                post_form=post_form,
-                remove_token=remove_token,
-                out=print,
-            )
-        )
-    status = run(
-        client_path=settings.client_path,
-        token_path=settings.token_path,
-        read_text=read_client_text,
-        open_loopback=open_loopback,
-        opens_browser=args.browser,
-        wait_seconds=settings.login_wait_seconds,
-        open_browser=webbrowser.open,
-        post_form=post_form,
-        get_json=get_json,
-        write_token=write_token,
-        remove_token=remove_token,
-        now=time.time,
-        rand=secrets.token_urlsafe,
-        out=print,
-    )
-    sys.exit(status)

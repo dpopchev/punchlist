@@ -27,93 +27,123 @@ invariants = [
 
 [[tasks]]
 id = "T-0025"
-state = "backlog"
+state = "completed"
 title = "Add the pull command to a new command-line module"
 description = "Move build_parser(open_browser) and main(argv) from the login module to a new module, the one entry point of the command, and set the console script of the project to gtasks.cli:main. The parser gets a subcommand pull beside logout. main reads the settings, parses, configures logging as today and dispatches: logout goes to disconnect_account; pull logs the warning \"not implemented yet: pull\" through logging.warning and exits 0, a stub that warns; anything else runs the run of the login with the same real effects as today. The login module keeps run and its two readers of a path as text and loses the imports only main used. The new module imports the public names of the login and of the account modules, never the other way and never a private name. Every line the login and the logout print stays as it is.\nTests: the parser test file moves with git mv from the login tests to a new folder of tests of the new module, its import changed, its marker kept, and gains a class TestThePullCommand, one assert per test: the command is pull when given, and none when no command is given.\nHARD RULE: the check runs the real gtasks pull only as this stub, which reaches no address, with the token, client and store paths in a fresh folder of mktemp -d; never run the gtasks command otherwise; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\n./pyproject.toml\nsrc/gtasks/cli.py\nsrc/gtasks/login.py\ntests/login/test_parser.py\ntests/cli/test_parser.py\nRead only: src/gtasks/account.py, src/gtasks/config.py, src/gtasks/loopback.py, src/gtasks/http_json.py, src/gtasks/token.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: any real pull, the logout, the README."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli -q && uv run gtasks pull >\"$D/out\" 2>&1 && grep -q \"not implemented yet: pull\" \"$D/out\"; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/cli.py, the entry point where gtasks pull is parsed and warns that it is not implemented yet"
 created = 2026-12-24 07:07:08+00:00
+started = 2026-12-24 07:09:16+00:00
+completed = 2026-12-24 07:10:24+00:00
+commit = "0c57fa4144888f2d7f8b9e89d91739fe9016341e"
 
 [[tasks]]
 id = "T-0026"
-state = "backlog"
+state = "completed"
 title = "Add the settings of the store and of the Google Tasks address"
 description = "Two fields in the environment section of Settings: store_path, a Path, by default store.json in the gtasks folder of the state folder of the user, the home expanded, read from GTASKS_STORE_PATH; and tasks_api_url, text, by default https://tasks.googleapis.com/tasks/v1, read from GTASKS_TASKS_API_URL. Both are restated, commented, in the env example; the shipped config.toml is not changed, since a path and a host are environment configuration. Nothing reads them until later Tasks.\nTests, a new file, marked edge, hermetic as the settings tests are (a tmp folder as the working folder, the variables cleared first), one assert each: the default of each field, and the override of each by its variable.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/config.py\n./.env.example\ntests/config/test_store_settings.py\nRead only: tests/config/test_settings.py, src/gtasks/config.toml, /home/dimitar/.claude/rules/python-project.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the pull, the store, the other settings."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/config/test_store_settings.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/config.py, the fields store_path and tasks_api_url of Settings"
 created = 2026-12-24 07:07:16+00:00
+started = 2026-12-24 07:10:24+00:00
+completed = 2026-12-24 07:10:58+00:00
+commit = "8db0210e0ad96908d4c37260e5f9cf8e96a82be8"
 
 [[tasks]]
 id = "T-0027"
-state = "backlog"
+state = "completed"
 title = "Add the task list type to its module"
 description = "A frozen dataclass TaskList with id, title and updated, all text, updated kept as the RFC 3339 text Google gives, so the first model stays compatible with Google. Its smart constructor task_list_from_json(raw: object) builds it from one item of the lists answer: a value that is no object, a missing id, or a title or updated that is no text raises TaskListError, a ValueError; an absent title or updated becomes empty text, as Google leaves an empty field out; the other keys of Google (etag, kind, selfLink) are dropped. task_list_to_json is the reverse, with the keys of Google. The view list_titles stays untouched.\nTests, a new file, marked model, one assert each: the build, the empty title, the three refusals, the round trip.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/task_list.py\ntests/task_list/test_task_list_type.py\nRead only: tests/task_list/test_task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: list_titles, the login module."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/task_list/test_task_list_type.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/task_list.py, the type TaskList with its constructor from the answer of Google and its JSON form"
 created = 2026-12-24 07:07:24+00:00
+started = 2026-12-24 07:10:59+00:00
+completed = 2026-12-24 07:11:28+00:00
+commit = "2ed0d8bc9561c42aabb652a70ec54300d133f534"
 
 [[tasks]]
 id = "T-0028"
-state = "backlog"
+state = "completed"
 title = "Add the task type to a new task module"
 description = "A frozen dataclass Task with id, title, notes, status, due, completed, updated, parent, position, hidden and links. status is a StrEnum TaskStatus whose two members carry the words of Google, needsAction and completed. links is a tuple of a frozen Link with type, description and link. due, completed and parent are text or None; title, notes, updated and position are text, empty when absent; hidden is a bool, false when absent. The times and the position stay the text Google gives, since position is compared as text among siblings and the order must stay as Google gives it. The smart constructor task_from_json(raw: object) builds it from one item of the tasks answer: a value that is no object, a missing id, a status outside the enum, a value of the wrong type, links that are no list or a link that is no object raises TaskError, a ValueError; the other keys of Google (etag, deleted, webViewLink, selfLink, kind) are dropped. task_to_json writes every key, None kept.\nTests, a new file, marked model, one assert each: a full task, the minimal task, the five refusals, the round trip, the word of each status.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/task.py\ntests/task/test_task.py\nRead only: src/gtasks/task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the store, the pull."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/task/test_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/task.py, the type Task with its status, its links, its constructor from the answer of Google and its JSON form"
 created = 2026-12-24 07:07:32+00:00
+started = 2026-12-24 07:11:28+00:00
+completed = 2026-12-24 07:12:12+00:00
+commit = "e6e1cc966f843670230f2541c714b088203c154e"
 
 [[tasks]]
 id = "T-0029"
-state = "backlog"
+state = "completed"
 title = "Add the store model and its text to a new store module"
 description = "A frozen StoredList with a task list and the tuple of its tasks, and a frozen Store with the tuple of its stored lists, empty by default, with the two counts as properties: how many task lists, and how many tasks in all. store_to_text gives indented JSON with a format number 1 and the lists, each with its id, title, updated and its tasks, ending in a newline; the same store always gives the same text. store_from_text raises StoreError, a ValueError, on text that is no JSON, a format other than 1, no lists, a list with no tasks, or any list or task its smart constructor refuses, so a store is never half read. Pure: no file is touched here.\nTests, a new file, marked model, one assert each: the two counts, the round trip, the final newline, the stable text, and the four refusals.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/store.py\ntests/store/test_store_text.py\nRead only: src/gtasks/task.py, src/gtasks/task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: any file access, the pull."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_store_text.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/store.py, the types Store and StoredList with the text form of a store"
 created = 2026-12-24 07:07:40+00:00
+started = 2026-12-24 07:12:12+00:00
+completed = 2026-12-24 07:13:08+00:00
+commit = "9edb6c89e15d8707eefd32cf5c2e004937ec2bbe"
 
 [[tasks]]
 id = "T-0030"
-state = "backlog"
+state = "completed"
 title = "Add the load, the save and the file write of the store"
 description = "The two effects of the store as named aliases, each with its comment line: one reads a path as text, one writes text at a path. load_store(path, *, read_text) returns the empty store for a missing file and raises StoreError for a file that holds no store. save_store(path, store, *, write_text) writes the text of the store at the path. read_store_text(path) is the real reader. write_store_text(path, text) is the real write adapter: it makes the folder, writes a sibling file of the same name with .tmp added, created with the mode 0600, flushes and syncs it, reads it back and validates it as a store, and only then replaces the target in one move; on any failure it removes the staged file and raises again, StoreError when the text is no store and OSError otherwise, and the file at the path is then byte for byte as it was.\nTests, a new file, marked edge, on tmp_path with no network, one assert each: the load of a missing file, of a valid file, of a refused file; the save puts the text at the path; the write puts the text, with the mode 0600, a second write replaces the first, no .tmp file is left, and a refused text leaves the old file as it was and no .tmp file.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/store.py\ntests/store/test_store_file.py\nRead only: src/gtasks/token.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the pull, the command line."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_store_file.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/store.py, the functions load_store and save_store with the adapters read_store_text and write_store_text"
 created = 2026-12-24 07:07:48+00:00
+started = 2026-12-24 07:13:08+00:00
+completed = 2026-12-24 07:13:57+00:00
+commit = "6c6a7fa97f3273fb0f2e8f6b8df2f535af4cca0e"
 
 [[tasks]]
 id = "T-0031"
-state = "backlog"
+state = "completed"
 title = "Add the renewal of the token to the token module"
 description = "The renewal of an expired token moves out of the private part of the login so the pull can use it, and every line the login prints stays as it is. refresh_form and the lines of the refusal causes move from the login module to the token module, public; the question whether an HttpError is a 400 with invalid_grant goes there as a private function. A new public valid_token(client, stored, *, token_path, post_form, write_token, remove_token, now) returns a Token: one not expired is returned as it is, with no post; an expired one is renewed by post_form at the token_uri of the client with refresh_form, then refreshed_token, and the result is stored through write_token. A refusal, the 400 with invalid_grant, calls remove_token and raises RenewalRefusedError; any other HttpError or TokenError raises RenewalError and keeps the file; RenewalRefusedError is a RenewalError. No message holds a token part or a secret. The effects it takes are named aliases with their comment lines. The token module imports the client and the HTTP helper modules alone, so no import cycle forms. The stored-token path of the login calls valid_token and prints exactly what it printed before: on a refusal \"The login is needed again: Google refused to renew it. Run gtasks again to log in.\" and the lines of the causes, on any other failure \"The renewal of the login failed: \" with the error.\nTests: the test of refresh_form moves from the login flow test file to a new test file of the token folder, marked command, a fake per effect, one assert each: a token still valid, a renewal, a refusal, a failure for another reason, an answer with no access part. The functional tests of the login stay as they are and stay green, which is what holds its lines.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. No test reaches Google.\nFiles it changes:\nsrc/gtasks/token.py\nsrc/gtasks/login.py\ntests/login/test_login_flow.py\ntests/token/test_valid_token.py\nRead only: src/gtasks/client.py, src/gtasks/http_json.py, tests/functional/test_login.py, src/gtasks/account.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the account module, the lines the login prints, the pull."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/token/test_valid_token.py tests/login tests/functional -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/token.py, the function valid_token with its two errors, shared by the login and the pull"
 created = 2026-12-24 07:07:58+00:00
+started = 2026-12-24 07:13:57+00:00
+completed = 2026-12-24 07:15:27+00:00
+commit = "a4bfaed776bca1da2affe361caf4814931af1363"
 
 [[tasks]]
 id = "T-0032"
-state = "backlog"
+state = "completed"
 title = "Add the reading of the account to a new pull module"
 description = "Two pure functions build the addresses with urlencode from the base address of the Google Tasks API: the lists of the account under users/@me/lists with maxResults=1000 and a pageToken when one is given; the tasks of a task list under lists/ID/tasks, the id escaped, with maxResults=100, showCompleted=true and showHidden=true and a pageToken when one is given. showDeleted is not sent, so deleted tasks are not asked for. read_account(*, api_url, access_token, get_json) follows nextPageToken for the lists, then for the tasks of each list, in order, builds each task list and each task through its smart constructor and returns the whole Store. It writes nothing; an HttpError or a refusal of a smart constructor propagates, so the caller holds all or nothing.\nTests, a new file, marked view, with a fake get_json that records each address and bearer and answers invented pages, one assert each: two pages of lists, two pages of tasks, a list with no task, an account with no list, the bearer on every request, the two page sizes, showCompleted and showHidden sent and showDeleted not sent, an id escaped in the address, a failed request raised, a bad item raised.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. No test reaches Google; invented data only.\nFiles it changes:\nsrc/gtasks/pull.py\ntests/pull/test_read_account.py\nRead only: src/gtasks/store.py, src/gtasks/task.py, src/gtasks/task_list.py, src/gtasks/http_json.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the login module, whose own lists address stays, and the command line."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/pull/test_read_account.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/pull.py, the function read_account that returns the whole store read from Google"
 created = 2026-12-24 07:08:07+00:00
+started = 2026-12-24 07:15:27+00:00
+completed = 2026-12-24 07:16:24+00:00
+commit = "310ff37129e528e4bb8873b20cea7e1460987c7b"
 
 [[tasks]]
 id = "T-0033"
-state = "backlog"
+state = "completed"
 title = "Add the run of the pull to its module"
 description = "run(*, client_path, token_path, store_path, api_url, read_text, post_form, get_json, write_token, remove_token, write_text, now, out) returns the exit status. Each effect it takes is a named alias with its comment line, those of the token and of the store taken from their modules. Its flow: read the token, and with none, or a file that holds no token, give \"No login is stored. Run gtasks to log in first.\", read nothing more and return 1; read the client, and with none or a broken one give the setup steps and return 1; take a valid token through valid_token, where a refusal gives \"The login is needed again: Google refused to renew it. Run gtasks to log in.\" with the lines of the causes and returns 1, and any other failure of the renewal gives \"The renewal of the login failed: \" with the error and returns 1; read the account with read_account, where an HttpError gives \"The task lists and tasks could not be read: \" with the error, then \". The store is as it was.\", and returns 1, and an answer of a shape the model refuses gives a like line and returns 1; only then save the store, where an OSError gives \"The store could not be written: \" with the error, then \". The store is as it was.\", and returns 1; on success give \"Stored N task lists and M tasks.\" with the two counts and return 0. Everything is read before anything is written. No token part, no client secret and no content of a task is given to out.\nTests, a new file, marked command, a fake per effect over invented data, one assert each: the happy path (the status, the counts line, the bearer used, no renewal posted); an expired token (the renewal posted, the renewed bearer used); no token; a token file that holds no token; a missing client; a refused request (the store text as before, the reason line); a store that cannot be written; a refused renewal (the token removed, no store written); a renewal that fails for another reason (the token kept); no secret and no word of a note in any line.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. No test reaches Google; invented data only.\nFiles it changes:\nsrc/gtasks/pull.py\ntests/pull/test_run.py\nRead only: src/gtasks/token.py, src/gtasks/store.py, src/gtasks/client.py, src/gtasks/http_json.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the command line, the login module."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/pull/test_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/pull.py, the function run of the pull with every effect injected"
 created = 2026-12-24 07:08:17+00:00
+started = 2026-12-24 07:16:24+00:00
+completed = 2026-12-24 07:17:33+00:00
+commit = "81772ad8aa77f5eff5579d87cb7b78fa6ccb192e"
 
 [[tasks]]
 id = "T-0034"
-state = "backlog"
+state = "completed"
 title = "Wire the pull into the gtasks command"
 description = "The three invariants of S-0006. main replaces the stub that warns with the run of the pull, wired with the client, token and store paths and the address of the Google Tasks API from the settings, the reader of a path as text, post_form, get_json, write_token, remove_token, the write adapter of the store, time.time and print; it exits with the status. The docstring of main is updated and the warning of the stub goes.\nFunctional tests of the criterion, a new file, marked functional, through the run of the pull with a fake per effect and never main(), one assert each, over invented data. A class TestPullStoresTheAccount for the first invariant: a lists answer of two pages, a tasks answer of two pages, a completed task, a hidden task and a subtask are all in the store, the counts line is given, the status is 0. A class TestPullWithNoStoredToken for the second: the line to log in first, no store written, a status that is not 0. Three classes for the third, each asserting the store text is what it was before the run and the status is not 0: TestPullWhenGoogleFailsOnTheListOfTaskLists, TestPullWhenGoogleFailsOnTheLastTaskList and TestPullWhenGoogleFailsWithNoStoreYet.\nEdge tests of the real command, a new file in the tests of the command-line module, a class TestTheRealCommand: a threading http.server on 127.0.0.1, port 0, answers the lists and the tasks with invented data; a subprocess of the interpreter of the test calls main with pull, in a fresh tmp_path as its working folder, with an environment that holds PATH, HOME set to that tmp_path, and the four GTASKS variables of the token path, the client path, the store path and the API address, all inside that tmp_path or on 127.0.0.1; the invented client names a token_uri on 127.0.0.1 and the invented token is not expired. Asserted, one each: the exit status 0, the counts line on stdout, the content of the store, the bearer the server received; and for a server that answers 500, the exit status 1 and no store file.\nHARD RULE: the real command is run by these tests alone, reaching 127.0.0.1 alone, with HOME and every path inside a temporary folder; never run the gtasks command otherwise; never read, list, copy or remove anything of the gtasks folders of the home folder. No test reaches Google.\nAs the last Task of the work item it may also change, only to fix a failure of the gate make check landing, the files of the Tasks before it, which the list below holds.\nFiles it changes:\nsrc/gtasks/cli.py\ntests/functional/test_pull.py\ntests/cli/test_pull_command.py\n./pyproject.toml\nsrc/gtasks/login.py\ntests/cli/test_parser.py\nsrc/gtasks/config.py\n./.env.example\ntests/config/test_store_settings.py\nsrc/gtasks/task_list.py\ntests/task_list/test_task_list_type.py\nsrc/gtasks/task.py\ntests/task/test_task.py\nsrc/gtasks/store.py\ntests/store/test_store_text.py\ntests/store/test_store_file.py\nsrc/gtasks/token.py\ntests/login/test_login_flow.py\ntests/token/test_valid_token.py\nsrc/gtasks/pull.py\ntests/pull/test_read_account.py\ntests/pull/test_run.py\nRead only: src/gtasks/account.py, src/gtasks/http_json.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the account module and its tests, the README, any test that reaches Google or opens a browser."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_pull.py tests/cli/test_pull_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/cli.py, the branch of main where gtasks pull runs the pull and exits with its status"
 created = 2026-12-24 07:08:32+00:00
+started = 2026-12-24 07:17:33+00:00
+completed = 2026-12-24 07:21:16+00:00
+commit = "109df21034002f298c3b26068d1f1bd9fadc1ae5"
 
 [[knowledge]]
 kind = "finding"

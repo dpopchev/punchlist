@@ -60,6 +60,9 @@ class Settings(BaseSettings):
     # The Google client file and the stored token live in the user's own folders.
     client_path: Path = Path("~/.config/gtasks/client.json").expanduser()
     token_path: Path = Path("~/.local/state/gtasks/token.json").expanduser()
+    # The store of the pull, and the address of the Google Tasks API it reads.
+    store_path: Path = Path("~/.local/state/gtasks/store.json").expanduser()
+    tasks_api_url: str = "https://tasks.googleapis.com/tasks/v1"
 
     @classmethod
     def settings_customise_sources(

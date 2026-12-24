@@ -11,7 +11,6 @@ from gtasks.login import (
     exchange_form,
     parse_callback,
     pkce_pair,
-    refresh_form,
 )
 
 pytestmark = pytest.mark.model
@@ -25,15 +24,6 @@ _CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 def _params() -> dict[str, list[str]]:
     url = consent_url(_CLIENT, "http://127.0.0.1:5000", _CHALLENGE, "st")
     return parse_qs(urlsplit(url).query)
-
-
-def test_refresh_form_holds_the_fields_of_a_refresh() -> None:
-    assert refresh_form(_CLIENT, "rt-1") == {
-        "grant_type": "refresh_token",
-        "refresh_token": "rt-1",
-        "client_id": "id-1",
-        "client_secret": "secret-1",
-    }
 
 
 def test_the_challenge_is_pinned_to_the_vector_of_rfc_7636() -> None:
