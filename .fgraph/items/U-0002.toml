@@ -1,5 +1,5 @@
 id = "U-0002"
-state = "backlog"
+state = "started"
 title = "A listing that fails on a stored token is held by a test"
 description = "Reported by the lane sonnet-s0003: the behavior is implemented in the login module and the brief of T-0013 named no test for it, so none was added."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-23 20:32:40+00:00
+started = 2026-12-24 06:52:07+00:00
+agent = "haiku-u0002"
 filed_during = "S-0003"
 
 [criterion]
