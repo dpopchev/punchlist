@@ -19,3 +19,13 @@ invariants = [
     "the client file, the token, the store and the config file are found under the config and state folders named punchlist, and each setting is read from its variable with the prefix PUNCHLIST_",
     "the old names are gone and not read: no command gtasks is installed, a variable with the prefix GTASKS_ changes nothing, and a folder named gtasks under the config or state folder is neither read nor written",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The application is named punchlist and its command is punch; it is a local-first application whose tasks are kept and arranged on this machine, and Google Tasks is the main target of its sync, added after the local work. Why: the developer wants to use it locally first and sync later, and the name gtasks ties it to one target. Not taken: tasks, one letter from the command of Taskwarrior; ordo, docket and tsk, offered beside it. The repository on GitHub is renamed by the developer after U-0007 has landed and punch has been tried on this machine. Decided by the developer on 2026-12-24."
+noted = 2026-12-24 12:23:53+00:00
+side = "project"
+about = [
+    "store",
+    "pull",
+]
