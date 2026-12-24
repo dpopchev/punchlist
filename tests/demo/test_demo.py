@@ -14,6 +14,8 @@ pytestmark = pytest.mark.model
 _LIST_TITLE_WIDTH = 10  # 12 wide inside at 80 columns, 16 at 110; the mark takes two
 _TASK_TITLE_WIDTH = 20  # 28 wide inside at 80 columns, 40 at 110; mark, box and depth take 8
 _KEYS = ("j", "k", "h", "l", "Enter", "q", "J", "K")
+# A key names a key when it stands alone: no letter, digit or underscore on either side of it.
+_KEY_WORD = re.compile(r"(?<!\w)(" + "|".join(_KEYS) + r")(?!\w)")
 _GOOGLE_ID = re.compile(r"[A-Za-z0-9_-]+")
 
 
@@ -49,6 +51,10 @@ class TestTheSteps:
     def test_no_title_is_wider_than_the_column_of_the_tasks(self) -> None:
         widths = (len(task.title) for task in _tasks(demo_store()))
         assert max(widths, default=99) <= _TASK_TITLE_WIDTH
+
+    @pytest.mark.parametrize("task", _tasks(demo_store()), ids=lambda task: task.id)
+    def test_every_task_names_a_key_of_the_view(self, task: Task) -> None:
+        assert any(_KEY_WORD.search(text) for text in (task.title, task.notes))
 
     @pytest.mark.parametrize("key", _KEYS)
     def test_each_key_of_the_view_is_named_by_a_step(self, key: str) -> None:
