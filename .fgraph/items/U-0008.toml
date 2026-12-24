@@ -75,3 +75,16 @@ about = [
     "store",
     "setting",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The terms data-folder and sync are terms of the record since 2026-12-24, each with the meaning proposed for it, added by the coordinator on the word of the developer (\"yes add the terms\") with no Spike. The part of S-0013#1 that proposes sync is settled by this line as well."
+noted = 2026-12-24 14:49:01+00:00
+side = "project"
+about = [
+    "data-folder",
+    "sync",
+]
+supersedes = [
+    "U-0008#2",
+]
