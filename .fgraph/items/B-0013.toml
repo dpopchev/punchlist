@@ -25,3 +25,13 @@ description = "In the module of the demo the notes of the two tasks that name no
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_demo.py -k every_task -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the notes of the two tasks each ending with a line that names a key and what it does"
 created = 2026-12-24 16:53:45+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task of B-0013 was filed from the draft of the drafter haiku-b0013, made in a clone of main at 76df851 or later: its check exits 5 on main, no test selected; the new test failed for the two tasks on its assert, 2 failed and 13 passed, and passed after the two lines; make check landing passed on the sample with 901 tests. The drafter replaced the second line the coordinator proposed, which was untrue: A done task is the third of four, so its line reads Press j to go on to the next task. Not held by any test: that no other note, title, id or date of the demo changes, since no test keeps the text of the demo; the coordinator reads the diff of the lane for it. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 16:53:45+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
