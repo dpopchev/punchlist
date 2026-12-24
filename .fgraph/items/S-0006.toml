@@ -164,3 +164,10 @@ about = [
     "token",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The red of T-0027 was never seen: the lane sonnet-s0006 wrote the task list type before it ran the new test file, so its eight tests were first run green, against the rule of red before green. The tests cover the build, the empty title, each refusal and the round trip, and the gate passed at the landing, but that each test can fail is not shown. The lane wrote more tests than the draft counted, 300 in the suite against 286, one per fact. Open: whether the developer wants the red of those eight tests shown after the fact, by a run with the type taken out. Reported by the lane on 2026-12-24."
+noted = 2026-12-24 07:23:18+00:00
+mark = "open"
+side = "process"
