@@ -62,13 +62,15 @@ commit = "8db4bc17724be84e2bb1fc9f6abbea315e5f3964"
 
 [[tasks]]
 id = "T-0098"
-state = "started"
+state = "completed"
 title = "Add the moves of the selected entry to the model of the view"
 description = "The model of the view gains two commands, move_selected_down and move_selected_up, one per key, that take the view, the store and a save. With the focus on the tasks a command calls the move of a task of the store, saves the whole new store once, and returns it with the selection on the row where the moved task now stands, found by its id; the focus, the selected task list and the scroll of the detail are kept. With the focus on the task lists it moves the task list as the commands of S-0014 do. With the focus on the detail, with nothing selected and with nothing to move it returns the same view and store and calls no save: the focus rule is one match over every column in the model, and none is added to the shell. A save that raises is not caught here. The commands of S-0014 stay as they are in this Task, and the shell is not changed yet. The tests use the command marker and fakes: a save that records, one that raises, one that must not be called. They are seen failing first on their asserts: both names are added first returning the view and store unchanged. Guards that pass on that first run: the cases with nothing to move, the focus on the detail, and the focus, the task list and the scroll kept after a move.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_move_selected.py\nRead only: src/punchlist/outline.py, src/punchlist/store.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the Textual shell; the entry module; the pull; the demo."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_move_selected.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the two commands that move the selected task or task list and save the store"
 created = 2026-12-24 17:21:59+00:00
 started = 2026-12-24 17:33:50+00:00
+completed = 2026-12-24 17:37:38+00:00
+commit = "21518995a014cb587eee743ffe85ef63d0c5d7f1"
 
 [[tasks]]
 id = "T-0099"
