@@ -1,7 +1,10 @@
 """The store of gtasks -- the copy of the task lists and tasks kept on this machine."""
 
 import json
+import os
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 from gtasks.task import Task, TaskError, task_from_json, task_to_json
 from gtasks.task_list import TaskList, TaskListError, task_list_from_json, task_list_to_json
@@ -82,3 +85,62 @@ def store_from_text(text: str) -> Store:
         return Store(tuple(_stored_list_from_json(item) for item in lists))
     except (TaskListError, TaskError) as error:
         raise StoreError(f"the store holds a list or a task that is refused: {error}") from error
+
+
+# Reads a path as text; raises FileNotFoundError when no file is there.
+ReadStoreText = Callable[[Path], str]
+# Writes the text of a store at a path, all or nothing; raises StoreError for text that is
+# no store and OSError for a file it cannot write.
+WriteStoreText = Callable[[Path, str], None]
+
+
+def load_store(path: Path, *, read_text: ReadStoreText) -> Store:
+    """Load the store at `path`: the empty store for a missing file.
+
+    Raises StoreError for a file that holds no store.
+    """
+    try:
+        text = read_text(path)
+    except FileNotFoundError:
+        return Store()
+    return store_from_text(text)
+
+
+def save_store(path: Path, store: Store, *, write_text: WriteStoreText) -> None:
+    """Save the whole store at `path` as its text."""
+    write_text(path, store_to_text(store))
+
+
+def read_store_text(path: Path) -> str:
+    """Read the store file as text; raises FileNotFoundError naming the path when it is absent."""
+    return path.read_text(encoding="utf-8")
+
+
+def _stage(staged: Path, text: str) -> None:
+    """Write the text at `staged`, created private, flushed and synced; read it back as a store."""
+    staged.unlink(missing_ok=True)
+    fd = os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        os.fchmod(handle.fileno(), 0o600)
+        handle.write(text)
+        handle.flush()
+        os.fsync(handle.fileno())
+    store_from_text(staged.read_text(encoding="utf-8"))
+
+
+def write_store_text(path: Path, text: str) -> None:
+    """Write the text at `path` with the mode 0600, all or nothing.
+
+    The text goes to a sibling file, is read back and validated as a store, and only then
+    replaces `path` in one move. On any failure the staged file is removed and the error
+    raised again, StoreError for text that is no store and OSError otherwise; the file at
+    `path` is then as it was.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    staged = path.with_name(path.name + ".tmp")
+    try:
+        _stage(staged, text)
+        staged.replace(path)
+    except BaseException:
+        staged.unlink(missing_ok=True)
+        raise
