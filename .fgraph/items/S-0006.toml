@@ -40,3 +40,12 @@ description = "Two fields in the environment section of Settings: store_path, a 
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/config/test_store_settings.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/config.py, the fields store_path and tasks_api_url of Settings"
 created = 2026-12-24 07:07:16+00:00
+
+[[tasks]]
+id = "T-0027"
+state = "backlog"
+title = "Add the task list type to its module"
+description = "A frozen dataclass TaskList with id, title and updated, all text, updated kept as the RFC 3339 text Google gives, so the first model stays compatible with Google. Its smart constructor task_list_from_json(raw: object) builds it from one item of the lists answer: a value that is no object, a missing id, or a title or updated that is no text raises TaskListError, a ValueError; an absent title or updated becomes empty text, as Google leaves an empty field out; the other keys of Google (etag, kind, selfLink) are dropped. task_list_to_json is the reverse, with the keys of Google. The view list_titles stays untouched.\nTests, a new file, marked model, one assert each: the build, the empty title, the three refusals, the round trip.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/task_list.py\ntests/task_list/test_task_list_type.py\nRead only: tests/task_list/test_task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: list_titles, the login module."
+check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/task_list/test_task_list_type.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/gtasks/task_list.py, the type TaskList with its constructor from the answer of Google and its JSON form"
+created = 2026-12-24 07:07:24+00:00
