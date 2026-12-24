@@ -1,0 +1,16 @@
+id = "B-0007"
+state = "backlog"
+title = "A setting that cannot be read is said in one line naming where it is written"
+description = "A config file is edited by hand, so a mistake in it is an expected failure. A design the drafter proposed and did not run: the config module raises one error of its own, with the path and the reason, built from the two errors above, and a function of the command-line module given the console line prints it and returns 1, so main stays wiring only. A ValidationError names the field and not always the file. About no term of its own until the developer settles the word setting (S-0010#1)."
+about = [
+    "login",
+]
+complexity = "low"
+created = 2026-12-24 08:31:40+00:00
+filed_during = "S-0010"
+
+[criterion]
+observed = "Seen by the drafter sonnet-s0010 on its sample edit of S-0010 over main at fe3068a, with invented files in a temporary folder: a config file of the user holding `log_level = ` ends gtasks in a Traceback of tomllib.TOMLDecodeError, and one holding `open_browser = \"maybe\"` or `login_wait_seconds = \"soon\"` in a Traceback of a pydantic ValidationError, each with exit 1; the Traceback leaves get_settings at the first line of main. By the report of the drafter, not run: a value of the wrong type in an environment variable or in the local config file of the working folder ends the same way on main today."
+expected = "gtasks prints one line that names the file or the variable and what is wrong with it, prints no Traceback and exits 1."
+steps = "In a clone of gtasks after make sync and once S-0010 has landed, with D a fresh folder of mktemp -d: write the line `open_browser = \"maybe\"` to D/.config/gtasks/config.toml, then run `uv run gtasks login` with HOME set to D, XDG_CONFIG_HOME unset, and GTASKS_TOKEN_PATH, GTASKS_CLIENT_PATH and GTASKS_STORE_PATH set to paths inside D. A recipe from an empty repository cannot be written, since the command is the one of this repository."
+seen_on = "fe3068a"
