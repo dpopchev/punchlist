@@ -36,8 +36,8 @@ class OverviewApp(App[None]):
         self._overview = overview_of(store)
 
     def compose(self) -> ComposeResult:
-        """Yield the one Static that holds the lines."""
-        yield Static(_text(self._overview), id="lists")
+        """Yield the one Static that holds the lines; its markup is off to keep square brackets."""
+        yield Static(_text(self._overview), id="lists", markup=False)
 
     def _move(self, overview: Overview) -> None:
         """Keep the overview and show its lines."""

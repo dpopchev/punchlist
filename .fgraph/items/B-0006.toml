@@ -19,12 +19,15 @@ seen_on = "582bb6b"
 
 [[tasks]]
 id = "T-0056"
-state = "backlog"
+state = "completed"
 title = "Turn off the markup of the task list lines of the overview"
 description = "The fix of B-0006. The Static that draws the titles of the task lists in the app of the overview is built with its markup off, as the screens of the tasks and of one task already are, and its docstring says why; so a title with square brackets is drawn as stored. The mark of the selected line and every other title are drawn as before, and a move of the selection keeps the brackets.\nTests: a new test file of the app of the overview, marked edge as its neighbours, drives the app as they do (asyncio.run over run_test and the pilot) and reads back the text of the Static with str of its render, one assert each, invented titles. Seen failing before the change: a style pair in brackets is shown whole; a done mark with a bold pair is shown whole; a title that looks like a link is shown whole, which before the change raises a MarkupError out of the app; a title that looks like an action is shown whole; the mark of a selected title in brackets stays in front after the key j. One more, which holds before the change and is kept as a fact: a lone opening bracket is shown whole.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with XDG_CONFIG_HOME and the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/overview_app.py\ntests/overview_app/test_brackets.py\nRead only: src/gtasks/overview.py, src/gtasks/outline_screen.py, src/gtasks/detail_screen.py, tests/overview_app/test_keys.py, tests/detail_screen/test_keys.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every other file; the screens of the tasks and of one task; the keys of the app."
 check = "bash -c 'D=$(mktemp -d) && export XDG_CONFIG_HOME=\"$D/xdg\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview_app/test_brackets.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/overview_app.py, whose Static of the task lists is built with its markup off, so a title is drawn with its square brackets as stored"
 created = 2026-12-24 09:40:03+00:00
+started = 2026-12-24 09:40:20+00:00
+completed = 2026-12-24 09:42:51+00:00
+commit = "5e9bb4567f5a116cfb752a9b082be3b171180cc6"
 
 [[knowledge]]
 kind = "finding"
