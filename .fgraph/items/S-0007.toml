@@ -74,12 +74,13 @@ commit = "fdd0d53c6eac33e0bf2e63c696184be1eb306fe3"
 
 [[tasks]]
 id = "T-0039"
-state = "backlog"
+state = "started"
 title = "Rename the login in the lines the commands print"
 description = "Every line a command prints that names the login as gtasks alone names it as gtasks login. In the pull, \"No login is stored. Run gtasks to log in first.\" becomes \"No login is stored. Run gtasks login first.\" and the end of the refusal line, \"Run gtasks to log in.\", becomes \"Run gtasks login.\". In the login, the end of the refusal line, \"Run gtasks again to log in.\", becomes \"Run gtasks login again.\". The drafter found no other printed line that names the login, by reading the source, the tests and the README; a line it missed is a finding of the hand-back, not an edit outside the files below.\nTests: the run tests of the pull and the functional tests of the pull change the text they expect, four tests in all; the functional tests of the login gain, in the class of the refused refresh, a test that the first line ends with \"Run gtasks login again.\".\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/pull.py\nsrc/gtasks/login.py\ntests/pull/test_run.py\ntests/functional/test_pull.py\ntests/functional/test_login.py\nRead only: src/gtasks/cli.py, src/gtasks/client.py, src/gtasks/account.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the lines of the logout, the README."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/pull/test_run.py tests/functional/test_pull.py tests/functional/test_login.py -q && grep -q \"Run gtasks login again\" src/gtasks/login.py; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/pull.py, the two lines that name the login as gtasks login, with the one of the login module"
 created = 2026-12-24 07:31:36+00:00
+started = 2026-12-24 07:35:13+00:00
 
 [[tasks]]
 id = "T-0040"
