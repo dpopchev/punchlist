@@ -1,0 +1,16 @@
+id = "B-0005"
+state = "backlog"
+title = "gtasks on a store file that holds no store says so and how to repair it"
+description = "Found by the coordinator reading the hand-back of S-0007. A pull does not load the store before it writes it, so a pull repairs such a file; the line should say so. The refusal belongs in the run of the overview or in a load the run is given, so main stays wiring only."
+about = [
+    "store",
+]
+complexity = "low"
+created = 2026-12-24 07:40:04+00:00
+filed_during = "S-0007"
+
+[criterion]
+observed = "Read from src/gtasks/cli.py at fa417ad, lines 80 to 82, not yet run: with no command main calls load_store, which raises StoreError for a file that holds no store, and nothing catches it, so `gtasks` ends in a Traceback of StoreError and exit 1, and opens no view."
+expected = "`gtasks` prints one line that says the store could not be read and to run `gtasks pull` to write it again, prints no Traceback, opens no view and exits 1."
+steps = "In a clone of gtasks after make sync, with D a fresh folder of mktemp -d and the text x written to D/store.json: run `uv run gtasks` with HOME set to D and GTASKS_STORE_PATH set to D/store.json, GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH set to paths inside D. A recipe from an empty repository cannot be written, since the command is the one of this repository."
+seen_on = "fa417ad"
