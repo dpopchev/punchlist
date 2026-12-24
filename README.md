@@ -2,6 +2,14 @@
 
 Offline TUI for Google Tasks.
 
+## The order of the task lists
+
+In the view, with the focus on the task lists, `J` moves the selected task list one place down and
+`K` one place up; it stays selected with its tasks, and the order is saved to the store at once,
+so it holds after `q` and a new run. Google gives a task list no position, so the order is kept
+on this machine alone and no sync pushes it. `punch pull` keeps the places of the task lists the
+store holds, puts one new at Google last and drops one deleted there.
+
 ## Settings
 
 punch reads its settings from `config.toml` in the folder `punchlist` under `$XDG_CONFIG_HOME`

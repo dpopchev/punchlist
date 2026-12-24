@@ -1,5 +1,6 @@
-"""The view of punchlist -- which of its three columns has the focus and what each has selected."""
+"""The view of punchlist -- the focused column, what each column has selected, the lists moved."""
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from enum import Enum
 from typing import assert_never
@@ -20,7 +21,14 @@ from punchlist.overview import (
     select_next,
     select_previous,
 )
-from punchlist.store import Store, StoredList
+from punchlist.store import (
+    SaveStore,
+    Store,
+    StoredList,
+    StoreError,
+    moved_down_store,
+    moved_up_store,
+)
 from punchlist.task import Task
 
 
@@ -44,6 +52,63 @@ class View:
     list_selected: int = 0
     task_selected: int = 0
     detail_scrolled: int = 0
+
+
+@dataclass(frozen=True)
+class Arrangement:
+    """The view and the store after a key that arranges the task lists."""
+
+    view: View
+    store: Store
+
+
+def _moved_task_list(
+    view: View,
+    store: Store,
+    save: SaveStore,
+    moved: Callable[[Store, int], Store],
+    step: int,
+) -> Arrangement:
+    """The arrangement after the selected task list moved by `moved`, saved when it moved.
+
+    Only with the focus on the task lists; the selection follows the task list by `step`.
+    """
+    match view.focus:
+        case Column.LISTS:
+            pass
+        case Column.TASKS | Column.DETAIL:
+            return Arrangement(view, store)
+        case _:
+            assert_never(view.focus)
+    arranged = moved(store, view.list_selected)
+    if arranged == store:
+        return Arrangement(view, store)
+    save(arranged)
+    return Arrangement(replace(view, list_selected=view.list_selected + step), arranged)
+
+
+def move_task_list_down(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Move the selected task list one place down: change the store, save it whole, follow it.
+
+    Only with the focus on the task lists. On the last place, with no task list, and with the
+    focus elsewhere nothing changes and nothing is saved. The task list stays selected, and the
+    selected task and the scroll of the detail are kept. Raises what `save` raises, StoreError
+    or OSError; the caller then goes on with the view and the store it had.
+    """
+    return _moved_task_list(view, store, save, moved_down_store, 1)
+
+
+def move_task_list_up(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Move the selected task list one place up: change the store, save it whole, follow it.
+
+    As `move_task_list_down`, the first place being the one it leaves alone.
+    """
+    return _moved_task_list(view, store, save, moved_up_store, -1)
+
+
+def unsaved_line(error: OSError | StoreError) -> str:
+    """The line that says why the order could not be saved, and that the store is as it was."""
+    return f"The order could not be saved: {error}. The store is as it was."
 
 
 def _stored_list(view: View, store: Store) -> StoredList | None:

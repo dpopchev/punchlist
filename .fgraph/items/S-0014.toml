@@ -27,58 +27,76 @@ invariants = [
 
 [[tasks]]
 id = "T-0084"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the order of the task lists"
 description = "A guard: one new test file, which passes on its first run through its marks. It holds the functional tests of the four invariants of the Story, every class under a strict xfail mark until the Task that makes it hold. The view is driven by key presses through the Textual shell with a fake save that keeps each store it was given, and a new run starts from the last store kept; the pull is run with a fake per effect over a store whose task lists were moved. The one call that builds the shell with a save carries a pyright ignore, since the shell takes no save yet; the last Task removes it with the last marks. One assert per test, the functional marker, fakes and no mock, no call of the entry function.\nFiles it changes:\ntests/functional/test_list_order.py\nRead only: /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source of the package; every other test."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_list_order.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_list_order.py, the functional tests of the four invariants under strict xfail marks"
 created = 2026-12-24 15:11:37+00:00
+started = 2026-12-24 15:12:09+00:00
+completed = 2026-12-24 15:14:50+00:00
+commit = "51dcdf8f396b844c8ec7a6f63e383586a5e40ccd"
 
 [[tasks]]
 id = "T-0085"
-state = "backlog"
+state = "completed"
 title = "Add the moves of a task list to the store"
 description = "The model of the store gains two pure functions, moved_down_store and moved_up_store, that take a store and the index of a task list and return a store with that task list one place down or up. Where there is nothing to move -- the last place for down, the first for up, an index past the end, a negative index, a store of no task list -- they return the store they were given. The order of the task lists of the store is the order kept on disk, so the form of the store file does not change and an older file loads. The docstrings of the store and of the stored list, which say the order is the one Google gave, are corrected. The tests are seen failing first on their asserts: both names are added first returning the store unchanged. Guards that pass on that first run: the cases with nothing to move, and the test that the order of the saved text is the order of the store.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_move_lists.py\nRead only: src/punchlist/task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the form of the store file; the view; the pull."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_move_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the two pure moves of a task list one place down or up"
 created = 2026-12-24 15:11:37+00:00
+started = 2026-12-24 15:14:51+00:00
+completed = 2026-12-24 15:17:43+00:00
+commit = "b8f774c0dcc5e73d2869e8ff67dcdcc48f53aead"
 
 [[tasks]]
 id = "T-0086"
-state = "backlog"
+state = "completed"
 title = "Add the merge of a pull to the store"
 description = "The model of the store gains one pure function, pulled_store, that takes the store held and the store read from the account and returns the store a pull leaves. The rule: a task list is the same by its id; the result holds the task lists read, each whole as read (title, updated, tasks); those the held store has stand in their held places, in the order of the held store; one the held store has not stands after them, in the order read; one held and not read is gone. Nothing calls it yet. The tests are seen failing first on their asserts: the name is added first returning the store read. Guards that pass on that first run: nothing read, an empty held store, the content taken as read, a task list not read being gone.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_pulled_store.py\nRead only: src/punchlist/task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the pull; the view."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_pulled_store.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the pure function that gives the store a pull leaves"
 created = 2026-12-24 15:11:37+00:00
+started = 2026-12-24 15:17:44+00:00
+completed = 2026-12-24 15:20:11+00:00
+commit = "ba3df12c5c7fb3ba068276b8248b62802dd69316"
 
 [[tasks]]
 id = "T-0087"
-state = "backlog"
+state = "completed"
 title = "Keep the order of the task lists in the pull"
 description = "The run of the pull loads the store held, with the reader of text it already has, just before it writes; merges it with what it read through the merge of the store; and saves and counts the merged store. A store file that is missing or cannot be read counts as holding no order, so the pull still writes a good store over a damaged one, as the line of an unreadable store promises. The docstrings of the pull say that the order is kept. The xfail marks of the three classes of the pull in the functional tests are removed, and those tests with the new test of the run are seen failing on their asserts before the change. Guards that pass on that first run: the exit status 0, a missing store file, a damaged store file, the line of the counts.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_keeps_order.py\ntests/functional/test_list_order.py\nRead only: src/punchlist/store.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the view; the Textual shell; the entry module; the requests of the pull."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/pull/test_keeps_order.py tests/functional/test_list_order.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the run of the pull that merges what it read with the store held"
 created = 2026-12-24 15:11:38+00:00
+started = 2026-12-24 15:20:11+00:00
+completed = 2026-12-24 15:23:17+00:00
+commit = "2ef6dce09b96f70e6fac71d2f7a5f1427556dae0"
 
 [[tasks]]
 id = "T-0088"
-state = "backlog"
+state = "completed"
 title = "Add the moves of the selected task list to the model of the view"
 description = "The model of the view gains a frozen result of a key that arranges, Arrangement, holding the view and the store; two commands, move_task_list_down and move_task_list_up, that take the view, the store and a save; and unsaved_line, the line that says a save failed and that the store is as it was. A command with the focus on the task lists and something to move calls the move of the store, saves the whole new store once through the save, and returns the new store with the selection moved with the task list, the selected task and the scroll of the detail kept. With the focus on the tasks or on the detail, or with nothing to move, it returns the same view and store and calls no save: the focus rule lives here, as a match over every column, and never in the shell. A save that raises is not caught here. The model of the store gains the alias of the save, a callable that takes a store, with its comment. The model of the view still imports nothing that reaches a server. The tests use the command marker and fakes: a save that records, one that raises, one that must not be called. They are seen failing first on their asserts: the names are added first returning the view and store unchanged and an empty line. Guards that pass on that first run: nothing to move, and the focus elsewhere.\nFiles it changes:\nsrc/punchlist/view.py\nsrc/punchlist/store.py\ntests/view/test_move_task_lists.py\nRead only: src/punchlist/overview.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the Textual shell; the entry module; the move of a task."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_move_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the two commands that move the selected task list and save the store"
 created = 2026-12-24 15:11:38+00:00
+started = 2026-12-24 15:23:18+00:00
+completed = 2026-12-24 15:26:06+00:00
+commit = "638f3fd8d219e0b8df4a282ae0127ecbe8245157"
 
 [[tasks]]
 id = "T-0089"
-state = "backlog"
+state = "completed"
 title = "Bind J and K in the view to the moves of the selected task list"
 description = "The Textual shell takes a save as a required argument, binds J and K to the two commands of the model of the view, and keeps the view and the store the command returns; it holds no rule of its own. A save that raises leaves the view and the store as they were and puts the line of a failed save in the row under the columns; the next move that is saved puts the line of the sync back; the view is not left and shows no traceback. The entry module wires the save to the path of the store with the adapters that already write the store file. The four existing test files that build the shell pass a save that does nothing. The last xfail marks and the pyright ignore of the functional tests are removed. A new test file runs the real command as a subprocess over a store file in a temporary folder, every path variable pointing into it, with the keys piped, and reads the file back: the order after J, after K, and nothing written by K on the first place. The README gains a section on J, K and what a pull keeps; the docstrings of the shell and of the entry function say the new part. The tests of the shell and the functional tests are seen failing first on their asserts: the shell is first given the save and no binding. Guards that pass on that first run: K on the first place, J on the last, the focus on the tasks or the detail, the tasks staying beside the task list, K after J. The files of the earlier Tasks are named below as well and are changed only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/cli.py\n./README.md\ntests/cli/test_list_order_command.py\ntests/functional/test_list_order.py\ntests/functional/test_local_first.py\ntests/functional/test_view.py\ntests/view_app/test_brackets.py\ntests/view_app/test_move_task_lists.py\ntests/view_app/test_sync_line.py\nsrc/punchlist/pull.py\nsrc/punchlist/store.py\nsrc/punchlist/view.py\ntests/pull/test_keeps_order.py\ntests/store/test_move_lists.py\ntests/store/test_pulled_store.py\ntests/view/test_move_task_lists.py\nRead only: src/punchlist/overview.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the move of a task; adding, renaming or removing a task list; the sync; a row of the keys in the view."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view_app/test_move_task_lists.py tests/functional/test_list_order.py tests/cli/test_list_order_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the shell that takes a save and binds J and K"
 created = 2026-12-24 15:11:38+00:00
+started = 2026-12-24 15:26:06+00:00
+completed = 2026-12-24 15:36:41+00:00
+commit = "7f0421fd6119358741fbdc0ce2c3f271ac98d708"
 
 [[knowledge]]
 kind = "finding"

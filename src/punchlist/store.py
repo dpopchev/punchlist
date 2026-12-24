@@ -43,7 +43,7 @@ class StoreError(ValueError):
 
 @dataclass(frozen=True)
 class StoredList:
-    """A task list with its tasks, in the order Google gave them."""
+    """A task list with its tasks, the tasks in the order Google gave them."""
 
     task_list: TaskList
     tasks: tuple[Task, ...]
@@ -51,7 +51,11 @@ class StoredList:
 
 @dataclass(frozen=True)
 class Store:
-    """The stored lists of the account, in the order Google gave them."""
+    """The stored lists of the account, in the order of this machine.
+
+    Google gives a task list no position, so the order of the tuple is the one place the order
+    of the task lists lives; it is the order of the file, and the user moves it.
+    """
 
     lists: tuple[StoredList, ...] = ()
 
@@ -64,6 +68,47 @@ class Store:
     def task_count(self) -> int:
         """How many tasks the store holds, in all its task lists."""
         return sum(len(stored.tasks) for stored in self.lists)
+
+
+def _swapped(lists: tuple[StoredList, ...], first: int) -> tuple[StoredList, ...]:
+    """The lists with the two at `first` and `first + 1` in each other's places."""
+    return (*lists[:first], lists[first + 1], lists[first], *lists[first + 2 :])
+
+
+def moved_down_store(store: Store, index: int) -> Store:
+    """The store with the task list at `index` one place down, holding what it held.
+
+    The last place, a place past it and a negative one leave the store as it is.
+    """
+    if not 0 <= index < store.list_count - 1:
+        return store
+    return Store(_swapped(store.lists, index))
+
+
+def moved_up_store(store: Store, index: int) -> Store:
+    """The store with the task list at `index` one place up, holding what it held.
+
+    The first place, a place past the last and a negative one leave the store as it is.
+    """
+    if not 1 <= index < store.list_count:
+        return store
+    return Store(_swapped(store.lists, index - 1))
+
+
+def pulled_store(held: Store, read: Store) -> Store:
+    """The store a pull leaves: the task lists `read` from Google, in the places `held` has them.
+
+    A task list is the same task list by its id. One the held store has stays in its place among
+    the held ones; one it has not, new at Google, goes after them in the order Google gave; one
+    held and not read, deleted at Google, is gone. A task list is whole as Google gave it, its
+    title and its tasks included. The held store is the order alone.
+    """
+    place: dict[str, int] = {}
+    for stored in held.lists:
+        place.setdefault(stored.task_list.id, len(place))
+    return Store(
+        tuple(sorted(read.lists, key=lambda stored: place.get(stored.task_list.id, len(place))))
+    )
 
 
 def store_to_text(store: Store) -> str:
@@ -115,6 +160,11 @@ def store_from_text(text: str) -> Store:
 # Writes the text of a store at a path, all or nothing; raises StoreError for text that is
 # no store and OSError for a file it cannot write.
 WriteStoreText = Callable[[Path, str], None]
+
+
+# Saves the whole store; raises StoreError for a store that is no store and OSError for a file it
+# cannot write.
+SaveStore = Callable[[Store], None]
 
 
 def load_store(path: Path, *, read_text: ReadText) -> Store:
