@@ -121,3 +121,10 @@ about = [
     "store",
     "login",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The functional tests of the criterion of S-0007 have no red of their own: the lane sonnet-s0007 reported that the tests of tests/functional/test_overview.py passed on their first run, since the Tasks before T-0040 already held what they drive, and the red of T-0040 was its three edge tests of the real command alone. The same lane reported that select_next and select_previous of the overview module follow the brief and depart from the naming rule of the Python rules, and that the helper that drives the Textual pilot is written twice, once in the app tests and once in the functional tests. Open: whether the functions are renamed by an Upkeep with the word for the screen (S-0007#2); the drafter of S-0008 is asked what the rule asks. The gate that fgraph ran inside the last commit ran with the environment of its server, with no GTASKS path set, every test using fakes or a tmp_path. Reported by the lane on 2026-12-24."
+noted = 2026-12-24 07:40:40+00:00
+mark = "open"
+side = "process"
