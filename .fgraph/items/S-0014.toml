@@ -1,5 +1,5 @@
 id = "S-0014"
-state = "backlog"
+state = "started"
 title = "A task list is moved up or down in the view and keeps its place"
 description = "Google gives a task list no position (F-0002#1), so this order is kept on this machine alone and no sync ever pushes it. Left out: moving a task, and renaming, adding or removing a task list."
 parent = "F-0003"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-24 12:30:42+00:00
+started = 2026-12-24 15:11:41+00:00
+agent = "sonnet-s0014"
 
 [criterion]
 given = "a store that holds three task lists"
