@@ -36,13 +36,15 @@ commit = "391c32c8e683448b0ce442f2bf6a5d92d5dd8adb"
 
 [[tasks]]
 id = "T-0069"
-state = "started"
+state = "completed"
 title = "Rename the prefix of the settings"
 description = "The settings module reads the prefix PUNCHLIST_ in its prefix constant, in its settings class and in the variable that names a config file. The shipped config file, the example environment file and the README name the prefix PUNCHLIST_. The tests that set or delete a variable of a setting use the new names. A new test, seen failing first, shows that a variable with the prefix GTASKS_ changes nothing -- the log level, the variable of the config file and the path of the store are not read from it -- and that the log level is read from its PUNCHLIST_ variable.\nFiles it changes:\n./.env.example\n./README.md\nsrc/punchlist/config.py\nsrc/punchlist/config.toml\ntests/cli/test_login_command.py\ntests/cli/test_login_lines_flushed.py\ntests/cli/test_pull_command.py\ntests/cli/test_pull_folder_command.py\ntests/cli/test_unreadable_setting_command.py\ntests/cli/test_unreadable_store_command.py\ntests/cli/test_user_config_command.py\ntests/cli/test_view_command.py\ntests/config/test_client_path.py\ntests/config/test_old_prefix.py\ntests/config/test_settings.py\ntests/config/test_state_paths.py\ntests/config/test_store_settings.py\ntests/config/test_unreadable_setting.py\ntests/config/test_user_config.py\ntests/functional/test_user_config.py\ntests/functional/test_xdg_folders.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the record; the folders named gtasks; any printed line; joining the two places the prefix is written in."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run --locked pytest -q tests/config/test_old_prefix.py; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/config.py, the prefix PUNCHLIST_ of every setting"
 created = 2026-12-24 12:45:19+00:00
 started = 2026-12-24 12:54:49+00:00
+completed = 2026-12-24 12:57:15+00:00
+commit = "ee9efb7f095ef83c4b54564b8a02f3acf632cead"
 
 [[tasks]]
 id = "T-0070"
