@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.overview import NOTHING_PULLED
+from gtasks.overview import NOTHING_PULLED, STORE_NOT_READ
 from gtasks.store import Store, StoredList, store_to_text, write_store_text
 from gtasks.task import Task, TaskStatus
 from gtasks.task_list import TaskList
@@ -22,6 +22,7 @@ pytestmark = pytest.mark.edge
 _TITLE = "Groceries"
 _TASK = "Buy oat milk"
 _NOTES = "Ask for the barista blend"
+_NOT_A_STORE = "this text is not a store\n"
 
 
 def _gtasks(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
@@ -56,6 +57,31 @@ class TestWithNoStoreFile:
 
     def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert ran.returncode == 1
+
+
+class TestWithAStoreFileThatHoldsNoStore:
+    @pytest.fixture
+    def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
+        store = tmp_path / "state" / "store.json"
+        store.parent.mkdir(parents=True)
+        store.write_text(_NOT_A_STORE, encoding="utf-8")
+        return _gtasks(tmp_path, "")
+
+    def test_stdout_is_the_line_the_store_could_not_be_read(
+        self, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert ran.stdout == STORE_NOT_READ + "\n"
+
+    def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 1
+
+    def test_no_traceback_is_printed(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert "Traceback" not in ran.stderr
+
+    def test_the_store_file_is_kept_as_it_was(
+        self, tmp_path: Path, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert (tmp_path / "state" / "store.json").read_text(encoding="utf-8") == _NOT_A_STORE
 
 
 class TestWithAStoreFileAndTheKeyQ:

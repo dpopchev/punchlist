@@ -4,9 +4,12 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from gtasks.console import Out
-from gtasks.store import Store
+from gtasks.store import Store, StoreError
 
 NOTHING_PULLED = "Nothing is pulled yet. Run gtasks pull to store your task lists."
+STORE_NOT_READ = (
+    "The store could not be read: it holds no store. Run gtasks pull to write it again."
+)
 
 
 @dataclass(frozen=True)
@@ -41,12 +44,20 @@ def overview_lines(overview: Overview) -> list[str]:
     ]
 
 
+# Loads the store.
+Load = Callable[[], Store]
+
 # Opens the view of the store until the user leaves it.
 Show = Callable[[Store], object]
 
 
-def run(store: Store, *, show: Show, out: Out) -> int:
+def run(load: Load, *, show: Show, out: Out) -> int:
     """Open the view of the store and return 0; say nothing is pulled and return 1 when empty."""
+    try:
+        store = load()
+    except StoreError:
+        out(STORE_NOT_READ)
+        return 1
     if store.list_count == 0:
         out(NOTHING_PULLED)
         return 1
