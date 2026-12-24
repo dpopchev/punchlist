@@ -6,10 +6,11 @@ import secrets
 import sys
 import time
 import webbrowser
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from gtasks.account import disconnect_account
-from gtasks.config import get_settings
+from gtasks.config import ConfigError, Settings, get_settings
+from gtasks.console import Out
 from gtasks.http_json import get_json, post_form
 from gtasks.login import run
 from gtasks.loopback import open_loopback
@@ -19,6 +20,18 @@ from gtasks.pull import run as run_pull
 from gtasks.store import load_store, write_store_text
 from gtasks.text_file import read_text_file
 from gtasks.token import remove_token, write_token
+
+# Gives the settings of the process; raises ConfigError for a setting that cannot be read.
+LoadSettings = Callable[[], Settings]
+
+
+def load_settings_or_exit(load: LoadSettings, out: Out) -> Settings:
+    """Load the settings; for a setting that cannot be read, give its line to out and exit 1."""
+    try:
+        return load()
+    except ConfigError as error:
+        out(str(error))
+        sys.exit(1)
 
 
 def build_parser(open_browser: bool) -> argparse.ArgumentParser:
@@ -46,7 +59,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     disconnects the account; `gtasks pull` stores the task lists and tasks of the account. Any
     other argument is a usage error (exit 2).
     """
-    settings = get_settings()
+    settings = load_settings_or_exit(get_settings, print)
     args = build_parser(settings.open_browser).parse_args(argv)
     command = args.command
     logging.addLevelName(logging.WARNING, "WARN")
