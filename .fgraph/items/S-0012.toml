@@ -29,13 +29,15 @@ invariants = [
 
 [[tasks]]
 id = "T-0072"
-state = "started"
+state = "completed"
 title = "Add the model of the view"
 description = "Add the model of the view: the focused column, a closed set of three words, and, by index, the selected task list, the selected task and the number of lines the detail is scrolled, as one frozen value. Its moves take the view and the store and return a new view: down and up move the selection of the focused column, or scroll the detail, and stop at each end; another task list brings its first task and its detail from the top, another task its detail from the top; right moves the focus one column to the right and left one to the left, every selection kept; the focus stays where nothing is to its right, so also on the task lists when the selected task list holds no task. The model reuses the overview and the outline for the limits and holds no title, task or line. Red first for its own reason: the module is added first with its types and with moves that return the view unchanged, so each test fails on its assert and not on an import.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_moves.py\ntests/view/test_focus.py\ntests/view/test_scroll.py\nRead only: src/punchlist/overview.py, src/punchlist/outline.py, src/punchlist/detail.py, src/punchlist/store.py, src/punchlist/task.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the overview, outline and detail modules, the app, the command, the README, the record; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_moves.py tests/view/test_focus.py tests/view/test_scroll.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the focused column and the three selections with their moves"
 created = 2026-12-24 13:27:48+00:00
 started = 2026-12-24 13:28:34+00:00
+completed = 2026-12-24 13:30:38+00:00
+commit = "cb12efedd7110c43a30cdcd9609a4dc46c7c59d9"
 
 [[tasks]]
 id = "T-0073"
