@@ -18,6 +18,10 @@ _NOT_TEXT_LINE = (
 _FOLDER_LINE = (
     "The store could not be read: a folder is at its path, store.json. Remove or move the folder."
 )
+_NOT_READABLE_LINE = (
+    "The store could not be read: its file may not be read, store.json. "
+    "Check the permissions of that path."
+)
 
 
 def _raising(error: StoreError) -> Callable[[], Store]:
@@ -43,6 +47,24 @@ class TestAFileOfBytesThatAreNoText:
 
     def test_the_line_says_the_bytes_are_no_text(self, result: Run) -> None:
         assert result.said == [_NOT_TEXT_LINE]
+
+    def test_no_view_is_shown(self, result: Run) -> None:
+        assert result.shown == []
+
+    def test_the_status_is_1(self, result: Run) -> None:
+        assert result.status == 1
+
+
+class TestAFileThatMayNotBeRead:
+    @pytest.fixture
+    def result(self) -> Run:
+        return Run(StoreError("the file may not be read", StoreFault.NOT_READABLE, _PATH))
+
+    def test_the_line_names_the_path_and_says_to_check_its_permissions(self, result: Run) -> None:
+        assert result.said == [_NOT_READABLE_LINE]
+
+    def test_the_line_does_not_say_that_a_pull_writes_the_store_again(self, result: Run) -> None:
+        assert "write it again" not in result.said[0]
 
     def test_no_view_is_shown(self, result: Run) -> None:
         assert result.shown == []
