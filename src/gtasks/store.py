@@ -1,0 +1,84 @@
+"""The store of gtasks -- the copy of the task lists and tasks kept on this machine."""
+
+import json
+from dataclasses import dataclass
+
+from gtasks.task import Task, TaskError, task_from_json, task_to_json
+from gtasks.task_list import TaskList, TaskListError, task_list_from_json, task_list_to_json
+
+_FORMAT = 1
+
+
+class StoreError(ValueError):
+    """A text does not hold a store."""
+
+
+@dataclass(frozen=True)
+class StoredList:
+    """A task list with its tasks, in the order Google gave them."""
+
+    task_list: TaskList
+    tasks: tuple[Task, ...]
+
+
+@dataclass(frozen=True)
+class Store:
+    """The stored lists of the account, in the order Google gave them."""
+
+    lists: tuple[StoredList, ...] = ()
+
+    @property
+    def list_count(self) -> int:
+        """How many task lists the store holds."""
+        return len(self.lists)
+
+    @property
+    def task_count(self) -> int:
+        """How many tasks the store holds, in all its task lists."""
+        return sum(len(stored.tasks) for stored in self.lists)
+
+
+def store_to_text(store: Store) -> str:
+    """The indented JSON of the store, format 1, ending in a newline; one store, one text."""
+    document: dict[str, object] = {
+        "format": _FORMAT,
+        "lists": [
+            {
+                **task_list_to_json(stored.task_list),
+                "tasks": [task_to_json(t) for t in stored.tasks],
+            }
+            for stored in store.lists
+        ],
+    }
+    return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
+
+
+def _stored_list_from_json(raw: object) -> StoredList:
+    """Build a stored list from its JSON; raises StoreError, TaskListError or TaskError."""
+    if not isinstance(raw, dict):
+        raise StoreError("a list of the store is no object")
+    tasks = raw.get("tasks")
+    if not isinstance(tasks, list):
+        raise StoreError("a list of the store has no tasks")
+    return StoredList(task_list_from_json(raw), tuple(task_from_json(item) for item in tasks))
+
+
+def store_from_text(text: str) -> Store:
+    """Read a store from its text.
+
+    Raises StoreError on text that is no JSON, a format other than 1, no lists, a list with no
+    tasks, or any list or task its smart constructor refuses, so a store is never half read.
+    """
+    try:
+        raw = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise StoreError("the store is not JSON") from error
+    if not isinstance(raw, dict) or raw.get("format") != _FORMAT:
+        raise StoreError(f"the store is not of the format {_FORMAT}")
+    lists = raw.get("lists")
+    if not isinstance(lists, list):
+        raise StoreError("the store holds no lists")
+    try:
+        return Store(tuple(_stored_list_from_json(item) for item in lists))
+    except (TaskListError, TaskError) as error:
+        raise StoreError(f"the store holds a list or a task that is refused: {error}") from error
