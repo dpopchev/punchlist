@@ -87,13 +87,15 @@ commit = "9edb6c89e15d8707eefd32cf5c2e004937ec2bbe"
 
 [[tasks]]
 id = "T-0030"
-state = "started"
+state = "completed"
 title = "Add the load, the save and the file write of the store"
 description = "The two effects of the store as named aliases, each with its comment line: one reads a path as text, one writes text at a path. load_store(path, *, read_text) returns the empty store for a missing file and raises StoreError for a file that holds no store. save_store(path, store, *, write_text) writes the text of the store at the path. read_store_text(path) is the real reader. write_store_text(path, text) is the real write adapter: it makes the folder, writes a sibling file of the same name with .tmp added, created with the mode 0600, flushes and syncs it, reads it back and validates it as a store, and only then replaces the target in one move; on any failure it removes the staged file and raises again, StoreError when the text is no store and OSError otherwise, and the file at the path is then byte for byte as it was.\nTests, a new file, marked edge, on tmp_path with no network, one assert each: the load of a missing file, of a valid file, of a refused file; the save puts the text at the path; the write puts the text, with the mode 0600, a second write replaces the first, no .tmp file is left, and a refused text leaves the old file as it was and no .tmp file.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/store.py\ntests/store/test_store_file.py\nRead only: src/gtasks/token.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the pull, the command line."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_store_file.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/store.py, the functions load_store and save_store with the adapters read_store_text and write_store_text"
 created = 2026-12-24 07:07:48+00:00
 started = 2026-12-24 07:13:08+00:00
+completed = 2026-12-24 07:13:57+00:00
+commit = "6c6a7fa97f3273fb0f2e8f6b8df2f535af4cca0e"
 
 [[tasks]]
 id = "T-0031"
