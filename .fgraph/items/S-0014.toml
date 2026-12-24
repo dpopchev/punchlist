@@ -64,12 +64,13 @@ commit = "ba3df12c5c7fb3ba068276b8248b62802dd69316"
 
 [[tasks]]
 id = "T-0087"
-state = "backlog"
+state = "started"
 title = "Keep the order of the task lists in the pull"
 description = "The run of the pull loads the store held, with the reader of text it already has, just before it writes; merges it with what it read through the merge of the store; and saves and counts the merged store. A store file that is missing or cannot be read counts as holding no order, so the pull still writes a good store over a damaged one, as the line of an unreadable store promises. The docstrings of the pull say that the order is kept. The xfail marks of the three classes of the pull in the functional tests are removed, and those tests with the new test of the run are seen failing on their asserts before the change. Guards that pass on that first run: the exit status 0, a missing store file, a damaged store file, the line of the counts.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_keeps_order.py\ntests/functional/test_list_order.py\nRead only: src/punchlist/store.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the view; the Textual shell; the entry module; the requests of the pull."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/pull/test_keeps_order.py tests/functional/test_list_order.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the run of the pull that merges what it read with the store held"
 created = 2026-12-24 15:11:38+00:00
+started = 2026-12-24 15:20:11+00:00
 
 [[tasks]]
 id = "T-0088"
