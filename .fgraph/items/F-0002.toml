@@ -83,3 +83,13 @@ side = "project"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The words of the developer on the push are not decided into a rule: of course push is forced, and one should see the resolution on it. Open: what a push overwrites at Google and what it shows before it does, for the sync work that follows this Feature."
+noted = 2026-12-24 06:43:48+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+]
