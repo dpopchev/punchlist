@@ -13,6 +13,7 @@ import pytest
 from textual.widgets import Static
 
 from punchlist.store import Store, StoredList
+from punchlist.sync import Sync
 from punchlist.task import Link, Task, TaskStatus
 from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
@@ -82,7 +83,7 @@ def _scenario(keys: Sequence[str]) -> _Seen:
     """Open the view of the store, press the keys, and return what the columns showed."""
 
     async def drive() -> _Seen:
-        app = ViewApp(_STORE)
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY)
         async with app.run_test() as pilot:
             await pilot.pause()
             if keys:

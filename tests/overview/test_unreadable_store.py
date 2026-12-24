@@ -41,7 +41,12 @@ class Run:
     def __init__(self, error: StoreError) -> None:
         self.shown: list[Store] = []
         self.said: list[str] = []
-        self.status = run(_raising(error), show=self.shown.append, out=self.said.append)
+        self.status = run(
+            _raising(error),
+            token_is_stored=lambda: True,
+            show=lambda store, sync: self.shown.append(store),
+            out=self.said.append,
+        )
 
 
 class TestAFileOfBytesThatAreNoText:

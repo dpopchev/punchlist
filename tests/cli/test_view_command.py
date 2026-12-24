@@ -111,3 +111,20 @@ class TestWithAStoreFileAndTheKeyQ:
         self, ran: subprocess.CompletedProcess[str]
     ) -> None:
         assert _NOTES in ran.stderr
+
+
+def _punch_with_a_store(folder: Path, *, token: bool) -> subprocess.CompletedProcess[str]:
+    """Run punch over a stored task list, with or without an invented token file, and press q."""
+    store = Store((StoredList(TaskList("l1", _TITLE, ""), ()),))
+    write_store_text(folder / "state" / "store.json", store_to_text(store))
+    if token:
+        (folder / "state" / "token.json").write_text("invented, never read", encoding="utf-8")
+    return _punch(folder, "q")
+
+
+class TestTheSyncLineOfTheRealCommand:
+    def test_with_no_token_file_the_view_says_no_sync_is_set_up(self, tmp_path: Path) -> None:
+        assert "Local only: no sync is set up." in _punch_with_a_store(tmp_path, token=False).stderr
+
+    def test_with_a_token_file_the_view_names_google_tasks(self, tmp_path: Path) -> None:
+        assert "Sync: Google Tasks." in _punch_with_a_store(tmp_path, token=True).stderr

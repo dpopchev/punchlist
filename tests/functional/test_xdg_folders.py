@@ -104,7 +104,8 @@ class _Machine:
         shown: list[Store] = []
         run_overview(
             lambda: load_store(settings.store_path, read_text=self.read_text),
-            show=shown.append,
+            token_is_stored=lambda: settings.token_path in self.files,
+            show=lambda store, sync: shown.append(store),
             out=self.lines.append,
         )
         return shown

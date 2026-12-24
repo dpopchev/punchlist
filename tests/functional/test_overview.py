@@ -20,7 +20,12 @@ class _NoStore:
     def __init__(self) -> None:
         self.shown: list[Store] = []
         self.said: list[str] = []
-        self.status = run(lambda: Store(), show=self.shown.append, out=self.said.append)
+        self.status = run(
+            lambda: Store(),
+            token_is_stored=lambda: False,
+            show=lambda store, sync: self.shown.append(store),
+            out=self.said.append,
+        )
 
 
 class TestWithNoStore:

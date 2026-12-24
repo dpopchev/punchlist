@@ -19,7 +19,7 @@ from punchlist.overview import run as run_overview
 from punchlist.pull import run as run_pull
 from punchlist.store import load_store, write_store_text
 from punchlist.text_file import read_text_file
-from punchlist.token import remove_token, write_token
+from punchlist.token import remove_token, token_is_stored, write_token
 from punchlist.view_app import show_view
 
 # Gives the settings of the process; raises ConfigError for a setting that cannot be read.
@@ -97,6 +97,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         sys.exit(
             run_overview(
                 lambda: load_store(settings.store_path, read_text=read_text_file),
+                token_is_stored=partial(token_is_stored, settings.token_path),
                 show=show_view,
                 out=out,
             )
