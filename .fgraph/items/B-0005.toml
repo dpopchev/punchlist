@@ -37,3 +37,9 @@ text = "The Task T-0055 of B-0005 was filed from the draft of the drafter haiku-
 noted = 2026-12-24 09:27:43+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "The landed change of B-0005 departs from its Task T-0055 in two points, seen by the coordinator reading its diff at the hand-back, and neither changes what the command does. The edge test of the real command compares stdout with the constant of the line, imported, where the Task asked for the line written out in full; the tests there import the line of an empty store the same way, so the lane followed the file, and no test holds the words of either line. The docstring of the run of the overview and the comment of its load alias do not say that a StoreError is answered; that is given to the Task of B-0009, which changes the same function. The red of the lane was seen for its own reasons: 5 failed and 2 passed before the try, the run tests on the StoreError raised out of the run. Found by the coordinator on 2026-12-24."
+noted = 2026-12-24 09:34:10+00:00
+side = "process"
