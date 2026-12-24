@@ -73,3 +73,13 @@ side = "project"
 about = [
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Whether completed and hidden tasks are shown in the view is not decided: the pull stores them and S-0008 shows them marked as done. Open: the developer settles it with the layout and the key map, after using the read-only view."
+noted = 2026-12-24 06:43:46+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+]
