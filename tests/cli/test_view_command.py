@@ -14,11 +14,13 @@ import pytest
 
 from gtasks.overview import NOTHING_PULLED
 from gtasks.store import Store, StoredList, store_to_text, write_store_text
+from gtasks.task import Task, TaskStatus
 from gtasks.task_list import TaskList
 
 pytestmark = pytest.mark.edge
 
 _TITLE = "Groceries"
+_TASK = "Buy oat milk"
 
 
 def _gtasks(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
@@ -67,3 +69,20 @@ class TestWithAStoreFileAndTheKeyQ:
 
     def test_the_title_is_in_what_the_app_drew(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert _TITLE in ran.stderr
+
+
+class TestWithAStoreFileAndTheKeysEnterAndQ:
+    @pytest.fixture
+    def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
+        task = Task("t1", _TASK, "", TaskStatus.NEEDS_ACTION, None, None, "", None, "1", False, ())
+        store = Store((StoredList(TaskList("l1", _TITLE, ""), (task,)),))
+        write_store_text(tmp_path / "state" / "store.json", store_to_text(store))
+        return _gtasks(tmp_path, "\rq")
+
+    def test_the_exit_status_is_0(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 0
+
+    def test_the_title_of_the_task_is_in_what_the_app_drew(
+        self, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert _TASK in ran.stderr
