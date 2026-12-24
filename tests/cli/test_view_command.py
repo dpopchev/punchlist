@@ -29,9 +29,9 @@ def _gtasks(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
     env = {
         "PATH": os.environ.get("PATH", ""),
         "HOME": str(folder),
-        "GTASKS_CLIENT_PATH": str(folder / "config" / "client.json"),
-        "GTASKS_TOKEN_PATH": str(folder / "state" / "token.json"),
-        "GTASKS_STORE_PATH": str(folder / "state" / "store.json"),
+        "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
+        "PUNCHLIST_TOKEN_PATH": str(folder / "state" / "token.json"),
+        "PUNCHLIST_STORE_PATH": str(folder / "state" / "store.json"),
     }
     return subprocess.run(
         [sys.executable, "-c", "from punchlist.cli import main; main([])"],

@@ -129,10 +129,10 @@ def _folders(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     for variable in (
-        "GTASKS_CONFIG_FILE",
-        "GTASKS_CLIENT_PATH",
-        "GTASKS_TOKEN_PATH",
-        "GTASKS_STORE_PATH",
+        "PUNCHLIST_CONFIG_FILE",
+        "PUNCHLIST_CLIENT_PATH",
+        "PUNCHLIST_TOKEN_PATH",
+        "PUNCHLIST_STORE_PATH",
     ):
         monkeypatch.delenv(variable, raising=False)
     get_settings.cache_clear()
@@ -197,7 +197,7 @@ class TestWithAVariableForEachPath:
     def test_login_reads_the_client_file_the_variable_names(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_CLIENT_PATH", str(tmp_path / "mine" / "c.json"))
+        monkeypatch.setenv("PUNCHLIST_CLIENT_PATH", str(tmp_path / "mine" / "c.json"))
         machine = _Machine()
         machine.login(get_settings())
         assert machine.reads == [tmp_path / "mine" / "c.json"]
@@ -205,7 +205,7 @@ class TestWithAVariableForEachPath:
     def test_pull_reads_the_token_the_variable_names(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_TOKEN_PATH", str(tmp_path / "mine" / "t.json"))
+        monkeypatch.setenv("PUNCHLIST_TOKEN_PATH", str(tmp_path / "mine" / "t.json"))
         machine = _Machine()
         machine.pull(get_settings())
         assert machine.reads == [tmp_path / "mine" / "t.json"]
@@ -213,7 +213,7 @@ class TestWithAVariableForEachPath:
     def test_pull_writes_the_store_the_variable_names(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_STORE_PATH", str(tmp_path / "mine" / "s.json"))
+        monkeypatch.setenv("PUNCHLIST_STORE_PATH", str(tmp_path / "mine" / "s.json"))
         machine = _connected(get_settings())
         machine.pull(get_settings())
         assert machine.writes == [tmp_path / "mine" / "s.json"]

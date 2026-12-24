@@ -5,7 +5,7 @@ Two kinds of values, two homes (rules/python.md -> Configuration):
 - PROGRAM configuration -- non-secret knobs that describe how the program behaves
   (thresholds, feature flags, model parameters): the tracked TOML file
   `config.toml` next to this module, shipped inside the wheel. A deployment may
-  point `GTASKS_CONFIG_FILE` at another file; the user may write their own knobs in
+  point `PUNCHLIST_CONFIG_FILE` at another file; the user may write their own knobs in
   `config.toml` of the folder `gtasks` under `$XDG_CONFIG_HOME` (else `~/.config`); a developer
   may override knobs in the untracked `local/config.toml`.
 - ENVIRONMENT configuration -- what differs between machines and deployments
@@ -13,9 +13,9 @@ Two kinds of values, two homes (rules/python.md -> Configuration):
   the process and from the untracked `local/.env`.
 
 Precedence, highest first: explicit keyword arguments (tests) > environment
-variables > `local/.env` > `local/config.toml` > the config file of the user > `GTASKS_CONFIG_FILE`
-or the shipped `config.toml` > the field defaults below. Nothing outside this module
-reads `os.environ` or opens a configuration file.
+variables > `local/.env` > `local/config.toml` > the config file of the user >
+`PUNCHLIST_CONFIG_FILE` or the shipped `config.toml` > the field defaults below. Nothing outside
+this module reads `os.environ` or opens a configuration file.
 """
 
 import os
@@ -36,7 +36,7 @@ from pydantic_settings import (
 _SHIPPED_CONFIG = Path(__file__).resolve().with_name("config.toml")
 _LOCAL_CONFIG = Path("local/config.toml")
 _LOCAL_ENV = "local/.env"
-_PREFIX = "GTASKS_"
+_PREFIX = "PUNCHLIST_"
 
 
 class ConfigError(Exception):
@@ -93,7 +93,7 @@ def _user_config() -> Path:
 
 def _program_files() -> tuple[Path, Path, Path]:
     """The files of program configuration, the highest first: local, of the user, deployed."""
-    deployed = Path(os.environ.get("GTASKS_CONFIG_FILE", _SHIPPED_CONFIG))
+    deployed = Path(os.environ.get("PUNCHLIST_CONFIG_FILE", _SHIPPED_CONFIG))
     return _LOCAL_CONFIG, _user_config(), deployed
 
 
@@ -109,7 +109,7 @@ class Settings(BaseSettings):
     """Every knob the repository reads, typed, with a code default."""
 
     model_config = SettingsConfigDict(
-        env_prefix="GTASKS_",
+        env_prefix="PUNCHLIST_",
         env_nested_delimiter="__",
         env_file=_LOCAL_ENV,  # environment configuration; git-ignored
         env_file_encoding="utf-8",

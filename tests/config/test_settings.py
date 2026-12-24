@@ -16,12 +16,12 @@ pytestmark = pytest.mark.edge  # config is an adapter over local files and the e
 @pytest.fixture(autouse=True)
 def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.chdir(tmp_path)
-    monkeypatch.delenv("GTASKS_CONFIG_FILE", raising=False)
-    monkeypatch.delenv("GTASKS_LOG_LEVEL", raising=False)
-    monkeypatch.delenv("GTASKS_CLIENT_PATH", raising=False)
-    monkeypatch.delenv("GTASKS_TOKEN_PATH", raising=False)
-    monkeypatch.delenv("GTASKS_OPEN_BROWSER", raising=False)
-    monkeypatch.delenv("GTASKS_LOGIN_WAIT_SECONDS", raising=False)
+    monkeypatch.delenv("PUNCHLIST_CONFIG_FILE", raising=False)
+    monkeypatch.delenv("PUNCHLIST_LOG_LEVEL", raising=False)
+    monkeypatch.delenv("PUNCHLIST_CLIENT_PATH", raising=False)
+    monkeypatch.delenv("PUNCHLIST_TOKEN_PATH", raising=False)
+    monkeypatch.delenv("PUNCHLIST_OPEN_BROWSER", raising=False)
+    monkeypatch.delenv("PUNCHLIST_LOGIN_WAIT_SECONDS", raising=False)
     get_settings.cache_clear()
 
 
@@ -30,7 +30,7 @@ def test_shipped_config_toml_provides_program_defaults() -> None:
 
 
 def test_environment_beats_the_config_file(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("GTASKS_LOG_LEVEL", "DEBUG")
+    monkeypatch.setenv("PUNCHLIST_LOG_LEVEL", "DEBUG")
     assert get_settings().log_level == "DEBUG"
 
 
@@ -39,7 +39,7 @@ def test_config_file_variable_relocates_program_configuration(
 ) -> None:
     deployed = tmp_path / "deploy.toml"
     deployed.write_text('log_level = "WARNING"\n', encoding="utf-8")
-    monkeypatch.setenv("GTASKS_CONFIG_FILE", str(deployed))
+    monkeypatch.setenv("PUNCHLIST_CONFIG_FILE", str(deployed))
     assert Settings().log_level == "WARNING"
 
 
@@ -70,14 +70,14 @@ def test_token_path_defaults_to_token_json_in_the_gtasks_state_folder() -> None:
 def test_client_path_variable_overrides_the_field(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setenv("GTASKS_CLIENT_PATH", str(tmp_path / "other.json"))
+    monkeypatch.setenv("PUNCHLIST_CLIENT_PATH", str(tmp_path / "other.json"))
     assert Settings().client_path == tmp_path / "other.json"
 
 
 def test_token_path_variable_overrides_the_field(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setenv("GTASKS_TOKEN_PATH", str(tmp_path / "other.json"))
+    monkeypatch.setenv("PUNCHLIST_TOKEN_PATH", str(tmp_path / "other.json"))
     assert Settings().token_path == tmp_path / "other.json"
 
 
@@ -93,7 +93,7 @@ def test_open_browser_defaults_to_false() -> None:
 def test_open_browser_variable_turns_the_browser_opening_on(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("GTASKS_OPEN_BROWSER", "true")
+    monkeypatch.setenv("PUNCHLIST_OPEN_BROWSER", "true")
     assert Settings().open_browser is True
 
 
@@ -102,5 +102,5 @@ def test_login_wait_defaults_to_300_seconds() -> None:
 
 
 def test_login_wait_variable_overrides_the_field(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("GTASKS_LOGIN_WAIT_SECONDS", "120")
+    monkeypatch.setenv("PUNCHLIST_LOGIN_WAIT_SECONDS", "120")
     assert Settings().login_wait_seconds == 120.0

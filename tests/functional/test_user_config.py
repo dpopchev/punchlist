@@ -19,7 +19,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.chdir(tmp_path / "work")
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
-    for variable in ("GTASKS_CONFIG_FILE", "GTASKS_OPEN_BROWSER"):
+    for variable in ("PUNCHLIST_CONFIG_FILE", "PUNCHLIST_OPEN_BROWSER"):
         monkeypatch.delenv(variable, raising=False)
     get_settings.cache_clear()
 
@@ -44,7 +44,7 @@ def test_the_environment_beats_the_file_on_the_option(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_user_file(tmp_path, "open_browser = true\n")
-    monkeypatch.setenv("GTASKS_OPEN_BROWSER", "false")
+    monkeypatch.setenv("PUNCHLIST_OPEN_BROWSER", "false")
     assert _login_browser() is False
 
 

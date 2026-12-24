@@ -13,10 +13,10 @@ from punchlist.config import Settings, get_settings
 pytestmark = pytest.mark.edge  # config is an adapter over local files and the environment
 
 _VARIABLES = (
-    "GTASKS_CONFIG_FILE",
-    "GTASKS_LOG_LEVEL",
-    "GTASKS_OPEN_BROWSER",
-    "GTASKS_LOGIN_WAIT_SECONDS",
+    "PUNCHLIST_CONFIG_FILE",
+    "PUNCHLIST_LOG_LEVEL",
+    "PUNCHLIST_OPEN_BROWSER",
+    "PUNCHLIST_LOGIN_WAIT_SECONDS",
 )
 
 
@@ -71,20 +71,20 @@ class TestAKeyOfTheFileReplacesTheDefault:
 class TestWhatBeatsTheFile:
     def test_an_environment_variable(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         _user(tmp_path, 'log_level = "DEBUG"\n')
-        monkeypatch.setenv("GTASKS_LOG_LEVEL", "ERROR")
+        monkeypatch.setenv("PUNCHLIST_LOG_LEVEL", "ERROR")
         assert Settings().log_level == "ERROR"
 
     def test_a_number_of_the_environment(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         _user(tmp_path, "login_wait_seconds = 600\n")
-        monkeypatch.setenv("GTASKS_LOGIN_WAIT_SECONDS", "2")
+        monkeypatch.setenv("PUNCHLIST_LOGIN_WAIT_SECONDS", "2")
         assert Settings().login_wait_seconds == 2.0
 
     def test_the_local_env_file(self, tmp_path: Path) -> None:
         _user(tmp_path, 'log_level = "DEBUG"\n')
         (tmp_path / "work" / "local").mkdir()
-        (tmp_path / "work" / "local" / ".env").write_text("GTASKS_LOG_LEVEL=ERROR\n")
+        (tmp_path / "work" / "local" / ".env").write_text("PUNCHLIST_LOG_LEVEL=ERROR\n")
         assert Settings().log_level == "ERROR"
 
     def test_an_explicit_argument(self, tmp_path: Path) -> None:
@@ -116,7 +116,7 @@ class TestWhatTheFileBeats:
     ) -> None:
         deployed = tmp_path / "deploy.toml"
         deployed.write_text('log_level = "WARNING"\n', encoding="utf-8")
-        monkeypatch.setenv("GTASKS_CONFIG_FILE", str(deployed))
+        monkeypatch.setenv("PUNCHLIST_CONFIG_FILE", str(deployed))
         _user(tmp_path, 'log_level = "DEBUG"\n')
         assert Settings().log_level == "DEBUG"
 
@@ -125,7 +125,7 @@ class TestWhatTheFileBeats:
     ) -> None:
         deployed = tmp_path / "deploy.toml"
         deployed.write_text("open_browser = true\n", encoding="utf-8")
-        monkeypatch.setenv("GTASKS_CONFIG_FILE", str(deployed))
+        monkeypatch.setenv("PUNCHLIST_CONFIG_FILE", str(deployed))
         _user(tmp_path, 'log_level = "DEBUG"\n')
         assert Settings().open_browser is True
 

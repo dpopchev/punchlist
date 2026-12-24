@@ -15,9 +15,9 @@ pytestmark = pytest.mark.edge
 @pytest.fixture(autouse=True)
 def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.chdir(tmp_path)
-    monkeypatch.delenv("GTASKS_CONFIG_FILE", raising=False)
-    monkeypatch.delenv("GTASKS_STORE_PATH", raising=False)
-    monkeypatch.delenv("GTASKS_TASKS_API_URL", raising=False)
+    monkeypatch.delenv("PUNCHLIST_CONFIG_FILE", raising=False)
+    monkeypatch.delenv("PUNCHLIST_STORE_PATH", raising=False)
+    monkeypatch.delenv("PUNCHLIST_TASKS_API_URL", raising=False)
     get_settings.cache_clear()
 
 
@@ -32,10 +32,10 @@ def test_tasks_api_url_defaults_to_the_google_tasks_address() -> None:
 def test_store_path_variable_overrides_the_field(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setenv("GTASKS_STORE_PATH", str(tmp_path / "other.json"))
+    monkeypatch.setenv("PUNCHLIST_STORE_PATH", str(tmp_path / "other.json"))
     assert Settings().store_path == tmp_path / "other.json"
 
 
 def test_tasks_api_url_variable_overrides_the_field(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("GTASKS_TASKS_API_URL", "http://127.0.0.1:9")
+    monkeypatch.setenv("PUNCHLIST_TASKS_API_URL", "http://127.0.0.1:9")
     assert Settings().tasks_api_url == "http://127.0.0.1:9"

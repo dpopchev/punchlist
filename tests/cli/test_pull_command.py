@@ -105,10 +105,10 @@ def _pull(server: _Server, folder: Path) -> _Run:
     env = {
         "PATH": os.environ.get("PATH", ""),
         "HOME": str(folder),
-        "GTASKS_CLIENT_PATH": str(client),
-        "GTASKS_TOKEN_PATH": str(token),
-        "GTASKS_STORE_PATH": str(store),
-        "GTASKS_TASKS_API_URL": f"{base}/tasks/v1",
+        "PUNCHLIST_CLIENT_PATH": str(client),
+        "PUNCHLIST_TOKEN_PATH": str(token),
+        "PUNCHLIST_STORE_PATH": str(store),
+        "PUNCHLIST_TASKS_API_URL": f"{base}/tasks/v1",
     }
     result = subprocess.run(
         [sys.executable, "-c", "from punchlist.cli import main; main(['pull'])"],

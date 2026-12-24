@@ -20,7 +20,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.chdir(work)
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
-    for variable in ("GTASKS_CONFIG_FILE", "GTASKS_TOKEN_PATH", "GTASKS_STORE_PATH"):
+    for variable in ("PUNCHLIST_CONFIG_FILE", "PUNCHLIST_TOKEN_PATH", "PUNCHLIST_STORE_PATH"):
         monkeypatch.delenv(variable, raising=False)
 
 
@@ -76,13 +76,13 @@ class TestWhatReplacesTheDefault:
     def test_the_variable_of_the_token_path(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_TOKEN_PATH", str(tmp_path / "t.json"))
+        monkeypatch.setenv("PUNCHLIST_TOKEN_PATH", str(tmp_path / "t.json"))
         assert Settings().token_path == tmp_path / "t.json"
 
     def test_the_variable_of_the_store_path(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_STORE_PATH", str(tmp_path / "s.json"))
+        monkeypatch.setenv("PUNCHLIST_STORE_PATH", str(tmp_path / "s.json"))
         assert Settings().store_path == tmp_path / "s.json"
 
     def test_the_config_file_of_the_user_for_the_store(

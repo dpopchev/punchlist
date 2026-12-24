@@ -21,7 +21,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.chdir(work)
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
-    for variable in ("GTASKS_CONFIG_FILE", "GTASKS_CLIENT_PATH"):
+    for variable in ("PUNCHLIST_CONFIG_FILE", "PUNCHLIST_CLIENT_PATH"):
         monkeypatch.delenv(variable, raising=False)
 
 
@@ -76,7 +76,7 @@ class TestWhatReplacesTheDefault:
     def test_the_variable_of_the_client_path(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GTASKS_CLIENT_PATH", str(tmp_path / "mine.json"))
+        monkeypatch.setenv("PUNCHLIST_CLIENT_PATH", str(tmp_path / "mine.json"))
         assert Settings().client_path == tmp_path / "mine.json"
 
     def test_the_config_file_of_the_user(self, tmp_path: Path) -> None:

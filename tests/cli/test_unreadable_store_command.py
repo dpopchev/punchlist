@@ -48,9 +48,9 @@ def _gtasks(folder: Path, store: Path | None = None) -> subprocess.CompletedProc
         "HOME": str(folder),
         "XDG_CONFIG_HOME": str(folder / "xdg"),
         "XDG_STATE_HOME": str(folder / "xdgstate"),
-        "GTASKS_CLIENT_PATH": str(folder / "client.json"),
-        "GTASKS_TOKEN_PATH": str(folder / "token.json"),
-        "GTASKS_STORE_PATH": str(store),
+        "PUNCHLIST_CLIENT_PATH": str(folder / "client.json"),
+        "PUNCHLIST_TOKEN_PATH": str(folder / "token.json"),
+        "PUNCHLIST_STORE_PATH": str(store),
     }
     return subprocess.run(
         [sys.executable, "-c", "from punchlist.cli import main; main([])"],

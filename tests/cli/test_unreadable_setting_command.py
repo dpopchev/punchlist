@@ -23,9 +23,9 @@ def _login(
         "PATH": os.environ.get("PATH", ""),
         "HOME": str(folder),
         "XDG_CONFIG_HOME": str(folder / "xdg"),
-        "GTASKS_CLIENT_PATH": str(folder / "config" / "client.json"),
-        "GTASKS_TOKEN_PATH": str(folder / "state" / "token.json"),
-        "GTASKS_STORE_PATH": str(folder / "state" / "store.json"),
+        "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
+        "PUNCHLIST_TOKEN_PATH": str(folder / "state" / "token.json"),
+        "PUNCHLIST_STORE_PATH": str(folder / "state" / "store.json"),
     }
     if variable is not None:
         env[variable[0]] = variable[1]
@@ -94,13 +94,13 @@ class TestAValueOfTheWrongTypeInTheFileOfTheUser:
 class TestAValueOfTheWrongTypeInAVariable:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
-        return _login(tmp_path, ("GTASKS_LOGIN_WAIT_SECONDS", "soon"))
+        return _login(tmp_path, ("PUNCHLIST_LOGIN_WAIT_SECONDS", "soon"))
 
     def test_stdout_starts_with_the_variable_and_the_setting(
         self, ran: subprocess.CompletedProcess[str]
     ) -> None:
         assert ran.stdout.startswith(
-            "GTASKS_LOGIN_WAIT_SECONDS: the setting login_wait_seconds cannot be read: "
+            "PUNCHLIST_LOGIN_WAIT_SECONDS: the setting login_wait_seconds cannot be read: "
         )
 
     def test_stderr_holds_no_traceback(self, ran: subprocess.CompletedProcess[str]) -> None:

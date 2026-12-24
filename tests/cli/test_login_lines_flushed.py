@@ -46,7 +46,7 @@ def _environment(folder: Path) -> dict[str, str]:
         "HOME": str(folder),
         "XDG_CONFIG_HOME": str(folder / "config"),
         "XDG_STATE_HOME": str(folder / "state"),
-        "GTASKS_LOGIN_WAIT_SECONDS": _WAIT_SECONDS,
+        "PUNCHLIST_LOGIN_WAIT_SECONDS": _WAIT_SECONDS,
     }
 
 

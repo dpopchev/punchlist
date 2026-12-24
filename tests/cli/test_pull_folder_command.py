@@ -79,7 +79,7 @@ def ran(tmp_path: Path) -> Iterator[_Run]:
         "HOME": str(home),
         "XDG_CONFIG_HOME": str(config),
         "XDG_STATE_HOME": str(state),
-        "GTASKS_TASKS_API_URL": f"{base}/tasks/v1",
+        "PUNCHLIST_TASKS_API_URL": f"{base}/tasks/v1",
     }
     try:
         result = subprocess.run(

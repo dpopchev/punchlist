@@ -13,10 +13,10 @@ from punchlist.config import ConfigError, get_settings
 pytestmark = pytest.mark.edge  # config is an adapter over local files and the environment
 
 _VARIABLES = (
-    "GTASKS_CONFIG_FILE",
-    "GTASKS_LOG_LEVEL",
-    "GTASKS_OPEN_BROWSER",
-    "GTASKS_LOGIN_WAIT_SECONDS",
+    "PUNCHLIST_CONFIG_FILE",
+    "PUNCHLIST_LOG_LEVEL",
+    "PUNCHLIST_OPEN_BROWSER",
+    "PUNCHLIST_LOGIN_WAIT_SECONDS",
 )
 _BAD_BOOLEAN = "the setting open_browser cannot be read: "
 
@@ -96,15 +96,15 @@ class TestAValueOfTheWrongTypeInTheFileOfTheUser:
 
 class TestAValueOfTheWrongTypeElsewhere:
     def test_in_a_variable_the_variable_is_named(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("GTASKS_OPEN_BROWSER", "perhaps")
-        assert _failure().where == "GTASKS_OPEN_BROWSER"
+        monkeypatch.setenv("PUNCHLIST_OPEN_BROWSER", "perhaps")
+        assert _failure().where == "PUNCHLIST_OPEN_BROWSER"
 
     def test_in_the_local_file_the_local_path_is_named(self, tmp_path: Path) -> None:
         _local(tmp_path, "config.toml", 'login_wait_seconds = "soon"\n')
         assert _failure().where == "local/config.toml"
 
     def test_in_the_local_env_file_that_file_is_named(self, tmp_path: Path) -> None:
-        _local(tmp_path, ".env", "GTASKS_OPEN_BROWSER=perhaps\n")
+        _local(tmp_path, ".env", "PUNCHLIST_OPEN_BROWSER=perhaps\n")
         assert _failure().where == "local/.env"
 
     def test_in_the_file_of_the_variable_that_file_is_named(
@@ -112,7 +112,7 @@ class TestAValueOfTheWrongTypeElsewhere:
     ) -> None:
         deployed = tmp_path / "deploy.toml"
         deployed.write_text('open_browser = "maybe"\n', encoding="utf-8")
-        monkeypatch.setenv("GTASKS_CONFIG_FILE", str(deployed))
+        monkeypatch.setenv("PUNCHLIST_CONFIG_FILE", str(deployed))
         assert _failure().where == str(deployed)
 
 
@@ -131,7 +131,7 @@ class TestTwoSourcesHoldTheSameSetting:
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         _user(tmp_path, 'open_browser = "maybe"\n')
-        monkeypatch.setenv("GTASKS_OPEN_BROWSER", "true")
+        monkeypatch.setenv("PUNCHLIST_OPEN_BROWSER", "true")
         assert get_settings().open_browser is True
 
     def test_a_wrong_value_in_a_lower_file_is_not_blamed_on_the_higher_one(
