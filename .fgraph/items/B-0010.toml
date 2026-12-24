@@ -23,3 +23,13 @@ description = "The store module adds one member to its closed set of causes, for
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_store_file.py tests/overview/test_unreadable_store.py tests/cli/test_unreadable_store_command.py -k MayNotBeRead -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/overview.py, whose run gives the line of a store file that may not be read, naming its path"
 created = 2026-12-24 11:24:18+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task of B-0010 was filed from the draft of the drafter haiku-b0010, made in a clone of main at 3618467 as a user who is not root, the coordinator narrowing it to the criterion of the Bug. The observed of the Bug was confirmed there: through the run of the overview a store file of mode 000 raises PermissionError, uncaught, and the real command, run as the subprocess of a test, exits 1 with an empty stdout and a Traceback that ends in that error. As drafted and run by the drafter: two new causes, one for a read that is denied and one general for every other OSError of the read, each with a line naming the path; the check failed with the tests alone (8 failed, 1 passed, 7 errors) and passed after the sample (16 passed); the suite went from 579 to 595 tests and make check landing passed. Answered by a run of the pull with the real writer and fakes for the rest: a pull replaces a store file of mode 000 in a folder it may write, the view opening after it, and fails with its own line when the folder itself is closed; so the line of this cause does not promise a pull and says to check the permissions. Changed by the coordinator and run by no one in this shape until the lane does: the general cause and its tests are taken out, being wider than the criterion of this Bug, and filed as B-0011; the check selects by the one word MayNotBeRead. Kept from the draft and open for the developer: the class of the real command is skipped when run as root, with its reason, the test rules saying nothing of a skip; as root its stdout test would fail, not pass. Passing on its first run, as a guard: the exit status 1 of the real command. Not run by anyone: the test as root. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 11:24:18+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
