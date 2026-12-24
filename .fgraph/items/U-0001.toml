@@ -13,6 +13,11 @@ agent = "haiku-u0001"
 commit = "7c55f4d"
 filed_during = "S-0002"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0001 in a fresh clone of main at 47c463e, which holds the landing 7c55f4d, after make sync, with the token and client paths in a mktemp folder: `make check` exit 0 -- uv.lock current, ruff clean, pyright clean, \"161 passed in 2.28s\", \"[DONE] all checks passed\". The shipped src/gtasks/config.toml holds `login_wait_seconds = 300.0` at line 13; src/gtasks/login.py holds no _WAIT_SECONDS and passes wait_seconds to the wait at line 309, from settings.login_wait_seconds at line 368. The coordinator read the kept check.log. Limit: that the login behaves as before is shown by the suite with fakes; no login against Google was run."
+on = 2026-12-24 06:50:03+00:00
+
 [criterion]
 given = "the login waits for the redirect of Google for 300 seconds, a constant of the login module"
 when = "make check runs"
