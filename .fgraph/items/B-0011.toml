@@ -1,0 +1,16 @@
+id = "B-0011"
+state = "backlog"
+title = "gtasks on a store path it cannot open says so in one line"
+description = "Left out of B-0010, whose criterion names a file that may not be read alone. The drafter of B-0010 proposed one general cause for every other OSError of the read, with the line \"The store could not be read: its file cannot be opened, PATH. Check what is at that path and the folders above it.\", and ran it in its sample: the real command over both cases then printed that one line, exit 1, with an empty stderr; its sample is kept as the patch B-0010-sample.patch of the session and is not part of the record. One general cause in place of one per kind, since both kinds get the same advice. Left out: what the pull does with a store path under a file; the token file and the client file."
+about = [
+    "store",
+]
+complexity = "low"
+created = 2026-12-24 11:24:18+00:00
+filed_during = "B-0010"
+
+[criterion]
+observed = "Seen by the drafter haiku-b0010 in a clone of main at 3618467, through the run of the overview with the real load of the store and the real reader over a temporary folder, not through the real command: with the path of the store under a regular file the read raises NotADirectoryError [Errno 20], and with a store file that is a link to itself it raises OSError [Errno 40]; neither is a StoreError and nothing catches it. So `gtasks` is expected to end in a Traceback and exit 1 and to open no view; the run with the real command on main was not made."
+expected = "`gtasks` prints one line that says the store could not be read because its file cannot be opened, names the path and says what the user can check, prints no Traceback, opens no view and exits 1; the line does not say that `gtasks pull` writes the store again."
+steps = "In a clone of gtasks after make sync, with D a fresh folder of mktemp -d: make the link D/store.json that points at D/store.json itself with ln -s, then run `uv run gtasks` with HOME set to D, XDG_CONFIG_HOME set to D/xdg, XDG_STATE_HOME set to D/xdgstate, GTASKS_STORE_PATH set to D/store.json, GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH set to paths inside D. Then, in another such D, make a regular file at D/state and run the same with GTASKS_STORE_PATH set to D/state/store.json. A recipe from an empty repository cannot be written, since the command is the one of this repository."
+seen_on = "3618467"
