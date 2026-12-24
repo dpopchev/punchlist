@@ -76,12 +76,13 @@ commit = "2ef6dce09b96f70e6fac71d2f7a5f1427556dae0"
 
 [[tasks]]
 id = "T-0088"
-state = "backlog"
+state = "started"
 title = "Add the moves of the selected task list to the model of the view"
 description = "The model of the view gains a frozen result of a key that arranges, Arrangement, holding the view and the store; two commands, move_task_list_down and move_task_list_up, that take the view, the store and a save; and unsaved_line, the line that says a save failed and that the store is as it was. A command with the focus on the task lists and something to move calls the move of the store, saves the whole new store once through the save, and returns the new store with the selection moved with the task list, the selected task and the scroll of the detail kept. With the focus on the tasks or on the detail, or with nothing to move, it returns the same view and store and calls no save: the focus rule lives here, as a match over every column, and never in the shell. A save that raises is not caught here. The model of the store gains the alias of the save, a callable that takes a store, with its comment. The model of the view still imports nothing that reaches a server. The tests use the command marker and fakes: a save that records, one that raises, one that must not be called. They are seen failing first on their asserts: the names are added first returning the view and store unchanged and an empty line. Guards that pass on that first run: nothing to move, and the focus elsewhere.\nFiles it changes:\nsrc/punchlist/view.py\nsrc/punchlist/store.py\ntests/view/test_move_task_lists.py\nRead only: src/punchlist/overview.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the Textual shell; the entry module; the move of a task."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_move_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the two commands that move the selected task list and save the store"
 created = 2026-12-24 15:11:38+00:00
+started = 2026-12-24 15:23:18+00:00
 
 [[tasks]]
 id = "T-0089"
