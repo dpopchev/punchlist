@@ -23,9 +23,6 @@ from gtasks.token import Token, token_to_text
 pytestmark = pytest.mark.functional
 
 # Until S-0011 lands, each Task removes the mark of what it makes true.
-_NEEDS_CONFIG_FOLDER = pytest.mark.xfail(
-    strict=True, reason="S-0011: the client file is not yet found under the config folder"
-)
 _NEEDS_STATE_FOLDER = pytest.mark.xfail(
     strict=True, reason="S-0011: the token and the store are not yet found under the state folder"
 )
@@ -147,7 +144,6 @@ def _folders(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 
 class TestUnderTheFoldersTheUserSet:
-    @_NEEDS_CONFIG_FOLDER
     def test_login_reads_the_client_file_under_the_config_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.login(get_settings())
@@ -187,7 +183,6 @@ class TestWithNeitherVariableSetOrWithOneSetToNothing:
             else:
                 monkeypatch.setenv(variable, "" if request.param == "empty" else "relative/folder")
 
-    @_NEEDS_CONFIG_FOLDER
     @pytest.mark.usefixtures("home_folders")
     def test_login_reads_the_client_file_under_dot_config(self, tmp_path: Path) -> None:
         machine = _Machine()

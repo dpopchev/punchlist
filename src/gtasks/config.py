@@ -23,7 +23,7 @@ import tomllib
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import ValidationError
+from pydantic import Field, ValidationError
 from pydantic_settings import (
     BaseSettings,
     DotEnvSettingsSource,
@@ -52,13 +52,25 @@ class ConfigError(Exception):
         self.what = what
 
 
-def _user_config() -> Path:
-    """The config.toml of the user: in `gtasks` under XDG_CONFIG_HOME, else under ~/.config.
+def _config_folder() -> Path:
+    """The config folder of the user: XDG_CONFIG_HOME when it is an absolute path, else ~/.config.
 
-    Read at each call, never at import, so the folder can move between two builds of the settings.
+    An unset or empty variable, and a relative one -- the XDG rule calls it invalid and has it
+    ignored -- give the folder under the home folder. Read at each call, never at import.
     """
-    folder = os.environ.get("XDG_CONFIG_HOME") or str(Path("~/.config").expanduser())
-    return Path(folder) / "gtasks" / "config.toml"
+    value = os.environ.get("XDG_CONFIG_HOME", "")
+    if value and Path(value).is_absolute():
+        return Path(value)
+    return Path("~").expanduser() / ".config"
+
+
+def _client_path() -> Path:
+    return _config_folder() / "gtasks" / "client.json"
+
+
+def _user_config() -> Path:
+    """The config.toml of the user: in `gtasks` under the config folder of the user."""
+    return _config_folder() / "gtasks" / "config.toml"
 
 
 def _program_files() -> tuple[Path, Path, Path]:
@@ -100,8 +112,9 @@ class Settings(BaseSettings):
     input_dir: Path = Path("local/inputs")
     build_dir: Path = Path("build")
     local_dir: Path = Path("local")
-    # The Google client file and the stored token live in the user's own folders.
-    client_path: Path = Path("~/.config/gtasks/client.json").expanduser()
+    # The Google client file and the stored token live in the user's own folders; the client file
+    # is found when the settings are built, under the config folder of the user.
+    client_path: Path = Field(default_factory=_client_path)
     token_path: Path = Path("~/.local/state/gtasks/token.json").expanduser()
     # The store of the pull, and the address of the Google Tasks API it reads.
     store_path: Path = Path("~/.local/state/gtasks/store.json").expanduser()

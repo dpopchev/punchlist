@@ -5,8 +5,8 @@ Offline TUI for Google Tasks.
 ## Settings
 
 gtasks reads its settings from `config.toml` in the folder `gtasks` under `$XDG_CONFIG_HOME`
-(`~/.config/gtasks/config.toml` when the variable is unset or empty). A key you leave out keeps
-its shipped default:
+(`~/.config/gtasks/config.toml` when the variable is unset, empty or not an absolute path). A key
+you leave out keeps its shipped default:
 
 ```toml
 log_level = "INFO"
@@ -20,3 +20,9 @@ folder, your config file, the file `GTASKS_CONFIG_FILE` names or the shipped one
 
 A config file that is no TOML, or a value of the wrong type in a file or a variable, ends gtasks
 with one line that names the file or the variable and the setting, and exit status 1.
+
+## Files
+
+The Google client file is `client.json` in the same folder `gtasks` under `$XDG_CONFIG_HOME`
+(`~/.config/gtasks/client.json` when the variable is unset, empty or not an absolute path).
+`GTASKS_CLIENT_PATH`, or `client_path` in your config file, names another file.
