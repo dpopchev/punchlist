@@ -1,5 +1,5 @@
 id = "S-0009"
-state = "started"
+state = "completed"
 title = "Enter on a task shows its title, notes, due date, status and links"
 parent = "F-0002"
 realizes = 4
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-24 06:43:03+00:00
 started = 2026-12-24 08:10:58+00:00
+completed = 2026-12-24 08:18:53+00:00
 agent = "sonnet-s0009"
+commit = "4ff2aa5"
 
 [criterion]
 given = "the view of the tasks of a task list open"
