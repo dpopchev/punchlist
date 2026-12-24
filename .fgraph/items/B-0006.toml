@@ -1,0 +1,16 @@
+id = "B-0006"
+state = "backlog"
+title = "A task list title with square brackets is shown whole in the view of the task lists"
+description = "A title in square brackets, as a tag before a name, is plausible in a real account. The screen of the tasks that S-0008 adds already turns the markup off, since its own done mark needs it."
+about = [
+    "task-list",
+]
+complexity = "low"
+created = 2026-12-24 07:49:37+00:00
+filed_during = "S-0008"
+
+[criterion]
+observed = "Seen by the drafter sonnet-s0008 in a probe over invented data on Textual 8.2.8: OverviewApp opened with its test driver over a store of one task list titled `[x] Home [b]bold[/b]` shows, as the text of its Static of the task lists, `>  Home bold`: the part in square brackets is read as the markup of Textual and dropped."
+expected = "The view shows `> [x] Home [b]bold[/b]`, the title as it is stored."
+steps = "No recipe of commands from an empty repository reaches it, since it needs the app of this repository. In words, as an edge test with the test driver of Textual: build a Store of one task list with the title above and no task, open OverviewApp over it with run_test, and read the text of the Static with the id lists."
+seen_on = "582bb6b"
