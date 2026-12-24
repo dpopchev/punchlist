@@ -1,5 +1,6 @@
 """Tests for the load, the save and the file write of the store, on tmp_path."""
 
+import errno
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,10 @@ _OTHER = Store((StoredList(TaskList("l2", "Work", "u2"), ()),))
 
 def _missing(path: Path) -> str:
     raise FileNotFoundError(path)
+
+
+def _denied(path: Path) -> str:
+    raise PermissionError(errno.EACCES, "Permission denied", str(path))
 
 
 def test_the_load_of_a_missing_file_is_the_empty_store() -> None:
@@ -103,6 +108,22 @@ def test_a_second_write_replaces_the_first(tmp_path: Path) -> None:
 def test_no_staged_file_is_left_after_a_write(tmp_path: Path) -> None:
     write_store_text(tmp_path / "store.json", store_to_text(_STORE))
     assert sorted(path.name for path in tmp_path.iterdir()) == ["store.json"]
+
+
+class TestAFileThatMayNotBeRead:
+    def test_the_load_is_refused(self) -> None:
+        with pytest.raises(StoreError):
+            load_store(Path("store.json"), read_text=_denied)
+
+    def test_the_cause_is_not_readable(self) -> None:
+        with pytest.raises(StoreError) as refused:
+            load_store(Path("store.json"), read_text=_denied)
+        assert refused.value.cause is StoreFault.NOT_READABLE
+
+    def test_the_path_is_named(self) -> None:
+        with pytest.raises(StoreError) as refused:
+            load_store(Path("store.json"), read_text=_denied)
+        assert refused.value.path == Path("store.json")
 
 
 class TestARefusedText:

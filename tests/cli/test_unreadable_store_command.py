@@ -7,6 +7,7 @@ has no address to reach and opens no browser. Invented data throughout.
 import os
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -22,6 +23,13 @@ _NOT_TEXT_LINE = (
 def _folder_line(store: Path) -> str:
     return (
         f"The store could not be read: a folder is at its path, {store}. Remove or move the folder."
+    )
+
+
+def _not_readable_line(store: Path) -> str:
+    return (
+        f"The store could not be read: its file may not be read, {store}. "
+        "Check the permissions of that path."
     )
 
 
@@ -63,6 +71,32 @@ class TestWithAFolderAtTheStorePath:
 
     def test_no_traceback_is_printed(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert "Traceback" not in ran.stderr
+
+
+@pytest.mark.skipif(
+    os.geteuid() == 0, reason="root reads a file of mode 000, so the denial cannot happen"
+)
+class TestWithAStoreFileThatMayNotBeRead:
+    @pytest.fixture
+    def ran(self, tmp_path: Path) -> Iterator[subprocess.CompletedProcess[str]]:
+        store = tmp_path / "store.json"
+        store.write_text("{}", encoding="utf-8")
+        os.chmod(store, 0o000)
+        try:
+            yield _gtasks(tmp_path)
+        finally:
+            os.chmod(store, 0o600)
+
+    def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 1
+
+    def test_no_traceback_is_printed(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert "Traceback" not in ran.stderr
+
+    def test_stdout_is_the_line_naming_the_file(
+        self, tmp_path: Path, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert ran.stdout == _not_readable_line(tmp_path / "store.json") + "\n"
 
 
 class TestWithAStoreFileOfBytesThatAreNoText:
