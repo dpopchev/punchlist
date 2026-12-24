@@ -2,11 +2,12 @@
 
 import json
 import os
-from collections.abc import Callable
-from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, replace
 from enum import Enum
 from pathlib import Path
 
+from punchlist.outline import moved_down_tasks, moved_up_tasks
 from punchlist.task import Task, TaskError, task_from_json, task_to_json
 from punchlist.task_list import TaskList, TaskListError, task_list_from_json, task_list_to_json
 from punchlist.text_file import ReadText, read_text_file
@@ -43,7 +44,11 @@ class StoreError(ValueError):
 
 @dataclass(frozen=True)
 class StoredList:
-    """A task list with its tasks, the tasks in the order Google gave them."""
+    """A task list with its tasks.
+
+    The tuple keeps the order the tasks were read in; the column of the tasks orders them by their
+    positions, so the move of a task changes the positions of two tasks and nothing more.
+    """
 
     task_list: TaskList
     tasks: tuple[Task, ...]
@@ -93,6 +98,43 @@ def moved_up_store(store: Store, index: int) -> Store:
     if not 1 <= index < store.list_count:
         return store
     return Store(_swapped(store.lists, index - 1))
+
+
+def _with_moved_task(
+    store: Store,
+    list_index: int,
+    task_index: int,
+    moved: Callable[[Sequence[Task], int], tuple[Task, ...]],
+) -> Store:
+    """The store with the tasks of the task list at `list_index` as `moved` gives them."""
+    if not 0 <= list_index < store.list_count:
+        return store
+    stored = store.lists[list_index]
+    tasks = moved(stored.tasks, task_index)
+    if tasks == stored.tasks:
+        return store
+    return Store(
+        (*store.lists[:list_index], replace(stored, tasks=tasks), *store.lists[list_index + 1 :])
+    )
+
+
+def with_moved_down_task(store: Store, list_index: int, task_index: int) -> Store:
+    """The store with the task in the row `task_index` of the task list `list_index` one place down.
+
+    The row is the row of the column of the tasks of that task list. The task goes one place down
+    among its siblings, its subtasks with it, by the positions the two exchange; the order of the
+    tasks in the tuple and every other task list stay as they were. A task list or a row that is
+    not there, and a task with no sibling below it, leave the store as it is.
+    """
+    return _with_moved_task(store, list_index, task_index, moved_down_tasks)
+
+
+def with_moved_up_task(store: Store, list_index: int, task_index: int) -> Store:
+    """The store with the task in the row `task_index` of the task list `list_index` one place up.
+
+    As `with_moved_down_task`, the first sibling being the one it leaves alone.
+    """
+    return _with_moved_task(store, list_index, task_index, moved_up_tasks)
 
 
 def pulled_store(held: Store, read: Store) -> Store:
