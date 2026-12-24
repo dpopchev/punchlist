@@ -27,12 +27,13 @@ invariants = [
 
 [[tasks]]
 id = "T-0025"
-state = "backlog"
+state = "started"
 title = "Add the pull command to a new command-line module"
 description = "Move build_parser(open_browser) and main(argv) from the login module to a new module, the one entry point of the command, and set the console script of the project to gtasks.cli:main. The parser gets a subcommand pull beside logout. main reads the settings, parses, configures logging as today and dispatches: logout goes to disconnect_account; pull logs the warning \"not implemented yet: pull\" through logging.warning and exits 0, a stub that warns; anything else runs the run of the login with the same real effects as today. The login module keeps run and its two readers of a path as text and loses the imports only main used. The new module imports the public names of the login and of the account modules, never the other way and never a private name. Every line the login and the logout print stays as it is.\nTests: the parser test file moves with git mv from the login tests to a new folder of tests of the new module, its import changed, its marker kept, and gains a class TestThePullCommand, one assert per test: the command is pull when given, and none when no command is given.\nHARD RULE: the check runs the real gtasks pull only as this stub, which reaches no address, with the token, client and store paths in a fresh folder of mktemp -d; never run the gtasks command otherwise; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\n./pyproject.toml\nsrc/gtasks/cli.py\nsrc/gtasks/login.py\ntests/login/test_parser.py\ntests/cli/test_parser.py\nRead only: src/gtasks/account.py, src/gtasks/config.py, src/gtasks/loopback.py, src/gtasks/http_json.py, src/gtasks/token.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: any real pull, the logout, the README."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli -q && uv run gtasks pull >\"$D/out\" 2>&1 && grep -q \"not implemented yet: pull\" \"$D/out\"; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/cli.py, the entry point where gtasks pull is parsed and warns that it is not implemented yet"
 created = 2026-12-24 07:07:08+00:00
+started = 2026-12-24 07:09:16+00:00
 
 [[tasks]]
 id = "T-0026"
