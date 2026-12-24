@@ -1,19 +1,15 @@
 """The account of gtasks -- disconnecting it: the token revoked at Google, then removed here."""
 
-from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import urlencode
 
 from gtasks.console import Out
 from gtasks.http_json import HttpError, PostForm
 from gtasks.text_file import ReadText
-from gtasks.token import TokenError, token_from_text
+from gtasks.token import RemoveToken, TokenError, token_from_text
 
 _REVOKE_URL = "https://oauth2.googleapis.com/revoke"
 _ALREADY_INVALID = "invalid_token"  # the error text Google answers for a token it holds invalid
-
-# Removes the stored token at a path; a missing file is accepted.
-RemoveToken = Callable[[Path], None]
 
 
 def _is_already_invalid(error: HttpError) -> bool:

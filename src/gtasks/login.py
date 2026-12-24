@@ -16,10 +16,13 @@ from gtasks.task_list import list_titles
 from gtasks.text_file import ReadText
 from gtasks.token import (
     REFUSAL_CAUSES,
+    Now,
+    RemoveToken,
     RenewalError,
     RenewalRefusedError,
     Token,
     TokenError,
+    WriteToken,
     token_from_response,
     token_from_text,
     token_to_text,
@@ -104,12 +107,6 @@ def parse_callback(query: Mapping[str, str], state: str) -> str:
 OpenLoopback = Callable[[], tuple[int, Wait]]
 # Opens a URL in the browser; its answer is not used.
 OpenBrowser = Callable[[str], object]
-# Writes the text of the token, privately, at a path.
-WriteToken = Callable[[Path, str], None]
-# Removes the stored token at a path; a missing file is accepted.
-RemoveToken = Callable[[Path], None]
-# The time now, in epoch seconds.
-Now = Callable[[], float]
 
 
 def run(
