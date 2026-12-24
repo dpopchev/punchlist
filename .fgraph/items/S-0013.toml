@@ -18,6 +18,11 @@ agent = "sonnet-s0013"
 commit = "b4baea5"
 amends = "S-0007"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0013, as a user who is not root (uid 1000), with the real punch under env -i in a fresh clone of main at 89415a2, which holds the landing b4baea5, each case in a fresh temporary folder D used as HOME with no store file, the view in tmux on its own socket in a pane of 110 by 24. Invariant 1: with no token file the pane shows three empty bordered columns and no line that asks for a pull or a login; q gives the exit status 0; no store file is written and the pane after q is empty. Invariant 2: the bottom row reads \"Local only: no sync is set up.\". Invariant 3: with a file at the token path the bottom row reads \"Sync: Google Tasks.\" and q gives 0. Invariant 4: the view traced with strace over connect and openat, once with and once without the token file and with an invented client file present: no connect of any kind, and neither the client file nor the token file is opened. Invariant 5: punch pull with a token that parses and no client file prints the one line \"The client file is missing or unusable: D/client.json. Run punch login to see how to make one.\", stderr empty, exit 1, no numbered step; punch pull with no token prints \"No login is stored. Run punch login first.\", exit 1; punch login with no token and no client file prints the six numbered setup steps, exit 1. Unchanged: a store file of the one byte 0xff makes punch print the line that ends \"Run punch pull to write it again.\", exit 1. The coordinator read the kept line of the pull and the kept bottom rows. One case of the first brief was set up wrong by the coordinator and run again: a token file holding the text x does not parse, so the pull says that no login is stored and never reaches the client file; with a token that parses the line is as expected. Seen on the way: with a token file that does not parse the view says \"Sync: Google Tasks.\" while the pull says no login is stored, since the view asks only whether a file is at the path; the choice is open on S-0013#1. Limits: the last run used a folder of mktemp under /tmp and not under the run directory; the real login against Google was not run."
+on = 2026-12-24 14:19:40+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
