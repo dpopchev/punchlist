@@ -17,6 +17,11 @@ agent = "sonnet-s0007"
 commit = "fa417ad"
 amends = "S-0003"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0007 with the real command in a fresh clone of main at f8b5558, which holds the landing fa417ad, HOME and every path in a mktemp folder, on a store written by a real gtasks pull of three invented task lists from a local server on 127.0.0.1 that was stopped before the runs. Invariant 1, in a tmux pane of its own socket: `uv run gtasks` drew \"> Groceries\", \"  Workshop\", \"  Reading\"; after j the mark stood on Workshop, after k on Groceries again, and after q the screen was left and the exit status was 0; with the server stopped there was nothing to request. Invariant 2: with no store file, stdout \"Nothing is pulled yet. Run gtasks pull to store your task lists.\", stderr empty, no screen, exit 1. Invariant 3: `uv run gtasks login` with no client file printed the six setup steps and exited 1; with an invented client, no token and a wait of 3 seconds it printed \"Open this URL in a browser to log in:\", a consent URL on 127.0.0.1, then \"The login failed: no redirect arrived within 3 seconds\" and exited 1, opening no browser; `gtasks login --help` lists --browser; `gtasks --browser` exits 2 as a usage error. No Traceback in any run. The coordinator read the kept pane after j, the exit file of run 1 and the stdout of run 3b. Limits: the login was not taken through a consent in a browser, nor run with --browser, since both need the developer and Google, so that the whole login still works under gtasks login rests on the unchanged run of the login and its tests; and the look of the screen in the terminal of the developer is theirs to see."
+on = 2026-12-24 07:41:30+00:00
+
 [criterion]
 given = "a store written by a pull"
 when = "gtasks runs"
