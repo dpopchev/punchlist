@@ -8,6 +8,7 @@ from gtasks.store import (
     Store,
     StoredList,
     StoreError,
+    StoreFault,
     load_store,
     save_store,
     store_to_text,
@@ -37,6 +38,32 @@ def test_the_load_of_a_valid_file_is_its_store() -> None:
 def test_the_load_of_a_file_that_holds_no_store_is_refused() -> None:
     with pytest.raises(StoreError):
         load_store(Path("store.json"), read_text=lambda path: "not a store")
+
+
+def test_a_file_that_holds_no_store_has_the_cause_not_a_store() -> None:
+    with pytest.raises(StoreError) as refused:
+        load_store(Path("store.json"), read_text=lambda path: "not a store")
+    assert refused.value.cause is StoreFault.NOT_A_STORE
+
+
+def test_a_folder_at_the_path_is_refused_as_a_folder(tmp_path: Path) -> None:
+    (tmp_path / "store.json").mkdir()
+    with pytest.raises(StoreError) as refused:
+        load_store(tmp_path / "store.json", read_text=read_text_file)
+    assert refused.value.cause is StoreFault.FOLDER
+
+
+def test_bytes_that_are_no_text_are_refused_as_not_text(tmp_path: Path) -> None:
+    (tmp_path / "store.json").write_bytes(b"\xff")
+    with pytest.raises(StoreError) as refused:
+        load_store(tmp_path / "store.json", read_text=read_text_file)
+    assert refused.value.cause is StoreFault.NOT_TEXT
+
+
+def test_the_writer_replaces_a_file_of_bytes_that_are_no_text(tmp_path: Path) -> None:
+    (tmp_path / "store.json").write_bytes(b"\xff")
+    write_store_text(tmp_path / "store.json", store_to_text(_STORE))
+    assert read_text_file(tmp_path / "store.json") == store_to_text(_STORE)
 
 
 def test_the_save_puts_the_text_of_the_store_at_the_path() -> None:
