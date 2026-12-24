@@ -53,12 +53,13 @@ commit = "f4e8a1a986b1c9d4256110cdf7ba94ceef40174b"
 
 [[tasks]]
 id = "T-0079"
-state = "backlog"
+state = "started"
 title = "Show the line of the sync in the view"
 description = "Draw the one line of the sync in the shell of the view, one row high under the three columns, markup off. The run of the overview asks an injected effect whether a token is stored, builds the state of the sync and gives it with the store to the opener of the view; the entry module binds the adapter of the token module to the path of the token. The view is given no client path and no effect that sends a request. A store with no task list still says that nothing is pulled in this Task. The existing tests that build the app or fake the opener take the new arguments. The functional tests of the criterion are added here with a strict xfail mark each, which the two later Tasks take off; they are not added earlier because the type check covers the tests and the new arguments do not exist before this Task. Red first for its own reason: the line is added first empty and the run always gives local only, so the tests of both lines and of the run with a token fail on their asserts. Guards that pass on their first run: the tests of the place and the height of the line, and the test that no module of the view imports the client, the HTTP, the loopback, the login, the pull or the account module.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/overview.py\nsrc/punchlist/cli.py\ntests/view_app/test_sync_line.py\ntests/view_app/test_brackets.py\ntests/overview/test_run.py\ntests/overview/test_unreadable_store.py\ntests/functional/test_local_first.py\ntests/functional/test_overview.py\ntests/functional/test_view.py\ntests/functional/test_xdg_folders.py\ntests/cli/test_view_command.py\ntests/source/test_view_reaches_nothing.py\nRead only: src/punchlist/sync.py, src/punchlist/token.py, src/punchlist/view.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the pure model of the view; the line of a store with no task list; the lines of a store that cannot be read; the pull and the login."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view_app/test_sync_line.py tests/overview/test_run.py tests/cli/test_view_command.py tests/functional/test_local_first.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the one line of the sync under the three columns"
 created = 2026-12-24 14:03:08+00:00
+started = 2026-12-24 14:06:30+00:00
 
 [[tasks]]
 id = "T-0080"
