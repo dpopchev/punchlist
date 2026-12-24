@@ -7,6 +7,7 @@ import sys
 import time
 import webbrowser
 from collections.abc import Callable, Sequence
+from functools import partial
 
 from gtasks.account import disconnect_account
 from gtasks.config import ConfigError, Settings, get_settings
@@ -59,7 +60,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     disconnects the account; `gtasks pull` stores the task lists and tasks of the account. Any
     other argument is a usage error (exit 2).
     """
-    settings = load_settings_or_exit(get_settings, print)
+    out = partial(print, flush=True)
+    settings = load_settings_or_exit(get_settings, out)
     args = build_parser(settings.open_browser).parse_args(argv)
     command = args.command
     logging.addLevelName(logging.WARNING, "WARN")
@@ -78,7 +80,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 remove_token=remove_token,
                 write_text=write_store_text,
                 now=time.time,
-                out=print,
+                out=out,
             )
         )
     if command == "logout":
@@ -88,7 +90,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 read_text=read_text_file,
                 post_form=post_form,
                 remove_token=remove_token,
-                out=print,
+                out=out,
             )
         )
     if command is None:
@@ -96,7 +98,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             run_overview(
                 lambda: load_store(settings.store_path, read_text=read_text_file),
                 show=show_overview,
-                out=print,
+                out=out,
             )
         )
     status = run(
@@ -113,6 +115,6 @@ def main(argv: Sequence[str] | None = None) -> None:
         remove_token=remove_token,
         now=time.time,
         rand=secrets.token_urlsafe,
-        out=print,
+        out=out,
     )
     sys.exit(status)
