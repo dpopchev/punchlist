@@ -119,3 +119,14 @@ text = "The Tasks T-0025 to T-0034 of S-0006 were filed from the draft of the dr
 noted = 2026-12-24 07:08:42+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "decision"
+text = "The command has one entry module, cli, that holds the parser and main and dispatches to the public run of each command; the login becomes a library module. The renewal of an expired token is the public valid_token of the token module, used by the login and by the pull, each printing its own lines. The address of the Google Tasks API is the setting tasks_api_url, read from GTASKS_TASKS_API_URL, so the real gtasks pull can be driven against a local server with invented data. Why: three commands share one parser, imports must stay acyclic and no module may import a private name of another, and an address is a knob. Not taken: the dispatch kept in the login module, which would import the pull while the pull needs the renewal of the login; the renewal in the account module. Proposed by the drafter sonnet-s0006 and agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 07:08:43+00:00
+side = "project"
+about = [
+    "pull",
+    "token",
+    "store",
+]
