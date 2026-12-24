@@ -179,3 +179,11 @@ def write_token(path: Path, text: str) -> None:
         os.fchmod(handle.fileno(), 0o600)
         handle.write(text)
     staged.replace(path)
+
+
+def token_is_stored(path: Path) -> bool:
+    """Whether a file is at `path`; it is not read, so a token that cannot be used counts.
+
+    A folder at `path`, a missing file and a path that cannot be searched all give False.
+    """
+    return path.is_file()
