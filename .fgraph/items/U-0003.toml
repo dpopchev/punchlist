@@ -8,7 +8,7 @@ about = [
     "pull",
     "token",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-24 07:23:18+00:00
 filed_during = "S-0006"
 
