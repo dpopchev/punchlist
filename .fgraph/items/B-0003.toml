@@ -1,5 +1,5 @@
 id = "B-0003"
-state = "started"
+state = "completed"
 title = "A logout that Google refuses for another reason than an invalid token says the access was not revoked"
 description = "The rule \"a 400 counts as already invalid\" was written into T-0015 by the coordinator; the lane built it as written. It matters most because the form of the revoke request (the token as a query parameter) is taken from Google's page and was not run against Google before the landing."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-23 20:41:34+00:00
 started = 2026-12-24 06:55:32+00:00
+completed = 2026-12-24 06:58:12+00:00
 agent = "haiku-b0003"
+commit = "0b41ec8"
 filed_during = "S-0004"
 
 [criterion]
