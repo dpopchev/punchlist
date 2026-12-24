@@ -22,11 +22,6 @@ from gtasks.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 
-# Until S-0011 lands, each Task removes the mark of what it makes true.
-_NEEDS_STATE_FOLDER = pytest.mark.xfail(
-    strict=True, reason="S-0011: the token and the store are not yet found under the state folder"
-)
-
 _NOW = 1000.0
 _API = "http://api.example/tasks/v1"
 _CLIENT_TEXT = json.dumps(
@@ -149,25 +144,21 @@ class TestUnderTheFoldersTheUserSet:
         machine.login(get_settings())
         assert machine.reads == [tmp_path / "config" / "gtasks" / "client.json"]
 
-    @_NEEDS_STATE_FOLDER
     def test_pull_reads_the_token_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.pull(get_settings())
         assert machine.reads == [tmp_path / "state" / "gtasks" / "token.json"]
 
-    @_NEEDS_STATE_FOLDER
     def test_pull_writes_the_store_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _connected(get_settings())
         machine.pull(get_settings())
         assert machine.writes == [tmp_path / "state" / "gtasks" / "store.json"]
 
-    @_NEEDS_STATE_FOLDER
     def test_pull_writes_the_renewed_token_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _connected(get_settings(), expires_at=_NOW - 1)
         machine.pull(get_settings(), renewed={"access_token": "access-2", "expires_in": 3600})
         assert tmp_path / "state" / "gtasks" / "token.json" in machine.writes
 
-    @_NEEDS_STATE_FOLDER
     def test_the_overview_reads_the_store_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.overview(get_settings())
@@ -189,14 +180,12 @@ class TestWithNeitherVariableSetOrWithOneSetToNothing:
         machine.login(get_settings())
         assert machine.reads == [tmp_path / "home" / ".config" / "gtasks" / "client.json"]
 
-    @_NEEDS_STATE_FOLDER
     @pytest.mark.usefixtures("home_folders")
     def test_pull_reads_the_token_under_dot_local_state(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.pull(get_settings())
         assert machine.reads == [tmp_path / "home" / ".local" / "state" / "gtasks" / "token.json"]
 
-    @_NEEDS_STATE_FOLDER
     @pytest.mark.usefixtures("home_folders")
     def test_pull_writes_the_store_under_dot_local_state(self, tmp_path: Path) -> None:
         machine = _connected(get_settings())

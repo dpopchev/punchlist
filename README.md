@@ -26,3 +26,8 @@ with one line that names the file or the variable and the setting, and exit stat
 The Google client file is `client.json` in the same folder `gtasks` under `$XDG_CONFIG_HOME`
 (`~/.config/gtasks/client.json` when the variable is unset, empty or not an absolute path).
 `GTASKS_CLIENT_PATH`, or `client_path` in your config file, names another file.
+
+The stored login `token.json` and the store `store.json` of the pull are in the folder `gtasks`
+under `$XDG_STATE_HOME` (`~/.local/state/gtasks` when the variable is unset, empty or not an
+absolute path). `GTASKS_TOKEN_PATH` and `GTASKS_STORE_PATH`, or `token_path` and `store_path` in
+your config file, name other files.
