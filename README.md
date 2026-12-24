@@ -17,3 +17,6 @@ login_wait_seconds = 300.0
 The order, highest first: the environment variables (`GTASKS_LOG_LEVEL`, `GTASKS_OPEN_BROWSER`,
 `GTASKS_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file `local/config.toml` of the working
 folder, your config file, the file `GTASKS_CONFIG_FILE` names or the shipped one, and the defaults.
+
+A config file that is no TOML, or a value of the wrong type in a file or a variable, ends gtasks
+with one line that names the file or the variable and the setting, and exit status 1.
