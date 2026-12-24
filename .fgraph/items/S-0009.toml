@@ -14,6 +14,11 @@ completed = 2026-12-24 08:18:53+00:00
 agent = "sonnet-s0009"
 commit = "4ff2aa5"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0009 with the real command in a tmux pane of its own socket, in a fresh clone of main at 5b2ea12, which holds the landing 4ff2aa5, HOME and every path in a mktemp folder, on a store written by a real gtasks pull of one invented task list of two tasks from a local server on 127.0.0.1 that was stopped before the run. Enter on the task list, then Enter on the first task showed \"Title: Fix [urgent] thing [x]\", \"Notes:\" with its two lines indented, \"Due: 2026-03-15\" for a served due of 2026-03-15T00:00:00.000Z, \"Status: open\", and \"Links:\" with \"  Mail from Bob: https://example.com/mail/1\" and \"  https://example.com/other\"; h showed the tasks again with that task marked. j then Enter on the second task showed only \"Title: Done thing\" and \"Status: done, completed 2026-02-02T10:30:00.000Z\", with no Notes, Due or Links line; Enter there changed nothing; h returned to the tasks with the second marked, h again to the task lists, and q ended the command with exit 0. No Traceback. Outside the criterion: one h returned from the detail to the tasks, so Enter on a task opens one screen, and the second screen of the same tasks that S-0008#4 describes is gone. The coordinator read the kept panes of both details and of the return to the tasks. Limits: the data is invented; how long notes and long addresses wrap in the terminal of the developer was not looked at."
+on = 2026-12-24 08:20:24+00:00
+
 [criterion]
 given = "the view of the tasks of a task list open"
 when = "Enter is pressed on a task"
