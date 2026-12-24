@@ -57,3 +57,12 @@ text = "The Tasks T-0044 to T-0047 of S-0009 were filed from a draft of six Task
 noted = 2026-12-24 08:10:55+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "decision"
+text = "The detail of a task shows, in this order, Title, then Notes with each line of the notes indented, then Due with the date alone, then Status as open or done with the completed time when given, then Links with each link as its description and its address; a part the task lacks is left out and no value is cut. The screen of the tasks opens it on Enter, pushed over itself, and is given the tasks its rows stand for when it is built; h returns to the tasks with the selection kept. Why: the criterion of S-0009 says a lacking part is left out; the screen of the tasks is the one that knows the selected row; and a row is matched to its task by its index, so the rows of S-0008 keep their three fields. Not taken: the word none for a lacking part; an id of the task on each row; the app opening the detail. Proposed by the drafter haiku-s0009, changed and agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 08:10:55+00:00
+side = "project"
+about = [
+    "task",
+]
