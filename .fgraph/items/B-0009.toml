@@ -1,7 +1,7 @@
 id = "B-0009"
 state = "backlog"
 title = "gtasks on a store file that cannot be read as text says so in one line"
-description = "Reported by the drafter haiku-b0005, which left both cases out of B-0005, whose observed names a StoreError alone. Open: whether load_store turns both into a StoreError with a cause of its own, or the run of the overview answers an OSError beside it; and the words of the line for each case. Left out: what the pull does with a folder at that path, which it already answers as a store it could not write."
+description = "Reported by the drafter haiku-b0005, which left both cases out of B-0005, whose observed names a StoreError alone. Open: whether load_store turns both into a StoreError with a cause of its own, or the run of the overview answers an OSError beside it; and the words of the line for each case. Its Task also states in the docstring of the run of the overview, and in the comment of its load alias, what the run answers and what the load raises: B-0005 landed the answer to a StoreError with neither saying so, seen by the coordinator at its hand-back. Left out: what the pull does with a folder at that path, which it already answers as a store it could not write."
 about = [
     "store",
 ]
