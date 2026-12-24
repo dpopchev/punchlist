@@ -1,5 +1,5 @@
 id = "U-0008"
-state = "backlog"
+state = "started"
 title = "The store is kept under the data folder of the user"
 description = "The order the developer gives the task lists exists nowhere but in the store, and the state folder is the one the XDG rules let a cleanup remove; the data folder is the one they give to the data of the user. This is the move F-0002#4 left for the modification work. No code moves a store from the state folder: the developer pulls again or moves the file by one command given at the landing. Left out: the form of the store on disk."
 parent = "F-0003"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-24 12:30:42+00:00
+started = 2026-12-24 14:31:31+00:00
+agent = "haiku-u0008"
 amends = "S-0011"
 
 [criterion]
