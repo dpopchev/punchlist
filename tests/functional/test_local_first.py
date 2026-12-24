@@ -1,5 +1,6 @@
 """The criterion of S-0013: punch opens its view with no login and nothing pulled, and the view
-says that no sync is set up.
+says that no sync is set up -- over a store file that holds no task list, since with no store file
+the first run shows the demo (S-0018).
 
 Through the run of the overview and the test driver of Textual, never main(); every effect is a
 fake over invented data, so no test reaches Google, opens a browser or reads a client file.
@@ -31,7 +32,7 @@ _FIRST_STEP = _STEPS[0]
 
 
 class _Opened:
-    """One run of punch with no store file: what the view showed, what was said, the status."""
+    """One run of punch over a store file of no task list: what the view showed, what was said."""
 
     def __init__(self, *, token_stored: bool) -> None:
         self._seen: dict[str, str] = {}
@@ -39,10 +40,15 @@ class _Opened:
         self.said: list[str] = []
         self.status = run(
             lambda: Store(),
+            store_exists=lambda: True,
+            save=self._no_save,
             token_is_stored=lambda: token_stored,
             show=self._show,
             out=self.said.append,
         )
+
+    def _no_save(self, store: Store) -> None:
+        raise AssertionError("a store file that exists is never saved at the first run")
 
     def column(self, name: str) -> str:
         """The text of the column or the line `name` shows; fails when no view was opened."""
@@ -64,7 +70,7 @@ class _Opened:
         asyncio.run(drive())
 
 
-class TestWithNoStoreFileAndNoToken:
+class TestWithAStoreOfNoTaskListAndNoToken:
     @pytest.fixture
     def opened(self) -> _Opened:
         return _Opened(token_stored=False)
@@ -97,7 +103,7 @@ class TestWithNoStoreFileAndNoToken:
         assert _FIRST_STEP not in opened.column("sync")
 
 
-class TestWithNoStoreFileAndAToken:
+class TestWithAStoreOfNoTaskListAndAToken:
     @pytest.fixture
     def opened(self) -> _Opened:
         return _Opened(token_stored=True)

@@ -29,40 +29,52 @@ invariants = [
 
 [[tasks]]
 id = "T-0090"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the first run"
 description = "A guard: one new test file, which passes on its first run through its marks. It holds the functional tests of the four invariants of the Story, driven through the run of the overview and the test driver of Textual over fake files, and the pull, the login and the logout through their own runs with a fake per effect. Each class that needs the first run carries a strict xfail mark until the Task that makes it hold; the classes that hold already, the pull, the login and the logout writing no demo, carry none and are guards. The call of the run of the overview is made through a cast to a callable of any keywords, since the run takes no test of the store file and no save yet; the last Task removes the cast and the marks. One assert per test, the functional marker, fakes and no mock, no call of the entry function.\nFiles it changes:\ntests/functional/test_first_run.py\nRead only: src/punchlist/overview.py, src/punchlist/pull.py, src/punchlist/login.py, src/punchlist/account.py, src/punchlist/view_app.py, tests/functional/test_list_order.py, tests/functional/test_local_first.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source of the package; every other test."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_first_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_first_run.py, the functional tests of the four invariants under strict xfail marks"
 created = 2026-12-24 16:13:30+00:00
+started = 2026-12-24 16:14:01+00:00
+completed = 2026-12-24 16:20:10+00:00
+commit = "49c45e5b2c488e9cbd858f66c0cdaefe0227ab2d"
 
 [[tasks]]
 id = "T-0091"
-state = "backlog"
+state = "completed"
 title = "Add the demo store"
 description = "A new pure module of the demo holds one function, demo_store, that returns a store of four task lists, the tour of the view, whose tasks are its steps: Start here, Arrange, Full task and Empty. Every step names a key of the view in its title, in the form Press, the key, a colon and what it does, with a note that says more; the keys named are j, k, h, l, Enter, q, J and K, and nothing names the move of a task. The store holds one task with notes, a due date and a subtask, one completed task, one task list with no task, and one step that says to run the login and then the pull, which replaces the tour. The titles are short enough to stand on one line in a terminal of 80 columns. The ids hold a colon, which no id of Google holds, and with the dates and the positions they are fixed, so the function gives the same store at every call. Plain ASCII. No effect and no clock. The tests are seen failing first on their asserts: the function is added first returning the empty store. Guards that pass on that first run: the tests of the ids, of the round trip through the text of the store, and of the ASCII text.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_demo.py\nRead only: src/punchlist/store.py, src/punchlist/task.py, src/punchlist/task_list.py, src/punchlist/outline.py, src/punchlist/detail.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the overview; the entry module; the view and its shell; the store module; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_demo.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the pure function that gives the store of the tour"
 created = 2026-12-24 16:13:31+00:00
+started = 2026-12-24 16:20:10+00:00
+completed = 2026-12-24 16:23:14+00:00
+commit = "11ac1ca5e03900e8b69aa1961d48529d6c8046fd"
 
 [[tasks]]
 id = "T-0092"
-state = "backlog"
+state = "completed"
 title = "Add the adapter that says whether a store file exists"
 description = "The store module gains one named adapter, store_file_exists, that takes the path of the store and says whether anything is at it; it reads nothing. Only a path with nothing at it gives false. A file, an empty file, a folder, a broken link, a path under a regular file and a path under a folder that may not be searched all give true, so that the load of the store, which is not changed, names the cause in its own line. Its edge tests work on files of the temporary folder of the test; the one of the closed folder gives the permissions back and is skipped as root. They are seen failing first on their asserts: the adapter is added first always giving false. Guards that pass on that first run: the two tests of false, a missing file and a missing folder above it.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_store_file_exists.py\nRead only: src/punchlist/token.py, tests/store/test_store_file.py, tests/token/test_token_is_stored.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the load and the save of the store; the overview; the entry module; the view; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_store_file_exists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the named adapter that tells a path with nothing at it from any other"
 created = 2026-12-24 16:13:31+00:00
+started = 2026-12-24 16:23:14+00:00
+completed = 2026-12-24 16:25:59+00:00
+commit = "bb662af429e72da6c5a3761ceff041c2172bfeb4"
 
 [[tasks]]
 id = "T-0093"
-state = "backlog"
+state = "completed"
 title = "Open the demo at the first run of punch"
 description = "The run of the overview takes two more keyword arguments, a test of whether a store file exists and the save of the store. With no store file it takes the demo store, saves it before the view opens and shows it; a save that raises gives the one line that the demo could not be written and that no store file was made, the exit status 1 and no view. With a store file it loads as before: one with no task list shows empty columns, one that cannot be read keeps its line and the exit status 1, and neither is given the demo. The entry module builds the save of the store once and passes the same one to the run and to the view, and binds the adapter of the store file to the path of the store. The pull, the login, the logout, the model of the view and its Textual shell are not changed. The cast and the strict xfail marks of the functional tests are removed. A new test file runs the real command as a subprocess with every path in the temporary folder of the test: the first run, the second run, a task list of the demo moved and kept, a store file that exists, a demo that cannot be written, and the pull with no login, the login with no client file and the logout with no login writing no store file; none of them reaches an address. The existing tests that ran the overview with no store file place a store file or are rewritten for the demo, and the one test that no store file is written by the view is removed. The README gains a section on the first run; the docstrings of the run and of the entry function say the new part. The new tests are seen failing first on their asserts: the run is first given the two arguments and ignores them. Guards that pass on that first run: the tests of a store file that exists, the exit status 0 and the empty output of the first run, and the tests of the pull, the login and the logout. The files of the earlier Tasks are named below as well and are changed only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/overview.py\nsrc/punchlist/cli.py\n./README.md\ntests/overview/test_first_run.py\ntests/cli/test_first_run_command.py\ntests/functional/test_first_run.py\ntests/cli/test_view_command.py\ntests/functional/test_data_folder.py\ntests/functional/test_local_first.py\ntests/functional/test_xdg_folders.py\ntests/overview/test_run.py\ntests/overview/test_unreadable_store.py\nsrc/punchlist/demo.py\nsrc/punchlist/store.py\ntests/demo/test_demo.py\ntests/store/test_store_file_exists.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, src/punchlist/pull.py, src/punchlist/login.py, src/punchlist/account.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the Textual shell and the model of the view; the runs of the pull, the login and the logout; the load of the store; a command that writes the demo again."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview/test_first_run.py tests/cli/test_first_run_command.py tests/functional/test_first_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/overview.py, the run that saves the demo and shows it when no store file is there"
 created = 2026-12-24 16:13:31+00:00
+started = 2026-12-24 16:26:00+00:00
+completed = 2026-12-24 16:40:01+00:00
+commit = "af0f35052780829556a3207110dc593fc2f2e585"
 
 [[knowledge]]
 kind = "finding"

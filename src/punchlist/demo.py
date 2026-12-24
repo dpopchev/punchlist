@@ -1,0 +1,179 @@
+"""The demo of punchlist -- the store of a tour of the view, written at the first run.
+
+The task lists are the stops of the tour and their tasks its steps, each naming a key of the view
+and what it does. The ids hold a colon, which no id of Google does, so a pull never mistakes a
+demo id for one of the account and always replaces the whole demo.
+"""
+
+from punchlist.store import Store, StoredList
+from punchlist.task import Task, TaskStatus
+from punchlist.task_list import TaskList
+
+_FULL_DUE = "2030-01-01T00:00:00.000Z"
+_DONE_AT = "2026-12-24T00:00:00.000Z"
+
+
+def _step(
+    list_id: str,
+    number: int,
+    title: str,
+    notes: str,
+    *,
+    due: str | None = None,
+    done_at: str | None = None,
+    parent: int | None = None,
+) -> Task:
+    """One task of the demo: the number it has in its task list gives its id and its place."""
+    return Task(
+        id=f"{list_id}:{number}",
+        title=title,
+        notes=notes,
+        status=TaskStatus.COMPLETED if done_at else TaskStatus.NEEDS_ACTION,
+        due=due,
+        completed=done_at,
+        updated="",
+        parent=None if parent is None else f"{list_id}:{parent}",
+        position=f"{number:020d}",
+        hidden=False,
+        links=(),
+    )
+
+
+def _start_here() -> StoredList:
+    """The first task list: the keys that move the focus and the selection, then the way out."""
+    key = "punchlist:demo:start"
+    return StoredList(
+        TaskList(key, "Start here", ""),
+        (
+            _step(
+                key,
+                1,
+                "Press l: go right",
+                "You are on the task lists now.\n"
+                "l or Enter moves the focus one column to the right, onto these steps.\n"
+                "Press l.",
+            ),
+            _step(
+                key,
+                2,
+                "Press j: next step",
+                "j moves the selection one down in the column that has the focus.\n"
+                "The detail on the right shows the step you are on.",
+            ),
+            _step(
+                key,
+                3,
+                "Press k: step back",
+                "k moves the selection one up. On the first step it stays there.",
+            ),
+            _step(
+                key,
+                4,
+                "Press Enter: detail",
+                "Enter, like l, moves the focus one column to the right: onto the detail.\n"
+                "A long detail scrolls with j and k.\n"
+                "Press h to leave it.",
+            ),
+            _step(
+                key,
+                5,
+                "Press h: go left",
+                "h moves the focus one column to the left, down to the task lists, where it stays.",
+            ),
+            _step(
+                key,
+                6,
+                "Press q: leave",
+                "q leaves the view.\nThis tour is saved, so the next run shows it again.",
+            ),
+            _step(
+                key,
+                7,
+                "Get your own tasks",
+                "After q, run punch login and then punch pull.\n"
+                "The pull stores the task lists of your Google account and replaces this "
+                "tour by them. The tour is not written again.",
+            ),
+        ),
+    )
+
+
+def _arrange() -> StoredList:
+    """The second task list: J and K, which move a task list and save the order."""
+    key = "punchlist:demo:arrange"
+    return StoredList(
+        TaskList(key, "Arrange", ""),
+        (
+            _step(
+                key,
+                1,
+                "Press h: to lists",
+                "J and K work with the focus on the task lists.\n"
+                "h moves the focus left until it is there.",
+            ),
+            _step(
+                key,
+                2,
+                "Press J: list down",
+                "J, the capital, moves the selected task list one place down.\n"
+                "It stays selected, with its tasks beside it.",
+            ),
+            _step(
+                key,
+                3,
+                "Press K: list up",
+                "K, the capital, moves the selected task list one place up.\n"
+                "On the first place K changes nothing, nor J on the last.",
+            ),
+            _step(
+                key,
+                4,
+                "Order is saved",
+                "Press q and run punch again: the task lists stand where you left them.",
+            ),
+        ),
+    )
+
+
+def _full_task() -> StoredList:
+    """The third task list: a task with notes, a due date and a subtask, and a done task."""
+    key = "punchlist:demo:full"
+    return StoredList(
+        TaskList(key, "Full task", ""),
+        (
+            _step(
+                key,
+                1,
+                "A task with it all",
+                "A task can carry notes, like this text.\n"
+                "Below them the detail shows the due date and the status.",
+                due=_FULL_DUE,
+            ),
+            _step(
+                key,
+                2,
+                "A subtask",
+                "A subtask stands under its task in the middle column.\n"
+                "It is read like any other: j and k move onto it.",
+                parent=1,
+            ),
+            _step(key, 3, "A done task", "[x] marks a task that is done.", done_at=_DONE_AT),
+            _step(
+                key,
+                4,
+                "Next: list Empty",
+                "Press h, then j until Empty is selected.\n"
+                "A task list can hold no task: its columns stay empty and l does nothing there.",
+            ),
+        ),
+    )
+
+
+def _empty() -> StoredList:
+    """The last task list: it holds no task."""
+    return StoredList(TaskList("punchlist:demo:empty", "Empty", ""), ())
+
+
+def demo_store() -> Store:
+    """The demo store: task lists that are a tour of the view, their tasks its steps."""
+    return Store((_start_here(), _arrange(), _full_task(), _empty()))

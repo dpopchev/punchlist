@@ -12,6 +12,10 @@ pytestmark = pytest.mark.command
 _FULL = Store((StoredList(TaskList("l1", "Home", ""), ()),))
 
 
+def _no_save(store: Store) -> None:
+    raise AssertionError("a store file that exists is never saved at the first run")
+
+
 def _holds_no_store() -> Store:
     raise StoreError("the store is not JSON")
 
@@ -25,6 +29,8 @@ class Run:
         self.said: list[str] = []
         self.status = run(
             lambda: store,
+            store_exists=lambda: True,
+            save=_no_save,
             token_is_stored=lambda: token_stored,
             show=self._show,
             out=self.said.append,
@@ -43,6 +49,8 @@ class _NotAStore:
         self.said: list[str] = []
         self.status = run(
             _holds_no_store,
+            store_exists=lambda: True,
+            save=_no_save,
             token_is_stored=lambda: False,
             show=lambda store, sync: self.shown.append(store),
             out=self.said.append,

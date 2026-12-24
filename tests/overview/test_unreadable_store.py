@@ -28,6 +28,10 @@ _CANNOT_OPEN_LINE = (
 )
 
 
+def _no_save(store: Store) -> None:
+    raise AssertionError("a store file that exists is never saved at the first run")
+
+
 def _raising(error: StoreError) -> Callable[[], Store]:
     def load() -> Store:
         raise error
@@ -43,6 +47,8 @@ class Run:
         self.said: list[str] = []
         self.status = run(
             _raising(error),
+            store_exists=lambda: True,
+            save=_no_save,
             token_is_stored=lambda: True,
             show=lambda store, sync: self.shown.append(store),
             out=self.said.append,
