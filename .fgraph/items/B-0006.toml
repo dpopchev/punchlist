@@ -13,6 +13,11 @@ agent = "haiku-b0006"
 commit = "ede1bab"
 filed_during = "S-0008"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0006 with the real `uv run gtasks` in a tmux pane on its own socket, under env -i in a fresh clone of main at f36ccb4, which holds the landing ede1bab, with a temporary folder as HOME and a local server on 127.0.0.1 with invented data. A pull stored four task lists (\"Stored 4 task lists and 0 tasks.\", exit 0). The view showed `> [x] Home [b]bold[/b]`, `  [bold]Work[/bold]`, `  [link=https://example.invalid]Link[/link]` and `  Plain`, every bracket as stored; after each of two presses of j the mark stood before the next title and every title kept its brackets; q ended the command with exit 0 and no Traceback. The link-like title, which made the view raise a MarkupError before the change by the probe of the drafter, is drawn as text. The coordinator read the kept third capture and the kept exit status. Limits: forms of markup other than these were not tried; no run reached Google."
+on = 2026-12-24 09:45:05+00:00
+
 [criterion]
 observed = "Seen by the drafter sonnet-s0008 in a probe over invented data on Textual 8.2.8: OverviewApp opened with its test driver over a store of one task list titled `[x] Home [b]bold[/b]` shows, as the text of its Static of the task lists, `>  Home bold`: the part in square brackets is read as the markup of Textual and dropped."
 expected = "The view shows `> [x] Home [b]bold[/b]`, the title as it is stored."
