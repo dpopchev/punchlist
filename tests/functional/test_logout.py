@@ -78,6 +78,7 @@ class _Machine:
             read_text=self.read_text,
             open_loopback=self.open_loopback,
             opens_browser=True,
+            wait_seconds=300.0,
             open_browser=self.opened_urls.append,
             post_form=self.post_form,
             get_json=lambda url, bearer: {"items": []},
