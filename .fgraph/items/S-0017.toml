@@ -1,0 +1,20 @@
+id = "S-0017"
+state = "backlog"
+title = "A title longer than its column reads as one row in the view"
+description = "Seen in the criterion run of U-0008 on main at fcb833e: the title Invented Groceries, selected, is drawn in the column of the task lists as the mark and Invented on one line and Groceries on the next from the edge of the column, where the two spaces before an unselected title would be, so it reads as a second task list. Open for the developer when the item is ordered: cut the title at the width with a mark at its end, or wrap it with its further lines indented under the title. Left out: the detail, whose long lines wrap as text."
+about = [
+    "view",
+    "column",
+]
+complexity = "low"
+created = 2026-12-24 14:48:03+00:00
+filed_during = "U-0008"
+
+[criterion]
+given = "a store with a task list and a task whose titles are longer than their columns are wide, each followed by another row"
+when = "punch runs in a terminal 110 columns wide"
+invariants = [
+    "no part of a long title stands where the mark or the title of another row would start, in the column of the task lists and in the column of the tasks",
+    "the row after a long title is still told apart from it at a glance, and the selection mark still stands on the first line of its row",
+    "a title that fits its column is shown as before",
+]
