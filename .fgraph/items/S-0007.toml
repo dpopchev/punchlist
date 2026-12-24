@@ -1,5 +1,5 @@
 id = "S-0007"
-state = "started"
+state = "completed"
 title = "gtasks opens the task lists from the store in the terminal"
 description = "The view is built on Textual, agreed by the developer at the intake of 2026-12-24, and driven in tests by key presses with no terminal. It moves the When of S-0002, S-0003 and S-0005 from gtasks alone to gtasks login; gtasks logout stays."
 parent = "F-0002"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-24 06:43:01+00:00
 started = 2026-12-24 07:32:04+00:00
+completed = 2026-12-24 07:39:15+00:00
 agent = "sonnet-s0007"
+commit = "fa417ad"
 amends = "S-0003"
 
 [criterion]
