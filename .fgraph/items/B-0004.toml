@@ -14,6 +14,11 @@ agent = "haiku-b0004"
 commit = "8de5602"
 filed_during = "S-0006"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0004 with the real `uv run gtasks pull` under env -i in a fresh clone of main at 9f0db13, which holds the landing 8de5602, against a local server on 127.0.0.1 with invented data, HOME and every path in a temporary folder. With a lists page answering items as a text and no store yet: stdout \"The answer of Google could not be read: the page has an items key that is no list. The store is as it was.\", exit 1, no store file. With a store written by a good pull (\"Stored 1 task lists and 1 tasks.\", exit 0) and then a tasks page answering items as an object: the same line, exit 1, the sha256 of the store unchanged. With a tasks page holding no items key: \"Stored 1 task lists and 0 tasks.\", exit 0, so an empty page is still accepted. stderr empty and no Traceback in every run. The coordinator read the kept stdout of the refused second pull and the two sha256 files. Limit: the answers are invented; whether Google ever sends such a page, or null for an empty one, is not known."
+on = 2026-12-24 08:53:03+00:00
+
 [criterion]
 observed = "Read from src/gtasks/pull.py at 04790c1, lines 66 to 68, not yet run: when a page of the lists or of the tasks answer holds items that are no list, the private page reader of the pull yields nothing for that page and goes on, so the pull stores fewer task lists or tasks than the account holds, prints its counts line and exits 0."
 expected = "The pull prints `The answer of Google could not be read: ...` with `The store is as it was.`, leaves the store as it was and exits 1, as it does for an item its model refuses."
