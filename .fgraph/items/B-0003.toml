@@ -24,3 +24,10 @@ description = "Only a 400 whose error text holds invalid_token counts as already
 check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/account/test_logout.py -q -k TestWhenGoogleRefusesForAnotherReason; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/account.py, the status and the lines of disconnect_account on a 400 whose text lacks invalid_token"
 created = 2026-12-24 06:55:29+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Task T-0024 of B-0003 was filed as the drafter haiku-b0003 drafted it, its check seen failing on main (exit 5, no test selected), red with the tests alone (2 failed, 1 passed) and passing after the sample edit in a clone (3 passed; the suite 168 passed; make check landing exit 0). No existing test has to change: the 400 with invalid_token stays a disconnect. Not known by anyone: the word Google answers for a token that is already invalid; invalid_token is the word of the expected, never seen in a run, and the first logout of the developer against Google shows it. B-0003 changes what S-0004 landed and was filed without amends, which no move sets after the add; the description of S-0004 still states the older rule, that every 400 counts. The drafter ran one make sync in its clone without the two variables of the hard rule; it runs no gtasks code. Agreed by the coordinator on 2026-12-24, for the review of the developer."
+noted = 2026-12-24 06:55:29+00:00
+mark = "open"
+side = "process"
