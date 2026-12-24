@@ -33,12 +33,13 @@ commit = "b938f421e6a0fe473f41862cd9907be9ede66768"
 
 [[tasks]]
 id = "T-0052"
-state = "backlog"
+state = "started"
 title = "Define the console line once"
 description = "The second step of U-0003, a refactoring: the alias of the console line gets one home, and no line a command prints changes. A new module console of the package holds the alias Out with its comment and nothing else. The account, login, overview and pull modules drop their own Out and import it from there.\nTests: the name Out joins the names of the parametrized test that an alias is assigned in exactly one module; seen failing before the change (four modules).\nHARD RULE: never run the gtasks command; run every pytest, uv or make with XDG_CONFIG_HOME and the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/console.py\nsrc/gtasks/account.py\nsrc/gtasks/login.py\nsrc/gtasks/overview.py\nsrc/gtasks/pull.py\ntests/source/test_one_home.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every other module and test file; the aliases of the HTTP and token effects, which are the next Tasks; any line a command prints."
 check = "bash -c 'D=$(mktemp -d) && export XDG_CONFIG_HOME=\"$D/xdg\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest \"tests/source/test_one_home.py::test_alias_is_defined_in_one_module[Out]\" -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/console.py, the alias Out"
 created = 2026-12-24 09:07:36+00:00
+started = 2026-12-24 09:10:51+00:00
 
 [[tasks]]
 id = "T-0053"
