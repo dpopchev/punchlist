@@ -36,13 +36,15 @@ commit = "ba311821873679766eaa21c66c070d3b37785a07"
 
 [[tasks]]
 id = "T-0042"
-state = "started"
+state = "completed"
 title = "Add the outline screen to a new module"
 description = "The thin shell of the outline on Textual, bound to the pure functions of the outline module. OutlineScreen, a Screen of Textual with no result, takes an Outline when it is built. Its bindings, annotated as a class variable of a list of the binding type of Textual, are j for the next row, k for the previous one and h to go back; it has no binding for q, which stays with the app. It composes one Static with the id tasks that holds the lines of the outline joined by a line break, built with the markup of Textual off, since with it on Textual reads the mark [x] as markup and drops it. j and k call moved_down_outline and moved_up_outline and update that Static; h dismisses the screen, which pops it.\nTests, a new file marked edge, with no terminal and no plugin: a host app local to the test pushes the screen when it mounts; a helper under asyncio.run, with the test driver of Textual and the key presses of its pilot, returns a frozen value with the text of the Static of the screen in front and the count of screens on the stack; each test is a plain function with one assert, over an invented Outline of three rows, one a subtask and one done: the first screen marks the first row; j marks the second; j three times stops on the last; j then k returns to the first; k alone stays on the first; an empty Outline shows NO_TASKS; h leaves the screen, one screen left on the stack.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only; no test opens a real terminal.\nFiles it changes:\nsrc/gtasks/outline_screen.py\ntests/outline_screen/test_keys.py\nRead only: src/gtasks/outline.py, src/gtasks/overview_app.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the overview app, the command line, any real terminal."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/outline_screen/test_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/outline_screen.py, the Textual screen OutlineScreen"
 created = 2026-12-24 07:49:16+00:00
 started = 2026-12-24 07:51:05+00:00
+completed = 2026-12-24 07:51:57+00:00
+commit = "a6d32919c46314b74f1569172411e247d844310b"
 
 [[tasks]]
 id = "T-0043"
