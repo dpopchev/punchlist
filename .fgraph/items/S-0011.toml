@@ -37,13 +37,14 @@ commit = "621f32843e8508acd89e6767aff22e921b83ecf6"
 
 [[tasks]]
 id = "T-0060"
-state = "backlog"
+state = "started"
 title = "Write the functional tests of the folders of the user"
 description = "The criterion of S-0011 as functional tests, before the code that holds it: through the runs of the login, the pull and the overview, never through main, with a fake per effect over invented data held in memory, and the paths the settings give, as main passes them. An autouse fixture of the file puts the working folder, HOME and both XDG variables under tmp_path and unsets the path variables of gtasks. One assert each. Invariant 1, with both variables set: the login reads the client file in the folder gtasks under the config folder; the pull reads the token, writes the store and writes a renewed token under the state folder; the overview reads the store under the state folder. Invariant 2, for the variables unset, empty and relative: the login reads the client file under .config of the home folder; the pull reads the token and writes the store under .local/state of the home folder. Invariant 3: the three path variables of gtasks replace each path.\nThe red is seen first with no mark on: 14 tests fail and the 3 of invariant 3 pass; report that output. Then the 14 take a strict xfail mark that names S-0011, under one name for the 4 that need the config folder and another for the 10 that need the state folder, so each later Task removes its own; the check then passes with 3 passed and 14 xfailed, which is why this Task is a guard.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\ntests/functional/test_xdg_folders.py\nRead only: src/gtasks/config.py, src/gtasks/login.py, src/gtasks/pull.py, src/gtasks/overview.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md, /home/dimitar/.claude/skills/build-with-tdd/SKILL.md\nOut of bounds: every other file; the config module, which the next Tasks change."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_xdg_folders.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_xdg_folders.py, the three invariants of S-0011 as functional tests, those the code does not hold yet under a strict xfail mark"
 created = 2026-12-24 10:17:26+00:00
+started = 2026-12-24 10:20:05+00:00
 
 [[tasks]]
 id = "T-0061"
