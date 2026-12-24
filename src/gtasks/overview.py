@@ -1,8 +1,11 @@
 """The overview of gtasks -- the full-screen display of the task lists of the store."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from gtasks.store import Store
+
+NOTHING_PULLED = "Nothing is pulled yet. Run gtasks pull to store your task lists."
 
 
 @dataclass(frozen=True)
@@ -35,3 +38,18 @@ def overview_lines(overview: Overview) -> list[str]:
         ("> " if index == overview.selected else "  ") + title
         for index, title in enumerate(overview.titles)
     ]
+
+
+# Opens the view of the store until the user leaves it.
+Show = Callable[[Store], object]
+# Gives one line to the console.
+Out = Callable[[str], object]
+
+
+def run(store: Store, *, show: Show, out: Out) -> int:
+    """Open the view of the store and return 0; say nothing is pulled and return 1 when empty."""
+    if store.list_count == 0:
+        out(NOTHING_PULLED)
+        return 1
+    show(store)
+    return 0
