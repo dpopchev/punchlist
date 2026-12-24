@@ -52,12 +52,13 @@ commit = "b8f774c0dcc5e73d2869e8ff67dcdcc48f53aead"
 
 [[tasks]]
 id = "T-0086"
-state = "backlog"
+state = "started"
 title = "Add the merge of a pull to the store"
 description = "The model of the store gains one pure function, pulled_store, that takes the store held and the store read from the account and returns the store a pull leaves. The rule: a task list is the same by its id; the result holds the task lists read, each whole as read (title, updated, tasks); those the held store has stand in their held places, in the order of the held store; one the held store has not stands after them, in the order read; one held and not read is gone. Nothing calls it yet. The tests are seen failing first on their asserts: the name is added first returning the store read. Guards that pass on that first run: nothing read, an empty held store, the content taken as read, a task list not read being gone.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_pulled_store.py\nRead only: src/punchlist/task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the pull; the view."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_pulled_store.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the pure function that gives the store a pull leaves"
 created = 2026-12-24 15:11:37+00:00
+started = 2026-12-24 15:17:44+00:00
 
 [[tasks]]
 id = "T-0087"
