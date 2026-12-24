@@ -24,3 +24,10 @@ description = "The fix of B-0004. The pull module gains an error of its own, Pag
 check = "bash -c 'D=$(mktemp -d) && export XDG_CONFIG_HOME=\"$D/xdg\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/pull/test_read_account.py tests/pull/test_run.py -k items_is_no_list -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/pull.py, the error PageError that the page reader raises and the run of the pull answers"
 created = 2026-12-24 08:47:21+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Task T-0050 of B-0004 was filed as the drafter haiku-b0004 drafted it, in a clone of main at 1ee4202: its check exits 5 on main, no test selected; with its five tests on the unchanged page reader, 5 failed; after the sample edit, 5 passed; the suite 455 passed and make check landing exit 0. One of its six tests, the page with no items key, passes before the change and is kept so the fix cannot refuse an empty page. Decided in the draft: the error is PageError of the pull module, not one of the two the run already catches; an items key that holds null is refused as any value that is no list, which no one checked against Google, whose reference gives an empty page by leaving the key out. The observed of B-0004 was read from the code and never run as a command. Agreed by the coordinator on 2026-12-24, for the review of the developer."
+noted = 2026-12-24 08:47:26+00:00
+mark = "open"
+side = "process"
