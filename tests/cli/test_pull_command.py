@@ -17,7 +17,8 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.store import load_store, read_store_text
+from gtasks.store import load_store
+from gtasks.text_file import read_text_file
 from gtasks.token import Token, token_to_text
 
 pytestmark = pytest.mark.edge
@@ -134,7 +135,7 @@ class TestTheRealCommand:
         assert ran.result.stdout == "Stored 1 task lists and 2 tasks.\n"
 
     def test_the_store_holds_the_tasks_of_the_server(self, ran: _Run) -> None:
-        store = load_store(ran.store_path, read_text=read_store_text)
+        store = load_store(ran.store_path, read_text=read_text_file)
         assert [t.id for t in store.lists[0].tasks] == ["t1", "t2"]
 
     def test_the_server_received_the_bearer(self, ran: _Run) -> None:

@@ -11,12 +11,13 @@ from collections.abc import Sequence
 from gtasks.account import disconnect_account
 from gtasks.config import get_settings
 from gtasks.http_json import get_json, post_form
-from gtasks.login import read_client_text, read_token_text, run
+from gtasks.login import run
 from gtasks.loopback import open_loopback
 from gtasks.overview import run as run_overview
 from gtasks.overview_app import show_overview
 from gtasks.pull import run as run_pull
-from gtasks.store import load_store, read_store_text, write_store_text
+from gtasks.store import load_store, write_store_text
+from gtasks.text_file import read_text_file
 from gtasks.token import remove_token, write_token
 
 
@@ -57,7 +58,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 token_path=settings.token_path,
                 store_path=settings.store_path,
                 api_url=settings.tasks_api_url,
-                read_text=read_token_text,
+                read_text=read_text_file,
                 post_form=post_form,
                 get_json=get_json,
                 write_token=write_token,
@@ -71,19 +72,19 @@ def main(argv: Sequence[str] | None = None) -> None:
         sys.exit(
             disconnect_account(
                 token_path=settings.token_path,
-                read_text=read_token_text,
+                read_text=read_text_file,
                 post_form=post_form,
                 remove_token=remove_token,
                 out=print,
             )
         )
     if command is None:
-        store = load_store(settings.store_path, read_text=read_store_text)
+        store = load_store(settings.store_path, read_text=read_text_file)
         sys.exit(run_overview(store, show=show_overview, out=print))
     status = run(
         client_path=settings.client_path,
         token_path=settings.token_path,
-        read_text=read_client_text,
+        read_text=read_text_file,
         open_loopback=open_loopback,
         opens_browser=args.browser,
         wait_seconds=settings.login_wait_seconds,

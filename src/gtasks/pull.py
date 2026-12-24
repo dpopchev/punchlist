@@ -1,18 +1,19 @@
 """The pull of gtasks -- the task lists and tasks of the account, read from Google into a store."""
 
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from gtasks.client import ClientError, parse_client, setup_steps
-from gtasks.http_json import HttpError
+from gtasks.console import Out
+from gtasks.http_json import GetJson, HttpError, PostForm
 from gtasks.store import Store, StoredList, StoreError, WriteStoreText, save_store
 from gtasks.task import Task, TaskError, task_from_json
 from gtasks.task_list import TaskList, TaskListError, task_list_from_json
+from gtasks.text_file import ReadText
 from gtasks.token import (
     REFUSAL_CAUSES,
     Now,
-    PostForm,
     RemoveToken,
     RenewalError,
     RenewalRefusedError,
@@ -24,13 +25,6 @@ from gtasks.token import (
 
 _LISTS_PAGE_SIZE = 1000  # the most Google gives a page of task lists
 _TASKS_PAGE_SIZE = 100  # the most Google gives a page of tasks
-
-# Gets a URL with a bearer and returns the JSON of the answer; raises HttpError.
-GetJson = Callable[[str, str], Mapping[str, object]]
-# Reads a path as text; raises FileNotFoundError when no file is there.
-ReadText = Callable[[Path], str]
-# Gives one line to the console.
-Out = Callable[[str], object]
 
 
 class PageError(ValueError):

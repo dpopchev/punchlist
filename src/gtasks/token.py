@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from gtasks.client import Client
-from gtasks.http_json import HttpError
+from gtasks.http_json import HttpError, PostForm
 
 REFUSAL_CAUSES = (
     "Google refuses a renewal when:",
@@ -87,8 +87,6 @@ def refresh_form(client: Client, refresh_token: str) -> dict[str, str]:
     }
 
 
-# Posts a form and returns the JSON of the answer; raises HttpError.
-PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
 # Writes the text of the token, privately, at a path.
 WriteToken = Callable[[Path, str], None]
 # Removes the stored token at a path; a missing file is accepted.

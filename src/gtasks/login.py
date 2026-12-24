@@ -9,15 +9,20 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from gtasks.client import Client, ClientError, parse_client, setup_steps
-from gtasks.http_json import HttpError
+from gtasks.console import Out
+from gtasks.http_json import GetJson, HttpError, PostForm
 from gtasks.loopback import LoopbackTimeout, Wait
 from gtasks.task_list import list_titles
+from gtasks.text_file import ReadText
 from gtasks.token import (
     REFUSAL_CAUSES,
+    Now,
+    RemoveToken,
     RenewalError,
     RenewalRefusedError,
     Token,
     TokenError,
+    WriteToken,
     token_from_response,
     token_from_text,
     token_to_text,
@@ -98,24 +103,10 @@ def parse_callback(query: Mapping[str, str], state: str) -> str:
 
 
 # Each effect of the run, as the run takes it.
-# Reads a path as text; raises FileNotFoundError when no file is there.
-ReadText = Callable[[Path], str]
 # Binds the loopback port; returns the port and the wait for the redirect (LoopbackTimeout).
 OpenLoopback = Callable[[], tuple[int, Wait]]
 # Opens a URL in the browser; its answer is not used.
 OpenBrowser = Callable[[str], object]
-# Posts a form and returns the JSON of the answer; raises HttpError.
-PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
-# Gets a URL with a bearer and returns the JSON of the answer; raises HttpError.
-GetJson = Callable[[str, str], dict[str, object]]
-# Writes the text of the token, privately, at a path.
-WriteToken = Callable[[Path, str], None]
-# Removes the stored token at a path; a missing file is accepted.
-RemoveToken = Callable[[Path], None]
-# The time now, in epoch seconds.
-Now = Callable[[], float]
-# Gives one line to the console.
-Out = Callable[[str], object]
 
 
 def run(
@@ -279,13 +270,3 @@ def _connect(
     token = token_from_response(answer, now())
     write_token(token_path, token_to_text(token))
     return token
-
-
-def read_client_text(path: Path) -> str:
-    """Read the client file as text; raises FileNotFoundError naming the path when it is absent."""
-    return path.read_text(encoding="utf-8")
-
-
-def read_token_text(path: Path) -> str:
-    """Read the token file as text; raises FileNotFoundError naming the path when it is absent."""
-    return path.read_text(encoding="utf-8")

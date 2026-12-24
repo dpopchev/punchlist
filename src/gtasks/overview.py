@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from gtasks.console import Out
 from gtasks.store import Store
 
 NOTHING_PULLED = "Nothing is pulled yet. Run gtasks pull to store your task lists."
@@ -42,8 +43,6 @@ def overview_lines(overview: Overview) -> list[str]:
 
 # Opens the view of the store until the user leaves it.
 Show = Callable[[Store], object]
-# Gives one line to the console.
-Out = Callable[[str], object]
 
 
 def run(store: Store, *, show: Show, out: Out) -> int:
