@@ -20,6 +20,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.delenv("GTASKS_LOG_LEVEL", raising=False)
     monkeypatch.delenv("GTASKS_CLIENT_PATH", raising=False)
     monkeypatch.delenv("GTASKS_TOKEN_PATH", raising=False)
+    monkeypatch.delenv("GTASKS_OPEN_BROWSER", raising=False)
     get_settings.cache_clear()
 
 
@@ -82,3 +83,14 @@ def test_token_path_variable_overrides_the_field(
 def test_inputs_default_under_local_dir_and_never_a_tracked_folder() -> None:
     settings = Settings()
     assert settings.input_dir.parts[0] == settings.local_dir.parts[0]
+
+
+def test_open_browser_defaults_to_false() -> None:
+    assert Settings().open_browser is False
+
+
+def test_open_browser_variable_turns_the_browser_opening_on(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GTASKS_OPEN_BROWSER", "true")
+    assert Settings().open_browser is True

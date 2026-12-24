@@ -77,6 +77,7 @@ class _Machine:
             token_path=_TOKEN_PATH,
             read_text=self.read_text,
             open_loopback=self.open_loopback,
+            opens_browser=True,
             open_browser=self.opened_urls.append,
             post_form=self.post_form,
             get_json=lambda url, bearer: {"items": []},

@@ -46,6 +46,7 @@ class Settings(BaseSettings):
 
     # -- PROGRAM configuration (config.toml) ------------------------------------
     log_level: str = "INFO"
+    open_browser: bool = False
 
     # -- ENVIRONMENT configuration (local/.env, process environment) -------------
     # Directories, relative to the repo root where `make` runs; a deployment sets
