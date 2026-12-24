@@ -23,3 +23,10 @@ description = "The fix of B-0006. The Static that draws the titles of the task l
 check = "bash -c 'D=$(mktemp -d) && export XDG_CONFIG_HOME=\"$D/xdg\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview_app/test_brackets.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/overview_app.py, whose Static of the task lists is built with its markup off, so a title is drawn with its square brackets as stored"
 created = 2026-12-24 09:40:03+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Task T-0056 of B-0006 was filed as the drafter haiku-b0006 drafted it, in a clone of main at 858e87f with Textual 8.2.8: its check exits 4 on main, no such test file; with the tests alone, 5 failed and 1 passed; after the sample edit, 6 passed; the suite from 470 to 476 passed and make check landing exit 0. Seen by its probe on main, wider than the observed of B-0006: a title that looks like a link, as [link=https://example.invalid]Home[/link], makes the app raise a MarkupError of Textual, so the view of the task lists does not open at all for such a title; a style pair and an action-like title lose their brackets; a lone opening bracket is already shown whole, and its test is kept as a fact that cannot be seen failing. Not covered: forms of markup other than those five. Agreed by the coordinator on 2026-12-24, for the review of the developer."
+noted = 2026-12-24 09:40:03+00:00
+mark = "open"
+side = "process"
