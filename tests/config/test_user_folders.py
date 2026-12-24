@@ -1,6 +1,7 @@
 """The files of the user are in the folders punchlist; a folder gtasks is neither read nor named.
 
-Hermetic: the working folder, HOME, XDG_CONFIG_HOME and XDG_STATE_HOME are all under tmp_path.
+Hermetic: the working folder, HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and XDG_DATA_HOME are all under
+tmp_path.
 """
 
 from collections.abc import Callable
@@ -21,6 +22,7 @@ def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "xdgstate"))
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "xdgdata"))
     for name in ("CONFIG_FILE", "LOG_LEVEL", "CLIENT_PATH", "TOKEN_PATH", "STORE_PATH"):
         monkeypatch.delenv(f"PUNCHLIST_{name}", raising=False)
     get_settings.cache_clear()
@@ -48,7 +50,7 @@ def test_the_config_file_of_the_folder_gtasks_is_not_read(tmp_path: Path) -> Non
     [
         (lambda settings: settings.client_path, "xdg"),
         (lambda settings: settings.token_path, "xdgstate"),
-        (lambda settings: settings.store_path, "xdgstate"),
+        (lambda settings: settings.store_path, "xdgdata"),
     ],
     ids=["client", "token", "store"],
 )

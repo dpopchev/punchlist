@@ -1,8 +1,9 @@
-"""The real punch pull command finding its files under the config and state folders of the user.
+"""The real punch pull command finding its files under the config, state and data folders.
 
-The command runs in a subprocess with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and the working folder
-all inside tmp_path, and no variable for a path; invented data throughout. The only address it can
-reach is the loopback one of the test: no test reaches Google or opens a browser.
+The command runs in a subprocess with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME, XDG_DATA_HOME and
+the working folder all inside tmp_path, and no variable for a path; invented data throughout. The
+only address it can reach is the loopback one of the test: no test reaches Google or opens a
+browser.
 """
 
 import json
@@ -50,6 +51,7 @@ class _Handler(BaseHTTPRequestHandler):
 
 @dataclass
 class _Run:
+    data: Path
     state: Path
     home: Path
     result: subprocess.CompletedProcess[str]
@@ -62,6 +64,7 @@ def ran(tmp_path: Path) -> Iterator[_Run]:
     thread.start()
     base = f"http://127.0.0.1:{httpd.server_address[1]}"
     config, state, home = tmp_path / "config", tmp_path / "state", tmp_path / "home"
+    data = tmp_path / "data"
     (config / "punchlist").mkdir(parents=True)
     (state / "punchlist").mkdir(parents=True)
     installed = {
@@ -79,6 +82,7 @@ def ran(tmp_path: Path) -> Iterator[_Run]:
         "HOME": str(home),
         "XDG_CONFIG_HOME": str(config),
         "XDG_STATE_HOME": str(state),
+        "XDG_DATA_HOME": str(data),
         "PUNCHLIST_TASKS_API_URL": f"{base}/tasks/v1",
     }
     try:
@@ -91,7 +95,7 @@ def ran(tmp_path: Path) -> Iterator[_Run]:
             timeout=60,
             check=False,
         )
-        yield _Run(state, home, result)
+        yield _Run(data, state, home, result)
     finally:
         httpd.shutdown()
         httpd.server_close()
@@ -102,8 +106,8 @@ def test_the_exit_status_is_zero(ran: _Run) -> None:
     assert ran.result.returncode == 0
 
 
-def test_the_store_under_the_state_folder_holds_the_tasks_of_the_server(ran: _Run) -> None:
-    store = load_store(ran.state / "punchlist" / "store.json", read_text=read_text_file)
+def test_the_store_under_the_data_folder_holds_the_tasks_of_the_server(ran: _Run) -> None:
+    store = load_store(ran.data / "punchlist" / "store.json", read_text=read_text_file)
     assert [t.id for t in store.lists[0].tasks] == ["t1"]
 
 

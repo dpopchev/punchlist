@@ -1,5 +1,5 @@
-"""The criterion of S-0011: the client file, the token and the store are found under the config
-and state folders of the user.
+"""The criterion of S-0011, as U-0008 amends its store: the client file and the token are found
+under the config and state folders of the user, the store under the data folder.
 
 Through the runs of login, pull and the overview, never main(); every effect is a fake over
 invented data, so no test reaches Google, opens a browser or binds a port. The paths each run is
@@ -129,6 +129,7 @@ def _folders(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
     for variable in (
         "PUNCHLIST_CONFIG_FILE",
         "PUNCHLIST_CLIENT_PATH",
@@ -150,26 +151,26 @@ class TestUnderTheFoldersTheUserSet:
         machine.pull(get_settings())
         assert machine.reads == [tmp_path / "state" / "punchlist" / "token.json"]
 
-    def test_pull_writes_the_store_under_the_state_folder(self, tmp_path: Path) -> None:
+    def test_pull_writes_the_store_under_the_data_folder(self, tmp_path: Path) -> None:
         machine = _connected(get_settings())
         machine.pull(get_settings())
-        assert machine.writes == [tmp_path / "state" / "punchlist" / "store.json"]
+        assert machine.writes == [tmp_path / "data" / "punchlist" / "store.json"]
 
     def test_pull_writes_the_renewed_token_under_the_state_folder(self, tmp_path: Path) -> None:
         machine = _connected(get_settings(), expires_at=_NOW - 1)
         machine.pull(get_settings(), renewed={"access_token": "access-2", "expires_in": 3600})
         assert tmp_path / "state" / "punchlist" / "token.json" in machine.writes
 
-    def test_the_overview_reads_the_store_under_the_state_folder(self, tmp_path: Path) -> None:
+    def test_the_overview_reads_the_store_under_the_data_folder(self, tmp_path: Path) -> None:
         machine = _Machine()
         machine.overview(get_settings())
-        assert machine.reads == [tmp_path / "state" / "punchlist" / "store.json"]
+        assert machine.reads == [tmp_path / "data" / "punchlist" / "store.json"]
 
 
 class TestWithNeitherVariableSetOrWithOneSetToNothing:
     @pytest.fixture(params=["unset", "empty", "relative"])
     def home_folders(self, request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
-        for variable in ("XDG_CONFIG_HOME", "XDG_STATE_HOME"):
+        for variable in ("XDG_CONFIG_HOME", "XDG_STATE_HOME", "XDG_DATA_HOME"):
             if request.param == "unset":
                 monkeypatch.delenv(variable)
             else:
@@ -190,11 +191,11 @@ class TestWithNeitherVariableSetOrWithOneSetToNothing:
         ]
 
     @pytest.mark.usefixtures("home_folders")
-    def test_pull_writes_the_store_under_dot_local_state(self, tmp_path: Path) -> None:
+    def test_pull_writes_the_store_under_dot_local_share(self, tmp_path: Path) -> None:
         machine = _connected(get_settings())
         machine.pull(get_settings())
         assert machine.writes == [
-            tmp_path / "home" / ".local" / "state" / "punchlist" / "store.json"
+            tmp_path / "home" / ".local" / "share" / "punchlist" / "store.json"
         ]
 
 

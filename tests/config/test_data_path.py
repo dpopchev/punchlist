@@ -1,0 +1,100 @@
+"""The store is found in the folder punchlist under the data folder of the user, not the state one.
+
+Hermetic: the working folder, HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and XDG_DATA_HOME are all under
+tmp_path, and no path variable of punch is set, so no file of a real user is read.
+"""
+
+from pathlib import Path
+
+import pytest
+
+from punchlist.config import Settings
+
+pytestmark = pytest.mark.edge  # config is an adapter over local files and the environment
+
+
+@pytest.fixture(autouse=True)
+def _isolated(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    work = tmp_path / "work"
+    work.mkdir()
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
+    for variable in (
+        "PUNCHLIST_CONFIG_FILE",
+        "PUNCHLIST_CLIENT_PATH",
+        "PUNCHLIST_TOKEN_PATH",
+        "PUNCHLIST_STORE_PATH",
+    ):
+        monkeypatch.delenv(variable, raising=False)
+
+
+class TestUnderTheDataFolderOfTheUser:
+    def test_the_store_is_in_the_folder_punchlist_under_the_variable(self, tmp_path: Path) -> None:
+        assert Settings().store_path == tmp_path / "data" / "punchlist" / "store.json"
+
+    def test_the_path_is_absolute(self) -> None:
+        assert Settings().store_path.is_absolute()
+
+    def test_read_again_when_the_variable_moves(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        Settings()
+        monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "other"))
+        assert Settings().store_path == tmp_path / "other" / "punchlist" / "store.json"
+
+
+class TestUnderTheHomeFolderWhenTheVariableIsNoAbsolutePath:
+    def test_the_store_when_the_variable_is_unset(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.delenv("XDG_DATA_HOME")
+        expected = tmp_path / "home" / ".local" / "share" / "punchlist" / "store.json"
+        assert Settings().store_path == expected
+
+    def test_the_store_when_the_variable_is_empty(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setenv("XDG_DATA_HOME", "")
+        expected = tmp_path / "home" / ".local" / "share" / "punchlist" / "store.json"
+        assert Settings().store_path == expected
+
+    def test_the_store_when_the_variable_is_a_relative_path(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setenv("XDG_DATA_HOME", "relative/folder")
+        expected = tmp_path / "home" / ".local" / "share" / "punchlist" / "store.json"
+        assert Settings().store_path == expected
+
+
+class TestTheStoreUnderTheStateFolderIsNotTheDefault:
+    def test_the_default_store_is_not_the_one_under_the_state_folder(self, tmp_path: Path) -> None:
+        assert Settings().store_path != tmp_path / "state" / "punchlist" / "store.json"
+
+
+class TestTheTokenStaysUnderTheStateFolder:
+    def test_the_token_is_in_the_state_folder_when_the_data_folder_is_set(
+        self, tmp_path: Path
+    ) -> None:
+        assert Settings().token_path == tmp_path / "state" / "punchlist" / "token.json"
+
+
+class TestWhatReplacesTheStorePath:
+    def test_the_variable_of_the_store_path(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setenv("PUNCHLIST_STORE_PATH", str(tmp_path / "s.json"))
+        assert Settings().store_path == tmp_path / "s.json"
+
+    def test_the_config_file_of_the_user_for_the_store(self, tmp_path: Path) -> None:
+        folder = tmp_path / "xdg" / "punchlist"
+        folder.mkdir(parents=True)
+        (folder / "config.toml").write_text(
+            f'store_path = "{tmp_path / "written.json"}"\n', encoding="utf-8"
+        )
+        assert Settings().store_path == tmp_path / "written.json"
+
+    def test_an_explicit_argument_for_the_store(self, tmp_path: Path) -> None:
+        assert Settings(store_path=tmp_path / "g.json").store_path == tmp_path / "g.json"
