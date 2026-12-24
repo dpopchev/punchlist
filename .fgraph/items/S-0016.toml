@@ -1,0 +1,20 @@
+id = "S-0016"
+state = "backlog"
+title = "The selected row stays in sight in a column that holds more rows than the terminal shows"
+description = "Reported by the drafter sonnet-s0012 on 2026-12-24 from reading the code, not from a run: a column with more rows than the terminal is cut at the bottom and the selection can leave the part shown, as it could on the screens S-0007 and S-0008 landed. A task list of a real account is often longer than a terminal. Left out: paging by half a screen, a jump to the first or last row."
+about = [
+    "view",
+    "column",
+]
+complexity = "medium"
+created = 2026-12-24 13:28:02+00:00
+filed_during = "S-0012"
+
+[criterion]
+given = "a store whose task list holds more tasks than the terminal has rows, and an account with more task lists than rows"
+when = "j is pressed in the view until the selection passes the last row shown, then k back to the first"
+invariants = [
+    "the focused column scrolls so that the selected row is always shown, down with j and back up with k",
+    "the other columns keep what they show, and a column that fits the terminal never scrolls",
+    "after the terminal is made smaller the selected row is shown again at the next key",
+]
