@@ -16,3 +16,12 @@ criteria = [
     "Enter on a task shows its title, notes, due date, status and links; h goes back",
     "A setting written in ~/.config/gtasks/config.toml is used by gtasks",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Google gives a task list as id, title of at most 1024 characters, updated and etag; an account holds at most 2000 task lists and a page at most 1000. Read by a fetch agent of the coordinator from the reference of the Google Tasks API on 2026-12-24 (developers.google.com/workspace/tasks/reference/rest/v1/tasklists and tasklists/list)."
+noted = 2026-12-24 06:43:35+00:00
+side = "project"
+about = [
+    "task-list",
+]
