@@ -46,3 +46,9 @@ text = "The Tasks T-0048 and T-0049 of S-0010 were filed as the drafter sonnet-s
 noted = 2026-12-24 08:31:58+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "decision"
+text = "The settings of gtasks are read, highest first, from explicit arguments, the environment variables, the local env file, the local config file of the working folder, the config file of the user, the file GTASKS_CONFIG_FILE names or the shipped one, and the field defaults; the config file of the user is config.toml in the folder gtasks under XDG_CONFIG_HOME when that is set and not empty, else under .config of the home folder. Every test runs with that folder pointed at an empty temporary one by a fixture of the root conftest, so no test reads the file of a real user. Why: a file in the working folder is nearer than a machine-wide one, the file of the user is theirs while the shipped file is a default for everyone, and the suite must pass alike on any machine. Not taken: the file of the user above the local file; a variable of gtasks of its own for the path of the file, since XDG_CONFIG_HOME is the standard and is enough for the tests. Proposed by the coordinator and the drafter sonnet-s0010 and agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 08:31:59+00:00
+side = "project"
