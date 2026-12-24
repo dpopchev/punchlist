@@ -1,0 +1,24 @@
+id = "S-0014"
+state = "backlog"
+title = "A task list is moved up or down in the view and keeps its place"
+description = "Google gives a task list no position (F-0002#1), so this order is kept on this machine alone and no sync ever pushes it. Left out: moving a task, and renaming, adding or removing a task list."
+parent = "F-0003"
+realizes = 4
+about = [
+    "task-list",
+    "view",
+    "store",
+    "pull",
+]
+complexity = "medium"
+created = 2026-12-24 12:30:42+00:00
+
+[criterion]
+given = "a store that holds three task lists"
+when = "J or K is pressed in the view with the focus on the task lists"
+invariants = [
+    "J moves the selected task list one place down and K one place up, and it stays selected with its tasks beside it",
+    "the order holds after q and a new run of punch",
+    "the order holds after punch pull: a task list new at Google is put last, one deleted there is gone, and the others keep their places",
+    "K on the first task list and J on the last change nothing",
+]
