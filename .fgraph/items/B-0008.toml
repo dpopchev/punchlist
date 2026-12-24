@@ -1,5 +1,5 @@
 id = "B-0008"
-state = "started"
+state = "completed"
 title = "The login shows the consent link at once when its output is not a terminal"
 description = "Found by the criterion run of S-0010. In a terminal the lines show at once, since a terminal is line-buffered; the defect shows only with a pipe or a file, as in `gtasks login | tee`. The console line is the injected out of the run, print in main, so the fix belongs in the wiring or in the adapter that prints, not in the run."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-24 08:42:17+00:00
 started = 2026-12-24 10:43:26+00:00
+completed = 2026-12-24 10:50:32+00:00
 agent = "haiku-b0008"
+commit = "29ec653"
 filed_during = "S-0010"
 amends = "S-0005"
 
