@@ -40,12 +40,13 @@ commit = "51dcdf8f396b844c8ec7a6f63e383586a5e40ccd"
 
 [[tasks]]
 id = "T-0085"
-state = "backlog"
+state = "started"
 title = "Add the moves of a task list to the store"
 description = "The model of the store gains two pure functions, moved_down_store and moved_up_store, that take a store and the index of a task list and return a store with that task list one place down or up. Where there is nothing to move -- the last place for down, the first for up, an index past the end, a negative index, a store of no task list -- they return the store they were given. The order of the task lists of the store is the order kept on disk, so the form of the store file does not change and an older file loads. The docstrings of the store and of the stored list, which say the order is the one Google gave, are corrected. The tests are seen failing first on their asserts: both names are added first returning the store unchanged. Guards that pass on that first run: the cases with nothing to move, and the test that the order of the saved text is the order of the store.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_move_lists.py\nRead only: src/punchlist/task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the form of the store file; the view; the pull."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_move_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the two pure moves of a task list one place down or up"
 created = 2026-12-24 15:11:37+00:00
+started = 2026-12-24 15:14:51+00:00
 
 [[tasks]]
 id = "T-0086"
