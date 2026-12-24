@@ -15,6 +15,11 @@ completed = 2026-12-24 07:56:04+00:00
 agent = "sonnet-s0008"
 commit = "4dba94c"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0008 with the real command in a tmux pane of its own socket, in a fresh clone of main at 7a5e769, which holds the landing 4dba94c, HOME and every path in a mktemp folder, on a store written by a real gtasks pull from a local server on 127.0.0.1 that was stopped before the runs. The server gave the four invented tasks of the first task list as Delta done (position ending 40, completed), Child of Bravo (position ending 05, parent Bravo), Bravo (20), Alpha (10), and a second task list with no task. Invariant 1: after Enter on the first task list the pane showed \"> [ ] Alpha\", \"  [ ] Bravo\", \"    [ ] Child of Bravo\", \"  [x] Delta done\": by position, the subtask under its parent and indented, the completed one marked. Invariant 2: j moved the mark to Bravo, k back to Alpha, h showed the task lists again with the first marked, and q ended the command with exit 0. Invariant 3: in a second run j then Enter on the second task list showed \"This task list holds no task.\", and q ended with exit 0. No Traceback in either run. The coordinator read the kept pane after Enter of both runs and the file of the served order. Limits: the data is invented and shaped as the reference of Google describes it; the positions and parents of a real account are the run of the developer."
+on = 2026-12-24 07:57:56+00:00
+
 [criterion]
 given = "the view of the task lists open on a store whose task list holds tasks, a subtask and a completed task"
 when = "Enter is pressed on that task list"
