@@ -16,3 +16,12 @@ observed = "In the view of the first run, the task list Full task holds two task
 expected = "Every task of the demo names a key of the view and what it does, in its title or in its notes: the notes of A task with it all and of A done task each end with a line that names a key and what it does there. The titles, the ids, the dates and every other note of the demo are as they were, and the store the first run writes loads as before."
 steps = "In an empty folder used as HOME, with no store file: run punch; press j twice to select the task list Full task; press l to move the focus to the tasks; read the detail of A task with it all; press j twice to select A done task and read its detail. The store file this folder needs is the one that first run writes."
 seen_on = "76df851"
+
+[[tasks]]
+id = "T-0094"
+state = "backlog"
+title = "Name a key in the notes of the two demo tasks that name none"
+description = "In the module of the demo the notes of the two tasks that name no key each gain one last line: for A task with it all the line Press j to go on to its subtask. and for A done task the line Press j to go on to the next task. No title, id, date or other note of the demo changes. The test module of the demo gains one test, named with the words every_task, parametrized over every task of the demo store by its id, with one assert: a key of the view stands alone in the title or in the notes of the task, a key being one of j, k, h, l, Enter, q, J and K with no letter, digit or underscore on either side, the case kept. The test is written first and seen failing on its assert for exactly the two tasks, the other thirteen passing; then the two lines are added.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_demo.py\nRead only: src/punchlist/view_app.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the titles, the ids and the dates of the demo; every other note of the demo; the form of the store; the README; the view; every other test."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_demo.py -k every_task -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/demo.py, the notes of the two tasks each ending with a line that names a key and what it does"
+created = 2026-12-24 16:53:45+00:00
