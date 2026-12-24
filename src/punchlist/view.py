@@ -9,10 +9,17 @@ from punchlist.outline import (
     Outline,
     moved_down_outline,
     moved_up_outline,
+    outline_lines,
     outline_of,
     outline_tasks,
 )
-from punchlist.overview import Overview, overview_of, select_next, select_previous
+from punchlist.overview import (
+    Overview,
+    overview_lines,
+    overview_of,
+    select_next,
+    select_previous,
+)
 from punchlist.store import Store, StoredList
 from punchlist.task import Task
 
@@ -158,3 +165,22 @@ def moved_left_view(view: View, store: Store) -> View:
             return replace(view, focus=Column.TASKS)
         case _:
             assert_never(view.focus)
+
+
+def column_lines(view: View, store: Store, column: Column) -> list[str]:
+    """The lines of one column: the task lists, the tasks of the selected one, or the detail.
+
+    The detail starts at the line the view has scrolled to. A task list with no task gives no
+    line of tasks and none of detail.
+    """
+    match column:
+        case Column.LISTS:
+            return overview_lines(_overview(view, store))
+        case Column.TASKS:
+            outline = _outline(view, store)
+            return outline_lines(outline) if outline.rows else []
+        case Column.DETAIL:
+            task = _selected_task(view, store)
+            return [] if task is None else detail_lines(task)[view.detail_scrolled :]
+        case _:
+            assert_never(column)
