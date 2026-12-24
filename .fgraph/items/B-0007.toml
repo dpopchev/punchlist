@@ -1,5 +1,5 @@
 id = "B-0007"
-state = "started"
+state = "completed"
 title = "A setting that cannot be read is said in one line naming where it is written"
 description = "A config file is edited by hand, so a mistake in it is an expected failure. A design the drafter proposed and did not run: the config module raises one error of its own, with the path and the reason, built from the two errors above, and a function of the command-line module given the console line prints it and returns 1, so main stays wiring only. A ValidationError names the field and not always the file. About no term of its own until the developer settles the word setting (S-0010#1)."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-24 08:31:40+00:00
 started = 2026-12-24 09:53:20+00:00
+completed = 2026-12-24 10:00:32+00:00
 agent = "sonnet-b0007"
+commit = "5cffead"
 filed_during = "S-0010"
 
 [criterion]
