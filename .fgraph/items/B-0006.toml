@@ -1,5 +1,5 @@
 id = "B-0006"
-state = "started"
+state = "completed"
 title = "A task list title with square brackets is shown whole in the view of the task lists"
 description = "A title in square brackets, as a tag before a name, is plausible in a real account. The screen of the tasks that S-0008 adds already turns the markup off, since its own done mark needs it."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-24 07:49:37+00:00
 started = 2026-12-24 09:40:03+00:00
+completed = 2026-12-24 09:43:56+00:00
 agent = "haiku-b0006"
+commit = "ede1bab"
 filed_during = "S-0008"
 
 [criterion]
