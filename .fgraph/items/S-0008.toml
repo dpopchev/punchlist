@@ -60,3 +60,13 @@ text = "outline -- the screen of the tasks of one task list, the subtasks indent
 noted = 2026-12-24 07:49:55+00:00
 mark = "open"
 side = "project"
+
+[[knowledge]]
+kind = "decision"
+text = "The tasks of a task list are shown by position compared as text, a tie settled by id, each subtask under its parent and indented, a task whose parent is not in the list at the top level so none is dropped, a completed task marked [x] and the others [ ], and a hidden task shown as the others. The screen of the tasks is a Screen pushed over the app of the task lists by Enter and left by h, with q leaving the app from either. Why: Google keeps the position as a text ordered among the tasks of one parent; a pushed Screen keeps the selection of the task lists and needs no mode flag, and the detail of S-0009 is one more push. Not taken: one app that swaps what its Static shows; dropping a task whose parent is missing; hiding the hidden tasks, which F-0002#7 leaves to the developer. Proposed by the drafter sonnet-s0008 and agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 07:49:56+00:00
+side = "project"
+about = [
+    "task",
+    "task-list",
+]
