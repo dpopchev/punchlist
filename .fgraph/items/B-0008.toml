@@ -20,12 +20,15 @@ seen_on = "6c10061"
 
 [[tasks]]
 id = "T-0063"
-state = "backlog"
+state = "completed"
 title = "Flush each console line of the gtasks command"
 description = "The main of the cli module gives print as the out of every command, and Python holds what is printed in a buffer of blocks when stdout is a pipe or a file, so the two lines of the login wait there while the login waits for the consent. The fix is wiring alone, in main: one out, print with its flush on (a partial of print with flush true), made once and given to every command in place of print -- the settings exit, the login, the logout, the pull and the overview -- so no command holds a line back. Print stays in main; the runs, the console module and every other module are unchanged, and main gains no decision and no try.\nTests first, in a new test file of the real command, marked edge, one assert each, seen failing before the change: the login runs as a subprocess with stdout a pipe, its environment built from scratch inside a temporary folder of pytest (PATH, HOME, both XDG variables, a wait of the login far longer than the test allows), an invented client file under the config folder of that folder whose two addresses are on 127.0.0.1, no token, never the option of the browser. A thread reads the lines of stdout onto a queue; the first two are taken before a deadline of 30 seconds from the start of the process, every read bounded, and the process is ended in a finally by its own handle. The first line is the line of the login that asks to open the URL; the second line starts with the auth address of the invented client; the login still waits when both have arrived. Before the change the three fail after the deadline, no line having arrived; that red takes about 30 seconds. No test prints the link.\nNo doc shows these lines, so none changes.\nHARD RULE: never run the gtasks command outside the subprocess of this test; run every pytest, uv or make with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder; leave no process running.\nFiles it changes:\nsrc/gtasks/cli.py\ntests/cli/test_login_lines_flushed.py\nRead only: src/gtasks/console.py, src/gtasks/login.py, tests/cli/test_login_command.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every other file; the console module and the run of the login."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli/test_login_lines_flushed.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/cli.py, whose main gives every command an out that prints a line and flushes stdout"
 created = 2026-12-24 10:43:26+00:00
+started = 2026-12-24 10:43:53+00:00
+completed = 2026-12-24 10:48:51+00:00
+commit = "cc31ef48f06e8337d17c60405ff3d45b4066856f"
 
 [[knowledge]]
 kind = "finding"
