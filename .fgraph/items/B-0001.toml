@@ -1,5 +1,5 @@
 id = "B-0001"
-state = "backlog"
+state = "started"
 title = "A login whose listing fails says what failed and what was stored"
 about = [
     "login",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-23 20:25:37+00:00
+started = 2026-12-24 06:32:09+00:00
+agent = "haiku-b0001"
 filed_during = "S-0002"
 
 [criterion]
