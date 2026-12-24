@@ -23,3 +23,13 @@ description = "The store module adds one member to its closed set of causes, for
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_store_file.py tests/overview/test_unreadable_store.py tests/cli/test_unreadable_store_command.py -k CannotOpen -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/overview.py, whose run gives the line of a store whose file cannot be opened, naming its path"
 created = 2026-12-24 11:32:28+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task of B-0011 was filed by the coordinator from the part of the draft of B-0010 that was taken out of that Bug, with no drafter of its own. Run by the drafter haiku-b0010 in a clone of main at 3618467: the general cause for every other OSError of the read, its line, and its tests of the load and of the run of the overview, green inside the whole sample of B-0010 (16 passed, the suite at 595, make check landing passing); and, in tests of the real command it did not keep, both cases of this Bug printing the one line, exit 1, with an empty stderr. Run by no one in the shape filed: the check, which selects by the one word CannotOpen; the two classes of the real command, a link to itself and a store path under a file, which the lane writes and sees failing on the Traceback first; and the whole against main after the landing of B-0010 at df7136e, whose docstrings differ from the sample. Passing on their first run, as guards: the exit status 1 of the real command in both cases. Also asked of the Task: the summary of the docstring of the error of the store, which B-0010 left on two lines, fits one line again. Open: whether the developer wanted a drafter of its own for it. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 11:32:28+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
