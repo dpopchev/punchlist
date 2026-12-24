@@ -14,3 +14,10 @@ invariants = [
     "an environment variable of that setting still replaces the value of the file",
     "with no such file every setting keeps its shipped default",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "S-0010 is about no term: no term of the record names a setting of gtasks. Open: whether the developer adds the term setting, a value that tells gtasks how to run and has a shipped default, and tags S-0010 and U-0001 with it."
+noted = 2026-12-24 06:43:57+00:00
+mark = "open"
+side = "process"
