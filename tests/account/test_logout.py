@@ -7,9 +7,9 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from gtasks.account import disconnect_account
-from gtasks.http_json import HttpError
-from gtasks.token import Token, token_to_text
+from punchlist.account import disconnect_account
+from punchlist.http_json import HttpError
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.command
 

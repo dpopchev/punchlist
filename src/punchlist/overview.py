@@ -4,8 +4,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import assert_never
 
-from gtasks.console import Out
-from gtasks.store import Store, StoreError, StoreFault
+from punchlist.console import Out
+from punchlist.store import Store, StoreError, StoreFault
 
 NOTHING_PULLED = "Nothing is pulled yet. Run gtasks pull to store your task lists."
 STORE_NOT_READ = (

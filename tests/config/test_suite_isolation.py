@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.config import get_settings
+from punchlist.config import get_settings
 
 pytestmark = pytest.mark.edge  # the fixture moves the environment the settings read
 

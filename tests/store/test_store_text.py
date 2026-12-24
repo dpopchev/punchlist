@@ -4,9 +4,9 @@ import json
 
 import pytest
 
-from gtasks.store import Store, StoredList, StoreError, store_from_text, store_to_text
-from gtasks.task import Task, TaskStatus
-from gtasks.task_list import TaskList
+from punchlist.store import Store, StoredList, StoreError, store_from_text, store_to_text
+from punchlist.task import Task, TaskStatus
+from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.model
 

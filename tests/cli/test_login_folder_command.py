@@ -24,7 +24,7 @@ def ran(tmp_path: Path) -> subprocess.CompletedProcess[str]:
         "XDG_STATE_HOME": str(tmp_path / "state"),
     }
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"],
         cwd=tmp_path,
         env=env,
         capture_output=True,

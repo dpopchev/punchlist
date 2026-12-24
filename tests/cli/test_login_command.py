@@ -23,7 +23,7 @@ def _login(folder: Path) -> subprocess.CompletedProcess[str]:
         "GTASKS_STORE_PATH": str(folder / "state" / "store.json"),
     }
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"],
         cwd=folder,
         env=env,
         capture_output=True,

@@ -11,10 +11,10 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.http_json import HttpError
-from gtasks.pull import run
-from gtasks.store import Store, load_store, store_to_text
-from gtasks.token import Token, token_to_text
+from punchlist.http_json import HttpError
+from punchlist.pull import run
+from punchlist.store import Store, load_store, store_to_text
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 

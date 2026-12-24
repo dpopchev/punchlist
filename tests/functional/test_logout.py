@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.account import disconnect_account
-from gtasks.login import run
-from gtasks.token import Token, token_to_text
+from punchlist.account import disconnect_account
+from punchlist.login import run
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 

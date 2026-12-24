@@ -30,7 +30,7 @@ def _login(
     if variable is not None:
         env[variable[0]] = variable[1]
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"],
         cwd=folder,
         env=env,
         capture_output=True,

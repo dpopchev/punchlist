@@ -6,10 +6,10 @@ from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
 from textual.widgets import Static
 
-from gtasks.outline import outline_of, outline_tasks
-from gtasks.outline_screen import OutlineScreen
-from gtasks.overview import Overview, overview_lines, overview_of, select_next, select_previous
-from gtasks.store import Store
+from punchlist.outline import outline_of, outline_tasks
+from punchlist.outline_screen import OutlineScreen
+from punchlist.overview import Overview, overview_lines, overview_of, select_next, select_previous
+from punchlist.store import Store
 
 
 def _text(overview: Overview) -> str:

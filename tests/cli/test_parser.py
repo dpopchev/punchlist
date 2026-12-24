@@ -2,7 +2,7 @@
 
 import pytest
 
-from gtasks.cli import build_parser
+from punchlist.cli import build_parser
 
 pytestmark = pytest.mark.command
 

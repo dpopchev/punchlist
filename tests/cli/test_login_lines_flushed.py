@@ -88,7 +88,7 @@ def outcome(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Outcome]:
     client = folder / "config" / "gtasks" / "client.json"
     client.parent.mkdir(parents=True)
     client.write_text(_client_text(), encoding="utf-8")
-    command = [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"]
+    command = [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"]
     with (folder / "stderr.txt").open("w", encoding="utf-8") as errors:
         started = time.monotonic()
         with subprocess.Popen(

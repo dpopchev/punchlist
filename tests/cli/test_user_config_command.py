@@ -38,7 +38,7 @@ def _login(folder: Path, wait_variable: str | None) -> subprocess.CompletedProce
     if wait_variable is not None:
         env["GTASKS_LOGIN_WAIT_SECONDS"] = wait_variable
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main(['login'])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main(['login'])"],
         cwd=folder,
         env=env,
         capture_output=True,

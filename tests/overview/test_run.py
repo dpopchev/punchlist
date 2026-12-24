@@ -2,9 +2,9 @@
 
 import pytest
 
-from gtasks.overview import NOTHING_PULLED, STORE_NOT_READ, run
-from gtasks.store import Store, StoredList, StoreError
-from gtasks.task_list import TaskList
+from punchlist.overview import NOTHING_PULLED, STORE_NOT_READ, run
+from punchlist.store import Store, StoredList, StoreError
+from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.command
 

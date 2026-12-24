@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.client import setup_steps
-from gtasks.config import Settings
+from punchlist.client import setup_steps
+from punchlist.config import Settings
 
 pytestmark = pytest.mark.edge  # config is an adapter over local files and the environment
 

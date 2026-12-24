@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.token import (
+from punchlist.token import (
     Token,
     TokenError,
     refreshed_token,

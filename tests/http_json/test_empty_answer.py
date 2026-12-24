@@ -6,7 +6,7 @@ from threading import Thread
 
 import pytest
 
-from gtasks.http_json import post_form
+from punchlist.http_json import post_form
 
 pytestmark = pytest.mark.edge
 

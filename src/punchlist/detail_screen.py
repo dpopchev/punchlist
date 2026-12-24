@@ -7,8 +7,8 @@ from textual.binding import Binding, BindingType
 from textual.screen import Screen
 from textual.widgets import Static
 
-from gtasks.detail import detail_lines
-from gtasks.task import Task
+from punchlist.detail import detail_lines
+from punchlist.task import Task
 
 
 class DetailScreen(Screen[None]):

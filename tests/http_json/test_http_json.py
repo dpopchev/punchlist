@@ -8,7 +8,7 @@ from threading import Thread
 
 import pytest
 
-from gtasks.http_json import HttpError, get_json, post_form
+from punchlist.http_json import HttpError, get_json, post_form
 
 pytestmark = pytest.mark.edge
 

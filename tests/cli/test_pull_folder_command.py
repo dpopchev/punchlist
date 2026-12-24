@@ -18,9 +18,9 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.store import load_store
-from gtasks.text_file import read_text_file
-from gtasks.token import Token, token_to_text
+from punchlist.store import load_store
+from punchlist.text_file import read_text_file
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.edge
 
@@ -83,7 +83,7 @@ def ran(tmp_path: Path) -> Iterator[_Run]:
     }
     try:
         result = subprocess.run(
-            [sys.executable, "-c", "from gtasks.cli import main; main(['pull'])"],
+            [sys.executable, "-c", "from punchlist.cli import main; main(['pull'])"],
             cwd=tmp_path,
             env=env,
             capture_output=True,

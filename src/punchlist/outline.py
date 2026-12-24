@@ -3,7 +3,7 @@
 from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 
-from gtasks.task import Task, TaskStatus
+from punchlist.task import Task, TaskStatus
 
 NO_TASKS = "This task list holds no task."
 

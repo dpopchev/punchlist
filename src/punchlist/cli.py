@@ -9,18 +9,18 @@ import webbrowser
 from collections.abc import Callable, Sequence
 from functools import partial
 
-from gtasks.account import disconnect_account
-from gtasks.config import ConfigError, Settings, get_settings
-from gtasks.console import Out
-from gtasks.http_json import get_json, post_form
-from gtasks.login import run
-from gtasks.loopback import open_loopback
-from gtasks.overview import run as run_overview
-from gtasks.overview_app import show_overview
-from gtasks.pull import run as run_pull
-from gtasks.store import load_store, write_store_text
-from gtasks.text_file import read_text_file
-from gtasks.token import remove_token, write_token
+from punchlist.account import disconnect_account
+from punchlist.config import ConfigError, Settings, get_settings
+from punchlist.console import Out
+from punchlist.http_json import get_json, post_form
+from punchlist.login import run
+from punchlist.loopback import open_loopback
+from punchlist.overview import run as run_overview
+from punchlist.overview_app import show_overview
+from punchlist.pull import run as run_pull
+from punchlist.store import load_store, write_store_text
+from punchlist.text_file import read_text_file
+from punchlist.token import remove_token, write_token
 
 # Gives the settings of the process; raises ConfigError for a setting that cannot be read.
 LoadSettings = Callable[[], Settings]

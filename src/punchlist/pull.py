@@ -4,14 +4,14 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
-from gtasks.client import ClientError, parse_client, setup_steps
-from gtasks.console import Out
-from gtasks.http_json import GetJson, HttpError, PostForm
-from gtasks.store import Store, StoredList, StoreError, WriteStoreText, save_store
-from gtasks.task import Task, TaskError, task_from_json
-from gtasks.task_list import TaskList, TaskListError, task_list_from_json
-from gtasks.text_file import ReadText
-from gtasks.token import (
+from punchlist.client import ClientError, parse_client, setup_steps
+from punchlist.console import Out
+from punchlist.http_json import GetJson, HttpError, PostForm
+from punchlist.store import Store, StoredList, StoreError, WriteStoreText, save_store
+from punchlist.task import Task, TaskError, task_from_json
+from punchlist.task_list import TaskList, TaskListError, task_list_from_json
+from punchlist.text_file import ReadText
+from punchlist.token import (
     REFUSAL_CAUSES,
     Now,
     RemoveToken,

@@ -12,10 +12,10 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.overview import NOTHING_PULLED, STORE_NOT_READ
-from gtasks.store import Store, StoredList, store_to_text, write_store_text
-from gtasks.task import Task, TaskStatus
-from gtasks.task_list import TaskList
+from punchlist.overview import NOTHING_PULLED, STORE_NOT_READ
+from punchlist.store import Store, StoredList, store_to_text, write_store_text
+from punchlist.task import Task, TaskStatus
+from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.edge
 
@@ -34,7 +34,7 @@ def _gtasks(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
         "GTASKS_STORE_PATH": str(folder / "state" / "store.json"),
     }
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main([])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main([])"],
         cwd=folder,
         env=env,
         input=keys,

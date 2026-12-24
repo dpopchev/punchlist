@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.cli import build_parser
-from gtasks.config import get_settings
+from punchlist.cli import build_parser
+from punchlist.config import get_settings
 
 pytestmark = pytest.mark.functional
 

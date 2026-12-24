@@ -8,13 +8,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode
 
-from gtasks.client import Client, ClientError, parse_client, setup_steps
-from gtasks.console import Out
-from gtasks.http_json import GetJson, HttpError, PostForm
-from gtasks.loopback import LoopbackTimeout, Wait
-from gtasks.task_list import list_titles
-from gtasks.text_file import ReadText
-from gtasks.token import (
+from punchlist.client import Client, ClientError, parse_client, setup_steps
+from punchlist.console import Out
+from punchlist.http_json import GetJson, HttpError, PostForm
+from punchlist.loopback import LoopbackTimeout, Wait
+from punchlist.task_list import list_titles
+from punchlist.text_file import ReadText
+from punchlist.token import (
     REFUSAL_CAUSES,
     Now,
     RemoveToken,

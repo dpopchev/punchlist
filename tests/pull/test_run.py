@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.http_json import HttpError
-from gtasks.pull import run
-from gtasks.token import Token, token_to_text
+from punchlist.http_json import HttpError
+from punchlist.pull import run
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.command
 

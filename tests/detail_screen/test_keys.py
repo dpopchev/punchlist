@@ -10,8 +10,8 @@ from textual.app import App
 from textual.binding import Binding, BindingType
 from textual.widgets import Static
 
-from gtasks.detail_screen import DetailScreen
-from gtasks.task import Task, TaskStatus
+from punchlist.detail_screen import DetailScreen
+from punchlist.task import Task, TaskStatus
 
 pytestmark = pytest.mark.edge
 

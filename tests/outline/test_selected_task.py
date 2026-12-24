@@ -2,8 +2,8 @@
 
 import pytest
 
-from gtasks.outline import Outline, moved_down_outline, outline_of, outline_tasks, selected_task
-from gtasks.task import Task, TaskStatus
+from punchlist.outline import Outline, moved_down_outline, outline_of, outline_tasks, selected_task
+from punchlist.task import Task, TaskStatus
 
 pytestmark = pytest.mark.view
 

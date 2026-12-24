@@ -2,15 +2,15 @@
 
 import pytest
 
-from gtasks.overview import (
+from punchlist.overview import (
     Overview,
     overview_lines,
     overview_of,
     select_next,
     select_previous,
 )
-from gtasks.store import Store, StoredList
-from gtasks.task_list import TaskList
+from punchlist.store import Store, StoredList
+from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.view
 

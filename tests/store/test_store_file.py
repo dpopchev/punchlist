@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.store import (
+from punchlist.store import (
     Store,
     StoredList,
     StoreError,
@@ -15,8 +15,8 @@ from gtasks.store import (
     store_to_text,
     write_store_text,
 )
-from gtasks.task_list import TaskList
-from gtasks.text_file import read_text_file
+from punchlist.task_list import TaskList
+from punchlist.text_file import read_text_file
 
 pytestmark = pytest.mark.edge
 

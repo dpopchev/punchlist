@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.overview import run
-from gtasks.store import Store, StoreError, StoreFault
+from punchlist.overview import run
+from punchlist.store import Store, StoreError, StoreFault
 
 pytestmark = pytest.mark.command
 

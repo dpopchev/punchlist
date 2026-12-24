@@ -53,7 +53,7 @@ def _gtasks(folder: Path, store: Path | None = None) -> subprocess.CompletedProc
         "GTASKS_STORE_PATH": str(store),
     }
     return subprocess.run(
-        [sys.executable, "-c", "from gtasks.cli import main; main([])"],
+        [sys.executable, "-c", "from punchlist.cli import main; main([])"],
         cwd=folder,
         env=env,
         input="",

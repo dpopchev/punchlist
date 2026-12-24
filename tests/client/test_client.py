@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.client import Client, ClientError, parse_client, setup_steps
+from punchlist.client import Client, ClientError, parse_client, setup_steps
 
 pytestmark = pytest.mark.model
 

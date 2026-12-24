@@ -13,12 +13,12 @@ from pathlib import Path
 
 import pytest
 
-from gtasks.config import Settings, get_settings
-from gtasks.login import run as run_login
-from gtasks.overview import run as run_overview
-from gtasks.pull import run as run_pull
-from gtasks.store import Store, load_store, store_to_text
-from gtasks.token import Token, token_to_text
+from punchlist.config import Settings, get_settings
+from punchlist.login import run as run_login
+from punchlist.overview import run as run_overview
+from punchlist.pull import run as run_pull
+from punchlist.store import Store, load_store, store_to_text
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 

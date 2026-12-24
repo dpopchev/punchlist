@@ -11,9 +11,9 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from gtasks.http_json import HttpError
-from gtasks.login import run
-from gtasks.token import Token, token_to_text
+from punchlist.http_json import HttpError
+from punchlist.login import run
+from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 

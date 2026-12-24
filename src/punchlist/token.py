@@ -6,8 +6,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from gtasks.client import Client
-from gtasks.http_json import HttpError, PostForm
+from punchlist.client import Client
+from punchlist.http_json import HttpError, PostForm
 
 REFUSAL_CAUSES = (
     "Google refuses a renewal when:",

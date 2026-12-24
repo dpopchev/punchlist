@@ -3,10 +3,10 @@
 from pathlib import Path
 from urllib.parse import urlencode
 
-from gtasks.console import Out
-from gtasks.http_json import HttpError, PostForm
-from gtasks.text_file import ReadText
-from gtasks.token import RemoveToken, TokenError, token_from_text
+from punchlist.console import Out
+from punchlist.http_json import HttpError, PostForm
+from punchlist.text_file import ReadText
+from punchlist.token import RemoveToken, TokenError, token_from_text
 
 _REVOKE_URL = "https://oauth2.googleapis.com/revoke"
 _ALREADY_INVALID = "invalid_token"  # the error text Google answers for a token it holds invalid
