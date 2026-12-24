@@ -14,6 +14,11 @@ agent = "haiku-b0003"
 commit = "0b41ec8"
 filed_during = "S-0004"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0003 in a fresh clone of main at a5a5d1a, which holds the landing 0b41ec8, after make sync, with the token and client paths in a mktemp folder: `uv run pytest tests/account/test_logout.py -v -k \"TestWhenGoogleRefusesForAnotherReason or TestWhenGoogleHoldsTheTokenInvalid\"` exit 0, \"6 passed, 19 deselected in 0.13s\". For a 400 with invalid_request: test_the_file_is_removed, test_the_lines_tell_how_to_end_the_access and test_the_status_is_1 PASSED. For a 400 with invalid_token: test_the_file_is_removed, test_the_line_says_it_is_disconnected and test_the_status_is_0 PASSED. The coordinator read the kept pytest.log. Limit: shown with fakes alone; the revoke address is that of Google, so the real command was not run, and the word Google answers for a token that is already invalid was never seen in a run."
+on = 2026-12-24 06:58:50+00:00
+
 [criterion]
 observed = "Read from src/gtasks/account.py at f8f68b7, line 52, not yet run against Google: every answer of status 400 to the revoke request removes the token file, prints `The account is disconnected.` and exits 0, whatever its error text. A 400 for a request Google does not accept, as a wrong form of the token parameter, is therefore reported as a disconnected account while the access at Google stays."
 expected = "Only a 400 whose error text holds invalid_token counts as already revoked. Any other 400 removes the token file, prints `The access could not be revoked at Google.` with the line on the third-party access of the Google account, and exits 1."
