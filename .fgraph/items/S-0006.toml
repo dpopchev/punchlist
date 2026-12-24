@@ -58,3 +58,12 @@ description = "A frozen dataclass Task with id, title, notes, status, due, compl
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/task/test_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/task.py, the type Task with its status, its links, its constructor from the answer of Google and its JSON form"
 created = 2026-12-24 07:07:32+00:00
+
+[[tasks]]
+id = "T-0029"
+state = "backlog"
+title = "Add the store model and its text to a new store module"
+description = "A frozen StoredList with a task list and the tuple of its tasks, and a frozen Store with the tuple of its stored lists, empty by default, with the two counts as properties: how many task lists, and how many tasks in all. store_to_text gives indented JSON with a format number 1 and the lists, each with its id, title, updated and its tasks, ending in a newline; the same store always gives the same text. store_from_text raises StoreError, a ValueError, on text that is no JSON, a format other than 1, no lists, a list with no tasks, or any list or task its smart constructor refuses, so a store is never half read. Pure: no file is touched here.\nTests, a new file, marked model, one assert each: the two counts, the round trip, the final newline, the stable text, and the four refusals.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\nsrc/gtasks/store.py\ntests/store/test_store_text.py\nRead only: src/gtasks/task.py, src/gtasks/task_list.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: any file access, the pull."
+check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_store_text.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/gtasks/store.py, the types Store and StoredList with the text form of a store"
+created = 2026-12-24 07:07:40+00:00
