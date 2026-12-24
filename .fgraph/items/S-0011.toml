@@ -1,0 +1,22 @@
+id = "S-0011"
+state = "backlog"
+title = "The client file, the token and the store are found under the config and state folders of the user"
+description = "Found at the draft of S-0010 by the drafter sonnet-s0010: with S-0010 the config file of the user follows XDG_CONFIG_HOME while the client file beside it does not, so a user who sets the variable gets the two in different folders. The developer asked for the config under the config folder of the user and the state under the standard state folder. Left out: moving the store to the data folder of the user, which F-0002 leaves open until tasks are edited locally; moving files a user already has."
+about = [
+    "client",
+    "token",
+    "store",
+]
+complexity = "low"
+created = 2026-12-24 08:31:46+00:00
+filed_during = "S-0010"
+amends = "S-0002"
+
+[criterion]
+given = "a user who has set XDG_CONFIG_HOME or XDG_STATE_HOME to folders of their own"
+when = "gtasks login, gtasks pull and gtasks run"
+invariants = [
+    "the client file is read from the folder gtasks under XDG_CONFIG_HOME, and the token and the store are written to and read from the folder gtasks under XDG_STATE_HOME",
+    "with neither variable set, or set to nothing, the three files are where they are today, under .config and .local/state of the home folder",
+    "GTASKS_CLIENT_PATH, GTASKS_TOKEN_PATH and GTASKS_STORE_PATH still replace each path",
+]
