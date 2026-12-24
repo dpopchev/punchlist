@@ -18,12 +18,13 @@ seen_on = "c877ed7"
 
 [[tasks]]
 id = "T-0022"
-state = "backlog"
+state = "started"
 title = "Refuse a 2xx body that is not JSON as an HttpError"
 description = "Makes a 2xx answer whose body is not JSON a refusal. The private helper of the module that reads the answer keeps the status of the answer, and catches the error of json.loads as ValueError (it covers JSONDecodeError and UnicodeDecodeError) in a try over that one statement; it raises HttpError with the status of the answer and the text \"the answer is not JSON\", never the body, which may be long and must echo no secret. post_form and get_json both reach it. The docstring of HttpError is updated to match.\nTest first, a new test file, marked edge, one assert each, against an http.server thread on 127.0.0.1 that the test starts and that answers 200 with a body that is not JSON to POST and GET: post_form refuses such a body as HttpError with the text \"the answer is not JSON\"; get_json does the same; the refusal holds the status of the answer, 200; the message of the refusal holds no part of the body. Red before green: each fails on main with a JSONDecodeError in place of the HttpError. A docstring line of the new file fits the 100 columns of the gate.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH pointing into a fresh folder of mktemp -d; never read, list, copy or remove the real token file or the real client file of the home folder. No test reaches Google.\nFiles it changes:\nsrc/gtasks/http_json.py\ntests/http_json/test_not_json_answer.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the login and its functional tests, the refusal of a JSON body that is no object (already there, with the status 0), the lines the commands print on a failure."
 check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/http_json/test_not_json_answer.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/http_json.py, the refusal of a 2xx answer whose body is not JSON"
 created = 2026-12-24 06:47:48+00:00
+started = 2026-12-24 06:49:27+00:00
 
 [[knowledge]]
 kind = "finding"
