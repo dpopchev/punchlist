@@ -1,5 +1,5 @@
 id = "S-0012"
-state = "backlog"
+state = "started"
 title = "The view of punch shows the task lists, the tasks and the detail in three columns moved by h, j, k and l"
 description = "The three columns replace the screens pushed one over another that S-0008 and S-0009 landed: nothing is in front of anything, so there is no screen to return from. The order of the tasks, their marks and indentation, and the fields of the detail stay as S-0008#3 and S-0009#2 rule them. Left out: any change to the store, moving a task list or a task, the line that says no sync is set up, and a layout for a terminal too narrow for three columns."
 parent = "F-0003"
@@ -13,6 +13,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-24 12:30:41+00:00
+started = 2026-12-24 13:28:02+00:00
+agent = "sonnet-s0012"
 amends = "S-0008"
 
 [criterion]
