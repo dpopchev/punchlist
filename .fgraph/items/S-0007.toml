@@ -89,3 +89,13 @@ text = "overview -- the full-screen display in the terminal of the task lists of
 noted = 2026-12-24 07:32:00+00:00
 mark = "open"
 side = "project"
+
+[[knowledge]]
+kind = "decision"
+text = "gtasks with no command says that nothing is pulled yet, and opens no view, whenever the loaded store holds no task list: a missing store file and a store pulled from an account with no task list are treated alike. The option --browser belongs to gtasks login alone, its default still the setting open_browser, so gtasks --browser with no login is a usage error. Why: the load of the store gives the empty store for a missing file, so telling the two apart needs a new function, and a view of no task list would be an empty screen holding only q; and --browser means nothing for the view, while an option kept on both levels lets the default of the subcommand override the value given before it. Not taken: refusing on a missing file alone; the option kept at the top level. Proposed by the drafter sonnet-s0007 and agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 07:32:01+00:00
+side = "project"
+about = [
+    "store",
+    "login",
+]
