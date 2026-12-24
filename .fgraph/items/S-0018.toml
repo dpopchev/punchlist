@@ -71,3 +71,14 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "demo -- the store punch writes at its first run, whose task lists are a tour of the view and whose tasks are its steps; is-a store. Proposed as a term by the drafter sonnet-s0018 on 2026-12-24, for the new module of the demo; not added. The coordinator filed no Spike for it and asked the developer for his word instead."
+noted = 2026-12-24 16:13:32+00:00
+mark = "open"
+side = "project"
+about = [
+    "store",
+    "view",
+]
