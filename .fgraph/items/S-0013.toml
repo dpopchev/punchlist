@@ -51,3 +51,12 @@ description = "Draw the one line of the sync in the shell of the view, one row h
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view_app/test_sync_line.py tests/overview/test_run.py tests/cli/test_view_command.py tests/functional/test_local_first.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the one line of the sync under the three columns"
 created = 2026-12-24 14:03:08+00:00
+
+[[tasks]]
+id = "T-0080"
+state = "backlog"
+title = "Replace the setup steps of the pull with one line"
+description = "When a token is stored and the client file is missing or cannot be used, the pull gives one line that names the path of the client file and says that punch login shows how to make one, and no setup step; its exit status stays 1. The line: \"The client file is missing or unusable: PATH. Run punch login to see how to make one.\" with the path in place of PATH. The existing test of the setup steps of the pull is rewritten as the test of that line and seen failing first, with a new test of a client file that cannot be used; the xfail marks of the functional tests of the pull come off. One guard, passing on its first run, shows that the line points at something true: the login with a token stored and no client file gives the setup steps. If that guard fails, stop and report it; do not change the login.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_run.py\ntests/functional/test_local_first.py\nRead only: src/punchlist/client.py, src/punchlist/login.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the login and its setup steps; the line of the pull with no login stored; the view."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/pull/test_run.py tests/functional/test_local_first.py -q && ! grep -q setup_steps src/punchlist/pull.py; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/pull.py, the one line of a client file that is missing or cannot be used"
+created = 2026-12-24 14:03:08+00:00
