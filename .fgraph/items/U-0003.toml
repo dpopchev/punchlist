@@ -16,6 +16,11 @@ agent = "sonnet-u0003"
 commit = "8738676"
 filed_during = "S-0006"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0003 in two fresh clones, one at the landing 8738676 and one at its first parent ff14e4c, each after make sync, with a temporary folder as HOME and a local server on 127.0.0.1 with invented data. In the clone at the landing, make check exited 0 with \"463 passed\" and \"all checks passed\", and the tests of the one home passed, 8 of 8: one per alias name (ReadText, Out, PostForm, GetJson, WriteToken, RemoveToken, Now) and one for the one function that reads a path as text. Then the real command was run seven ways in each clone under env -i, in the same order: logout with no token (\"No account is connected.\", exit 0), pull with no token (exit 1), the view with no store (exit 1), login with no client file (the six setup steps, exit 1), login with an invented client and a wait of 1 second (the link, then \"The login failed: no redirect arrived within 1 seconds\", exit 1), pull with an invented valid token (\"Stored 1 task lists and 2 tasks.\", exit 0) and the view closed with q (exit 0). The stdout, the stderr and the exit status of every run were the same before and after, the port, the state and the code challenge of the link and the temporary folder name masked, and the store file written by the pull was the same; no Traceback. The coordinator read the kept file of the diffs, every entry \"same\", and the kept output of the 8 tests. Limits: no run reached Google; a logout with a stored token and a login with a stored token were not run, since their Google addresses are fixed in the code, so the one reader wired for those two paths is held by the suite alone."
+on = 2026-12-24 09:21:12+00:00
+
 [criterion]
 given = "the aliases of the effects (the reader of a path as text, the console line, the form post, the token write, the token removal, the clock) are defined again in the login, the account, the pull and the token modules, and the login module holds two readers of a path as text with one body, read_client_text and read_token_text, of which the pull is wired with the token one to read the client file too"
 when = "make check runs"
