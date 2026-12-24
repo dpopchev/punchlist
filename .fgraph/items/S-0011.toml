@@ -81,3 +81,13 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Nine tests of S-0011 that their Tasks call seen failing first passed on their first run, as the lane sonnet-s0011 reported: they hold what was already true and so are guards. In T-0061: the exit status 1 of the real login command with no client file, and the three tests of what replaces the default of the client path (its variable, the config file, an argument). In T-0062: the paths are absolute, the three tests of what replaces the defaults of the token and the store, and nothing is written under the home folder by the real pull command, which passed while the pull itself failed, since a pull that finds no token writes nothing anywhere; that test tells nothing alone and holds only beside the test of the store under the state folder. Every other new test was seen red for its own reason, a path under the old folder and never an import error: T-0059 4 failed, T-0060 14 failed with the marks off, T-0061 8 failed, T-0062 9 failed. Also in the landing, outside the words of any Task but inside a file T-0059 names: ruff format rewrote one except clause of the root conftest to the form without parentheses, which Python 3.14 reads the same; it ends in this repository the report of S-0002#3. The gate of the commit of T-0062 and of the landing runs in the environment of the fgraph server, with the real HOME and no exported path, which no agent can set; the root fixture now isolates HOME and both XDG variables for every test, and the lane ran the same gate by hand under temporary folders first. Open: whether the developer wants the nine split into a guard Task in later work items of this kind. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 10:32:08+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
