@@ -1,11 +1,9 @@
-"""The outline of punchlist -- the tasks of one task list as the screen shows them, in order."""
+"""The outline of punchlist -- the tasks of one task list as the middle column shows them."""
 
 from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 
 from punchlist.task import Task, TaskStatus
-
-NO_TASKS = "This task list holds no task."
 
 
 @dataclass(frozen=True)
@@ -101,10 +99,8 @@ def moved_up_outline(outline: Outline) -> Outline:
 def outline_lines(outline: Outline) -> list[str]:
     """One line per row: the selection mark, two spaces per depth, the done mark, the title.
 
-    An outline with no row gives the one line NO_TASKS.
+    An outline with no row gives no line.
     """
-    if not outline.rows:
-        return [NO_TASKS]
     return [
         ("> " if index == outline.selected else "  ")
         + "  " * row.depth

@@ -29,48 +29,63 @@ invariants = [
 
 [[tasks]]
 id = "T-0072"
-state = "backlog"
+state = "completed"
 title = "Add the model of the view"
 description = "Add the model of the view: the focused column, a closed set of three words, and, by index, the selected task list, the selected task and the number of lines the detail is scrolled, as one frozen value. Its moves take the view and the store and return a new view: down and up move the selection of the focused column, or scroll the detail, and stop at each end; another task list brings its first task and its detail from the top, another task its detail from the top; right moves the focus one column to the right and left one to the left, every selection kept; the focus stays where nothing is to its right, so also on the task lists when the selected task list holds no task. The model reuses the overview and the outline for the limits and holds no title, task or line. Red first for its own reason: the module is added first with its types and with moves that return the view unchanged, so each test fails on its assert and not on an import.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_moves.py\ntests/view/test_focus.py\ntests/view/test_scroll.py\nRead only: src/punchlist/overview.py, src/punchlist/outline.py, src/punchlist/detail.py, src/punchlist/store.py, src/punchlist/task.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the overview, outline and detail modules, the app, the command, the README, the record; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_moves.py tests/view/test_focus.py tests/view/test_scroll.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the focused column and the three selections with their moves"
 created = 2026-12-24 13:27:48+00:00
+started = 2026-12-24 13:28:34+00:00
+completed = 2026-12-24 13:30:38+00:00
+commit = "cb12efedd7110c43a30cdcd9609a4dc46c7c59d9"
 
 [[tasks]]
 id = "T-0073"
-state = "backlog"
+state = "completed"
 title = "Add the lines of the columns to the model of the view"
 description = "Add to the model of the view the lines of each column: those of the overview with its selection, those of the outline of the selected task list with its selected task, and those of the detail of the selected task from the line it is scrolled to. A task list with no task gives no line of tasks and none of detail. The order, the marks and the indentation of the tasks, and the fields of the detail, are those the outline and the detail already compute. Red first for its own reason: the function is added first returning no line, so each test fails on its assert.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_columns.py\nRead only: src/punchlist/overview.py, src/punchlist/outline.py, src/punchlist/detail.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the overview, outline and detail modules, the app, the command; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_columns.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the lines of each of the three columns"
 created = 2026-12-24 13:27:48+00:00
+started = 2026-12-24 13:30:43+00:00
+completed = 2026-12-24 13:32:09+00:00
+commit = "2b75a7222aad5ea0ee7cabbad1881a28d3937767"
 
 [[tasks]]
 id = "T-0074"
-state = "backlog"
+state = "completed"
 title = "Add the app of the view"
 description = "Add the Textual shell of the view: three columns side by side from the first frame, the task lists on the left, the tasks in the middle and the detail on the right, each drawn from the lines of the model, the focused column marked by a class that gives it the accent border. Markup is off, so square brackets stay whole, and q leaves with the exit status 0. The pushed screens and the command stay as they are in this Task. It carries the first invariant of the Story as functional tests driven by the test driver of Textual, the q part of the third, and the test of the square brackets rewritten for three columns. Red first for its own reason: the shell is added first drawing three empty columns, so each test fails on its assert.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/functional/test_view.py\ntests/view_app/test_brackets.py\nRead only: src/punchlist/view.py, src/punchlist/overview_app.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the command, the pushed screens and their tests, the pure modules; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_view.py tests/view_app/test_brackets.py -k \"TestTheThreeColumns or test_brackets\" -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the three columns drawn side by side"
 created = 2026-12-24 13:27:48+00:00
+started = 2026-12-24 13:32:26+00:00
+completed = 2026-12-24 13:33:52+00:00
+commit = "1b73c54ff828ab19c7ba59f88412f69321b00822"
 
 [[tasks]]
 id = "T-0075"
-state = "backlog"
+state = "completed"
 title = "Bind the keys of the view in its app"
 description = "Bind j and k, h, l and Enter in the shell of the view to the moves of the model, so that the selection of the focused column moves and the columns to its right follow at once, the focus moves one column right or left with every selection kept, and the detail scrolls when it has the focus. Each key redraws the three columns and the mark of the focus. A task list with no task shows an empty middle column and an empty detail, and l and Enter leave the focus on the task lists. It carries the second, third and fourth invariant of the Story as functional tests. Sixteen of its tests are seen failing first, the keys not yet bound. Ten are guards that pass on their first run, since they hold while no key is bound, and are written with the others: test_k_selects_the_previous_task_list, test_k_on_the_tasks_selects_the_previous_task, test_j_on_the_tasks_leaves_the_selected_task_list_alone, test_k_on_the_detail_scrolls_it_one_line_back, test_j_on_the_detail_leaves_the_selected_task_alone, test_q_leaves_from_the_tasks_with_0, test_q_leaves_from_the_detail_with_0, test_l_leaves_the_focus_on_the_task_lists, test_enter_leaves_the_focus_on_the_task_lists, test_h_on_the_task_lists_does_nothing.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/functional/test_view.py\nRead only: src/punchlist/view.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the command, the pushed screens and their tests, the pure modules; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_view.py -k \"TestJAndK or TestLAndEnter or TestATaskListWithNoTask\" -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the keys h, j, k, l and Enter bound to the moves of the model"
 created = 2026-12-24 13:27:49+00:00
+started = 2026-12-24 13:34:04+00:00
+completed = 2026-12-24 13:36:07+00:00
+commit = "2699f1f05817639a9ca63d48b538b21ce2970914"
 
 [[tasks]]
 id = "T-0076"
-state = "backlog"
+state = "completed"
 title = "Show the view in the command and remove the pushed screens"
 description = "Run the shell of the view where the command opened the overview app, and remove the three pushed screens -- the overview app, the outline screen and the detail screen -- with their tests. The command still prints its line and exits 1 for no store. The outline gives no line for no row, so the empty middle column needs no special case, and the constant of its old line goes. The docstrings that said screen say column. The functional tests of the pushed screens of S-0007, S-0008 and S-0009 are trimmed or removed, each assertion that still holds being in the tests of the view; the test of the real command sees the title, the task and the notes in the first frame. Two tests of the real command are seen failing first; its eight tests of the exit status and the title are guards that pass on their first run. Removed files are named below among the others: the three modules of the pushed screens, the functional tests of the outline and of the detail, and every test of the overview app, the outline screen and the detail screen. The files of the earlier Tasks are named as well and are changed only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/cli.py\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\nsrc/punchlist/outline.py\nsrc/punchlist/overview.py\nsrc/punchlist/detail.py\nsrc/punchlist/overview_app.py\nsrc/punchlist/outline_screen.py\nsrc/punchlist/detail_screen.py\ntests/cli/test_view_command.py\ntests/outline/test_outline.py\ntests/overview/test_overview.py\ntests/functional/test_overview.py\ntests/functional/test_outline.py\ntests/functional/test_detail.py\ntests/functional/test_view.py\ntests/overview_app/test_brackets.py\ntests/overview_app/test_keys.py\ntests/overview_app/test_open.py\ntests/outline_screen/test_enter.py\ntests/outline_screen/test_keys.py\ntests/detail_screen/test_keys.py\ntests/view/test_moves.py\ntests/view/test_focus.py\ntests/view/test_scroll.py\ntests/view/test_columns.py\ntests/view_app/test_brackets.py\nRead only: src/punchlist/store.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the store, the pull, the login, moving a task list or a task, the line of a store that holds no task list, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli/test_view_command.py -q && test ! -e src/punchlist/overview_app.py && test ! -e src/punchlist/outline_screen.py && test ! -e src/punchlist/detail_screen.py; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, the command opening the view of three columns"
 created = 2026-12-24 13:27:49+00:00
+started = 2026-12-24 13:36:17+00:00
+completed = 2026-12-24 13:39:40+00:00
+commit = "c241971d40941cbe8f0e50204d56e281aa0a8b98"
 
 [[knowledge]]
 kind = "finding"
