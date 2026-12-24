@@ -31,3 +31,10 @@ description = "The login takes its wait from the setting of the Task before. Tes
 check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/functional/test_login.py -q -k loopback_is_asked; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/login.py, the keyword wait_seconds of run passed to the loopback wait in place of the constant"
 created = 2026-12-24 06:44:18+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0020 and T-0021 of U-0001 were filed as the drafter haiku-u0001 drafted them, each check seen failing on main (exit 5, no test selected), red with the tests alone and passing after the sample edit in a clone (2 passed; 1 passed; the suite 161 passed; make check landing exit 0). Not held by any test: the one line of main that passes settings.login_wait_seconds to run, since a functional test never calls main; it is seen by reading it and by pyright in make check. Agreed by the coordinator on 2026-12-24, for the review of the developer."
+noted = 2026-12-24 06:44:18+00:00
+mark = "open"
+side = "process"
