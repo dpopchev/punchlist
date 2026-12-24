@@ -112,3 +112,10 @@ description = "The three invariants of S-0006. main replaces the stub that warns
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_pull.py tests/cli/test_pull_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/cli.py, the branch of main where gtasks pull runs the pull and exits with its status"
 created = 2026-12-24 07:08:32+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0025 to T-0034 of S-0006 were filed from the draft of the drafter sonnet-s0006, each check seen failing on main (exit 4, no such test file) and passing after its sample edit in a clone; after the last one the suite stood at 286 passed and make check landing exited 0. Three changes by the coordinator were run by no one before the lane: the check of T-0025 reads the output of the stub from a file in place of nested quotes; the check of T-0034 runs its two test files whole in place of a selection by -k; and the edge test of the real command sets HOME to its tmp_path, where the draft passed the real HOME, so no default path can reach the home folder. Not shown by any run: that Google answers showCompleted and showHidden with the completed and hidden tasks, the real shape of due, links and position, and a true network outage; the first invariant against Google is the run of the developer. The drafter also noted that the login keeps its own fixed lists address, so the login cannot yet be pointed at a local server. Agreed by the coordinator on 2026-12-24, for the review of the developer at the close of F-0002."
+noted = 2026-12-24 07:08:42+00:00
+mark = "open"
+side = "process"
