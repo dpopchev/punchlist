@@ -13,6 +13,11 @@ agent = "haiku-b0001"
 commit = "fa31335"
 filed_during = "S-0002"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0001 in a fresh clone of main at 1cfd2d6 (the landing fa31335 plus record commits), after make sync, with the token and client paths in a mktemp folder: `uv run pytest tests/functional -v -k ListingRefusedAfterTheExchange` exit 0, \"5 passed, 58 deselected in 1.77s\" -- test_the_token_is_stored, test_the_connected_line_is_given, test_the_reason_line_is_given, test_no_line_says_the_login_failed and test_the_status_is_1 each PASSED. The coordinator read the kept output run1.txt. Limit: the defect is shown by the functional tests with fakes; no run against Google with a refused listing was made, since it needs the developer and a project with the Tasks API disabled."
+on = 2026-12-24 06:38:03+00:00
+
 [criterion]
 observed = "Read from src/gtasks/login.py at 65567b4, not yet run: the token is written before the task lists are read, so when the exchange succeeds and the lists request is refused (as a 403 while the Google Tasks API is not enabled in the project of the client), the command prints `The login failed: ...`, exits 1, and the token file exists at the token path."
 expected = "The command exits 1 and its lines say that the account is connected and the token stored, and that reading the task lists failed with the reason; or no token file exists after a run that prints `The login failed`."
