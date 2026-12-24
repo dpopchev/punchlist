@@ -45,12 +45,13 @@ commit = "fe9d549b8af295f17bda2a4877fecf0c0f173676"
 
 [[tasks]]
 id = "T-0053"
-state = "backlog"
+state = "started"
 title = "Define the form post and the JSON get once"
 description = "The third step of U-0003, a refactoring: the aliases of the two HTTP effects get one home, the module that already holds the two adapters and their error, and no line a command prints changes. That module gains PostForm, with a dict as its answer, and GetJson, with a Mapping as its answer, the least the pull and the login need back, each with its comment. The account, login, pull and token modules drop their own and import them from there, and drop an import they no longer use.\nTests: the names PostForm and GetJson join the names of the parametrized test that an alias is assigned in exactly one module; each seen failing before the change (three modules; two modules).\nHARD RULE: never run the gtasks command; run every pytest, uv or make with XDG_CONFIG_HOME and the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/http_json.py\nsrc/gtasks/account.py\nsrc/gtasks/login.py\nsrc/gtasks/pull.py\nsrc/gtasks/token.py\ntests/source/test_one_home.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every other module and test file; the aliases of the token effects, which are the next Task; any line a command prints."
 check = "bash -c 'D=$(mktemp -d) && export XDG_CONFIG_HOME=\"$D/xdg\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest \"tests/source/test_one_home.py::test_alias_is_defined_in_one_module[PostForm]\" \"tests/source/test_one_home.py::test_alias_is_defined_in_one_module[GetJson]\" -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/http_json.py, the aliases PostForm and GetJson"
 created = 2026-12-24 09:07:36+00:00
+started = 2026-12-24 09:12:30+00:00
 
 [[tasks]]
 id = "T-0054"
