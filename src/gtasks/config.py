@@ -5,15 +5,16 @@ Two kinds of values, two homes (rules/python.md -> Configuration):
 - PROGRAM configuration -- non-secret knobs that describe how the program behaves
   (thresholds, feature flags, model parameters): the tracked TOML file
   `config.toml` next to this module, shipped inside the wheel. A deployment may
-  point `GTASKS_CONFIG_FILE` at another file; a developer may override
-  knobs in the untracked `local/config.toml`.
+  point `GTASKS_CONFIG_FILE` at another file; the user may write their own knobs in
+  `config.toml` of the folder `gtasks` under `$XDG_CONFIG_HOME` (else `~/.config`); a developer
+  may override knobs in the untracked `local/config.toml`.
 - ENVIRONMENT configuration -- what differs between machines and deployments
   (hosts, input and build roots, credentials): environment variables, read from
   the process and from the untracked `local/.env`.
 
 Precedence, highest first: explicit keyword arguments (tests) > environment
-variables > `local/.env` > `local/config.toml` > `GTASKS_CONFIG_FILE` or
-the shipped `config.toml` > the field defaults below. Nothing outside this module
+variables > `local/.env` > `local/config.toml` > the config file of the user > `GTASKS_CONFIG_FILE`
+or the shipped `config.toml` > the field defaults below. Nothing outside this module
 reads `os.environ` or opens a configuration file.
 """
 
@@ -30,6 +31,15 @@ from pydantic_settings import (
 
 _SHIPPED_CONFIG = Path(__file__).resolve().with_name("config.toml")
 _LOCAL_CONFIG = Path("local/config.toml")
+
+
+def _user_config() -> Path:
+    """The config.toml of the user: in `gtasks` under XDG_CONFIG_HOME, else under ~/.config.
+
+    Read at each call, never at import, so the folder can move between two builds of the settings.
+    """
+    folder = os.environ.get("XDG_CONFIG_HOME") or str(Path("~/.config").expanduser())
+    return Path(folder) / "gtasks" / "config.toml"
 
 
 class Settings(BaseSettings):
@@ -77,7 +87,8 @@ class Settings(BaseSettings):
         config_file = Path(os.environ.get("GTASKS_CONFIG_FILE", _SHIPPED_CONFIG))
         program_config = TomlConfigSettingsSource(
             settings_cls,
-            toml_file=(config_file, _LOCAL_CONFIG),  # later file wins; missing files are skipped
+            # later file wins; missing files are skipped
+            toml_file=(config_file, _user_config(), _LOCAL_CONFIG),
         )
         return (init_settings, env_settings, dotenv_settings, program_config, file_secret_settings)
 
