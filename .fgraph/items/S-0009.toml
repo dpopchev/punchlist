@@ -1,0 +1,16 @@
+id = "S-0009"
+state = "backlog"
+title = "Enter on a task shows its title, notes, due date, status and links"
+parent = "F-0002"
+realizes = 4
+about = [
+    "task",
+    "store",
+]
+complexity = "low"
+created = 2026-12-24 06:43:03+00:00
+
+[criterion]
+given = "the view of the tasks of a task list open"
+when = "Enter is pressed on a task"
+then = "the title, the notes, the due date, the status and the links of that task are shown, a part the task lacks being left out, and h returns to the tasks"
