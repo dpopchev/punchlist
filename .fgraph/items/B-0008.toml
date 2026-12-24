@@ -24,3 +24,13 @@ description = "The main of the cli module gives print as the out of every comman
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli/test_login_lines_flushed.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/cli.py, whose main gives every command an out that prints a line and flushes stdout"
 created = 2026-12-24 10:43:26+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task of B-0008 was filed from a draft of two Tasks by the drafter haiku-b0008, made in a clone of main at 55aa191, the coordinator changing where the fix lives. As drafted and run by the drafter: a function of the console module that writes a line and flushes, given by main as the out of every command, with a test of it through capsys, and an edge test of the real login as a subprocess with stdout a pipe; the edge test failed on main with 3 failed after 30 seconds, no line having arrived before its deadline, and passed after the sample edit in about 1 second, four runs; the suite went from 559 to 563 tests and make check landing passed. Changed by the coordinator and run by no one until the lane does: the fix is one out made in main, print with its flush on, given to every command, so print stays in main as the rule of the Python rules on the console asks, which the drafter itself said a function of the console module does not meet; the first Task of the draft and its test fall away, their red being a collection error on an import and never a red of the behavior. Kept from the draft: every command takes the flushing out, not the login alone, since choosing per command would be a decision in main; no existing test changes; no doc shows the lines. Not run by anyone: the steps of the Bug with the real command, which the criterion run does after the landing. Not proven without a subprocess: the flush itself. Open: whether the developer wants the console function of the draft instead. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 10:43:26+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
