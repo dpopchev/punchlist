@@ -14,6 +14,11 @@ agent = "haiku-u0002"
 commit = "87e7ff9"
 filed_during = "S-0003"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0002 in a fresh clone of main holding the landing 87e7ff9, after make sync, with the token and client paths in a mktemp folder. Run A: `make check` exit 0, \"172 passed in 1.99s\", \"[DONE] all checks passed\". Run B: `uv run pytest tests/functional/test_login.py -v -k TestListingRefusedOnAStoredToken` exit 0, \"7 passed, 61 deselected in 0.83s\" -- test_the_reason_line_is_given, test_the_connected_line_is_not_given, test_the_stored_token_is_not_removed, test_no_token_is_written, test_no_browser_is_opened, test_no_loopback_is_opened and test_the_status_is_1 each PASSED. The coordinator read the kept runB.log. Limit: that the command behaves as before is shown by the suite with fakes; the lists address is that of Google, so the real command was not run for it."
+on = 2026-12-24 06:55:08+00:00
+
 [criterion]
 given = "a stored token and a lists request that Google refuses, a path of the run that S-0003 landed with no test"
 when = "make check runs"
