@@ -69,3 +69,15 @@ description = "Run the shell of the view where the command opened the overview a
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli/test_view_command.py -q && test ! -e src/punchlist/overview_app.py && test ! -e src/punchlist/outline_screen.py && test ! -e src/punchlist/detail_screen.py; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, the command opening the view of three columns"
 created = 2026-12-24 13:27:49+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0072 to T-0076 of S-0012 were filed from the draft of the drafter sonnet-s0012, made in a clone of main at 228e031: make check passed after each of its five sample commits (641, 650, 658, 684 and 629 tests, 613 on main), make check landing after the last, and one run of the real punch in tmux on invented data drew the three columns, followed the keys and left with the exit status 0 on q. The reds of the first three Tasks were import errors in the draft, so the coordinator wrote into each Task that its name is added first and the tests fail on their asserts; it took the marks of removed files out of the file lists and named the ten guards of the fourth Task and the eight of the last. Choices of the draft that the developer may change: the widths of the columns one, two and two parts; the focus shown by an accent border, every column keeping its mark of the selection; a long title wrapped and never cut; another task list selecting its first task, no selection remembered per task list; the detail scrolled by one line until only its last line is left; an empty detail with no message. Left as it is: the function of the outline that gives the selected task, which nothing but its own test calls once the pushed screens are gone. Not observable as the criterion is written: the very first paint, seen after the first pause of the test driver, and a move in the test of the real command, whose piped keys end the process before the redraw. Filed by the coordinator on 2026-12-24."
+noted = 2026-12-24 13:28:02+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "column",
+    "detail",
+]
