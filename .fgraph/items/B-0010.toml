@@ -1,0 +1,16 @@
+id = "B-0010"
+state = "backlog"
+title = "gtasks on a store file it may not read says so in one line"
+description = "Left out of B-0009, whose observed names two causes and their words: a third line is a decision on words of its own. B-0009 gives the store a closed set of causes and one line per cause, so this is one more cause and one more line. Open: what a pull does with such a file, which the drafter did not probe, and whether the other errors of a read are answered here too -- a store path under a file (NotADirectoryError) and a loop of links were named by the drafter and not probed. Left out: the token file and the client file that may not be read."
+about = [
+    "store",
+]
+complexity = "low"
+created = 2026-12-24 11:02:34+00:00
+filed_during = "B-0009"
+
+[criterion]
+observed = "Seen by the drafter haiku-b0009 in a clone of main at 2dd9572, through the run of the overview with the real load of the store and the real reader over a temporary folder, not through the real command: with a store file of mode 000, read as a user who is not root, the read raises PermissionError [Errno 13], which is no StoreError and which nothing catches. So `gtasks` is expected to end in a Traceback and exit 1 and to open no view; the run with the real command was not made."
+expected = "`gtasks` prints one line that says the store could not be read because its file may not be read, names the path and says what the user can do about it, prints no Traceback, opens no view and exits 1; the line does not say that `gtasks pull` writes the store again unless a run shows that a pull replaces such a file."
+steps = "In a clone of gtasks after make sync, as a user who is not root, with D a fresh folder of mktemp -d and a file at D/store.json given the mode 000 by chmod: run `uv run gtasks` with HOME set to D, XDG_CONFIG_HOME set to D/xdg, XDG_STATE_HOME set to D/xdgstate, GTASKS_STORE_PATH set to D/store.json, GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH set to paths inside D. A recipe from an empty repository cannot be written, since the command is the one of this repository."
+seen_on = "2dd9572"
