@@ -1,37 +1,14 @@
-"""The criterion of S-0007 that holds on: punch with no store says so and exits 1.
+"""The criterion of S-0007 that holds on: the login command and its option --browser.
 
-Through the run of the overview with fakes and the parser, never main(); the data is invented,
-so no test reaches Google or opens a browser. The task lists on screen are the criterion of
-S-0012, in test_view.
+Through the parser, never main(); the data is invented, so no test reaches Google or opens a
+browser. The view with no store is the criterion of S-0013, in test_local_first.
 """
 
 import pytest
 
 from punchlist.cli import build_parser
-from punchlist.overview import NOTHING_PULLED, run
-from punchlist.store import Store
 
 pytestmark = pytest.mark.functional
-
-
-class _NoStore:
-    """One run of the overview over a store with no task list, every effect a fake."""
-
-    def __init__(self) -> None:
-        self.shown: list[Store] = []
-        self.said: list[str] = []
-        self.status = run(lambda: Store(), show=self.shown.append, out=self.said.append)
-
-
-class TestWithNoStore:
-    def test_the_line_says_nothing_is_pulled(self) -> None:
-        assert _NoStore().said == [NOTHING_PULLED]
-
-    def test_no_view_is_opened(self) -> None:
-        assert _NoStore().shown == []
-
-    def test_the_status_is_not_0(self) -> None:
-        assert _NoStore().status != 0
 
 
 class TestTheLoginCommand:

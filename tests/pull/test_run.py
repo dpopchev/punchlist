@@ -170,8 +170,26 @@ class TestAMissingClient:
     def test_the_status_is_one(self, pull: Pull) -> None:
         assert pull.status == 1
 
-    def test_the_setup_steps_are_given(self, pull: Pull) -> None:
-        assert pull.lines[0].startswith("1. Open https://console.cloud.google.com")
+    def test_the_line_names_the_client_file_and_points_to_punch_login(self, pull: Pull) -> None:
+        assert pull.lines == [
+            "The client file is missing or unusable: client.json. "
+            "Run punch login to see how to make one."
+        ]
+
+
+class TestAnUnusableClient:
+    @pytest.fixture
+    def pull(self) -> Pull:
+        return Pull(files={_CLIENT_PATH: "not a client", _TOKEN_PATH: _FRESH})
+
+    def test_the_status_is_one(self, pull: Pull) -> None:
+        assert pull.status == 1
+
+    def test_the_line_names_the_client_file_and_points_to_punch_login(self, pull: Pull) -> None:
+        assert pull.lines == [
+            "The client file is missing or unusable: client.json. "
+            "Run punch login to see how to make one."
+        ]
 
 
 class TestARefusedRequest:

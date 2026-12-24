@@ -29,48 +29,63 @@ invariants = [
 
 [[tasks]]
 id = "T-0077"
-state = "backlog"
+state = "completed"
 title = "Add the state of the sync and its line"
 description = "Add the pure module of the sync: a closed set of two words, local only and Google Tasks, as an Enum; the smart constructor that gives one of them from whether a token is stored; and the one line each says, by a match over every member. The lines are \"Local only: no sync is set up.\" and \"Sync: Google Tasks.\"; neither names a command, a pull or a login. Red first for its own reason: the names are added first in their smallest wrong form, the constructor always giving local only and the line empty, so the tests fail on their asserts; the tests that hold in that form are guards and are reported as such.\nFiles it changes:\nsrc/punchlist/sync.py\ntests/sync/test_sync.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the view, its app, the overview, the entry module, the token module; any printed line of a command."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/sync -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/sync.py, the two states of the sync and the line each one says"
 created = 2026-12-24 14:03:08+00:00
+started = 2026-12-24 14:03:44+00:00
+completed = 2026-12-24 14:05:10+00:00
+commit = "e3bf87ca8fe31396e98ae1fc96ca7d069def3749"
 
 [[tasks]]
 id = "T-0078"
-state = "backlog"
+state = "completed"
 title = "Add the adapter that says whether a token is stored"
 description = "Add to the token module the named adapter that says whether a file is at the path of the token. It reads nothing, so a token that cannot be used still counts as stored; a missing file, a folder at the path and a path whose folder may not be searched give false. Red first for its own reason: the adapter is added first always giving false, so the test of a file at the path fails on its assert; the three tests of false are guards that pass on their first run. The test that takes the permissions of a folder away gives them back and is skipped when the tests run as root.\nFiles it changes:\nsrc/punchlist/token.py\ntests/token/test_token_is_stored.py\nRead only: src/punchlist/overview.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: reading or checking what the token file holds; the entry module; the view."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/token/test_token_is_stored.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/token.py, the adapter that says whether a file is at the path of the token"
 created = 2026-12-24 14:03:08+00:00
+started = 2026-12-24 14:05:10+00:00
+completed = 2026-12-24 14:06:30+00:00
+commit = "f4e8a1a986b1c9d4256110cdf7ba94ceef40174b"
 
 [[tasks]]
 id = "T-0079"
-state = "backlog"
+state = "completed"
 title = "Show the line of the sync in the view"
 description = "Draw the one line of the sync in the shell of the view, one row high under the three columns, markup off. The run of the overview asks an injected effect whether a token is stored, builds the state of the sync and gives it with the store to the opener of the view; the entry module binds the adapter of the token module to the path of the token. The view is given no client path and no effect that sends a request. A store with no task list still says that nothing is pulled in this Task. The existing tests that build the app or fake the opener take the new arguments. The functional tests of the criterion are added here with a strict xfail mark each, which the two later Tasks take off; they are not added earlier because the type check covers the tests and the new arguments do not exist before this Task. Red first for its own reason: the line is added first empty and the run always gives local only, so the tests of both lines and of the run with a token fail on their asserts. Guards that pass on their first run: the tests of the place and the height of the line, and the test that no module of the view imports the client, the HTTP, the loopback, the login, the pull or the account module.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/overview.py\nsrc/punchlist/cli.py\ntests/view_app/test_sync_line.py\ntests/view_app/test_brackets.py\ntests/overview/test_run.py\ntests/overview/test_unreadable_store.py\ntests/functional/test_local_first.py\ntests/functional/test_overview.py\ntests/functional/test_view.py\ntests/functional/test_xdg_folders.py\ntests/cli/test_view_command.py\ntests/source/test_view_reaches_nothing.py\nRead only: src/punchlist/sync.py, src/punchlist/token.py, src/punchlist/view.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the pure model of the view; the line of a store with no task list; the lines of a store that cannot be read; the pull and the login."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view_app/test_sync_line.py tests/overview/test_run.py tests/cli/test_view_command.py tests/functional/test_local_first.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the one line of the sync under the three columns"
 created = 2026-12-24 14:03:08+00:00
+started = 2026-12-24 14:06:30+00:00
+completed = 2026-12-24 14:09:46+00:00
+commit = "9933c771ba79aa8d136aee4387ef3b6670e45d71"
 
 [[tasks]]
 id = "T-0080"
-state = "backlog"
+state = "completed"
 title = "Replace the setup steps of the pull with one line"
 description = "When a token is stored and the client file is missing or cannot be used, the pull gives one line that names the path of the client file and says that punch login shows how to make one, and no setup step; its exit status stays 1. The line: \"The client file is missing or unusable: PATH. Run punch login to see how to make one.\" with the path in place of PATH. The existing test of the setup steps of the pull is rewritten as the test of that line and seen failing first, with a new test of a client file that cannot be used; the xfail marks of the functional tests of the pull come off. One guard, passing on its first run, shows that the line points at something true: the login with a token stored and no client file gives the setup steps. If that guard fails, stop and report it; do not change the login.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_run.py\ntests/functional/test_local_first.py\nRead only: src/punchlist/client.py, src/punchlist/login.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the login and its setup steps; the line of the pull with no login stored; the view."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/pull/test_run.py tests/functional/test_local_first.py -q && ! grep -q setup_steps src/punchlist/pull.py; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the one line of a client file that is missing or cannot be used"
 created = 2026-12-24 14:03:08+00:00
+started = 2026-12-24 14:09:46+00:00
+completed = 2026-12-24 14:11:25+00:00
+commit = "da671850f3df2a33edb24118c3e9c375462015ef"
 
 [[tasks]]
 id = "T-0081"
-state = "backlog"
+state = "completed"
 title = "Open the view on a store with no task list"
 description = "The run of the overview opens the view for a store with no task list as for any other, a missing store file included: three empty columns and the line of the sync, the exit status 0 after q, nothing said on the console; the line that asked for a pull and its constant go. The lines of a store that cannot be read stay as they are, exit status 1. The tests of the old line are rewritten -- the view is shown with the store, nothing is said, the status is 0 -- or removed where the functional tests of the criterion replace them; the test of the real command with no store file sees the local only line in what was drawn, the status 0 after q and no store file written, and a second one with an invented token file sees the line of Google Tasks. The last xfail marks of the functional tests come off. The files of the earlier Tasks are named below as well and are changed only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/overview.py\nsrc/punchlist/cli.py\ntests/overview/test_run.py\ntests/cli/test_view_command.py\ntests/functional/test_overview.py\ntests/functional/test_local_first.py\nsrc/punchlist/sync.py\nsrc/punchlist/token.py\nsrc/punchlist/view_app.py\nsrc/punchlist/pull.py\ntests/sync/test_sync.py\ntests/token/test_token_is_stored.py\ntests/view_app/test_sync_line.py\ntests/view_app/test_brackets.py\ntests/overview/test_unreadable_store.py\ntests/functional/test_view.py\ntests/functional/test_xdg_folders.py\ntests/source/test_view_reaches_nothing.py\ntests/pull/test_run.py\nRead only: ./README.md, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: adding a task list or a task in the view; the store; the lines of a store that cannot be read; the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/overview/test_run.py tests/cli/test_view_command.py tests/functional/test_local_first.py -q && ! grep -q NOTHING_PULLED src/punchlist/overview.py && ! grep -q xfail tests/functional/test_local_first.py; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/overview.py, the run that opens the view for a store with no task list"
 created = 2026-12-24 14:03:09+00:00
+started = 2026-12-24 14:11:25+00:00
+completed = 2026-12-24 14:15:01+00:00
+commit = "0e0f12cb4fa41aba9693c060189f61297081fa2d"
 
 [[knowledge]]
 kind = "finding"

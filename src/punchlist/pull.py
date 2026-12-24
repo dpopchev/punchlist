@@ -4,7 +4,7 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
-from punchlist.client import ClientError, parse_client, setup_steps
+from punchlist.client import ClientError, parse_client
 from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm
 from punchlist.store import Store, StoredList, StoreError, WriteStoreText, save_store
@@ -128,8 +128,10 @@ def run(
     try:
         client = parse_client(read_text(client_path))
     except FileNotFoundError, ClientError:
-        for line in setup_steps(client_path):
-            out(line)
+        out(
+            f"The client file is missing or unusable: {client_path}. "
+            "Run punch login to see how to make one."
+        )
         return 1
     try:
         token = valid_token(

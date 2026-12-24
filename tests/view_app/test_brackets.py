@@ -6,6 +6,7 @@ import pytest
 from textual.widgets import Static
 
 from punchlist.store import Store, StoredList
+from punchlist.sync import Sync
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
@@ -32,7 +33,7 @@ def _shown(column: str) -> str:
     """Run the app over the invented store and return the text of one column."""
 
     async def drive() -> str:
-        app = ViewApp(_STORE)
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY)
         async with app.run_test() as pilot:
             await pilot.pause()
             return str(app.query_one(f"#{column}", Static).render())
