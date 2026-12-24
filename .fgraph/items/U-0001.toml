@@ -13,3 +13,12 @@ filed_during = "S-0002"
 given = "the login waits for the redirect of Google for 300 seconds, a constant of the login module"
 when = "make check runs"
 then = "it passes with the wait taken from the settings, its shipped default 300 seconds, and the login behaves as before"
+
+[[tasks]]
+id = "T-0020"
+state = "backlog"
+title = "Add the login wait to the settings"
+description = "Adds the setting of the login wait, shipped at 300 seconds, read from the environment as GTASKS_LOGIN_WAIT_SECONDS. Nothing reads the field yet; the login takes it in the next Task. Test first, in the settings test file, through Settings(), their names holding login_wait so the check selects them: the shipped default is 300.0, and the variable GTASKS_LOGIN_WAIT_SECONDS=120 gives 120.0; both red on main, as Settings has no such field. Then the field login_wait_seconds: float = 300.0 under the PROGRAM configuration of Settings, the key login_wait_seconds = 300.0 in the shipped config, and the commented override line in the env example. The autouse fixture of the settings test clears GTASKS_LOGIN_WAIT_SECONDS as it clears the others.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH pointing into a fresh folder of mktemp -d; never read, list, copy or remove the real token file or the real client file of the home folder.\nFiles it changes:\nsrc/gtasks/config.py\nsrc/gtasks/config.toml\n./.env.example\ntests/config/test_settings.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the login module, the login and loopback tests, the logout, the README, the other settings."
+check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/config/test_settings.py -q -k login_wait; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/gtasks/config.py, the field login_wait_seconds of Settings"
+created = 2026-12-24 06:44:05+00:00
