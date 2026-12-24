@@ -1,5 +1,5 @@
 id = "U-0005"
-state = "backlog"
+state = "removed"
 title = "The task lists are a screen of their own, so a key of the app never acts behind the screen in front"
 description = "Found at the draft of S-0009: its detail screen binds j, k and Enter to nothing for this reason, and a run of the drafter haiku-s0009 with those bindings taken out showed the keys reaching the app. On main at 4dba94c the same leak lets Enter in the tasks of a task list push a second screen of the same tasks, which S-0009 ends by binding Enter there. Best done with the renames of U-0004 and before the key map grows."
 about = [
@@ -7,9 +7,20 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-24 08:10:40+00:00
+removed = 2026-12-24 12:30:55+00:00
+reason = "The view of punch has no screen in front of another once S-0012 shows the task lists, the tasks and the detail as three columns, so no key can act behind a screen in front. Proposed by the coordinator and agreed by the developer on 2026-12-24. Not taken: keeping the pushed screens for a terminal too narrow for three columns."
+superseded_by = "S-0012"
 filed_during = "S-0009"
 
 [criterion]
 given = "the app of the view holds the keys j, k and Enter of the task lists itself, so each screen pushed over it must bind those keys again, were it only to do nothing, or the key acts on the task lists behind it"
 when = "gtasks runs and the keys are pressed on each screen"
 then = "every screen shows and moves as before, with the keys of the task lists bound on a screen of the task lists and the app holding q alone, and no screen binds a key only to stop it"
+
+[[knowledge]]
+kind = "decision"
+text = "The view of punch has no screen in front of another once S-0012 shows the task lists, the tasks and the detail as three columns, so no key can act behind a screen in front. Proposed by the coordinator and agreed by the developer on 2026-12-24. Not taken: keeping the pushed screens for a terminal too narrow for three columns."
+noted = 2026-12-24 12:30:55+00:00
+about = [
+    "view",
+]
