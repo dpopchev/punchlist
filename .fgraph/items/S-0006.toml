@@ -18,6 +18,11 @@ completed = 2026-12-24 07:22:16+00:00
 agent = "sonnet-s0006"
 commit = "04790c1"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0006 with the real command in a fresh clone of main at f64c369, which holds the landing 04790c1, against a local server on 127.0.0.1 serving invented data as the Google Tasks API does, with an invented client and a token not expired, HOME and every path in a mktemp folder. Invariant 1: `uv run gtasks pull` exit 0, stdout \"Stored 3 task lists and 6 tasks.\", stderr empty; the store holds the three lists and the six tasks given in two pages each way, the completed one, the hidden one and the subtask with its parent among them. Invariant 2: with no token and no store, exit 1, stdout \"No login is stored. Run gtasks to log in first.\", no store file, no request at the server. Invariant 3: with that store in place, a 500 on the tasks of the last list gave exit 1 and \"The task lists and tasks could not be read: HTTP 500: ... The store is as it was.\"; the server stopped gave exit 1 and \"... HTTP 0: [Errno 111] Connection refused. The store is as it was.\"; the sha256 of the store was unchanged both times. No Traceback in any run. The coordinator read the kept store.run1 and run3b.out. Limits: the kept request log is empty, so that the requests carried showCompleted and showHidden is the word of the runner and of the tests of T-0032; and no run reached Google, so the real answer of Google to those two flags and the real shape of its tasks are still the run of the developer."
+on = 2026-12-24 07:24:10+00:00
+
 [criterion]
 given = "a stored token of a connected account"
 when = "gtasks pull runs"
