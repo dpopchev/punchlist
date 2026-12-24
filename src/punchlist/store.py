@@ -162,6 +162,11 @@ def store_from_text(text: str) -> Store:
 WriteStoreText = Callable[[Path, str], None]
 
 
+# Saves the whole store; raises StoreError for a store that is no store and OSError for a file it
+# cannot write.
+SaveStore = Callable[[Store], None]
+
+
 def load_store(path: Path, *, read_text: ReadText) -> Store:
     """Load the store at `path`: the empty store for a missing file.
 
