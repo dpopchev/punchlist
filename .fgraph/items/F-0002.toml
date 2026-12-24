@@ -1,0 +1,18 @@
+id = "F-0002"
+state = "backlog"
+title = "The task lists and tasks of the account are read in the terminal, offline, with vim-like keys"
+description = "The read-only first step of the local-first gtasks the developer asked for on 2026-12-24: the view reads the store alone, and Google is reached by the pull alone. Left out: the settling of the layout and the key map, local modification, the sync with its diffs and its push, and Google as an optional adapter."
+about = [
+    "task",
+    "task-list",
+    "pull",
+    "store",
+]
+created = 2026-12-24 06:42:58+00:00
+criteria = [
+    "gtasks pull copies the task lists and tasks of the account to this machine and says how many of each it stored",
+    "gtasks opens the task lists from the store in the terminal with the network off; j and k move, q quits",
+    "Enter on a task list shows its tasks in the order Google gives them, subtasks under their parent; h goes back",
+    "Enter on a task shows its title, notes, due date, status and links; h goes back",
+    "A setting written in ~/.config/gtasks/config.toml is used by gtasks",
+]
