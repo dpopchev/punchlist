@@ -15,6 +15,11 @@ agent = "haiku-b0013"
 commit = "1be9282"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0013, as a user who is not root (uid 1000), with the real `uv run punch` under env -i in a fresh clone of main at e50465b, which holds the landing 1be9282, in a fresh empty temporary folder used as HOME, the view in tmux on its own socket in a pane of 110 by 24. With A task with it all selected the detail shows its notes ending with the line \"Press j to go on to its subtask.\" above Due: 2030-01-01 and Status: open. With A done task selected the detail shows \"[x] marks a task that is done.\" and then \"Press j to go on to the next task.\". The store file the run wrote, read with the loader of the store module, holds the task lists Start here, Arrange, Full task and Empty and 15 tasks, and every one of the 15 holds in its title or its notes a key of the view standing alone. A second run draws a first frame equal byte for byte to the first. No Traceback, no process left. The coordinator read the two kept frames of the detail, and before the landing the whole diff of the demo module: two notes changed and nothing else. Limits: the exit status of the view was not read, only that q ended it."
+on = 2026-12-24 17:09:47+00:00
+
 [criterion]
 observed = "In the view of the first run, the task list Full task holds two tasks that name no key of the view, in the title or in the notes: A task with it all, whose notes read \"A task can carry notes, like this text.\" and \"Below them the detail shows the due date and the status.\", and A done task, whose notes read \"[x] marks a task that is done.\". Every other task of the demo names a key in its title or its notes."
 expected = "Every task of the demo names a key of the view and what it does, in its title or in its notes: the notes of A task with it all and of A done task each end with a line that names a key and what it does there. The titles, the ids, the dates and every other note of the demo are as they were, and the store the first run writes loads as before."
