@@ -1,5 +1,5 @@
 id = "U-0003"
-state = "backlog"
+state = "started"
 title = "Each effect alias and the reader of a path as text are defined once"
 description = "Reported by the lane sonnet-s0006, which left it alone since the account module was out of bounds. A smell, no defect: the duplicates agree today."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-24 07:23:18+00:00
+started = 2026-12-24 09:07:44+00:00
+agent = "sonnet-u0003"
 filed_during = "S-0006"
 
 [criterion]
