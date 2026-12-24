@@ -1,0 +1,24 @@
+id = "S-0006"
+state = "backlog"
+title = "gtasks pull stores the task lists and tasks of the account on this machine"
+description = "The skeleton of the Feature, on the simplest real version of each step: a full pull at every run, with no changed-since filter, and one JSON file as the store behind a load and a save. Google gives 100 tasks a page and 1000 task lists a page, so both are read page by page. An expired access part of the token is renewed as the login renews it. Deleted tasks are not pulled. The developer runs the first invariant against Google; the two others are held by functional tests with fakes."
+parent = "F-0002"
+realizes = 1
+about = [
+    "pull",
+    "store",
+    "task",
+    "task-list",
+    "token",
+]
+complexity = "medium"
+created = 2026-12-24 06:42:59+00:00
+
+[criterion]
+given = "a stored token of a connected account"
+when = "gtasks pull runs"
+invariants = [
+    "it stores every task list of the account and every task of each, the completed and the hidden ones included, in the store under the state folder, prints how many task lists and how many tasks it stored and exits 0",
+    "with no stored token it says to log in first, stores nothing and exits non-zero",
+    "when Google cannot be reached or refuses a request, the store stays as it was before the run and the command exits non-zero",
+]
