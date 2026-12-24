@@ -166,7 +166,7 @@ class TestPullWithNoStoredToken:
         return machine
 
     def test_the_line_says_to_log_in_first(self, machine: _Machine) -> None:
-        assert machine.lines == ["No login is stored. Run gtasks to log in first."]
+        assert machine.lines == ["No login is stored. Run gtasks login first."]
 
     def test_no_store_is_written(self, machine: _Machine) -> None:
         assert machine.files[_STORE_PATH] == _OLD_STORE

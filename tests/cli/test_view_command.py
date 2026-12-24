@@ -1,0 +1,69 @@
+"""The real gtasks command with no argument: the view of the store, or the line for no store.
+
+The command runs in a subprocess with HOME, the working folder and every path inside tmp_path;
+it has no address to reach and opens no browser. Textual sends its frame to stderr when stdout
+is piped.
+"""
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from gtasks.overview import NOTHING_PULLED
+from gtasks.store import Store, StoredList, store_to_text, write_store_text
+from gtasks.task_list import TaskList
+
+pytestmark = pytest.mark.edge
+
+_TITLE = "Groceries"
+
+
+def _gtasks(folder: Path, keys: str) -> subprocess.CompletedProcess[str]:
+    env = {
+        "PATH": os.environ.get("PATH", ""),
+        "HOME": str(folder),
+        "GTASKS_CLIENT_PATH": str(folder / "config" / "client.json"),
+        "GTASKS_TOKEN_PATH": str(folder / "state" / "token.json"),
+        "GTASKS_STORE_PATH": str(folder / "state" / "store.json"),
+    }
+    return subprocess.run(
+        [sys.executable, "-c", "from gtasks.cli import main; main([])"],
+        cwd=folder,
+        env=env,
+        input=keys,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+
+
+class TestWithNoStoreFile:
+    @pytest.fixture
+    def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
+        return _gtasks(tmp_path, "")
+
+    def test_stdout_is_the_line_nothing_is_pulled(
+        self, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert ran.stdout == NOTHING_PULLED + "\n"
+
+    def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 1
+
+
+class TestWithAStoreFileAndTheKeyQ:
+    @pytest.fixture
+    def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
+        store = Store((StoredList(TaskList("l1", _TITLE, ""), ()),))
+        write_store_text(tmp_path / "state" / "store.json", store_to_text(store))
+        return _gtasks(tmp_path, "q")
+
+    def test_the_exit_status_is_0(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 0
+
+    def test_the_title_is_in_what_the_app_drew(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert _TITLE in ran.stderr

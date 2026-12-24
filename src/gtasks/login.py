@@ -213,7 +213,7 @@ def _use_stored(
             now=now,
         )
     except RenewalRefusedError:
-        out("The login is needed again: Google refused to renew it. Run gtasks again to log in.")
+        out("The login is needed again: Google refused to renew it. Run gtasks login again.")
         for cause in REFUSAL_CAUSES:
             out(cause)
         return 1

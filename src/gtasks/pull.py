@@ -121,7 +121,7 @@ def run(
     try:
         stored = token_from_text(read_text(token_path))
     except FileNotFoundError, TokenError:
-        out("No login is stored. Run gtasks to log in first.")
+        out("No login is stored. Run gtasks login first.")
         return 1
     try:
         client = parse_client(read_text(client_path))
@@ -140,7 +140,7 @@ def run(
             now=now,
         )
     except RenewalRefusedError:
-        out("The login is needed again: Google refused to renew it. Run gtasks to log in.")
+        out("The login is needed again: Google refused to renew it. Run gtasks login.")
         for cause in REFUSAL_CAUSES:
             out(cause)
         return 1
