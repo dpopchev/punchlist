@@ -55,6 +55,7 @@ class _Effects:
     token_text: str | None = None  # the stored token; None: no file at the token path
     post_answer: dict[str, object] | None = None  # None: the answer of an accepted exchange
     post_error: HttpError | None = None  # raised by the post instead of an answer
+    lists_error: HttpError | None = None  # raised by the lists read instead of an answer
     removed: list[Path] = field(default_factory=list)
 
     def rand(self, size: int) -> str:
@@ -86,6 +87,8 @@ class _Effects:
 
     def get_json(self, url: str, bearer: str) -> dict[str, object]:
         self.bearers.append(bearer)
+        if self.lists_error is not None:
+            raise self.lists_error
         return {"items": [{"title": "Home"}, {"title": "Work"}]}
 
     def write_token(self, path: Path, text: str) -> None:
@@ -384,6 +387,35 @@ class TestWhenTheRefreshFailsForAnotherReason:
 
     def test_the_failure_is_given_to_the_console(self, effects: _Effects) -> None:
         assert any(line.startswith("The renewal of the login failed:") for line in effects.lines)
+
+    def test_the_status_is_1(self, effects: _Effects) -> None:
+        assert effects.status == 1
+
+
+class TestListingRefusedAfterTheExchange:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(
+            client_text=_CLIENT_TEXT,
+            lists_error=HttpError(403, "the Google Tasks API is not enabled"),
+        )
+        effects.status = effects.run()
+        return effects
+
+    def test_the_token_is_stored(self, effects: _Effects) -> None:
+        assert len(effects.written) == 1
+
+    def test_the_connected_line_is_given(self, effects: _Effects) -> None:
+        assert "The account is connected and the token is stored." in effects.lines
+
+    def test_the_reason_line_is_given(self, effects: _Effects) -> None:
+        assert (
+            "The task lists could not be read: HTTP 403: the Google Tasks API is not enabled"
+            in effects.lines
+        )
+
+    def test_no_line_says_the_login_failed(self, effects: _Effects) -> None:
+        assert not any(line.startswith("The login failed") for line in effects.lines)
 
     def test_the_status_is_1(self, effects: _Effects) -> None:
         assert effects.status == 1

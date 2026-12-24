@@ -189,14 +189,13 @@ def run(
             out=out,
         )
     try:
-        titles = _connect(
+        token = _connect(
             client,
             token_path=token_path,
             open_loopback=open_loopback,
             opens_browser=opens_browser,
             open_browser=open_browser,
             post_form=post_form,
-            get_json=get_json,
             write_token=write_token,
             now=now,
             rand=rand,
@@ -205,9 +204,7 @@ def run(
     except (LoginError, LoopbackTimeout, HttpError, TokenError) as error:
         out(f"The login failed: {error}")
         return 1
-    for title in titles:
-        out(title)
-    return 0
+    return _print_lists(token, get_json=get_json, out=out, connected=True)
 
 
 def _is_refusal(error: HttpError) -> bool:
@@ -254,6 +251,16 @@ def _use_stored(
             return 1
         write_token(token_path, token_to_text(token))
 
+    return _print_lists(token, get_json=get_json, out=out, connected=False)
+
+
+def _print_lists(token: Token, *, get_json: GetJson, out: Out, connected: bool) -> int:
+    """Give the titles of the task lists to `out` with the token; the status.
+
+    A failed read gives its reason and returns 1; after a login (`connected`) the account is
+    named as connected and the token as stored before that reason.
+    """
+
     def get_page(page_token: str | None) -> Mapping[str, object]:
         suffix = "" if page_token is None else "?" + urlencode({"pageToken": page_token})
         return get_json(_LISTS_URL + suffix, token.access_token)
@@ -261,6 +268,8 @@ def _use_stored(
     try:
         titles = list_titles(get_page)
     except HttpError as error:
+        if connected:
+            out("The account is connected and the token is stored.")
         out(f"The task lists could not be read: {error}")
         return 1
     for title in titles:
@@ -276,13 +285,12 @@ def _connect(
     opens_browser: bool,
     open_browser: OpenBrowser,
     post_form: PostForm,
-    get_json: GetJson,
     write_token: WriteToken,
     now: Now,
     rand: Rand,
     out: Out,
-) -> list[str]:
-    """Take the consent of the account, store the token, return the titles of its task lists.
+) -> Token:
+    """Take the consent of the account, store the token and return it; no listing is read.
 
     Raises LoginError, LoopbackTimeout, HttpError or TokenError; no token is stored then. The
     code, the verifier and the token are never given to `out`.
@@ -300,12 +308,7 @@ def _connect(
     answer = post_form(client.token_uri, exchange_form(client, code, pkce.verifier, redirect_uri))
     token = token_from_response(answer, now())
     write_token(token_path, token_to_text(token))
-
-    def get_page(page_token: str | None) -> Mapping[str, object]:
-        suffix = "" if page_token is None else "?" + urlencode({"pageToken": page_token})
-        return get_json(_LISTS_URL + suffix, token.access_token)
-
-    return list_titles(get_page)
+    return token
 
 
 def read_client_text(path: Path) -> str:
