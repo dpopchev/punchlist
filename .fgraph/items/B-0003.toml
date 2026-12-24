@@ -20,12 +20,15 @@ seen_on = "f8f68b7"
 
 [[tasks]]
 id = "T-0024"
-state = "backlog"
+state = "completed"
 title = "Count only a 400 with invalid_token as already revoked"
 description = "Only a 400 whose error text holds invalid_token counts as already revoked; any other 400 is a refusal. In disconnect_account of the account module the constant of the status 400 gives way to a private question function that answers whether an HttpError is a 400 whose message holds invalid_token, read the way the login recognizes a refused refresh, and the except branch asks it. The token file is removed first in both cases, as today. A counted 400 gives \"The account is disconnected.\" and returns 0. Any other answer gives \"The access could not be revoked at Google.\" and \"Remove gtasks under the third-party access of the Google account to end it.\" and returns 1. The docstring of disconnect_account is updated to say so, in the same change.\nTest first, in the account logout test file: a class TestWhenGoogleRefusesForAnotherReason, its run made with a post_form that raises HttpError(400, \"invalid_request\"), one assert per test: the file is removed; the two lines are given; the status is 1. Red before green: the lines and the status fail on main, the removal holds already. The class TestWhenGoogleHoldsTheTokenInvalid, a 400 with invalid_token, stays as it is and still asserts a disconnect.\nNot known, and no test can show it: the exact error text Google returns for a token that is already invalid was never seen in a run; invalid_token is the word the expected of B-0003 names. If Google uses another word, a logout of an already revoked token prints the could-not-be-revoked lines and exits 1 with the file removed, which errs on the safe side.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH pointing into a fresh folder of mktemp -d; never read, list, copy or remove the real token file or the real client file of the home folder. No test reaches Google or opens a browser.\nFiles it changes:\nsrc/gtasks/account.py\ntests/account/test_logout.py\nRead only: src/gtasks/http_json.py, src/gtasks/token.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the login module, the command line, the functional tests."
 check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/account/test_logout.py -q -k TestWhenGoogleRefusesForAnotherReason; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/account.py, the status and the lines of disconnect_account on a 400 whose text lacks invalid_token"
 created = 2026-12-24 06:55:29+00:00
+started = 2026-12-24 06:56:26+00:00
+completed = 2026-12-24 06:57:28+00:00
+commit = "579d38405d5389a2c33e7b75feafbd2cd70933b7"
 
 [[knowledge]]
 kind = "finding"

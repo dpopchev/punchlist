@@ -8,7 +8,7 @@ from gtasks.http_json import HttpError
 from gtasks.token import TokenError, token_from_text
 
 _REVOKE_URL = "https://oauth2.googleapis.com/revoke"
-_ALREADY_INVALID = 400  # Google answers 400 for a token it already holds invalid
+_ALREADY_INVALID = "invalid_token"  # the error text Google answers for a token it holds invalid
 
 # Reads a path as text; raises FileNotFoundError when no file is there.
 ReadText = Callable[[Path], str]
@@ -18,6 +18,11 @@ PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
 RemoveToken = Callable[[Path], None]
 # Gives one line to the console.
 Out = Callable[[str], object]
+
+
+def _is_already_invalid(error: HttpError) -> bool:
+    """True for a 400 whose error text holds invalid_token: the token is already invalid."""
+    return error.status == 400 and _ALREADY_INVALID in str(error)
 
 
 def disconnect_account(
@@ -32,7 +37,8 @@ def disconnect_account(
 
     With no token file it posts nothing. With a file that holds no token it removes the file
     and posts nothing. With a token it asks Google to revoke it, then removes the file; a 400
-    (already invalid) counts as revoked, any other failure still removes the file and returns 1.
+    whose error text holds invalid_token (already invalid) counts as revoked, any other failure
+    still removes the file and returns 1.
     Nothing of the token, nor a URL that carries it, is given to `out`.
     """
     try:
@@ -49,7 +55,7 @@ def disconnect_account(
         post_form(url, {})
     except HttpError as error:
         remove_token(token_path)
-        if error.status == _ALREADY_INVALID:
+        if _is_already_invalid(error):
             out("The account is disconnected.")
             return 0
         out("The access could not be revoked at Google.")
