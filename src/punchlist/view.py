@@ -1,0 +1,160 @@
+"""The view of punchlist -- which of its three columns has the focus and what each has selected."""
+
+from dataclasses import dataclass, replace
+from enum import Enum
+from typing import assert_never
+
+from punchlist.detail import detail_lines
+from punchlist.outline import (
+    Outline,
+    moved_down_outline,
+    moved_up_outline,
+    outline_of,
+    outline_tasks,
+)
+from punchlist.overview import Overview, overview_of, select_next, select_previous
+from punchlist.store import Store, StoredList
+from punchlist.task import Task
+
+
+class Column(Enum):
+    """The three columns of the view, from the left."""
+
+    LISTS = "lists"
+    TASKS = "tasks"
+    DETAIL = "detail"
+
+
+@dataclass(frozen=True)
+class View:
+    """The focused column and, by index, the selected task list, the selected task and the
+    number of lines the detail is scrolled up.
+
+    The indices are read against the store, so the view holds no title, no task and no line.
+    """
+
+    focus: Column = Column.LISTS
+    list_selected: int = 0
+    task_selected: int = 0
+    detail_scrolled: int = 0
+
+
+def _stored_list(view: View, store: Store) -> StoredList | None:
+    """The task list the view has selected, None when the store holds none there."""
+    if view.list_selected >= len(store.lists):
+        return None
+    return store.lists[view.list_selected]
+
+
+def _overview(view: View, store: Store) -> Overview:
+    """The overview of the store with the selection of the view."""
+    return replace(overview_of(store), selected=view.list_selected)
+
+
+def _outline(view: View, store: Store) -> Outline:
+    """The outline of the selected task list with the selected task of the view."""
+    stored = _stored_list(view, store)
+    return replace(outline_of(stored.tasks if stored else ()), selected=view.task_selected)
+
+
+def _selected_task(view: View, store: Store) -> Task | None:
+    """The task the view has selected, None when the selected task list holds none."""
+    stored = _stored_list(view, store)
+    if stored is None or view.task_selected >= len(stored.tasks):
+        return None
+    return outline_tasks(stored.tasks)[view.task_selected]
+
+
+def _last_detail_line(view: View, store: Store) -> int:
+    """The index of the last line of the detail of the selected task, 0 when there is none."""
+    task = _selected_task(view, store)
+    return 0 if task is None else len(detail_lines(task)) - 1
+
+
+def _with_list_selected(view: View, selected: int) -> View:
+    """The view with another task list selected: its first task, its detail from the top."""
+    if selected == view.list_selected:
+        return view
+    return replace(view, list_selected=selected, task_selected=0, detail_scrolled=0)
+
+
+def _with_task_selected(view: View, selected: int) -> View:
+    """The view with another task selected, its detail from the top."""
+    if selected == view.task_selected:
+        return view
+    return replace(view, task_selected=selected, detail_scrolled=0)
+
+
+def _with_detail_scrolled(view: View, scrolled: int, store: Store) -> View:
+    """The view with the detail scrolled to that line, kept between the first and the last."""
+    return replace(view, detail_scrolled=min(max(scrolled, 0), _last_detail_line(view, store)))
+
+
+def moved_down_view(view: View, store: Store) -> View:
+    """The view after j: the selection of the focused column one down, the detail one line up.
+
+    A selection stays on its last entry. Another task list brings its first task and its detail
+    from the top; another task brings its detail from the top.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return _with_list_selected(view, select_next(_overview(view, store)).selected)
+        case Column.TASKS:
+            return _with_task_selected(view, moved_down_outline(_outline(view, store)).selected)
+        case Column.DETAIL:
+            return _with_detail_scrolled(view, view.detail_scrolled + 1, store)
+        case _:
+            assert_never(view.focus)
+
+
+def moved_up_view(view: View, store: Store) -> View:
+    """The view after k: the selection of the focused column one up, the detail one line down.
+
+    A selection stays on its first entry, and the detail on its first line.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return _with_list_selected(view, select_previous(_overview(view, store)).selected)
+        case Column.TASKS:
+            return _with_task_selected(view, moved_up_outline(_outline(view, store)).selected)
+        case Column.DETAIL:
+            return _with_detail_scrolled(view, view.detail_scrolled - 1, store)
+        case _:
+            assert_never(view.focus)
+
+
+def moved_right_view(view: View, store: Store) -> View:
+    """The view after l or Enter: the focus one column to the right, every selection kept.
+
+    The focus stays where there is nothing to the right: on the detail, and on the task lists
+    when the selected task list holds no task.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return (
+                replace(view, focus=Column.TASKS)
+                if _selected_task(view, store) is not None
+                else view
+            )
+        case Column.TASKS:
+            return replace(view, focus=Column.DETAIL)
+        case Column.DETAIL:
+            return view
+        case _:
+            assert_never(view.focus)
+
+
+def moved_left_view(view: View, store: Store) -> View:
+    """The view after h: the focus one column to the left, every selection kept.
+
+    The focus stays on the task lists.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return view
+        case Column.TASKS:
+            return replace(view, focus=Column.LISTS)
+        case Column.DETAIL:
+            return replace(view, focus=Column.TASKS)
+        case _:
+            assert_never(view.focus)
