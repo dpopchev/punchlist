@@ -1,5 +1,5 @@
 id = "B-0011"
-state = "started"
+state = "completed"
 title = "gtasks on a store path it cannot open says so in one line"
 description = "Left out of B-0010, whose criterion names a file that may not be read alone. The drafter of B-0010 proposed one general cause for every other OSError of the read, with the line \"The store could not be read: its file cannot be opened, PATH. Check what is at that path and the folders above it.\", and ran it in its sample: the real command over both cases then printed that one line, exit 1, with an empty stderr; its sample is kept as the patch B-0010-sample.patch of the session and is not part of the record. One general cause in place of one per kind, since both kinds get the same advice. Left out: what the pull does with a store path under a file; the token file and the client file."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-24 11:24:18+00:00
 started = 2026-12-24 11:32:29+00:00
+completed = 2026-12-24 11:40:20+00:00
 agent = "haiku-b0011"
+commit = "15b3cab"
 filed_during = "B-0010"
 
 [criterion]
