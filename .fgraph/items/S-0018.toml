@@ -54,13 +54,15 @@ commit = "11ac1ca5e03900e8b69aa1961d48529d6c8046fd"
 
 [[tasks]]
 id = "T-0092"
-state = "started"
+state = "completed"
 title = "Add the adapter that says whether a store file exists"
 description = "The store module gains one named adapter, store_file_exists, that takes the path of the store and says whether anything is at it; it reads nothing. Only a path with nothing at it gives false. A file, an empty file, a folder, a broken link, a path under a regular file and a path under a folder that may not be searched all give true, so that the load of the store, which is not changed, names the cause in its own line. Its edge tests work on files of the temporary folder of the test; the one of the closed folder gives the permissions back and is skipped as root. They are seen failing first on their asserts: the adapter is added first always giving false. Guards that pass on that first run: the two tests of false, a missing file and a missing folder above it.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_store_file_exists.py\nRead only: src/punchlist/token.py, tests/store/test_store_file.py, tests/token/test_token_is_stored.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the load and the save of the store; the overview; the entry module; the view; any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_store_file_exists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the named adapter that tells a path with nothing at it from any other"
 created = 2026-12-24 16:13:31+00:00
 started = 2026-12-24 16:23:14+00:00
+completed = 2026-12-24 16:25:59+00:00
+commit = "bb662af429e72da6c5a3761ceff041c2172bfeb4"
 
 [[tasks]]
 id = "T-0093"
