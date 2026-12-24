@@ -1,5 +1,5 @@
 id = "S-0008"
-state = "started"
+state = "completed"
 title = "Enter on a task list shows its tasks in their order"
 parent = "F-0002"
 realizes = 3
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-24 06:43:02+00:00
 started = 2026-12-24 07:49:59+00:00
+completed = 2026-12-24 07:56:04+00:00
 agent = "sonnet-s0008"
+commit = "4dba94c"
 
 [criterion]
 given = "the view of the task lists open on a store whose task list holds tasks, a subtask and a completed task"
