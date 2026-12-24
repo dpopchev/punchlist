@@ -1,5 +1,5 @@
 id = "U-0007"
-state = "started"
+state = "completed"
 title = "gtasks is named punchlist and run as punch, every behavior unchanged"
 description = "Asked by the developer on 2026-12-24: the application is named punchlist and its command is punch, since it becomes a local-first application and Google Tasks one target of its sync. The Python package becomes punchlist, the console script punch, the prefix of the variables PUNCHLIST_, the folders of the user punchlist, and the name in the project file, the README and the example environment file follows. It changes the names that S-0007, S-0010 and S-0011 landed and no behavior. No code moves the files of an earlier folder named gtasks: the developer moves them by one command given at the landing. Left out: the name of the repository on GitHub and of its folder on this machine, which the developer renames; the words of the record, whose items and lines keep the name gtasks as written; any change to the view, the store or the sync."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-24 12:23:29+00:00
 started = 2026-12-24 12:45:32+00:00
+completed = 2026-12-24 13:07:07+00:00
 agent = "sonnet-u0007"
+commit = "6141b95"
 amends = "S-0007"
 
 [criterion]
