@@ -1,5 +1,5 @@
 id = "S-0005"
-state = "started"
+state = "completed"
 title = "The login of gtasks prints the consent link and opens no browser unless asked"
 description = "Asked by the developer on 2026-12-24: the login should give the link and not open the browser by default. The setting open_browser of Settings, false by default, read from GTASKS_OPEN_BROWSER, says whether the login opens the browser; the option --browser of the gtasks command overrides it to true for one run. The line above the link reads \"Open this URL in a browser to log in:\". The loopback wait, the exchange and the listing stay as S-0002 landed them. Left out: an option that turns the opening off for one run, and any change to gtasks logout."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-24 06:12:33+00:00
 started = 2026-12-24 06:20:06+00:00
+completed = 2026-12-24 06:26:48+00:00
 agent = "haiku-s0005"
+commit = "b156abe"
 amends = "S-0002"
 
 [criterion]
