@@ -23,3 +23,10 @@ description = "The first way out of the expected of B-0001: the token stays stor
 check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/functional -q -k ListingRefusedAfterTheExchange; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/login.py, the lines run prints when the listing fails after the token is stored"
 created = 2026-12-24 06:32:07+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Task T-0019 of B-0001 was filed as the drafter haiku-b0001 drafted it, its check seen failing on main (exit 5, no test selected), failing with the tests alone (3 failed, 2 passed) and passing after the sample edit in a clone (5 passed; the suite 158 passed; make check landing exit 0). Of the two ways out the expected of B-0001 offers, the coordinator took the first: the token stays stored and the lines say the account is connected and that the listing failed. Not taken: removing the token after a failed listing, since the consent did succeed and a second run then lists with no browser. The defect is held by a functional test with fakes; no run against Google shows it. Agreed by the coordinator on 2026-12-24, for the review of the developer."
+noted = 2026-12-24 06:32:07+00:00
+mark = "open"
+side = "process"
