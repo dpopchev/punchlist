@@ -24,3 +24,13 @@ invariants = [
     "a store file that exists is never given the demo: one with no task list shows empty columns, and one that cannot be read keeps its line and the exit status 1",
     "punch pull, punch login and punch logout never write the demo, and a pull replaces the demo by the task lists of the account",
 ]
+
+[[tasks]]
+id = "T-0090"
+state = "backlog"
+title = "Add the functional tests of the first run"
+description = "A guard: one new test file, which passes on its first run through its marks. It holds the functional tests of the four invariants of the Story, driven through the run of the overview and the test driver of Textual over fake files, and the pull, the login and the logout through their own runs with a fake per effect. Each class that needs the first run carries a strict xfail mark until the Task that makes it hold; the classes that hold already, the pull, the login and the logout writing no demo, carry none and are guards. The call of the run of the overview is made through a cast to a callable of any keywords, since the run takes no test of the store file and no save yet; the last Task removes the cast and the marks. One assert per test, the functional marker, fakes and no mock, no call of the entry function.\nFiles it changes:\ntests/functional/test_first_run.py\nRead only: src/punchlist/overview.py, src/punchlist/pull.py, src/punchlist/login.py, src/punchlist/account.py, src/punchlist/view_app.py, tests/functional/test_list_order.py, tests/functional/test_local_first.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source of the package; every other test."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_first_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_first_run.py, the functional tests of the four invariants under strict xfail marks"
+created = 2026-12-24 16:13:30+00:00
