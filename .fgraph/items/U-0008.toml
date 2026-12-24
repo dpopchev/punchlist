@@ -21,3 +21,12 @@ invariants = [
     "a store left under the state folder is neither read nor written",
     "the setting of the path of the store still replaces the folder",
 ]
+
+[[tasks]]
+id = "T-0082"
+state = "backlog"
+title = "Isolate the data folder of the user in the root test fixture"
+description = "The autouse fixture of the root conftest already points the config folder, the state folder and the home folder of the user at empty temporary folders. It now points the data folder of the user, the variable XDG_DATA_HOME, at an empty temporary folder too, so that no test reaches a real one, and its docstring says so. Two tests of the isolation of the suite check it, their names holding the words data_folder that the check selects by: the folder lies under the base temporary folder, and it holds no file. Both are seen failing first, each on its assert: the test of no file first checks nothing but the listing of the folder, so write it to fail on an assert and not on a missing folder. No source of the package changes, and nothing reads the data folder yet.\nFiles it changes:\n./conftest.py\ntests/config/test_suite_isolation.py\nRead only: /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the source of the package; every other test."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/config/test_suite_isolation.py -k data_folder -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "./conftest.py, the fixture that points the data folder of the user at an empty temporary folder for every test"
+created = 2026-12-24 14:31:24+00:00
