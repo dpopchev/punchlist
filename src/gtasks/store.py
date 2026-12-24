@@ -21,13 +21,13 @@ class StoreFault(Enum):
     NOT_TEXT = "not text"
     FOLDER = "folder"
     NOT_READABLE = "not readable"
+    CANNOT_OPEN = "cannot be opened"
 
 
 class StoreError(ValueError):
-    """A store cannot be read: its text holds no store, or its file is no text, a folder or
-    unreadable.
+    """A store cannot be read: its text holds no store, or its file cannot be read as text.
 
-    `cause` says which; `path` names the file for the read causes and is None for a text.
+    `cause` says which; `path` names the file for every read cause and is None for a text.
     """
 
     def __init__(
@@ -121,9 +121,9 @@ def load_store(path: Path, *, read_text: ReadText) -> Store:
     """Load the store at `path`: the empty store for a missing file.
 
     Raises StoreError with the cause NOT_A_STORE for a file that holds no store, FOLDER when a
-    folder is at `path`, NOT_TEXT when the file holds bytes that are no UTF-8 text, and NOT_READABLE
-    when the read is denied; the read causes carry `path`. Any other OSError of the read is raised
-    as it is.
+    folder is at `path`, NOT_TEXT when the file holds bytes that are no UTF-8 text, NOT_READABLE
+    when the read is denied, and CANNOT_OPEN for any other OSError of the read; the causes of a
+    read carry `path`.
     """
     try:
         text = read_text(path)
@@ -138,6 +138,10 @@ def load_store(path: Path, *, read_text: ReadText) -> Store:
     except UnicodeDecodeError as error:
         raise StoreError(
             f"the file holds bytes that are no text: {error}", StoreFault.NOT_TEXT, path
+        ) from error
+    except OSError as error:
+        raise StoreError(
+            f"the file cannot be opened: {error}", StoreFault.CANNOT_OPEN, path
         ) from error
     return store_from_text(text)
 

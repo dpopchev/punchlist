@@ -33,7 +33,16 @@ def _not_readable_line(store: Path) -> str:
     )
 
 
-def _gtasks(folder: Path) -> subprocess.CompletedProcess[str]:
+def _cannot_open_line(store: Path) -> str:
+    return (
+        f"The store could not be read: its file cannot be opened, {store}. "
+        "Check what is at that path and the folders above it."
+    )
+
+
+def _gtasks(folder: Path, store: Path | None = None) -> subprocess.CompletedProcess[str]:
+    if store is None:
+        store = folder / "store.json"
     env = {
         "PATH": os.environ.get("PATH", ""),
         "HOME": str(folder),
@@ -41,7 +50,7 @@ def _gtasks(folder: Path) -> subprocess.CompletedProcess[str]:
         "XDG_STATE_HOME": str(folder / "xdgstate"),
         "GTASKS_CLIENT_PATH": str(folder / "client.json"),
         "GTASKS_TOKEN_PATH": str(folder / "token.json"),
-        "GTASKS_STORE_PATH": str(folder / "store.json"),
+        "GTASKS_STORE_PATH": str(store),
     }
     return subprocess.run(
         [sys.executable, "-c", "from gtasks.cli import main; main([])"],
@@ -115,3 +124,40 @@ class TestWithAStoreFileOfBytesThatAreNoText:
 
     def test_no_traceback_is_printed(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert "Traceback" not in ran.stderr
+
+
+class TestCannotOpenALinkToItself:
+    @pytest.fixture
+    def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
+        store = tmp_path / "store.json"
+        os.symlink(store, store)
+        return _gtasks(tmp_path, store)
+
+    def test_stdout_is_the_line_naming_the_path(
+        self, tmp_path: Path, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert ran.stdout == _cannot_open_line(tmp_path / "store.json") + "\n"
+
+    def test_no_traceback_is_printed(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert "Traceback" not in ran.stderr
+
+    def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 1
+
+
+class TestCannotOpenAPathUnderAFile:
+    @pytest.fixture
+    def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
+        (tmp_path / "state").write_text("not a folder", encoding="utf-8")
+        return _gtasks(tmp_path, tmp_path / "state" / "store.json")
+
+    def test_stdout_is_the_line_naming_the_path(
+        self, tmp_path: Path, ran: subprocess.CompletedProcess[str]
+    ) -> None:
+        assert ran.stdout == _cannot_open_line(tmp_path / "state" / "store.json") + "\n"
+
+    def test_no_traceback_is_printed(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert "Traceback" not in ran.stderr
+
+    def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
+        assert ran.returncode == 1

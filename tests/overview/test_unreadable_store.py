@@ -22,6 +22,10 @@ _NOT_READABLE_LINE = (
     "The store could not be read: its file may not be read, store.json. "
     "Check the permissions of that path."
 )
+_CANNOT_OPEN_LINE = (
+    "The store could not be read: its file cannot be opened, store.json. "
+    "Check what is at that path and the folders above it."
+)
 
 
 def _raising(error: StoreError) -> Callable[[], Store]:
@@ -85,6 +89,21 @@ class TestAFolderAtTheStorePath:
 
     def test_the_line_does_not_say_that_a_pull_writes_the_store_again(self, result: Run) -> None:
         assert "write it again" not in result.said[0]
+
+    def test_no_view_is_shown(self, result: Run) -> None:
+        assert result.shown == []
+
+    def test_the_status_is_1(self, result: Run) -> None:
+        assert result.status == 1
+
+
+class TestAReadThatCannotOpen:
+    @pytest.fixture
+    def result(self) -> Run:
+        return Run(StoreError("the file cannot be opened", StoreFault.CANNOT_OPEN, _PATH))
+
+    def test_the_line_names_the_path_and_says_what_is_at_it(self, result: Run) -> None:
+        assert result.said == [_CANNOT_OPEN_LINE]
 
     def test_no_view_is_shown(self, result: Run) -> None:
         assert result.shown == []
