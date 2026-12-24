@@ -39,12 +39,13 @@ commit = "0c57fa4144888f2d7f8b9e89d91739fe9016341e"
 
 [[tasks]]
 id = "T-0026"
-state = "backlog"
+state = "started"
 title = "Add the settings of the store and of the Google Tasks address"
 description = "Two fields in the environment section of Settings: store_path, a Path, by default store.json in the gtasks folder of the state folder of the user, the home expanded, read from GTASKS_STORE_PATH; and tasks_api_url, text, by default https://tasks.googleapis.com/tasks/v1, read from GTASKS_TASKS_API_URL. Both are restated, commented, in the env example; the shipped config.toml is not changed, since a path and a host are environment configuration. Nothing reads them until later Tasks.\nTests, a new file, marked edge, hermetic as the settings tests are (a tmp folder as the working folder, the variables cleared first), one assert each: the default of each field, and the override of each by its variable.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/config.py\n./.env.example\ntests/config/test_store_settings.py\nRead only: tests/config/test_settings.py, src/gtasks/config.toml, /home/dimitar/.claude/rules/python-project.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the pull, the store, the other settings."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/config/test_store_settings.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/config.py, the fields store_path and tasks_api_url of Settings"
 created = 2026-12-24 07:07:16+00:00
+started = 2026-12-24 07:10:24+00:00
 
 [[tasks]]
 id = "T-0027"
