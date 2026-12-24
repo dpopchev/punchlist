@@ -27,7 +27,6 @@ from punchlist.view_app import ViewApp
 pytestmark = pytest.mark.functional
 
 _UNTIL_THE_VIEW = pytest.mark.xfail(strict=True, reason="S-0014: J and K move a task list")
-_UNTIL_THE_PULL = pytest.mark.xfail(strict=True, reason="S-0014: the pull keeps the order")
 
 
 def _task(id: str, title: str, position: str) -> Task:
@@ -261,7 +260,6 @@ def _reordered(*google: str) -> _Machine:
     return machine
 
 
-@_UNTIL_THE_PULL
 class TestPullKeepsThePlacesOfTheTaskListsTheStoreHolds:
     def test_the_places_hold_when_google_gives_the_same_task_lists(self) -> None:
         assert _reordered("l1", "l2", "l3").stored() == ["l2", "l3", "l1"]
@@ -273,7 +271,6 @@ class TestPullKeepsThePlacesOfTheTaskListsTheStoreHolds:
         assert _reordered("l1", "l2", "l3").titles() == ["google l2", "google l3", "google l1"]
 
 
-@_UNTIL_THE_PULL
 class TestPullPutsATaskListNewAtGoogleLast:
     def test_it_comes_after_the_task_lists_the_store_holds(self) -> None:
         assert _reordered("l4", "l1", "l2", "l3").stored() == ["l2", "l3", "l1", "l4"]
@@ -288,7 +285,6 @@ class TestPullPutsATaskListNewAtGoogleLast:
         ]
 
 
-@_UNTIL_THE_PULL
 class TestPullDropsATaskListDeletedAtGoogle:
     def test_it_is_gone(self) -> None:
         assert _reordered("l1", "l3").stored() == ["l3", "l1"]

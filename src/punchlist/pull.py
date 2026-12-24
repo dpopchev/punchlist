@@ -1,4 +1,7 @@
-"""The pull of punchlist -- the task lists and tasks of the account, read from Google to a store."""
+"""The pull of punchlist -- the task lists and tasks of the account, read from Google to a store.
+
+The order of the task lists is the user's: a pull keeps it and takes nothing of it from Google.
+"""
 
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -7,7 +10,15 @@ from urllib.parse import quote, urlencode
 from punchlist.client import ClientError, parse_client
 from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm
-from punchlist.store import Store, StoredList, StoreError, WriteStoreText, save_store
+from punchlist.store import (
+    Store,
+    StoredList,
+    StoreError,
+    WriteStoreText,
+    load_store,
+    pulled_store,
+    save_store,
+)
 from punchlist.task import Task, TaskError, task_from_json
 from punchlist.task_list import TaskList, TaskListError, task_list_from_json
 from punchlist.text_file import ReadText
@@ -100,6 +111,17 @@ def read_account(*, api_url: str, access_token: str, get_json: GetJson) -> Store
     )
 
 
+def _held_store(store_path: Path, read_text: ReadText) -> Store:
+    """The store held at the path, for the order of its task lists; empty when it cannot be read.
+
+    A store that cannot be read holds no order to keep, and the pull is the way to write it again.
+    """
+    try:
+        return load_store(store_path, read_text=read_text)
+    except StoreError:
+        return Store()
+
+
 def run(
     *,
     client_path: Path,
@@ -118,6 +140,8 @@ def run(
     """Pull the account into the store: return the exit status, 0 when stored, 1 otherwise.
 
     Everything is read before anything is written, so a failure leaves the store as it was.
+    The task lists the store held keep their places, one new at Google goes last and one deleted
+    there is gone.
     Nothing of the token, the client secret or a task is given to `out`.
     """
     try:
@@ -152,13 +176,14 @@ def run(
         out(f"The renewal of the login failed: {error}")
         return 1
     try:
-        store = read_account(api_url=api_url, access_token=token.access_token, get_json=get_json)
+        read = read_account(api_url=api_url, access_token=token.access_token, get_json=get_json)
     except HttpError as error:
         out(f"The task lists and tasks could not be read: {error}. The store is as it was.")
         return 1
     except (TaskListError, TaskError, PageError) as error:
         out(f"The answer of Google could not be read: {error}. The store is as it was.")
         return 1
+    store = pulled_store(_held_store(store_path, read_text), read)
     try:
         save_store(store_path, store, write_text=write_text)
     except (OSError, StoreError) as error:
