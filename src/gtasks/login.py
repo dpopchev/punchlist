@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 
 from gtasks.client import Client, ClientError, parse_client, setup_steps
 from gtasks.console import Out
-from gtasks.http_json import HttpError
+from gtasks.http_json import GetJson, HttpError, PostForm
 from gtasks.loopback import LoopbackTimeout, Wait
 from gtasks.task_list import list_titles
 from gtasks.text_file import ReadText
@@ -104,10 +104,6 @@ def parse_callback(query: Mapping[str, str], state: str) -> str:
 OpenLoopback = Callable[[], tuple[int, Wait]]
 # Opens a URL in the browser; its answer is not used.
 OpenBrowser = Callable[[str], object]
-# Posts a form and returns the JSON of the answer; raises HttpError.
-PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
-# Gets a URL with a bearer and returns the JSON of the answer; raises HttpError.
-GetJson = Callable[[str, str], dict[str, object]]
 # Writes the text of the token, privately, at a path.
 WriteToken = Callable[[Path, str], None]
 # Removes the stored token at a path; a missing file is accepted.

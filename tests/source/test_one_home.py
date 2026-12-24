@@ -46,7 +46,7 @@ def _readers_of_text() -> list[str]:
 
 
 @pytest.mark.edge
-@pytest.mark.parametrize("name", ["ReadText", "Out"])
+@pytest.mark.parametrize("name", ["ReadText", "Out", "PostForm", "GetJson"])
 def test_alias_is_defined_in_one_module(name: str) -> None:
     assert len(_defining_modules(name)) == 1
 

@@ -3,10 +3,15 @@
 import json
 import urllib.error
 import urllib.request
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from urllib.parse import urlencode
 
 _TIMEOUT_SECONDS = 30.0
+
+# Posts a form and returns the JSON of the answer; raises HttpError.
+PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
+# Gets a URL with a bearer and returns the JSON of the answer; raises HttpError.
+GetJson = Callable[[str, str], Mapping[str, object]]
 
 
 class HttpError(RuntimeError):
