@@ -22,6 +22,10 @@ STORE_NOT_READABLE = (
     "The store could not be read: its file may not be read, {path}. "
     "Check the permissions of that path."
 )
+STORE_CANNOT_OPEN = (
+    "The store could not be read: its file cannot be opened, {path}. "
+    "Check what is at that path and the folders above it."
+)
 
 
 @dataclass(frozen=True)
@@ -56,8 +60,7 @@ def overview_lines(overview: Overview) -> list[str]:
     ]
 
 
-# Loads the store; raises StoreError for a store that cannot be read, with its cause, and the
-# OSError of any other read, which the run does not catch.
+# Loads the store; raises StoreError for a store that cannot be read, with its cause.
 Load = Callable[[], Store]
 
 # Opens the view of the store until the user leaves it.
@@ -75,6 +78,8 @@ def unread_store_line(error: StoreError) -> str:
             return STORE_IS_FOLDER.format(path=error.path)
         case StoreFault.NOT_READABLE:
             return STORE_NOT_READABLE.format(path=error.path)
+        case StoreFault.CANNOT_OPEN:
+            return STORE_CANNOT_OPEN.format(path=error.path)
         case _:
             assert_never(error.cause)
 
@@ -84,9 +89,8 @@ def run(load: Load, *, show: Show, out: Out) -> int:
 
     A store that cannot be read gives one line by its cause and no view is shown: a file that
     holds no store, a file of bytes that are no UTF-8 text, a folder at the path, which the
-    line names and asks the user to remove or move, or a file that may not be read, whose line
-    names the path and asks the user to check its permissions. A store with no task list says
-    nothing is pulled. An OSError of the read other than those is not caught here.
+    line names and asks the user to remove or move, or a file that may not be read or cannot be
+    opened, whose line names the path. A store with no task list says nothing is pulled.
     """
     try:
         store = load()

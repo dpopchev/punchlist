@@ -32,6 +32,10 @@ def _denied(path: Path) -> str:
     raise PermissionError(errno.EACCES, "Permission denied", str(path))
 
 
+def _looping(path: Path) -> str:
+    raise OSError(errno.ELOOP, "Too many levels of symbolic links", str(path))
+
+
 def test_the_load_of_a_missing_file_is_the_empty_store() -> None:
     assert load_store(Path("store.json"), read_text=_missing) == Store()
 
@@ -123,6 +127,22 @@ class TestAFileThatMayNotBeRead:
     def test_the_path_is_named(self) -> None:
         with pytest.raises(StoreError) as refused:
             load_store(Path("store.json"), read_text=_denied)
+        assert refused.value.path == Path("store.json")
+
+
+class TestAReadThatCannotOpen:
+    def test_the_load_is_refused(self) -> None:
+        with pytest.raises(StoreError):
+            load_store(Path("store.json"), read_text=_looping)
+
+    def test_the_cause_is_cannot_open(self) -> None:
+        with pytest.raises(StoreError) as refused:
+            load_store(Path("store.json"), read_text=_looping)
+        assert refused.value.cause is StoreFault.CANNOT_OPEN
+
+    def test_the_path_is_named(self) -> None:
+        with pytest.raises(StoreError) as refused:
+            load_store(Path("store.json"), read_text=_looping)
         assert refused.value.path == Path("store.json")
 
 
