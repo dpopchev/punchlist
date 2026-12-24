@@ -1,5 +1,5 @@
 id = "B-0010"
-state = "started"
+state = "completed"
 title = "gtasks on a store file it may not read says so in one line"
 description = "Left out of B-0009, whose observed names two causes and their words: a third line is a decision on words of its own. B-0009 gives the store a closed set of causes and one line per cause, so this is one more cause and one more line. Open: what a pull does with such a file, which the drafter did not probe, and whether the other errors of a read are answered here too -- a store path under a file (NotADirectoryError) and a loop of links were named by the drafter and not probed. Left out: the token file and the client file that may not be read."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-24 11:02:34+00:00
 started = 2026-12-24 11:24:18+00:00
+completed = 2026-12-24 11:31:58+00:00
 agent = "haiku-b0010"
+commit = "df7136e"
 filed_during = "B-0009"
 
 [criterion]
