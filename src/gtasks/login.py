@@ -13,23 +13,19 @@ from gtasks.http_json import HttpError
 from gtasks.loopback import LoopbackTimeout, Wait
 from gtasks.task_list import list_titles
 from gtasks.token import (
+    REFUSAL_CAUSES,
+    RenewalError,
+    RenewalRefusedError,
     Token,
     TokenError,
-    refreshed_token,
     token_from_response,
     token_from_text,
-    token_is_expired,
     token_to_text,
+    valid_token,
 )
 
 SCOPE = "https://www.googleapis.com/auth/tasks"
 _LISTS_URL = "https://tasks.googleapis.com/tasks/v1/users/@me/lists"
-_REFUSAL_CAUSES = (
-    "Google refuses a renewal when:",
-    "- the account revoked the access;",
-    "- the token went unused for six months;",
-    "- the consent screen is in the publishing status Testing, which ends a login after 7 days.",
-)
 
 
 class LoginError(RuntimeError):
@@ -80,16 +76,6 @@ def exchange_form(client: Client, code: str, verifier: str, redirect_uri: str) -
         "code": code,
         "code_verifier": verifier,
         "redirect_uri": redirect_uri,
-        "client_id": client.client_id,
-        "client_secret": client.client_secret,
-    }
-
-
-def refresh_form(client: Client, refresh_token: str) -> dict[str, str]:
-    """The fields of the refresh_token grant at the token endpoint."""
-    return {
-        "grant_type": "refresh_token",
-        "refresh_token": refresh_token,
         "client_id": client.client_id,
         "client_secret": client.client_secret,
     }
@@ -199,11 +185,6 @@ def run(
     return _print_lists(token, get_json=get_json, out=out, connected=True)
 
 
-def _is_refusal(error: HttpError) -> bool:
-    """True for the answer of Google that refuses a refresh: status 400 with invalid_grant."""
-    return error.status == 400 and "invalid_grant" in str(error)
-
-
 def _use_stored(
     client: Client,
     stored: Token,
@@ -221,27 +202,24 @@ def _use_stored(
     A refusal removes the stored token; any other failure keeps it. Nothing of the token, the
     client secret or the form is given to `out`.
     """
-    token = stored
-    if token_is_expired(stored, now()):
-        try:
-            answer = post_form(client.token_uri, refresh_form(client, stored.refresh_token))
-            token = refreshed_token(stored, answer, now())
-        except HttpError as error:
-            if not _is_refusal(error):
-                out(f"The renewal of the login failed: {error}")
-                return 1
-            remove_token(token_path)
-            out(
-                "The login is needed again: Google refused to renew it. Run gtasks again to log in."
-            )
-            for cause in _REFUSAL_CAUSES:
-                out(cause)
-            return 1
-        except TokenError as error:
-            out(f"The renewal of the login failed: {error}")
-            return 1
-        write_token(token_path, token_to_text(token))
-
+    try:
+        token = valid_token(
+            client,
+            stored,
+            token_path=token_path,
+            post_form=post_form,
+            write_token=write_token,
+            remove_token=remove_token,
+            now=now,
+        )
+    except RenewalRefusedError:
+        out("The login is needed again: Google refused to renew it. Run gtasks again to log in.")
+        for cause in REFUSAL_CAUSES:
+            out(cause)
+        return 1
+    except RenewalError as error:
+        out(f"The renewal of the login failed: {error}")
+        return 1
     return _print_lists(token, get_json=get_json, out=out, connected=False)
 
 

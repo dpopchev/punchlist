@@ -2,9 +2,19 @@
 
 import json
 import os
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
+
+from gtasks.client import Client
+from gtasks.http_json import HttpError
+
+REFUSAL_CAUSES = (
+    "Google refuses a renewal when:",
+    "- the account revoked the access;",
+    "- the token went unused for six months;",
+    "- the consent screen is in the publishing status Testing, which ends a login after 7 days.",
+)
 
 
 class TokenError(ValueError):
@@ -57,6 +67,70 @@ def refreshed_token(token: Token, body: Mapping[str, object], now: float) -> Tok
         raise TokenError("the answer holds no lifetime for the access token")
     new_refresh = refresh if isinstance(refresh, str) and refresh else token.refresh_token
     return Token(access, new_refresh, now + lifetime)
+
+
+class RenewalError(RuntimeError):
+    """The renewal of the access part failed; its message holds no token part and no secret."""
+
+
+class RenewalRefusedError(RenewalError):
+    """Google refused the renewal: the stored token is no longer good and was removed."""
+
+
+def refresh_form(client: Client, refresh_token: str) -> dict[str, str]:
+    """The fields of the refresh_token grant at the token endpoint."""
+    return {
+        "grant_type": "refresh_token",
+        "refresh_token": refresh_token,
+        "client_id": client.client_id,
+        "client_secret": client.client_secret,
+    }
+
+
+# Posts a form and returns the JSON of the answer; raises HttpError.
+PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
+# Writes the text of the token, privately, at a path.
+WriteToken = Callable[[Path, str], None]
+# Removes the stored token at a path; a missing file is accepted.
+RemoveToken = Callable[[Path], None]
+# The time now, in epoch seconds.
+Now = Callable[[], float]
+
+
+def _is_refusal(error: HttpError) -> bool:
+    """True for the answer of Google that refuses a refresh: status 400 with invalid_grant."""
+    return error.status == 400 and "invalid_grant" in str(error)
+
+
+def valid_token(
+    client: Client,
+    stored: Token,
+    *,
+    token_path: Path,
+    post_form: PostForm,
+    write_token: WriteToken,
+    remove_token: RemoveToken,
+    now: Now,
+) -> Token:
+    """The token with an access part that is not expired, renewed and stored when it was.
+
+    A refusal (400, invalid_grant) removes the stored token and raises RenewalRefusedError;
+    any other HttpError or TokenError raises RenewalError and keeps the file.
+    """
+    if not token_is_expired(stored, now()):
+        return stored
+    try:
+        answer = post_form(client.token_uri, refresh_form(client, stored.refresh_token))
+        renewed = refreshed_token(stored, answer, now())
+    except HttpError as error:
+        if not _is_refusal(error):
+            raise RenewalError(str(error)) from error
+        remove_token(token_path)
+        raise RenewalRefusedError(str(error)) from error
+    except TokenError as error:
+        raise RenewalError(str(error)) from error
+    write_token(token_path, token_to_text(renewed))
+    return renewed
 
 
 def remove_token(path: Path) -> None:
