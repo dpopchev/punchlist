@@ -1,5 +1,5 @@
 id = "B-0013"
-state = "backlog"
+state = "started"
 title = "Every task of the demo names a key of the view and what it does"
 description = "Filed by the no at the verify of S-0018: its first invariant says each task of the demo names a key, and the test of the lane held only that every key is named somewhere. Every other part of the four invariants held in that run and is kept in the answer of S-0018. A store that already holds the demo is not rewritten: the fix shows on a first run alone. Left out: the step for the move of a task, which follows S-0015."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-24 16:47:52+00:00
+started = 2026-12-24 16:53:48+00:00
+agent = "haiku-b0013"
 amends = "S-0018"
 
 [criterion]
