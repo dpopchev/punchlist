@@ -29,9 +29,10 @@ from punchlist.config import get_settings
 def _isolated_user_folders(
     monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
 ) -> Generator[None]:
-    """Point the config, state and home folders of the user at empty folders; clear the cache."""
+    """Point the config, state, data and home folders at empty folders; clear the cache."""
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path_factory.mktemp("xdg")))
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path_factory.mktemp("xdgstate")))
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path_factory.mktemp("xdgdata")))
     monkeypatch.setenv("HOME", str(tmp_path_factory.mktemp("home")))
     get_settings.cache_clear()
     yield
