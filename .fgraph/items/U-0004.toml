@@ -1,0 +1,15 @@
+id = "U-0004"
+state = "backlog"
+title = "The two moves of the selection of the overview are named by the naming rule"
+description = "Reported by the lane sonnet-s0007 and confirmed against the rule by the drafter sonnet-s0008. Best done with any rename of the modules that follows the word of the developer for the screens (S-0007#2), so the files are touched once."
+about = [
+    "task-list",
+]
+complexity = "low"
+created = 2026-12-24 07:49:42+00:00
+filed_during = "S-0008"
+
+[criterion]
+given = "the overview module names the two functions that return an overview with its selection moved as select_next and select_previous, active verbs the naming rule of the Python rules keeps for commands, while the like functions of the outline are moved_down_outline and moved_up_outline"
+when = "make check runs"
+then = "it passes with the two functions named moved_down_overview and moved_up_overview in the overview module, its app and their tests, and j and k move the selection of the task lists as before"
