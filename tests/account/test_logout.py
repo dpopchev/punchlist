@@ -96,6 +96,24 @@ class TestWhenGoogleHoldsTheTokenInvalid:
         assert effects.status == 0
 
 
+class TestWhenGoogleRefusesForAnotherReason:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        return _Effects(post_error=HttpError(400, "invalid_request")).run()
+
+    def test_the_file_is_removed(self, effects: _Effects) -> None:
+        assert effects.removed == [_PATH]
+
+    def test_the_lines_tell_how_to_end_the_access(self, effects: _Effects) -> None:
+        assert effects.lines == [
+            "The access could not be revoked at Google.",
+            "Remove gtasks under the third-party access of the Google account to end it.",
+        ]
+
+    def test_the_status_is_1(self, effects: _Effects) -> None:
+        assert effects.status == 1
+
+
 class TestWhenTheRevokeFails:
     @pytest.fixture
     def effects(self) -> _Effects:
