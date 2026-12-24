@@ -1,0 +1,23 @@
+id = "U-0008"
+state = "backlog"
+title = "The store is kept under the data folder of the user"
+description = "The order the developer gives the task lists exists nowhere but in the store, and the state folder is the one the XDG rules let a cleanup remove; the data folder is the one they give to the data of the user. This is the move F-0002#4 left for the modification work. No code moves a store from the state folder: the developer pulls again or moves the file by one command given at the landing. Left out: the form of the store on disk."
+parent = "F-0003"
+realizes = 3
+about = [
+    "store",
+    "setting",
+]
+complexity = "low"
+created = 2026-12-24 12:30:42+00:00
+amends = "S-0011"
+
+[criterion]
+given = "a home folder with a token under the state folder and no store"
+when = "punch pull runs, then punch"
+invariants = [
+    "with XDG_DATA_HOME set to an absolute path the pull writes the store under its folder punchlist and the view reads it there; unset, empty or relative, the folder is .local/share/punchlist under the home folder",
+    "the token stays under the state folder and the client file and the config file under the config folder",
+    "a store left under the state folder is neither read nor written",
+    "the setting of the path of the store still replaces the folder",
+]
