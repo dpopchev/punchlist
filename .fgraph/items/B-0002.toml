@@ -22,3 +22,10 @@ description = "Makes a 2xx answer whose body is not JSON a refusal. The private 
 check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/http_json/test_not_json_answer.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/http_json.py, the refusal of a 2xx answer whose body is not JSON"
 created = 2026-12-24 06:47:48+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Task T-0022 of B-0002 was filed as the drafter haiku-b0002 drafted it, its check seen failing on main (exit 4, no such file), red with the test file alone (4 failed, each with a JSONDecodeError) and passing after the sample edit in a clone (4 passed; the suite 162 passed; make check and make landing exit 0). The drafter corrected the brief of the coordinator: a JSON body that is no object is already refused since T-0014, as HttpError with the status 0, so it stays out of this Task. Open: that refusal carries the status 0 on a 2xx answer while the new one carries the real status; aligning them changes landed behavior and would be a work item of its own. Not run by anyone: the line a command prints when such an answer comes, and a body that is not UTF-8. Agreed by the coordinator on 2026-12-24, for the review of the developer."
+noted = 2026-12-24 06:47:48+00:00
+mark = "open"
+side = "process"
