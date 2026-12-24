@@ -15,6 +15,15 @@ invariants = [
     "with no such file every setting keeps its shipped default",
 ]
 
+[[tasks]]
+id = "T-0048"
+state = "backlog"
+title = "Isolate the config folder of the user in every test of the suite"
+description = "The first Task of S-0010, and first for a reason: once the settings read a config file of the user, a plain run of the suite would open the real file of the developer, which no test and no agent may read, and the suite would pass or fail by the machine it runs on. The root conftest gains one autouse fixture, with the one import of get_settings from the config module. Through monkeypatch it sets XDG_CONFIG_HOME to a new empty folder made by tmp_path_factory, not by tmp_path, so no test sees a changed tmp_path; it clears the cache of get_settings before the test and again after it. The hooks the file already holds stay as they are. The subprocess tests of the real command build their environment from nothing, with HOME in tmp_path and no XDG_CONFIG_HOME, and stay as they are.\nTests, a new file of the config tests, marked edge, one assert each: XDG_CONFIG_HOME names a folder under the base temp folder of the run; that folder holds no file; a test that fills the cache with get_settings sees it full; the test after it in the file finds the cache empty.\nHARD RULE: run every pytest, uv or make with XDG_CONFIG_HOME and the token, client and store paths pointing into a fresh folder of mktemp -d; never run the gtasks command; never read, list, copy or remove anything of the gtasks folders of the home folder. Invented data only.\nFiles it changes:\n./conftest.py\ntests/config/test_suite_isolation.py\nRead only: src/gtasks/config.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the source of the package, every other test file, the Makefile, any real file of the home folder, the formatting of the lines of the conftest this Task does not touch."
+check = "bash -c 'D=$(mktemp -d) && export XDG_CONFIG_HOME=\"$D/xdg\" GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/config/test_suite_isolation.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "./conftest.py, an autouse fixture that points the config folder of the user at an empty folder of the run and clears the cache of the settings around each test"
+created = 2026-12-24 08:31:13+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "S-0010 is about no term: no term of the record names a setting of gtasks. Open: whether the developer adds the term setting, a value that tells gtasks how to run and has a shipped default, and tags S-0010 and U-0001 with it."
