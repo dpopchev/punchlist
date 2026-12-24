@@ -24,3 +24,12 @@ invariants = [
     "the view sends no request to any server and reads no client file, with a token stored or without",
     "the setup steps of the client file are printed by punch login alone: punch and punch pull never print them",
 ]
+
+[[tasks]]
+id = "T-0077"
+state = "backlog"
+title = "Add the state of the sync and its line"
+description = "Add the pure module of the sync: a closed set of two words, local only and Google Tasks, as an Enum; the smart constructor that gives one of them from whether a token is stored; and the one line each says, by a match over every member. The lines are \"Local only: no sync is set up.\" and \"Sync: Google Tasks.\"; neither names a command, a pull or a login. Red first for its own reason: the names are added first in their smallest wrong form, the constructor always giving local only and the line empty, so the tests fail on their asserts; the tests that hold in that form are guards and are reported as such.\nFiles it changes:\nsrc/punchlist/sync.py\ntests/sync/test_sync.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the view, its app, the overview, the entry module, the token module; any printed line of a command."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/sync -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/sync.py, the two states of the sync and the line each one says"
+created = 2026-12-24 14:03:08+00:00
