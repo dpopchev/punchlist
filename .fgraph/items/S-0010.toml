@@ -1,0 +1,16 @@
+id = "S-0010"
+state = "backlog"
+title = "A setting written in the config file of the user is used by gtasks"
+parent = "F-0002"
+realizes = 5
+complexity = "low"
+created = 2026-12-24 06:43:05+00:00
+
+[criterion]
+given = "the file config.toml in the gtasks folder of the config folder of the user, ~/.config/gtasks by default"
+when = "gtasks runs"
+invariants = [
+    "a key written in that file replaces the shipped default of that setting",
+    "an environment variable of that setting still replaces the value of the file",
+    "with no such file every setting keeps its shipped default",
+]
