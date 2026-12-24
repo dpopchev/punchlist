@@ -1,0 +1,16 @@
+id = "B-0009"
+state = "backlog"
+title = "gtasks on a store file that cannot be read as text says so in one line"
+description = "Reported by the drafter haiku-b0005, which left both cases out of B-0005, whose observed names a StoreError alone. Open: whether load_store turns both into a StoreError with a cause of its own, or the run of the overview answers an OSError beside it; and the words of the line for each case. Left out: what the pull does with a folder at that path, which it already answers as a store it could not write."
+about = [
+    "store",
+]
+complexity = "low"
+created = 2026-12-24 09:27:35+00:00
+filed_during = "B-0005"
+
+[criterion]
+observed = "Read from src/gtasks/store.py and src/gtasks/text_file.py at 4d98993, not yet run: load_store answers only a missing file, so with a folder at the path of the store the read raises IsADirectoryError, and with a store file whose bytes are no UTF-8 it raises UnicodeDecodeError; neither is a StoreError and nothing catches it, so `gtasks` ends in a Traceback and exit 1, and opens no view."
+expected = "`gtasks` prints one line that says the store could not be read and what the user can do about it, prints no Traceback, opens no view and exits 1; for a folder at the path the line does not say that `gtasks pull` writes the store again, since a pull cannot replace a folder."
+steps = "In a clone of gtasks after make sync, with D a fresh folder of mktemp -d and a folder made at D/store.json: run `uv run gtasks` with HOME set to D, XDG_CONFIG_HOME set to D/xdg, GTASKS_STORE_PATH set to D/store.json, GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH set to paths inside D. Then the same with D/store.json a file holding the one byte 0xff. A recipe from an empty repository cannot be written, since the command is the one of this repository."
+seen_on = "4d98993"
