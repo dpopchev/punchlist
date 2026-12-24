@@ -32,7 +32,7 @@ class _Host(App[None]):
         self._outline = outline
 
     def on_mount(self) -> None:
-        self.push_screen(OutlineScreen(self._outline))
+        self.push_screen(OutlineScreen(self._outline, ()))
 
 
 def _scenario(outline: Outline, keys: Sequence[str]) -> Seen:

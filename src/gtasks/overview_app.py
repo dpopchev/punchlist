@@ -6,7 +6,7 @@ from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
 from textual.widgets import Static
 
-from gtasks.outline import outline_of
+from gtasks.outline import outline_of, outline_tasks
 from gtasks.outline_screen import OutlineScreen
 from gtasks.overview import Overview, overview_lines, overview_of, select_next, select_previous
 from gtasks.store import Store
@@ -57,7 +57,7 @@ class OverviewApp(App[None]):
         if not self._overview.titles:
             return
         stored = self._store.lists[self._overview.selected]
-        self.push_screen(OutlineScreen(outline_of(stored.tasks)))
+        self.push_screen(OutlineScreen(outline_of(stored.tasks), outline_tasks(stored.tasks)))
 
 
 def show_overview(store: Store) -> None:

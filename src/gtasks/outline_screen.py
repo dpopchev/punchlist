@@ -1,5 +1,6 @@
 """The Textual shell of the outline -- the thin screen bound to the pure functions of outline."""
 
+from collections.abc import Sequence
 from typing import ClassVar
 
 from textual.app import ComposeResult
@@ -7,7 +8,15 @@ from textual.binding import Binding, BindingType
 from textual.screen import Screen
 from textual.widgets import Static
 
-from gtasks.outline import Outline, moved_down_outline, moved_up_outline, outline_lines
+from gtasks.detail_screen import DetailScreen
+from gtasks.outline import (
+    Outline,
+    moved_down_outline,
+    moved_up_outline,
+    outline_lines,
+    selected_task,
+)
+from gtasks.task import Task
 
 
 def _text(outline: Outline) -> str:
@@ -21,12 +30,14 @@ class OutlineScreen(Screen[None]):
     BINDINGS: ClassVar[list[BindingType]] = [
         Binding("j", "next", "Next"),
         Binding("k", "previous", "Previous"),
+        Binding("enter", "open", "Open"),
         Binding("h", "back", "Back"),
     ]
 
-    def __init__(self, outline: Outline) -> None:
+    def __init__(self, outline: Outline, tasks: Sequence[Task]) -> None:
         super().__init__()
         self._outline = outline
+        self._tasks = tuple(tasks)
 
     def compose(self) -> ComposeResult:
         """Yield the one Static that holds the lines; its markup is off to keep the mark [x]."""
@@ -44,6 +55,12 @@ class OutlineScreen(Screen[None]):
     def action_previous(self) -> None:
         """Select the previous row."""
         self._move(moved_up_outline(self._outline))
+
+    def action_open(self) -> None:
+        """Push the detail of the selected task; nothing when no task stands there."""
+        selected = selected_task(self._outline, self._tasks)
+        if selected is not None:
+            self.app.push_screen(DetailScreen(selected))
 
     def action_back(self) -> None:
         """Leave the screen, which pops it."""
