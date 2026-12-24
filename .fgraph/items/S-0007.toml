@@ -62,13 +62,15 @@ commit = "628ce1dc7d990e084115d31a245da96d473b06f9"
 
 [[tasks]]
 id = "T-0038"
-state = "started"
+state = "completed"
 title = "Add the login command to the parser"
 description = "The login gets its own subcommand, in the parser and the wiring alone. In build_parser a subcommand login, with the help \"connect the account of Google to this machine\", holds the option --browser with the setting open_browser as its default and the help it has now; the option --browser of the top level goes, so --browser with no login before it is a usage error (exit 2). main runs the login for the command login, and still for no command, since the view arrives in the last Task: until then the login run with no command takes the setting open_browser and the one with login takes the parsed option. The docstring of main says both run the login. The lines the login prints do not change here.\nTests: the three tests of --browser in the parser test file now parse login, and login with --browser; a new class TestTheLoginCommand holds that the command is login and that --browser at the top level raises SystemExit. A new test file of the command-line tests, marked edge, runs the real login in a subprocess of the interpreter of the test, calling main with login, in a fresh tmp_path as its working folder, with an environment that holds PATH, HOME set to that tmp_path and the GTASKS paths of the token, the client and the store inside it, and no client file; one assert each: stdout holds console.cloud.google.com; the exit status is 1.\nHARD RULE: the real login is run by that test alone, and only up to the missing client file, where it stops before any request and opens no browser, with HOME and every path in tmp_path; never run the gtasks command otherwise; run every pytest, uv or make with the token, client and store paths pointing into a fresh folder of mktemp -d; never read, list, copy or remove anything of the gtasks folders of the home folder.\nFiles it changes:\nsrc/gtasks/cli.py\ntests/cli/test_parser.py\ntests/cli/test_login_command.py\nRead only: src/gtasks/login.py, src/gtasks/config.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the overview, the lines the login and the pull print."
 check = "bash -c 'D=$(mktemp -d) && export GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" GTASKS_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli/test_parser.py tests/cli/test_login_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/cli.py, the subcommand login with its option --browser"
 created = 2026-12-24 07:31:27+00:00
 started = 2026-12-24 07:34:20+00:00
+completed = 2026-12-24 07:35:13+00:00
+commit = "fdd0d53c6eac33e0bf2e63c696184be1eb306fe3"
 
 [[tasks]]
 id = "T-0039"
