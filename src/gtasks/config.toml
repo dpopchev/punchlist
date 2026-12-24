@@ -9,3 +9,4 @@
 # beat every file: GTASKS_LOG_LEVEL=DEBUG overrides log_level.
 
 log_level = "INFO"
+open_browser = false
