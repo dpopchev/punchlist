@@ -1,0 +1,18 @@
+id = "U-0003"
+state = "backlog"
+title = "Each effect alias and the reader of a path as text are defined once"
+description = "Reported by the lane sonnet-s0006, which left it alone since the account module was out of bounds. A smell, no defect: the duplicates agree today."
+about = [
+    "login",
+    "account",
+    "pull",
+    "token",
+]
+complexity = "low"
+created = 2026-12-24 07:23:18+00:00
+filed_during = "S-0006"
+
+[criterion]
+given = "the aliases of the effects (the reader of a path as text, the console line, the form post, the token write, the token removal, the clock) are defined again in the login, the account, the pull and the token modules, and the login module holds two readers of a path as text with one body, read_client_text and read_token_text, of which the pull is wired with the token one to read the client file too"
+when = "make check runs"
+then = "it passes with each alias defined in one module and imported by the others, and with one reader of a path as text wired for every file the commands read, and every command prints what it printed before"
