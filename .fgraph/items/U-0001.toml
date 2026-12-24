@@ -30,13 +30,15 @@ commit = "4b3d5e384c435eb6abf86a60bbb27fb458e371a8"
 
 [[tasks]]
 id = "T-0021"
-state = "started"
+state = "completed"
 title = "Take the login wait in run from the settings"
 description = "The login takes its wait from the setting of the Task before. Test first, through run() with the fakes, never main(): the fake of the run gains wait_seconds, 300.0 unless a test gives another, and the loopback fake records the timeout it is asked to wait; a class TestTheWaitIsTheSettingGiven whose run is given 42.0, with one test test_the_loopback_is_asked_for_the_wait_given_to_run asserting the recorded waits are [42.0]. Red on main. Then: the constant of the wait is removed from the login module; run takes the required keyword wait_seconds: float, beside opens_browser, and passes it to its private connect step, which calls the loopback wait with it in place of the constant; main passes wait_seconds=settings.login_wait_seconds in its run call and nothing else changes in main. The fake of the logout test passes the same keyword with 300.0. Every printed line, every status and the token handling stay as they are.\nHARD RULE: never run the gtasks command; run every pytest, uv or make with GTASKS_TOKEN_PATH and GTASKS_CLIENT_PATH pointing into a fresh folder of mktemp -d; never read, list, copy or remove the real token file or the real client file of the home folder. No test reaches Google or opens a browser.\nAs the last Task of the work item it may also change, only to fix a failure of the gate make check landing, the files of the Task before it, which the list below holds.\nFiles it changes:\nsrc/gtasks/login.py\ntests/functional/test_login.py\ntests/functional/test_logout.py\nsrc/gtasks/config.py\nsrc/gtasks/config.toml\n./.env.example\ntests/config/test_settings.py\nRead only: /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the logout command, build_parser, the renewal of a stored token and its lines, the consent URL, the README, the other settings."
 check = "bash -c 'D=$(mktemp -d) && GTASKS_TOKEN_PATH=\"$D/token.json\" GTASKS_CLIENT_PATH=\"$D/client.json\" uv run pytest tests/functional/test_login.py -q -k loopback_is_asked; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/gtasks/login.py, the keyword wait_seconds of run passed to the loopback wait in place of the constant"
 created = 2026-12-24 06:44:18+00:00
 started = 2026-12-24 06:45:57+00:00
+completed = 2026-12-24 06:47:46+00:00
+commit = "668dad2393893388d194b42a5ea7b81e324c8817"
 
 [[knowledge]]
 kind = "finding"
