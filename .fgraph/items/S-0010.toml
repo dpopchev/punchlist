@@ -3,7 +3,7 @@ state = "backlog"
 title = "A setting written in the config file of the user is used by gtasks"
 parent = "F-0002"
 realizes = 5
-complexity = "low"
+complexity = "medium"
 created = 2026-12-24 06:43:05+00:00
 
 [criterion]
