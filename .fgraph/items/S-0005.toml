@@ -34,3 +34,10 @@ description = "Both invariants of S-0005, test first. run gets the keyword opens
 check = "bash -c 'uv run pytest tests/functional tests/login -q -k BrowserOption'"
 expected_output = "src/gtasks/login.py, the keyword opens_browser of run and the function build_parser"
 created = 2026-12-24 06:20:04+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0017 and T-0018 of S-0005 were filed from a draft whose two checks the drafter haiku-s0005 saw fail on main (exit 5, no test selected) and pass after its sample edits in a clone (2 passed; 11 passed; the suite 152 passed and make check landing exit 0), with two changes by the coordinator that no one ran before the lane. First, the option --browser takes its default from the setting through build_parser(open_browser), where the draft had `settings.open_browser or args.browser` in main, so main holds no decision. Second, the keyword opens_browser of run is required, where the draft gave it the default false, so the default has one home, the setting. The drafter also reported that neither invariant can be run through the real command without Google and a browser: both are held through run() with fakes and a parser test, and the real run is the developer's. It ran no gtasks command and touched neither real file. Agreed by the coordinator on 2026-12-24, for the review of the developer."
+noted = 2026-12-24 06:20:04+00:00
+mark = "open"
+side = "process"
