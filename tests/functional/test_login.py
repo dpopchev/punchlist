@@ -438,3 +438,39 @@ class TestListingRefusedAfterTheExchange:
 
     def test_the_status_is_1(self, effects: _Effects) -> None:
         assert effects.status == 1
+
+
+class TestListingRefusedOnAStoredToken:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        effects = _Effects(
+            client_text=_CLIENT_TEXT,
+            token_text=_stored(5000.0),
+            lists_error=HttpError(403, "the Google Tasks API is not enabled"),
+        )
+        effects.status = effects.run()
+        return effects
+
+    def test_the_reason_line_is_given(self, effects: _Effects) -> None:
+        assert (
+            "The task lists could not be read: HTTP 403: the Google Tasks API is not enabled"
+            in effects.lines
+        )
+
+    def test_the_connected_line_is_not_given(self, effects: _Effects) -> None:
+        assert "The account is connected and the token is stored." not in effects.lines
+
+    def test_the_stored_token_is_not_removed(self, effects: _Effects) -> None:
+        assert effects.removed == []
+
+    def test_no_token_is_written(self, effects: _Effects) -> None:
+        assert effects.written == []
+
+    def test_no_browser_is_opened(self, effects: _Effects) -> None:
+        assert effects.opened_urls == []
+
+    def test_no_loopback_is_opened(self, effects: _Effects) -> None:
+        assert effects.loopbacks_opened == []
+
+    def test_the_status_is_1(self, effects: _Effects) -> None:
+        assert effects.status == 1
