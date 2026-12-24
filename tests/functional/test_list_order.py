@@ -26,8 +26,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-_UNTIL_THE_VIEW = pytest.mark.xfail(strict=True, reason="S-0014: J and K move a task list")
-
 
 def _task(id: str, title: str, position: str) -> Task:
     """An invented task."""
@@ -74,7 +72,7 @@ def _scenario(keys: Sequence[str], store: Store = _STORE) -> _Seen:
     saved: list[Store] = []
 
     async def drive() -> _Seen:
-        app = ViewApp(store, Sync.LOCAL_ONLY, saved.append)  # pyright: ignore[reportCallIssue]
+        app = ViewApp(store, Sync.LOCAL_ONLY, saved.append)
         async with app.run_test() as pilot:
             await pilot.pause()
             if keys:
@@ -85,12 +83,16 @@ def _scenario(keys: Sequence[str], store: Store = _STORE) -> _Seen:
     return asyncio.run(drive())
 
 
+def _kept(keys: Sequence[str]) -> Store:
+    """The store the keys left saved, as the file holds it; the store as it was if none was."""
+    return (_STORE, *_scenario(keys).saved)[-1]
+
+
 def _next_run(keys: Sequence[str]) -> _Seen:
     """The first frame of a new run over the store the keys left saved."""
-    return _scenario([], _scenario(keys).saved[-1])
+    return _scenario([], _kept(keys))
 
 
-@_UNTIL_THE_VIEW
 class TestJMovesTheSelectedTaskListDown:
     def test_the_task_list_goes_one_place_down(self) -> None:
         assert _scenario(["J"]).lists == "  Errands\n> Trips\n  Nothing"
@@ -102,7 +104,6 @@ class TestJMovesTheSelectedTaskListDown:
         assert _scenario(["l", "j", "h", "J"]).tasks == "  [ ] Plan trip\n> [ ] Book hotel"
 
 
-@_UNTIL_THE_VIEW
 class TestKMovesTheSelectedTaskListUp:
     def test_the_task_list_goes_one_place_up(self) -> None:
         assert _scenario(["j", "K"]).lists == "> Errands\n  Trips\n  Nothing"
@@ -114,22 +115,17 @@ class TestKMovesTheSelectedTaskListUp:
         assert _scenario(["J", "K"]).lists == _FIRST_FRAME
 
 
-@_UNTIL_THE_VIEW
 class TestTheOrderIsSavedAtOnce:
     def test_the_save_is_given_the_store_in_the_new_order(self) -> None:
-        assert _titles(_scenario(["J"]).saved[-1]) == ["Errands", "Trips", "Nothing"]
+        assert _titles(_kept(["J"])) == ["Errands", "Trips", "Nothing"]
 
     def test_each_move_is_saved(self) -> None:
         assert len(_scenario(["J", "J"]).saved) == 2
 
     def test_the_tasks_of_the_moved_task_list_are_saved_with_it(self) -> None:
-        assert [t.title for t in _scenario(["J"]).saved[-1].lists[1].tasks] == [
-            "Plan trip",
-            "Book hotel",
-        ]
+        assert [t.title for t in _kept(["J"]).lists[1].tasks] == ["Plan trip", "Book hotel"]
 
 
-@_UNTIL_THE_VIEW
 class TestTheOrderHoldsAfterQAndANewRun:
     def test_a_new_run_shows_the_moved_task_list_in_its_place(self) -> None:
         assert _next_run(["J", "q"]).lists == "> Errands\n  Trips\n  Nothing"
@@ -138,10 +134,9 @@ class TestTheOrderHoldsAfterQAndANewRun:
         assert _next_run(["J", "J", "q"]).lists == "> Errands\n  Nothing\n  Trips"
 
     def test_a_new_run_shows_each_task_list_with_its_tasks(self) -> None:
-        assert _next_run(["J", "j", "q"]).tasks == _TRIPS
+        assert _scenario(["j"], _kept(["J", "q"])).tasks == _TRIPS
 
 
-@_UNTIL_THE_VIEW
 class TestKOnTheFirstAndJOnTheLastChangeNothing:
     def test_k_on_the_first_task_list_draws_the_same_lists(self) -> None:
         assert _scenario(["K"]).lists == _FIRST_FRAME
@@ -156,7 +151,6 @@ class TestKOnTheFirstAndJOnTheLastChangeNothing:
         assert _scenario(["j", "j", "J"]).saved == ()
 
 
-@_UNTIL_THE_VIEW
 class TestJAndKWithTheFocusOnTheTasksOrTheDetailDoNothing:
     def test_j_on_the_tasks_saves_nothing(self) -> None:
         assert _scenario(["l", "J"]).saved == ()
