@@ -95,6 +95,22 @@ def moved_up_store(store: Store, index: int) -> Store:
     return Store(_swapped(store.lists, index - 1))
 
 
+def pulled_store(held: Store, read: Store) -> Store:
+    """The store a pull leaves: the task lists `read` from Google, in the places `held` has them.
+
+    A task list is the same task list by its id. One the held store has stays in its place among
+    the held ones; one it has not, new at Google, goes after them in the order Google gave; one
+    held and not read, deleted at Google, is gone. A task list is whole as Google gave it, its
+    title and its tasks included. The held store is the order alone.
+    """
+    place: dict[str, int] = {}
+    for stored in held.lists:
+        place.setdefault(stored.task_list.id, len(place))
+    return Store(
+        tuple(sorted(read.lists, key=lambda stored: place.get(stored.task_list.id, len(place))))
+    )
+
+
 def store_to_text(store: Store) -> str:
     """The indented JSON of the store, format 1, ending in a newline; one store, one text."""
     document: dict[str, object] = {
