@@ -14,6 +14,11 @@ commit = "29ec653"
 filed_during = "S-0010"
 amends = "S-0005"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0008 with the real command under env -i in a fresh clone of main at 2dd9572, which holds the landing 29ec653, each case in a fresh temporary folder D used as HOME, with an invented client file whose addresses are on 127.0.0.1, no token, no config file and no PYTHONUNBUFFERED. The steps of the Bug, `timeout 6 uv run gtasks login` with stdout sent to a file: exit 124, and the file holds two lines, \"Open this URL in a browser to log in:\" and a link that starts with http://127.0.0.1:9/auth, stderr empty; before the fix the file was empty. The same through a pipe into cat, the status of timeout taken from PIPESTATUS: exit 124 and the same two lines. Nothing else broke: in a D with no client file, gtasks pull with stdout sent to a file prints \"No login is stored. Run gtasks login first.\", exit 1, and gtasks prints \"Nothing is pulled yet. Run gtasks pull to store your task lists.\", exit 1; no Traceback in any run, no browser, no process left running. The coordinator read the line count of the two login files (2 each), their first line and the four kept exit statuses, and did not read the link. Limits: the logout and a pull that stores were not run through a pipe; the time between the start of the login and the arrival of the lines was not measured by the run and is held by the edge test, which sees them while the login still waits."
+on = 2026-12-24 10:51:55+00:00
+
 [criterion]
 observed = "Seen by the runner sonnet-s0010 on a clone of main at 6c10061: `timeout 6 uv run gtasks login`, with stdout sent to a file, an invented client, no token and no config file, ends with exit 124 and an empty stdout; the same command with PYTHONUNBUFFERED=1 in its environment ends with exit 124 and stdout holding `Open this URL in a browser to log in:` and the link. So while the login waits for the consent, the two lines sit in a buffer whenever stdout is a file or a pipe."
 expected = "The line `Open this URL in a browser to log in:` and the link are in stdout as soon as the login starts to wait, whatever stdout is, so a login run through a pipe or into a log shows the link while it can still be opened."
