@@ -1,0 +1,21 @@
+id = "U-0007"
+state = "backlog"
+title = "gtasks is named punchlist and run as punch, every behavior unchanged"
+description = "Asked by the developer on 2026-12-24: the application is named punchlist and its command is punch, since it becomes a local-first application and Google Tasks one target of its sync. The Python package becomes punchlist, the console script punch, the prefix of the variables PUNCHLIST_, the folders of the user punchlist, and the name in the project file, the README and the example environment file follows. It changes the names that S-0007, S-0010 and S-0011 landed and no behavior. No code moves the files of an earlier folder named gtasks: the developer moves them by one command given at the landing. Left out: the name of the repository on GitHub and of its folder on this machine, which the developer renames; the words of the record, whose items and lines keep the name gtasks as written; any change to the view, the store or the sync."
+about = [
+    "login",
+    "pull",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-24 12:23:29+00:00
+amends = "S-0007"
+
+[criterion]
+given = "a fresh clone after make sync, and a home folder that holds a client file, a token and a store under the config and state folders named punchlist"
+when = "punch runs, alone or with login, pull or logout"
+invariants = [
+    "each of the four behaves as its gtasks form did before the change -- the view, the login, the pull, the logout -- and every line it prints names punch where it named gtasks",
+    "the client file, the token, the store and the config file are found under the config and state folders named punchlist, and each setting is read from its variable with the prefix PUNCHLIST_",
+    "the old names are gone and not read: no command gtasks is installed, a variable with the prefix GTASKS_ changes nothing, and a folder named gtasks under the config or state folder is neither read nor written",
+]
