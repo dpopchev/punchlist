@@ -25,3 +25,13 @@ side = "project"
 about = [
     "task-list",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Google gives a task as id, title of at most 1024 characters, notes of at most 8192, status needsAction or completed, due as a date whose time part is discarded, completed, updated, deleted, hidden, links, webViewLink, and parent and position, both read-only and changed by the move method alone: position is a string compared as text among the siblings under one parent. A task list holds at most 20,000 non-hidden tasks and a page at most 100, the default page being 20; completed tasks of the Google clients come only with showHidden. The reference states neither the order tasks are returned in nor a sync token: updatedMin and showDeleted are the only filters for a changed-since pull. Read by a fetch agent of the coordinator from the reference of the Google Tasks API on 2026-12-24 (developers.google.com/workspace/tasks/reference/rest/v1/tasks, tasks/list and tasks/move)."
+noted = 2026-12-24 06:43:36+00:00
+side = "project"
+about = [
+    "task",
+    "pull",
+]
