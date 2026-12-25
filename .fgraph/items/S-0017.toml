@@ -51,13 +51,15 @@ commit = "68ff9878d70124725927d7de42e233312bd1d20f"
 
 [[tasks]]
 id = "T-0104"
-state = "started"
+state = "completed"
 title = "Add the titles of the edges and the highlighted row to the model of the view"
 description = "Add to the model of the view a frozen value that holds the two titles of the frame and the pure function that gives them: the top is the title of the selected task list and the bottom the title of the selected task, the task found by its row in the outline, with no mark of its row. Each is given whole, however long, since the frame cuts it. A task list with no task leaves the bottom empty, and a store with no task list leaves both empty. Add the pure function that gives the index of the row drawn highlighted in the focused column: the selected task list, the selected task, or the first line of the detail. Red first for its own reason: the value and the two functions are added first with empty titles and the row -1, so each test fails on its assert. Guards, which pass under that first form: the bottom edge empty for a task list with no task, and both edges empty for an empty store. One assert per test.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_frame_titles.py\nRead only: src/punchlist/outline.py, src/punchlist/store.py, src/punchlist/task.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the app of the view, the README, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_frame_titles.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the function that gives the two titles of the frame and the one that gives the highlighted row"
 created = 2026-12-25 08:55:32+00:00
 started = 2026-12-25 09:02:21+00:00
+completed = 2026-12-25 09:04:50+00:00
+commit = "688c03c74085a91f506b61dde14236a1e558f8d2"
 
 [[tasks]]
 id = "T-0105"
