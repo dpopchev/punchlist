@@ -16,6 +16,11 @@ completed = 2026-12-25 08:08:50+00:00
 agent = "sonnet-s0015"
 commit = "fa3097e"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0015, as a user who is not root (uid 1000), with the real `uv run punch` under env -i in a fresh clone of main at d5100e8, which holds the landing fa3097e, each case in a fresh temporary folder used as HOME with a store of the task list Alpha, holding One with the subtasks Sub one and Sub two, then Two and Three, and the task list Bravo; the view in tmux on its own socket in a pane of 110 by 24, the pane kept after each key. Invariant 1: with the focus on the tasks, J on One gives Two, One selected with Sub one and Sub two under it, Three, the detail still Title: One; K gives the first order again; J on Sub one gives One, Sub two, Sub one selected and still indented under One. Invariant 2: after l, J and q the store file differs from before in two position lines alone, those of the two tasks, exchanged, no id and no parent changed; a second run draws Two, One with its two subtasks, Three, and writes nothing. Invariant 3: K on One, J on Three, K on Sub one and J on Sub two each leave the frame as it was, and the sha256 and the time of change of the store file are the same at all five points of that run; no task entered Bravo and no parent changed. Kept behavior: with the focus on the task lists J moves Alpha below Bravo; with the focus on the detail J and K change neither the frame nor the file. Every exit status 0, no Traceback. The coordinator read the kept frame after J on One, the kept frame after J on Sub one and the kept frame of the second run. Limits: the last check of the runner for processes left over was refused by its session, so it is not confirmed that none remains, each tmux server having been ended on its own socket; a save that fails was not run with the real command and is held by tests with a fake save."
+on = 2026-12-25 08:13:17+00:00
+
 [criterion]
 given = "a store that holds a task list with three tasks, one of them with two subtasks"
 when = "J or K is pressed in the view with the focus on the tasks"
