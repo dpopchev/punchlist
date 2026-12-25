@@ -1,0 +1,12 @@
+id = "U-0010"
+state = "backlog"
+title = "The tests of make install and make release run with no warning of pytest"
+description = "Seen in the criterion run of S-0031 on main: the suite ends 1123 passed, 6 warnings, each a PytestRemovedIn10Warning for a class-scoped fixture defined as an instance method in the tests of the install and of the release, which the next major version of pytest refuses. A smell, no defect today. It is about no term: no term of the record names the packaging. Left out: any change to what the tests assert or to the targets of make."
+complexity = "low"
+created = 2026-12-25 09:59:14+00:00
+filed_during = "S-0031"
+
+[criterion]
+given = "the functional tests of the install and of the release, whose class-scoped fixtures are written as methods of their test classes"
+when = "make check runs"
+then = "it passes with as many tests as before and pytest prints no warning, the six warnings that class-scoped fixtures defined as instance methods are deprecated being gone"
