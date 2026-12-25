@@ -17,7 +17,8 @@ The view is one frame around three columns, the task lists, the tasks of the sel
 and the detail of the selected task, side by side in the widths 1 : 2 : 2 and divided by vertical
 lines; the columns carry no heading. The top edge of the frame shows the title of the selected task
 list and the bottom edge the title of the selected task, each whole where the edge is wide enough
-and cut with `…` where it is not; a task list with no task leaves the bottom edge with no title.
+and cut with `…` where it is not; a task list with no task to show leaves the bottom edge with no
+title.
 A title longer than its column is one row cut with `…`, its mark, indent and done mark counted in
 the width, and is never wrapped; the detail shows the title of the task whole, wrapped. The
 selected row of the column with the focus is drawn in reverse; in the other columns the selected
@@ -26,9 +27,12 @@ with more rows than the terminal leaves it shows a window over them, which moves
 selected row would leave it, as in vim, so the selected row of each column stays in sight with
 `j`, `k`, `J` and `K`; another task list shows its tasks from the top, and a terminal made smaller
 brings the selected row back into the window. No mark shows the rows above or below the window.
-The detail scrolls by line with `j` and `k`. The line
-that says which sync is set up stays under the frame. `h`, `j`, `k`, `l`, `Enter`, `J`, `K` and
-`q` act as before.
+The detail scrolls by line with `j` and `k`. A task that Google marks hidden is not shown in the
+column of the tasks, nor in the detail or on the bottom edge, and no key shows it; a completed task
+is shown, marked `[x]`. A subtask whose parent is hidden stands at the top level, and a task list
+whose tasks are all hidden reads as one with no task: its column is empty and `l` does nothing
+there. The store keeps every hidden task as it was, `punch pull` included. The line that says which
+sync is set up stays under the frame. `h`, `j`, `k`, `l`, `Enter`, `J`, `K` and `q` act as before.
 
 ## The order of the task lists
 
@@ -41,10 +45,12 @@ store holds, puts one new at Google last and drops one deleted there.
 ## The order of the tasks
 
 With the focus on the tasks, `J` moves the selected task one place down and `K` one place up among
-the tasks under the same parent: the top-level tasks of the task list, or the subtasks of one
-task. Its subtasks move with it, it stays selected, and the order is saved to the store at once, so
-it holds after `q` and a new run. On the first task under a parent `K` changes nothing, nor `J` on
-the last, and a task never leaves its parent or its task list. A move exchanges the positions of
+the tasks under the same parent that are shown: the top-level tasks of the task list, or the
+subtasks of one task. A hidden task in the way is passed in the same press: the moved task
+exchanges its position with the next task shown, and the hidden one keeps its own. Its subtasks
+move with it, it stays selected, and the order is saved to the store at once, so it holds after `q`
+and a new run. On the first shown task under a parent `K` changes nothing, nor `J` on the last, and
+a task never leaves its parent or its task list. A move exchanges the positions of
 the two tasks, which is how the column orders them. `punch pull` takes the tasks as Google gives
 them, so it puts the tasks back in the order of Google. With the focus on the detail `J` and `K`
 do nothing.

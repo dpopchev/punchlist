@@ -52,8 +52,9 @@ class StoreError(ValueError):
 class StoredList:
     """A task list with its tasks.
 
-    The tuple keeps the order the tasks were read in; the column of the tasks orders them by their
-    positions, so the move of a task changes the positions of two tasks and nothing more.
+    The tuple keeps the order the tasks were read in, the hidden ones too; the column of the tasks
+    orders the shown ones by their positions, so the move of a task changes the positions of two
+    tasks and nothing more.
     """
 
     task_list: TaskList
@@ -127,10 +128,11 @@ def _with_moved_task(
 def with_moved_down_task(store: Store, list_index: int, task_index: int) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` one place down.
 
-    The row is the row of the column of the tasks of that task list. The task goes one place down
-    among its siblings, its subtasks with it, by the positions the two exchange; the order of the
-    tasks in the tuple and every other task list stay as they were. A task list or a row that is
-    not there, and a task with no sibling below it, leave the store as it is.
+    The row is the row of the column of the tasks of that task list, which shows no hidden task.
+    The task goes one place down among its shown siblings, its subtasks with it, by the positions
+    the two exchange; every hidden task, the order of the tasks in the tuple and every other task
+    list stay as they were. A task list or a row that is not there, and a task with no shown
+    sibling below it, leave the store as it is.
     """
     return _with_moved_task(store, list_index, task_index, moved_down_tasks)
 

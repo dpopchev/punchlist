@@ -25,31 +25,40 @@ invariants = [
 
 [[tasks]]
 id = "T-0121"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the hidden tasks"
 description = "Add the criterion of this work item as functional tests through the app of the view with the test driver of Textual, in a terminal of 80 by 24, with a fake save that keeps what is saved, never through the command. The invented store: a task list with an open task, a hidden task between it and the next, a task with a shown and a hidden subtask, a completed task, and a hidden task with a shown subtask; and a second task list of hidden tasks alone. One class per invariant: the column of the tasks shows no hidden task, the completed one marked as done, and the subtask of a hidden task at the top level; the detail and the bottom edge of the frame name a shown task; J and K pass the hidden task in one press and leave its position alone; after a move every hidden task is as it was and no task is lost, and leaving the view saves nothing; a task list of hidden tasks alone has an empty column and a bare bottom edge, and l does nothing there. The tests that fail today, fourteen in the sample, carry the strict xfail mark of this work item, its definition line naming the Story, and fail on their asserts; the facts that hold already, five in the sample, carry none and stay as guards. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_hidden_tasks.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, tests/functional/test_task_order.py, tests/functional/test_column_window.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, the demo and its tests, every other test, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_hidden_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_hidden_tasks.py, the tests of the criterion through the app of the view, those that fail today under a strict xfail mark of this work item"
 created = 2026-12-25 12:43:59+00:00
+started = 2026-12-25 12:45:05+00:00
+completed = 2026-12-25 12:50:59+00:00
+commit = "e60c2723bb3acadfb823498594f3c60fce71acac"
 
 [[tasks]]
 id = "T-0122"
-state = "backlog"
+state = "completed"
 title = "Add the shown tasks to the module of the task"
 description = "Add to the module of the task a public pure function that gives, from the tasks of a task list, those Google does not mark hidden, in the order given, each the very object given. It is the one home of the rule that a hidden task is not shown. Nothing reads it yet, so no behavior of the view changes and the strict marks of the Task before stay on. Red first for its own reason: the function is added first in its smallest wrong form, returning the tasks as given, so each new test fails on its assert and never on an import. Tests, one assert each, the marker model: no task gives none; a task that is not hidden is shown; a hidden task is left out; the order given is kept; a subtask of a hidden task is shown; a hidden subtask is left out; a shown task is the one given. Three of them pass under the wrong form and are guards. No printed line changes.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_shown_tasks.py\nRead only: src/punchlist/outline.py, tests/task/test_move_tasks.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the arrangement and the moves of the module of the task, the modules of the column, the store and the view, the demo and its tests, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/task/test_shown_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the public pure function shown_tasks, the one home of the rule that a hidden task is not shown"
 created = 2026-12-25 12:44:07+00:00
+started = 2026-12-25 12:50:59+00:00
+completed = 2026-12-25 12:55:52+00:00
+commit = "dd973c7451b709eb9f7d83220c660f8ce9491286"
 
 [[tasks]]
 id = "T-0123"
-state = "backlog"
+state = "completed"
 title = "Read the shown tasks in the rows, the selection and the moves"
 description = "Make the arrangement of the tasks read the shown tasks, and with it every row of the column, the selected task, the detail, the title on the bottom edge of the frame and the row that J and K act on, so every index names a task of the same shown arrangement. A hidden task is left out; a task whose parent is not among the shown tasks stands at the top level, so none that is not hidden is dropped. The move of a task finds its siblings among the shown tasks under one parent and exchanges positions with the next shown one, so one press moves it one row; a hidden task between keeps its position, the tuple keeps its order, exactly the two exchanged tasks change and none is lost. In the model of the view the function that gives the selected task bounds its index by the shown tasks, not by all the stored ones, so a task list of hidden tasks alone reads as one with no task: an empty column, an empty detail, a bare bottom edge, l staying on the task lists, J and K saving nothing. The store keeps every hidden task on load, on save and on a move; the pull is not changed. Each docstring the change makes untrue says shown: of the arrangement, of the moves, of the stored list and its two moves, of the functions of the view that speak of no task. New tests first, each seen failing on its assert: the moves across a hidden sibling in the module of the task, the store after a move, the moves and the columns of the model of the view, the outline and the selected task; the one existing test that says a hidden task is shown is rewritten to say it is not. Then the strict xfail marks of the functional tests of this work item are removed, their definition line included. The section of the README on the view says a hidden task is not shown in the column, the detail and the bottom edge, a completed one is, a subtask of a hidden task stands at the top level, a task list of hidden tasks alone reads as one with none, and the store keeps every hidden task; its section on the order of the tasks says J and K pass a hidden task in one press and the hidden one keeps its position; every line within 100 columns. One assert per test. The files of the earlier Tasks are changed here only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/task.py\nsrc/punchlist/store.py\nsrc/punchlist/view.py\n./README.md\ntests/functional/test_hidden_tasks.py\ntests/outline/test_outline.py\ntests/outline/test_selected_task.py\ntests/task/test_hidden_moves.py\ntests/store/test_hidden_kept.py\ntests/view/test_hidden_moves.py\ntests/view/test_hidden_tasks.py\ntests/task/test_shown_tasks.py\nRead only: src/punchlist/outline.py, src/punchlist/view_app.py, src/punchlist/demo.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the demo and its tests, the pull and what it stores, a key that shows the hidden tasks, hiding the completed tasks, the count of tasks the pull prints."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_hidden_tasks.py tests/outline/test_outline.py tests/outline/test_selected_task.py tests/task/test_hidden_moves.py tests/store/test_hidden_kept.py tests/view/test_hidden_moves.py tests/view/test_hidden_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the arrangement of the tasks and the moves of a task reading the shown tasks, no strict xfail mark of this work item left"
 created = 2026-12-25 12:44:21+00:00
+started = 2026-12-25 12:55:53+00:00
+completed = 2026-12-25 13:11:48+00:00
+commit = "932c441ff8837b434ead15cb7c6e00a691d19a82"
 
 [[knowledge]]
 kind = "finding"

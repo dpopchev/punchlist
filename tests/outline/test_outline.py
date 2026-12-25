@@ -82,8 +82,28 @@ def test_a_completed_task_is_done() -> None:
     assert outline_of([_task("a", "1", status=TaskStatus.COMPLETED)]).rows[0].done
 
 
-def test_a_hidden_task_is_shown() -> None:
-    assert _titles([_task("a", "1", hidden=True)]) == ("a",)
+def test_a_hidden_task_is_not_shown() -> None:
+    assert _titles([_task("a", "1", hidden=True)]) == ()
+
+
+def test_a_hidden_task_between_two_leaves_the_others_in_their_order() -> None:
+    tasks = [_task("a", "1"), _task("b", "2", hidden=True), _task("c", "3")]
+    assert _titles(tasks) == ("a", "c")
+
+
+def test_a_hidden_subtask_is_not_shown() -> None:
+    tasks = [_task("p", "1"), _task("s", "1", parent="p", hidden=True)]
+    assert _titles(tasks) == ("p",)
+
+
+def test_a_task_whose_parent_is_hidden_stands_at_the_top_level() -> None:
+    tasks = [_task("p", "1", hidden=True), _task("s", "1", parent="p")]
+    assert _depths(tasks) == (0,)
+
+
+def test_a_task_whose_parent_is_hidden_is_shown() -> None:
+    tasks = [_task("p", "1", hidden=True), _task("s", "1", parent="p")]
+    assert _titles(tasks) == ("s",)
 
 
 def test_the_first_row_is_selected() -> None:
