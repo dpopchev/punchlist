@@ -17,6 +17,11 @@ commit = "b713a07"
 filed_during = "S-0015"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0019, as a user who is not root (uid 1000), with the real `uv run punch` under env -i in a fresh clone of main at f0af608, which holds the landing b713a07, the home folder and the XDG folders inside one temporary folder per case, the view in tmux at 110 by 24 on its own socket. Invariant 1: on a first run the task list Arrange holds five steps, the fourth titled J and K: move a task, its notes in the detail saying to press l first to put the focus on the tasks, that J and K move the selected task one place down and up among the tasks under its parent, and that the order is saved at once; J pressed on the step moves it below the step Order is saved and K back; a second run draws the same store, its checksum the same. Invariant 2: the store that first run wrote holds 4 task lists and 16 tasks; the note of the step Press h: to lists says that with the focus on the task lists J and K move the selected task list, the note of Order is saved names the task lists and the tasks, no note says J and K work with the focus on the task lists and no more, and every task names a key of the view in its title or its notes. Invariant 3: a store written by a first run of punch at df15431, the commit before the landing, holds 15 tasks; punch of main opens it as it is, Arrange showing its four steps and the older note, and the checksum of the file is the same before and after. No Traceback, no process left. The coordinator read the kept frame of the selected step and the script the runner ran its commands through. Limits: the runner set the variable of the open browser to false in its environment, against the rule of the session that no run sets it; no login ran, so no browser could open; it left the three path variables of punchlist unset, the paths falling inside the temporary folder through the XDG folders."
+on = 2026-12-25 12:43:18+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
