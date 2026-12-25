@@ -23,40 +23,52 @@ invariants = [
 
 [[tasks]]
 id = "T-0112"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the window of a column"
 description = "Add the functional tests of the criterion of this work item. They drive the app of the view with the test driver of Textual in a terminal of 80 by 12, which leaves each column 9 rows, on invented data: 25 task lists of 30 tasks each, the third holding 2. They read the rows each column paints inside its region and which text is painted in reverse, never the whole text the widget holds, so a row past the bottom of the column is not read as shown. Six tests carry the strict xfail mark of this work item, each class by its decorator, and fail on their asserts now: the selected task list and the selected task past the last row shown are drawn in reverse; the window moves one row when the selection leaves it below, and when it leaves it above; after the terminal is made smaller the selected row is drawn in reverse, before the next key and at it. Nine tests pass on the app as it is and stay as guards: the number of rows shown, the window staying while the selection moves inside it, k back to the first row of the task lists and of the tasks, the tasks of the next task list starting at the first task, the rows left by a smaller terminal, the task lists keeping their window while the tasks scroll, the detail showing its first line, and a column that fits never scrolling. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_column_window.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, tests/functional/test_frame_titles.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, the README, every other test, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_column_window.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_column_window.py, the tests of the criterion through the app of the view, six of them under a strict xfail mark of this work item"
 created = 2026-12-25 10:22:47+00:00
+started = 2026-12-25 11:04:22+00:00
+completed = 2026-12-25 11:12:39+00:00
+commit = "2a9c5566a1a3ed6d4eb2b2b61cf0b13921f41712"
 
 [[tasks]]
 id = "T-0113"
-state = "backlog"
+state = "completed"
 title = "Add the window of a column to the model of the view"
 description = "Add to the model of the view the pure function that gives the index of the first row shown from the number of rows of a column, the selected row, the height and the last first row. It follows the rule of a window that moves only when the selection would leave it, by as many rows as that takes: to the selected row when it leaves above, so that it is the last row shown when it leaves below. A column that fits has the top 0, the window leaves no empty row below the last one, a selection past the rows stands on the last one, and a height of 0 or less keeps the top. The same arguments given again with the top it returned give the same top. Add the frozen value of a window, its top and its rows, and the pure function that gives it from the rows, the selected row, the height and the last top. Add the pure function that gives the selected row of any column, the selected task list, the selected task, or the first line of the detail, whether the column has the focus or not; the function that gives the row of the focused column is reduced to it. The view holds no new field: the height is known only at a paint, as the width is for the cut of a row. Red first for its own reason: the three functions are added first in their smallest wrong form, returning the top unchanged, all the rows, and 0, so each new test fails on its assert and never on an import. Guards under that first form: a selection inside the window, on its first row and on its last, a column that fits at the top 0, a column with no row, no height, all the rows for a column that fits, and the detail. One assert per test, the marker view. Nothing in the app uses the functions yet, so no behavior changes.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_window.py\nRead only: src/punchlist/outline.py, tests/view/test_frame_titles.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the app of the view, the modules of the columns, the README, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_window.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the pure function that gives the first row shown, the one that gives the window of the rows, the one that gives the selected row of a column, and the frozen value of a window"
 created = 2026-12-25 10:22:58+00:00
+started = 2026-12-25 11:12:39+00:00
+completed = 2026-12-25 11:17:51+00:00
+commit = "160a55be2ff4b00a359445a00be7cd7f113fa719"
 
 [[tasks]]
 id = "T-0114"
-state = "backlog"
+state = "completed"
 title = "Add the window to the column widget"
 description = "Give the column widget a selected row, as an optional keyword at its creation and at the showing of rows. Given one, the widget asks for its rows at its width as before, takes the window over them from the pure function of the model of the view at the height it has at that paint, keeps the top of that window for the next paint, and paints the rows of the window. The highlighted row is the row given as before, shifted by the top of the window and painted in reverse only when it is inside the window. The window moves also when new rows are shown, so keys queued before one paint are read against the window the key before left. A resize paints again, and a smaller height brings the selected row back into the window. Given no selected row the widget paints every row from the top, as it does now. Nothing in the app passes a selected row yet, so no behavior changes. Red first for its own reason: the keyword is added first and ignored, so each new test fails on its assert. Guards under that form: no row highlighted when none is, the first rows for the first row selected, and every row from the top with no selected row. The tests drive the widget in a small app of their own and read the rows painted in its region and the reverse of the painted text. One assert per test, the marker view.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_column_window.py\nRead only: src/punchlist/view.py, tests/view_app/test_column_text.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the model of the view, the README, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view_app/test_column_window.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, a column widget that is given the selected row to keep in sight and paints the window of its rows at the height it has at each paint"
 created = 2026-12-25 10:23:06+00:00
+started = 2026-12-25 11:17:51+00:00
+completed = 2026-12-25 11:24:54+00:00
+commit = "594dd54650119433c14e70beb7c3272d6f25351d"
 
 [[tasks]]
 id = "T-0115"
-state = "backlog"
+state = "completed"
 title = "Scroll the columns of the view in its app"
 description = "Give each of the three columns of the app its selected row from the pure function of the model of the view, at the composing and at each key, the keys that arrange included, so the selected row of every column stays in sight and the highlight stays on the focused column alone. The keys h, j, k, l, Enter, J, K and q, the cut of the rows, the titles on the edges of the frame and the line of the sync act as before; the detail keeps its own scroll by j and k. Update the docstring of the app: a column with more rows than its height shows a window that moves only when the selected row would leave it. Remove the strict xfail marks of the functional tests of this work item, which now pass, their definition line and their decorators included. Add tests of J and K at the edge of the window, for the task lists and for the tasks: moved down from the last row shown and moved up from the first row shown, the moved row painted in reverse. J from the last row shown, for both columns, fails on an assert before the change; K from the first row shown passes before it and is kept as a guard. Add to the section of the README on the view that a column longer than the terminal scrolls with the selection, and that no mark shows the rows above or below. One assert per test. The files of the earlier Tasks are changed here only where the gate asks for it.\nFiles it changes:\n./README.md\nsrc/punchlist/view_app.py\ntests/functional/test_column_window.py\ntests/view_app/test_window_arrange.py\nsrc/punchlist/view.py\ntests/view/test_window.py\ntests/view_app/test_column_window.py\nRead only: tests/functional/test_view.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the command, the store, the other pure modules, the pull and the login, any printed line other than the view itself."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_column_window.py tests/view_app/test_window_arrange.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the three columns given their selected row at the composing and at each key, no strict xfail mark of this work item left"
 created = 2026-12-25 10:23:16+00:00
+started = 2026-12-25 11:24:54+00:00
+completed = 2026-12-25 11:42:46+00:00
+commit = "f4aced19a03890ddbd6ee9f103fbad47c5aa0f59"
 
 [[knowledge]]
 kind = "finding"

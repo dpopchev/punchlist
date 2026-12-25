@@ -24,6 +24,8 @@ from punchlist.view import (
     moved_left_view,
     moved_right_view,
     moved_up_view,
+    selected_row,
+    shown_window,
     unsaved_line,
 )
 
@@ -32,10 +34,11 @@ RowsAt = Callable[[int], list[str]]
 
 
 class ColumnText(Static):
-    """One column: its rows drawn as the width it has takes them, one row highlighted or none.
+    """One column: a window over its rows at the size it has, one row highlighted or none.
 
     The rows are asked for at the width the column has at each paint; markup is off, so square
-    brackets stay whole.
+    brackets stay whole. Given a selected row, the column shows as many rows as its height holds,
+    moved only when the selected row would leave them; given none, it shows every row from the top.
     """
 
     def __init__(
@@ -43,31 +46,55 @@ class ColumnText(Static):
         rows_at: RowsAt,
         row: int | None,
         *,
+        selected: int | None = None,
         id: str | None = None,
         classes: str | None = None,
     ) -> None:
         super().__init__(markup=False, id=id, classes=classes)
         self._rows_at = rows_at
         self._row = row
+        self._selected = selected
+        self._top = 0
 
-    def show(self, rows_at: RowsAt, row: int | None) -> None:
-        """Draw the rows of `rows_at`, the row at that index highlighted, at the next paint."""
+    def show(self, rows_at: RowsAt, row: int | None, *, selected: int | None = None) -> None:
+        """Draw the rows of `rows_at`, the row at that index highlighted, at the next paint.
+
+        The window moves at once to the selected row, so a key pressed after another is read
+        against the window the first one left.
+        """
         self._rows_at = rows_at
         self._row = row
+        self._selected = selected
+        self._shown()
         self.refresh()
 
-    def render(self) -> Content:
-        """The rows at the width the column has when it is painted, the highlighted one reversed.
+    def _shown(self) -> tuple[int, list[str]]:
+        """The first row shown and the rows shown, the top kept for the next call.
 
-        The width is known only once the column is laid out, so the rows are asked for at each
-        paint; a resize paints again.
+        The width and the height are known only once the column is laid out, so they are read
+        here; before then no height is known and the top stays. With no selected row every row is
+        shown from the top.
         """
         rows = self._rows_at(self.content_size.width)
+        if self._selected is None:
+            return 0, rows
+        window = shown_window(rows, self._selected, self.content_size.height, self._top)
+        self._top = window.top
+        return window.top, list(window.rows)
+
+    def render(self) -> Content:
+        """The rows shown at the size the column has when it is painted, the highlighted reversed.
+
+        The size is asked at each paint, so a resize paints again and a smaller height brings the
+        selected row back into the window.
+        """
+        first, rows = self._shown()
         content = Content("\n".join(rows))
-        if self._row is None or self._row >= len(rows):
+        if self._row is None or not 0 <= self._row - first < len(rows):
             return content
-        start = sum(len(row) + 1 for row in rows[: self._row])
-        return content.stylize("reverse", start, start + len(rows[self._row]))
+        index = self._row - first
+        start = sum(len(shown) + 1 for shown in rows[:index])
+        return content.stylize("reverse", start, start + len(rows[index]))
 
 
 def _rows_at(view: View, store: Store, column: Column) -> RowsAt:
@@ -91,10 +118,12 @@ class ViewApp(App[None]):
     The three columns are always on the screen, side by side, in one frame: its top edge shows the
     title of the selected task list and its bottom edge that of the selected task, each whole
     where the edge is wide enough and cut with a mark where it is not. A row of the task lists or
-    of the tasks too long for its column is one row cut with the same mark; the detail wraps. The
-    selected row of the focused column is drawn in reverse. j and k move inside the focused
-    column, l and Enter move the focus to the right and h to the left, q leaves. J and K move the
-    selected task list, with the focus on the task lists, or the selected task, with the focus on
+    of the tasks too long for its column is one row cut with the same mark; the detail wraps. A
+    column with more rows than its height shows a window over them, which moves only when the
+    selected row would leave it, so the selected row of each column is always shown. The selected
+    row of the focused column is drawn in reverse. j and k move inside the focused column, l and
+    Enter move the focus to the right and h to the left, q leaves. J and K move the selected task
+    list, with the focus on the task lists, or the selected task, with the focus on
     the tasks, one place down or up and save the order at once; a save that fails leaves the order
     as it was. Under the columns one line says which sync is set up, or that the order could not
     be saved.
@@ -137,6 +166,7 @@ class ViewApp(App[None]):
                 yield ColumnText(
                     _rows_at(self._view, self._store, column),
                     _highlighted(self._view, column),
+                    selected=selected_row(self._view, column),
                     id=column.value,
                     classes=_classes(self._view, column),
                 )
@@ -157,7 +187,11 @@ class ViewApp(App[None]):
         self._title(self.query_one("#frame", Horizontal))
         for column in Column:
             widget = self.query_one(f"#{column.value}", ColumnText)
-            widget.show(_rows_at(view, self._store, column), _highlighted(view, column))
+            widget.show(
+                _rows_at(view, self._store, column),
+                _highlighted(view, column),
+                selected=selected_row(view, column),
+            )
             widget.set_class(column is view.focus, "focused")
 
     def _arrange(self, move: Callable[[View, Store, SaveStore], Arrangement]) -> None:
