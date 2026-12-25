@@ -15,6 +15,11 @@ agent = "haiku-u0009"
 commit = "df15431"
 filed_during = "S-0015"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0009, as a user who is not root (uid 1000), with the real `uv run punch` under env -i in a fresh clone of main at 7135540, which holds the landing df15431, on an invented store of two task lists, the first holding the tasks One, Two and Three, One with two subtasks, the view in tmux at 110 by 24 on its own socket. With the focus on the tasks, J on One draws Two, One selected with its two subtasks still indented under it, Three, the detail naming One; j then J on the first subtask draws it below the second, still under One and selected; K brings it back above. The store after the run differs from the one before in the positions of One and Two, exchanged, and in a newline at the end of the file that the invented file lacked and a save writes; no other field changed. A second run of punch on the same store draws the order the first left. make check exits 0 and ends 1178 passed, all checks passed; the store module imports nothing from the module of the column of the tasks, its two moves coming from the module of the task. No Traceback, no process left. The coordinator read the kept frame after the first J. The first try of the runner sent one key too many, changed nothing, the checksum of the store being the same, and was run again from the start."
+on = 2026-12-25 12:20:59+00:00
+
 [criterion]
 given = "a store that holds a task list with three tasks, one of them with two subtasks"
 when = "J or K is pressed in the view with the focus on the tasks"
