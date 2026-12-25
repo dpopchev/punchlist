@@ -1,5 +1,6 @@
 """The view of punchlist -- the focused column, what each column has selected, the moves."""
 
+import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from enum import Enum
@@ -285,3 +286,84 @@ def column_lines(view: View, store: Store, column: Column) -> list[str]:
             return [] if task is None else detail_lines(task)[view.detail_scrolled :]
         case _:
             assert_never(column)
+
+
+ELLIPSIS = "\u2026"
+
+
+def _cells(char: str) -> int:
+    """The terminal cells one character takes: 0 for a combining mark, 2 for a wide one, else 1."""
+    if unicodedata.combining(char):
+        return 0
+    return 2 if unicodedata.east_asian_width(char) in ("W", "F") else 1
+
+
+def cut_row(row: str, width: int) -> str:
+    """The row as it is when it fits `width` cells, else cut to `width` cells ending in the mark.
+
+    The mark is the one character U+2026, the one Textual draws on the edge of a frame. A wide
+    character that would cross the end is dropped. A width of 0 or less leaves nothing.
+    """
+    if sum(_cells(char) for char in row) <= width:
+        return row
+    kept, used = "", 0
+    for char in row:
+        if used + _cells(char) > width - 1:
+            break
+        kept, used = kept + char, used + _cells(char)
+    return kept + ELLIPSIS if width > 0 else ""
+
+
+def column_rows(view: View, store: Store, column: Column, width: int) -> list[str]:
+    """The rows one column draws at `width` cells: its lines, each of the lists and the tasks cut.
+
+    A row counts whole against the width, its selection mark, its indentation and its done mark
+    with it. The detail is not cut: its lines are wrapped whole where they are drawn.
+    """
+    lines = column_lines(view, store, column)
+    match column:
+        case Column.LISTS | Column.TASKS:
+            return [cut_row(line, width) for line in lines]
+        case Column.DETAIL:
+            return lines
+        case _:
+            assert_never(column)
+
+
+@dataclass(frozen=True)
+class Edges:
+    """The titles of the two edges of the frame: the top one and the bottom one, "" for none."""
+
+    top: str = ""
+    bottom: str = ""
+
+
+def frame_titles(view: View, store: Store) -> Edges:
+    """The titles of the edges: the selected task list on the top, the selected task below.
+
+    Each is given whole, the frame cuts it to its width. A task list with no task has no title
+    on the bottom edge, and a store with no task list none on either.
+    """
+    stored = _stored_list(view, store)
+    task = _selected_task(view, store)
+    return Edges(
+        "" if stored is None else stored.task_list.title,
+        "" if task is None else task.title,
+    )
+
+
+def focused_row(view: View) -> int:
+    """The index of the row drawn highlighted in the focused column.
+
+    The selected task list, the selected task, or the first line of the detail, which has no
+    selection of its own.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return view.list_selected
+        case Column.TASKS:
+            return view.task_selected
+        case Column.DETAIL:
+            return 0
+        case _:
+            assert_never(view.focus)

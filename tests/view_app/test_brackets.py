@@ -30,11 +30,11 @@ _STORE = Store((StoredList(TaskList("l1", "[bold]Home[/bold]", ""), (_TASK,)),))
 
 
 def _shown(column: str) -> str:
-    """Run the app over the invented store and return the text of one column."""
+    """Run the app over the invented store in 110 by 24 and return the text of one column."""
 
     async def drive() -> str:
         app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None)
-        async with app.run_test() as pilot:
+        async with app.run_test(size=(110, 24)) as pilot:
             await pilot.pause()
             return str(app.query_one(f"#{column}", Static).render())
 

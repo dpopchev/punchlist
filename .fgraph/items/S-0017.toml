@@ -26,49 +26,64 @@ invariants = [
 
 [[tasks]]
 id = "T-0102"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the frame titles"
 description = "Add the functional tests of the criterion of this work item. They drive the app of the view with the test driver of Textual in a terminal of 80 by 24, on invented data: a task list whose title is longer than its column, holding a task and a subtask whose titles are longer than theirs, a second task list, and a third whose title is longer than the top edge and which holds no task. They read the text drawn on the two edges of the frame, the rows of each column, which row is drawn in reverse and where the line of the sync stands. Seventeen tests carry the strict xfail mark of this work item, each class by its decorator: they fail on their asserts now, the frame being absent, and a missing frame is handled so that none fails on a lookup. Five tests pass on the present app and are kept as guards: no column carries a heading, the detail shows the whole title, the detail wraps it on a second row, and no other column is drawn in reverse, twice. One assert per test, the marker functional.\nFiles it changes:\ntests/functional/test_frame_titles.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, tests/functional/test_view.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, the README, every other test, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_frame_titles.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_frame_titles.py, the tests of the criterion through the app of the view, seventeen of them under the strict xfail mark of this work item"
 created = 2026-12-25 08:55:17+00:00
+started = 2026-12-25 08:56:30+00:00
+completed = 2026-12-25 08:59:23+00:00
+commit = "5289d71446dd03640fa942fe9938cab94f65ec10"
 
 [[tasks]]
 id = "T-0103"
-state = "backlog"
+state = "completed"
 title = "Add the cut of a row to the model of the view"
 description = "Add to the model of the view the cut of a row to a width counted in terminal cells, and the rows of a column at a width. A row that fits is kept as it is; a longer one is cut to exactly the width and ends in the single character U+2026, the mark Textual draws on the edge of a frame. A wide character counts two cells and one that would cross the end is dropped; a combining mark counts none; a width of 0 or less leaves nothing. The rows of the task lists and of the tasks are cut, their selection mark, their indentation and their done mark counted in the width; the rows of the detail are not cut; a task list with no task gives no row. Both functions are pure. Red first for its own reason: the two functions are added first giving the row and the lines back unchanged, so each test fails on its assert and never on an import. Guards, which pass under that first form: a row that fits is kept, an empty row, a combining mark, rows that fit equal the lines, the detail is never cut, no task gives no row. One assert per test.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_cut.py\nRead only: src/punchlist/overview.py, src/punchlist/outline.py, src/punchlist/detail.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the app of the view, the modules of the columns, the README, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_cut.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the function that cuts a row to a width and the one that gives the rows of a column at a width"
 created = 2026-12-25 08:55:24+00:00
+started = 2026-12-25 08:59:28+00:00
+completed = 2026-12-25 09:02:21+00:00
+commit = "68ff9878d70124725927d7de42e233312bd1d20f"
 
 [[tasks]]
 id = "T-0104"
-state = "backlog"
+state = "completed"
 title = "Add the titles of the edges and the highlighted row to the model of the view"
 description = "Add to the model of the view a frozen value that holds the two titles of the frame and the pure function that gives them: the top is the title of the selected task list and the bottom the title of the selected task, the task found by its row in the outline, with no mark of its row. Each is given whole, however long, since the frame cuts it. A task list with no task leaves the bottom empty, and a store with no task list leaves both empty. Add the pure function that gives the index of the row drawn highlighted in the focused column: the selected task list, the selected task, or the first line of the detail. Red first for its own reason: the value and the two functions are added first with empty titles and the row -1, so each test fails on its assert. Guards, which pass under that first form: the bottom edge empty for a task list with no task, and both edges empty for an empty store. One assert per test.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_frame_titles.py\nRead only: src/punchlist/outline.py, src/punchlist/store.py, src/punchlist/task.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the app of the view, the README, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_frame_titles.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the function that gives the two titles of the frame and the one that gives the highlighted row"
 created = 2026-12-25 08:55:32+00:00
+started = 2026-12-25 09:02:21+00:00
+completed = 2026-12-25 09:04:50+00:00
+commit = "688c03c74085a91f506b61dde14236a1e558f8d2"
 
 [[tasks]]
 id = "T-0105"
-state = "backlog"
+state = "completed"
 title = "Add the column that draws its rows at its width"
 description = "Add to the shell of the view a column widget: a text widget with markup off that is given a function from a width to rows, and a row to highlight or none. At each paint it asks for the rows at the width inside its padding and draws them joined by a line break, the highlighted row in reverse; it paints again when it is shown other rows and when the terminal is resized, and square brackets stay whole. A row index past the rows highlights nothing. It asks at paint time and never on the resize event, since the width is 0 before the first layout and a first frame drawn there has empty columns. Nothing in the app uses the widget yet. The tests drive it in a small app of their own and read what was painted, the reverse read from the style of the painted segments. Red first for its own reason: the widget is added first painting nothing, so each test fails on its assert. Guards, which pass under that first form: no index, and an index past the rows, highlight nothing. One assert per test.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_column_text.py\nRead only: src/punchlist/view.py, tests/view_app/test_brackets.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the model of the view, the README, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view_app/test_column_text.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, a column widget that asks for its rows at the width it has at each paint and highlights one row"
 created = 2026-12-25 08:55:39+00:00
+started = 2026-12-25 09:04:50+00:00
+completed = 2026-12-25 09:07:37+00:00
+commit = "526619b2e04172b591cd05070d5f7989516fffc2"
 
 [[tasks]]
 id = "T-0106"
-state = "backlog"
+state = "completed"
 title = "Draw the frame of the view in its app"
 description = "Draw the three columns inside one frame with a round border. The title of the selected task list stands on its top edge and that of the selected task on its bottom edge, both aligned left, which the bottom edge is not by default, and both passed as plain text, so square brackets stay whole; an empty title leaves its edge bare. They are set again at each key, the keys that arrange included. The columns use the new column widget, their rows being the pure rows of the view at their width and the highlighted row that of the focused column alone. The columns lose their own border: the second and the third get a vertical divider on their left, none has a heading, and the widths stay one, two and two parts. The class of the focused column stays, with no style of its own. The line of the sync stays under the frame, and the keys h, j, k, l, Enter, J, K and q and the line of a save that failed act as before. The docstring of the app says what is drawn now. Remove the strict xfail marks of the functional tests of this work item, which now pass. Rewrite the one existing test this breaks: the test of a style pair in the title of a task list, which asserted the title whole in a column of 13 cells at 80 by 24, runs at 110 by 24. Add the tests of the frame in the app: brackets whole on both edges, the titles after J and after k, bare edges for an empty store, a cut at 60 and at 20 columns; each fails on an assert before the change, and three tests of the brackets at 110 by 24 pass before it, as guards of what stays. Add a section on the view to the README. The files of the earlier Tasks are changed here only where the gate asks for it.\nFiles it changes:\n./README.md\nsrc/punchlist/view_app.py\ntests/functional/test_frame_titles.py\ntests/view_app/test_brackets.py\ntests/view_app/test_frame.py\nsrc/punchlist/view.py\ntests/view/test_cut.py\ntests/view/test_frame_titles.py\ntests/view_app/test_column_text.py\nRead only: tests/functional/test_view.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the command, the store, the other pure modules, the pull and the login, any printed line other than the view itself."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_frame_titles.py tests/view_app/test_brackets.py tests/view_app/test_frame.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the three columns inside one frame with the titles on its edges, no border of a column and no strict xfail mark left"
 created = 2026-12-25 08:55:50+00:00
+started = 2026-12-25 09:07:38+00:00
+completed = 2026-12-25 09:13:03+00:00
+commit = "0be532b9d5f765ed1f596cfdede1c6df79c2b705"
 
 [[knowledge]]
 kind = "finding"

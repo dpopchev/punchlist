@@ -6,6 +6,7 @@ from typing import ClassVar
 from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
 from textual.containers import Horizontal
+from textual.content import Content
 from textual.widgets import Static
 
 from punchlist.store import SaveStore, Store, StoreError
@@ -14,7 +15,9 @@ from punchlist.view import (
     Arrangement,
     Column,
     View,
-    column_lines,
+    column_rows,
+    focused_row,
+    frame_titles,
     move_selected_down,
     move_selected_up,
     moved_down_view,
@@ -24,10 +27,57 @@ from punchlist.view import (
     unsaved_line,
 )
 
+# The rows a column draws at a width in cells.
+RowsAt = Callable[[int], list[str]]
 
-def _text(view: View, store: Store, column: Column) -> str:
-    """The lines of one column joined by a line break."""
-    return "\n".join(column_lines(view, store, column))
+
+class ColumnText(Static):
+    """One column: its rows drawn as the width it has takes them, one row highlighted or none.
+
+    The rows are asked for at the width the column has at each paint; markup is off, so square
+    brackets stay whole.
+    """
+
+    def __init__(
+        self,
+        rows_at: RowsAt,
+        row: int | None,
+        *,
+        id: str | None = None,
+        classes: str | None = None,
+    ) -> None:
+        super().__init__(markup=False, id=id, classes=classes)
+        self._rows_at = rows_at
+        self._row = row
+
+    def show(self, rows_at: RowsAt, row: int | None) -> None:
+        """Draw the rows of `rows_at`, the row at that index highlighted, at the next paint."""
+        self._rows_at = rows_at
+        self._row = row
+        self.refresh()
+
+    def render(self) -> Content:
+        """The rows at the width the column has when it is painted, the highlighted one reversed.
+
+        The width is known only once the column is laid out, so the rows are asked for at each
+        paint; a resize paints again.
+        """
+        rows = self._rows_at(self.content_size.width)
+        content = Content("\n".join(rows))
+        if self._row is None or self._row >= len(rows):
+            return content
+        start = sum(len(row) + 1 for row in rows[: self._row])
+        return content.stylize("reverse", start, start + len(rows[self._row]))
+
+
+def _rows_at(view: View, store: Store, column: Column) -> RowsAt:
+    """The rows of one column of the view, by the width asked for."""
+    return lambda width: column_rows(view, store, column, width)
+
+
+def _highlighted(view: View, column: Column) -> int | None:
+    """The row of the column to highlight: that of the focused column, none for the others."""
+    return focused_row(view) if column is view.focus else None
 
 
 def _classes(view: View, column: Column) -> str:
@@ -38,7 +88,11 @@ def _classes(view: View, column: Column) -> str:
 class ViewApp(App[None]):
     """The task lists, the tasks of the selected task list and the detail of the selected task.
 
-    The three columns are always on the screen, side by side. j and k move inside the focused
+    The three columns are always on the screen, side by side, in one frame: its top edge shows the
+    title of the selected task list and its bottom edge that of the selected task, each whole
+    where the edge is wide enough and cut with a mark where it is not. A row of the task lists or
+    of the tasks too long for its column is one row cut with the same mark; the detail wraps. The
+    selected row of the focused column is drawn in reverse. j and k move inside the focused
     column, l and Enter move the focus to the right and h to the left, q leaves. J and K move the
     selected task list, with the focus on the task lists, or the selected task, with the focus on
     the tasks, one place down or up and save the order at once; a save that fails leaves the order
@@ -47,9 +101,12 @@ class ViewApp(App[None]):
     """
 
     CSS = """
-    .column { width: 1fr; height: 100%; padding: 0 1; border: round $panel; }
-    #tasks, #detail { width: 2fr; }
-    .column.focused { border: round $accent; }
+    #frame {
+        height: 1fr; border: round $panel;
+        border-title-align: left; border-subtitle-align: left;
+    }
+    .column { width: 1fr; height: 100%; padding: 0 1; }
+    #tasks, #detail { width: 2fr; border-left: solid $panel; }
     #sync { height: 1; padding: 0 1; }
     """
 
@@ -72,23 +129,35 @@ class ViewApp(App[None]):
         self._view = View()
 
     def compose(self) -> ComposeResult:
-        """Yield the three columns, each a Static; markup is off to keep square brackets."""
-        with Horizontal():
+        """Yield one frame around the three columns, its titles on its edges, and the sync line."""
+        frame = Horizontal(id="frame")
+        self._title(frame)
+        with frame:
             for column in Column:
-                yield Static(
-                    _text(self._view, self._store, column),
+                yield ColumnText(
+                    _rows_at(self._view, self._store, column),
+                    _highlighted(self._view, column),
                     id=column.value,
                     classes=_classes(self._view, column),
-                    markup=False,
                 )
         yield Static(sync_line(self._sync), id="sync", markup=False)
 
+    def _title(self, frame: Horizontal) -> None:
+        """Put the titles of the view on the edges of the frame, whole; the frame cuts them.
+
+        A title is plain text, so square brackets stay whole, and an empty one leaves its edge bare.
+        """
+        edges = frame_titles(self._view, self._store)
+        frame.border_title = Content(edges.top) if edges.top else None
+        frame.border_subtitle = Content(edges.bottom) if edges.bottom else None
+
     def _move(self, view: View) -> None:
-        """Keep the view and draw its columns: their lines, and `focused` on the one in focus."""
+        """Keep the view and draw it: titles, rows, the highlight, and `focused` on the focus."""
         self._view = view
+        self._title(self.query_one("#frame", Horizontal))
         for column in Column:
-            widget = self.query_one(f"#{column.value}", Static)
-            widget.update(_text(view, self._store, column))
+            widget = self.query_one(f"#{column.value}", ColumnText)
+            widget.show(_rows_at(view, self._store, column), _highlighted(view, column))
             widget.set_class(column is view.focus, "focused")
 
     def _arrange(self, move: Callable[[View, Store, SaveStore], Arrangement]) -> None:
