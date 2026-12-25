@@ -39,3 +39,14 @@ description = "In the module of the demo three texts are brought in line with wh
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_alone_notes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the notes of the task list Arrange that name J and K with the focus on the task lists, and the note of the saved order that names the tasks too"
 created = 2026-12-25 12:11:18+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0119 and T-0120 of S-0019 were filed from the draft of the drafter haiku-s0019, made in a clone of main at a04ef10 on 2026-12-25: each check exits 1 at the commit before its Task with its tests applied, 5 failed and 2 failed, and 0 after; the suite ends 1129 passed after the first Task and make check landing 1131 passed after the second, counted before U-0009 added one test. The demo goes from 15 tasks to 16: the task list Arrange gains the step J and K: move a task before the step of the saved order, and two notes are reworded; the words were shown to the developer on 2026-12-25 before the start. With the real punch in tmux on a first run the new step is selected by j, l, j, j, j, and J pressed on it moves it below the step of the saved order, K back. Open: the third invariant, a store that exists gets no new step, has no test of its own for a store that holds the demo of an earlier run, and is left to the run of the criterion; the tests of the first two invariants read phrases of the notes, not their meaning; the docstring of the app that the item names was right already, the stale one being that of the function that builds the task list Arrange. The drafter reported staged changes in the checkout of main; the coordinator read its status and it was clean. Run by the drafter, not by the coordinator. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-25 12:11:26+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+]
