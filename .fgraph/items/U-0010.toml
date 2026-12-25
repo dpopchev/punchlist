@@ -20,3 +20,13 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/test_install.py, its class-scoped fixtures at module level, and the like in the tests of the release beside it, no warning of pytest left"
 created = 2026-12-25 13:08:46+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task T-0124 of U-0010 was filed as a guard from the draft of the drafter haiku-u0010, made in a clone of main at 1619d2a on 2026-12-25 while S-0020 was being built: its check, which raises the warning of the removal as an error, exits 1 on main with 3 passed and 22 errors and 0 on the sample with 25 passed; make check ends 1186 passed and 6 warnings before, make check landing 1186 passed and no warning after; the 25 test names of the two modules are the same before and after. The form chosen is a fixture of class scope at the level of the module; not taken: a class method under the fixture decorator, the remedy pytest names, which keeps every name, and one fixture with a parameter, which would change the names of the tests. Open, left out of the Task: a line in the settings of pytest that turns this warning into an error for every run, so it cannot come back unseen; with it make check exits 2 on main as it is and 0 on the sample. The check asks uv for its cache and its Python folder before the home folder is changed, so no run fetches packages into a temporary cache. Run by the drafter, not by the coordinator. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-25 13:08:52+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
