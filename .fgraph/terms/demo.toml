@@ -1,3 +1,6 @@
 name = "demo"
 meaning = "the store punch writes at its first run, whose task lists are a tour of the view and whose tasks are its steps"
 added = 2026-12-25 08:25:21.366286+00:00
+is_a = [
+    "store",
+]
