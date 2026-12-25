@@ -1,0 +1,16 @@
+id = "U-0011"
+state = "backlog"
+title = "The docstrings of the column of the tasks and the README say what holds since the hidden tasks are not shown"
+description = "Found by the lane sonnet-s0020 on 2026-12-25 and reported in its hand-back, not fixed: the module of the column of the tasks was read only in its Tasks, so its two docstrings kept the words from before S-0020, and lines 85 and 87 of the README, of an older section, are over 100 columns. No behavior changes. Left out: any change to what the view shows, and the place of a subtask of a hidden task among the top-level tasks, which is the open finding S-0020#1."
+about = [
+    "column",
+    "task",
+]
+complexity = "low"
+created = 2026-12-25 13:16:58+00:00
+filed_during = "S-0020"
+
+[criterion]
+given = "main after S-0020, where the docstring of the outline of a task list says that no task is dropped and two lines of an older section of the README are longer than 100 columns"
+when = "make check runs"
+then = "it passes with as many tests as before; the docstrings of the two functions of the column of the tasks that give the outline and its tasks say that the hidden tasks are left out and that a task whose parent is not among the shown ones stands at the top level, and no line of the README is longer than 100 columns"
