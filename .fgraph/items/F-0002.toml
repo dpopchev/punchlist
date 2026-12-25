@@ -106,3 +106,16 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The view shows a completed task, marked as done, and does not show a task that Google marks hidden; the store keeps both, since a sync needs them. Why: a completed task is what the user just did and may open again, while a hidden one is a completed task the user cleared away in a Google client. Not taken: hiding the completed tasks; showing the hidden ones as the others, as S-0008#3 has it until the Story filed for this lands. Recommended by the coordinator and agreed by the developer on 2026-12-25."
+noted = 2026-12-25 08:25:43+00:00
+side = "project"
+about = [
+    "task",
+    "view",
+]
+supersedes = [
+    "F-0002#7",
+]
