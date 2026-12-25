@@ -21,6 +21,7 @@ hypothesis = "if punch works against the real Google Tasks as it does against th
 kind = "decision"
 text = "The run of punch against the real Google Tasks is no part of F-0003: punchlist is local first, and the Feature is the browsing and arranging on this machine. Removed on the word of the developer on 2026-12-25, a day after the coordinator filed it. The run stays open as the developer's own step, with no item: the stories S-0002 to S-0005 of F-0001 keep having no answer and the Risk R-0002 stays open until he runs punch login, punch pull and punch logout against his account, which belongs with the work on the sync. Not taken: keeping the Spike in the Backlog outside the Feature, which fgraph refuses for an item of a started Feature."
 noted = 2026-12-25 08:12:39+00:00
+side = "project"
 about = [
     "login",
     "pull",
