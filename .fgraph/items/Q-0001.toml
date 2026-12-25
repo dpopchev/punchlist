@@ -1,0 +1,17 @@
+id = "Q-0001"
+state = "backlog"
+title = "Whether punch works against the real Google Tasks as against the stand-ins of its tests is answered by a run of the developer"
+description = "The run is the developer's alone: it needs his client file, his browser and his account, and no agent reads his store or his token. He runs make sync, punch login, punch pull, punch with one task list moved by J, punch pull again and punch logout, and says the last line each printed and whether his task lists showed; the coordinator keeps that as the progress note of the Spike and never the content of a task. Its one Task is added when the developer is ready to run, so that the landing of S-0015 starts nothing that waits on him. A yes also answers the stories S-0002 to S-0005 of F-0001, which have no answer, and the Risk R-0002; a no files one Bug per step that failed.\nfalsified by: a traceback, a command that hangs, or any step that ends otherwise than the hypothesis says\nbudget: one run of each command by the developer"
+parent = "F-0003"
+realizes = 6
+about = [
+    "login",
+    "pull",
+    "view",
+    "account",
+]
+complexity = "low"
+created = 2026-12-25 08:04:55+00:00
+
+[criterion]
+hypothesis = "if punch works against the real Google Tasks as it does against the stand-ins of its tests, then on the account of the developer punch login stores a token after the consent in the browser, punch pull prints its line of counts with the exit status 0, punch shows the task lists of the account in the three columns, a task list moved with J keeps its place after a second pull, and punch logout disconnects the account"
