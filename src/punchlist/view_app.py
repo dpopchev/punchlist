@@ -6,6 +6,7 @@ from typing import ClassVar
 from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
 from textual.containers import Horizontal
+from textual.content import Content
 from textual.widgets import Static
 
 from punchlist.store import SaveStore, Store, StoreError
@@ -23,6 +24,48 @@ from punchlist.view import (
     moved_up_view,
     unsaved_line,
 )
+
+# The rows a column draws at a width in cells.
+RowsAt = Callable[[int], list[str]]
+
+
+class ColumnText(Static):
+    """One column: its rows drawn as the width it has takes them, one row highlighted or none.
+
+    The rows are asked for at the width the column has at each paint; markup is off, so square
+    brackets stay whole.
+    """
+
+    def __init__(
+        self,
+        rows_at: RowsAt,
+        row: int | None,
+        *,
+        id: str | None = None,
+        classes: str | None = None,
+    ) -> None:
+        super().__init__(markup=False, id=id, classes=classes)
+        self._rows_at = rows_at
+        self._row = row
+
+    def show(self, rows_at: RowsAt, row: int | None) -> None:
+        """Draw the rows of `rows_at`, the row at that index highlighted, at the next paint."""
+        self._rows_at = rows_at
+        self._row = row
+        self.refresh()
+
+    def render(self) -> Content:
+        """The rows at the width the column has when it is painted, the highlighted one reversed.
+
+        The width is known only once the column is laid out, so the rows are asked for at each
+        paint; a resize paints again.
+        """
+        rows = self._rows_at(self.content_size.width)
+        content = Content("\n".join(rows))
+        if self._row is None or self._row >= len(rows):
+            return content
+        start = sum(len(row) + 1 for row in rows[: self._row])
+        return content.stylize("reverse", start, start + len(rows[self._row]))
 
 
 def _text(view: View, store: Store, column: Column) -> str:
