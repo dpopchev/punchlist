@@ -1,5 +1,5 @@
 id = "S-0020"
-state = "backlog"
+state = "started"
 title = "A task that Google marks hidden is not shown in the view"
 description = "Decided by the developer on 2026-12-25 (the decision on F-0002 that supersedes F-0002#7): completed tasks are shown, hidden ones are not. It changes what S-0008#3 landed, a hidden task shown as the others, and that line is superseded at the landing of this Story. Left out: a key that shows the hidden tasks, any change to what the pull stores, and hiding the completed tasks."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-25 08:25:50+00:00
+started = 2026-12-25 12:44:32+00:00
+agent = "sonnet-s0020"
 amends = "S-0008"
 
 [criterion]
