@@ -1,5 +1,5 @@
 id = "U-0009"
-state = "started"
+state = "completed"
 title = "The order of the tasks under a parent has one home that the store and the column of the tasks both read"
 description = "Read by the coordinator in the hand-back of S-0015: the model of the store now imports the moves of a task from the outline, the model of the column of the tasks, because the rule that orders the tasks under a parent by their position, and the one that says which task is a top-level one, live there. The store thus depends on a column of the view. The step moves those rules to the model of the task or of the stored list, so the store and the outline both read them from there, with every behavior of S-0015 proven unchanged. Left out: any change to what a move does."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-24 17:52:21+00:00
 started = 2026-12-25 11:47:35+00:00
+completed = 2026-12-25 12:10:54+00:00
 agent = "haiku-u0009"
+commit = "df15431"
 filed_during = "S-0015"
 
 [criterion]
