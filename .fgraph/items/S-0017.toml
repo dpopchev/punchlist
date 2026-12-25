@@ -26,13 +26,14 @@ invariants = [
 
 [[tasks]]
 id = "T-0102"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of the frame titles"
 description = "Add the functional tests of the criterion of this work item. They drive the app of the view with the test driver of Textual in a terminal of 80 by 24, on invented data: a task list whose title is longer than its column, holding a task and a subtask whose titles are longer than theirs, a second task list, and a third whose title is longer than the top edge and which holds no task. They read the text drawn on the two edges of the frame, the rows of each column, which row is drawn in reverse and where the line of the sync stands. Seventeen tests carry the strict xfail mark of this work item, each class by its decorator: they fail on their asserts now, the frame being absent, and a missing frame is handled so that none fails on a lookup. Five tests pass on the present app and are kept as guards: no column carries a heading, the detail shows the whole title, the detail wraps it on a second row, and no other column is drawn in reverse, twice. One assert per test, the marker functional.\nFiles it changes:\ntests/functional/test_frame_titles.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, tests/functional/test_view.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, the README, every other test, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_frame_titles.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_frame_titles.py, the tests of the criterion through the app of the view, seventeen of them under the strict xfail mark of this work item"
 created = 2026-12-25 08:55:17+00:00
+started = 2026-12-25 08:56:30+00:00
 
 [[tasks]]
 id = "T-0103"
