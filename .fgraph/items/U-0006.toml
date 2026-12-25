@@ -13,6 +13,11 @@ agent = "haiku-u0006"
 commit = "4c7ab23"
 filed_during = "U-0003"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0006, as a user who is not root (uid 1000), in a fresh clone of main at dd8a2be, which holds the landing 4c7ab23 and differs from it in two files of the record alone, its remote removed, every command under env -i with the home folder, the XDG folders and the three paths of punchlist inside one temporary folder. make check exits 0 and ends 1123 passed, the count main had before the change, then all checks passed; its output lists the test of the reader in the test folder of the text file module and the three test files of the folder named package, and no file of the folder named source. The folder named package holds the tests of the one home of each effect alias, of the old name and of what the view reaches; the folder named source does not exist; the test of the reader is found no more in the test file of the store. Read by the coordinator from the report of the runner and from the diff of the branch, where the three moves are renames of 100 percent and the test of the reader is cut unchanged; the kept output of make check was not read by the coordinator."
+on = 2026-12-25 11:09:31+00:00
+
 [criterion]
 given = "the one test of the reader of a path as text sits in the test folder of the store module, though the reader lives in the text_file module since U-0003, and the tests of the one home of each effect alias sit in a test folder named source, which names no module"
 when = "make check runs"
