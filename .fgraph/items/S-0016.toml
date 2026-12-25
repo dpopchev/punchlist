@@ -48,13 +48,15 @@ commit = "160a55be2ff4b00a359445a00be7cd7f113fa719"
 
 [[tasks]]
 id = "T-0114"
-state = "started"
+state = "completed"
 title = "Add the window to the column widget"
 description = "Give the column widget a selected row, as an optional keyword at its creation and at the showing of rows. Given one, the widget asks for its rows at its width as before, takes the window over them from the pure function of the model of the view at the height it has at that paint, keeps the top of that window for the next paint, and paints the rows of the window. The highlighted row is the row given as before, shifted by the top of the window and painted in reverse only when it is inside the window. The window moves also when new rows are shown, so keys queued before one paint are read against the window the key before left. A resize paints again, and a smaller height brings the selected row back into the window. Given no selected row the widget paints every row from the top, as it does now. Nothing in the app passes a selected row yet, so no behavior changes. Red first for its own reason: the keyword is added first and ignored, so each new test fails on its assert. Guards under that form: no row highlighted when none is, the first rows for the first row selected, and every row from the top with no selected row. The tests drive the widget in a small app of their own and read the rows painted in its region and the reverse of the painted text. One assert per test, the marker view.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_column_window.py\nRead only: src/punchlist/view.py, tests/view_app/test_column_text.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the model of the view, the README, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view_app/test_column_window.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, a column widget that is given the selected row to keep in sight and paints the window of its rows at the height it has at each paint"
 created = 2026-12-25 10:23:06+00:00
 started = 2026-12-25 11:17:51+00:00
+completed = 2026-12-25 11:24:54+00:00
+commit = "594dd54650119433c14e70beb7c3272d6f25351d"
 
 [[tasks]]
 id = "T-0115"
