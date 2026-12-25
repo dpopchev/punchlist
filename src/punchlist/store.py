@@ -7,8 +7,14 @@ from dataclasses import dataclass, replace
 from enum import Enum
 from pathlib import Path
 
-from punchlist.outline import moved_down_tasks, moved_up_tasks
-from punchlist.task import Task, TaskError, task_from_json, task_to_json
+from punchlist.task import (
+    Task,
+    TaskError,
+    moved_down_tasks,
+    moved_up_tasks,
+    task_from_json,
+    task_to_json,
+)
 from punchlist.task_list import TaskList, TaskListError, task_list_from_json, task_list_to_json
 from punchlist.text_file import ReadText, read_text_file
 

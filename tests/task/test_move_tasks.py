@@ -4,8 +4,8 @@ from collections.abc import Sequence
 
 import pytest
 
-from punchlist.outline import moved_down_tasks, moved_up_tasks, outline_tasks
-from punchlist.task import Task, TaskStatus
+from punchlist.outline import outline_tasks
+from punchlist.task import Task, TaskStatus, moved_down_tasks, moved_up_tasks
 
 pytestmark = pytest.mark.model
 
