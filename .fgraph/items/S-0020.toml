@@ -20,3 +20,13 @@ invariants = [
     "J and K move a task past the tasks that are shown, a hidden one never standing in the way of a move",
     "a task whose parent is hidden is shown at the top level, so none that is not hidden is dropped, and a task list whose tasks are all hidden reads as one with no task",
 ]
+
+[[tasks]]
+id = "T-0121"
+state = "backlog"
+title = "Add the functional tests of the hidden tasks"
+description = "Add the criterion of this work item as functional tests through the app of the view with the test driver of Textual, in a terminal of 80 by 24, with a fake save that keeps what is saved, never through the command. The invented store: a task list with an open task, a hidden task between it and the next, a task with a shown and a hidden subtask, a completed task, and a hidden task with a shown subtask; and a second task list of hidden tasks alone. One class per invariant: the column of the tasks shows no hidden task, the completed one marked as done, and the subtask of a hidden task at the top level; the detail and the bottom edge of the frame name a shown task; J and K pass the hidden task in one press and leave its position alone; after a move every hidden task is as it was and no task is lost, and leaving the view saves nothing; a task list of hidden tasks alone has an empty column and a bare bottom edge, and l does nothing there. The tests that fail today, fourteen in the sample, carry the strict xfail mark of this work item, its definition line naming the Story, and fail on their asserts; the facts that hold already, five in the sample, carry none and stay as guards. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_hidden_tasks.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, tests/functional/test_task_order.py, tests/functional/test_column_window.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, the demo and its tests, every other test, the README."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_hidden_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_hidden_tasks.py, the tests of the criterion through the app of the view, those that fail today under a strict xfail mark of this work item"
+created = 2026-12-25 12:43:59+00:00
