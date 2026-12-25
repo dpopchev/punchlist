@@ -1,20 +1,23 @@
 id = "S-0017"
 state = "backlog"
-title = "A title longer than its column reads as one row in the view"
-description = "Seen in the criterion run of U-0008 on main at fcb833e: the title Invented Groceries, selected, is drawn in the column of the task lists as the mark and Invented on one line and Groceries on the next from the edge of the column, where the two spaces before an unselected title would be, so it reads as a second task list. Open for the developer when the item is ordered: cut the title at the width with a mark at its end, or wrap it with its further lines indented under the title. Left out: the detail, whose long lines wrap as text."
+title = "The view of punch shows the title of the selected task list and of the selected task across its whole width, on the edges of one frame"
+description = "Rewritten on 2026-12-25 from the fix of a long title alone, on the word of the developer: he asked for a place that shows the whole title, chose the titles on the edges of a frame over a path line on top and over a row for each title, wished them longer than a column allows, and said the headings of the columns are not needed and do not fit. One frame around the three columns gives each title the width of the terminal and costs no row. Chosen by the coordinator and open for the developer: the focus shown by the highlighted selected row, since the columns lose their own frames; the mark of a cut title. The drafter first confirms in a clone that the frame of the application can carry a title on its top edge and another on its bottom edge. Found at the criterion run of U-0008: a title of two words wrapped in the column of the task lists, 16 characters wide in a terminal of 110, and its second row read as another task list. Left out: a column that grows with the focus, a column as wide as its longest title, and any key that changes the layout."
 about = [
     "view",
     "column",
+    "task-list",
+    "task",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-24 14:48:03+00:00
 filed_during = "U-0008"
 
 [criterion]
-given = "a store with a task list and a task whose titles are longer than their columns are wide, each followed by another row"
-when = "punch runs in a terminal 110 columns wide"
+given = "a store with a task list whose title is longer than the column of the task lists, holding a task whose title is longer than the column of the tasks"
+when = "punch runs"
 invariants = [
-    "no part of a long title stands where the mark or the title of another row would start, in the column of the task lists and in the column of the tasks",
-    "the row after a long title is still told apart from it at a glance, and the selection mark still stands on the first line of its row",
-    "a title that fits its column is shown as before",
+    "one frame stands around the three columns, which are divided by vertical lines and carry no heading; the top edge of the frame shows the title of the selected task list and the bottom edge the title of the selected task, each whole when it fits the width of the frame",
+    "a title longer than its column is drawn in the column as one row, cut with a mark at its end and never on a second row; a title longer than the edge of the frame is cut there with the same mark; the detail still shows the title of the task whole, wrapped",
+    "moving the selection changes the titles on the edges at once, and a task list with no task leaves the bottom edge with no title",
+    "the focused column is told apart by its selected row, drawn highlighted there alone, and the line of the sync stays under the frame",
 ]
