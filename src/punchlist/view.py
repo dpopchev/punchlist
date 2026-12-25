@@ -328,3 +328,42 @@ def column_rows(view: View, store: Store, column: Column, width: int) -> list[st
             return lines
         case _:
             assert_never(column)
+
+
+@dataclass(frozen=True)
+class Edges:
+    """The titles of the two edges of the frame: the top one and the bottom one, "" for none."""
+
+    top: str = ""
+    bottom: str = ""
+
+
+def frame_titles(view: View, store: Store) -> Edges:
+    """The titles of the edges: the selected task list on the top, the selected task below.
+
+    Each is given whole, the frame cuts it to its width. A task list with no task has no title
+    on the bottom edge, and a store with no task list none on either.
+    """
+    stored = _stored_list(view, store)
+    task = _selected_task(view, store)
+    return Edges(
+        "" if stored is None else stored.task_list.title,
+        "" if task is None else task.title,
+    )
+
+
+def focused_row(view: View) -> int:
+    """The index of the row drawn highlighted in the focused column.
+
+    The selected task list, the selected task, or the first line of the detail, which has no
+    selection of its own.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return view.list_selected
+        case Column.TASKS:
+            return view.task_selected
+        case Column.DETAIL:
+            return 0
+        case _:
+            assert_never(view.focus)
