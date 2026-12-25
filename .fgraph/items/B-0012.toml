@@ -31,12 +31,13 @@ commit = "e2892febe6fe0dc2e098c143fe9cc47f80983ca7"
 
 [[tasks]]
 id = "T-0101"
-state = "backlog"
+state = "started"
 title = "Name the accepted log levels in the shipped config and the example"
 description = "The example environment file and the shipped configuration of the program each name, in a comment beside the variable and the key of the log level, the eight level names the settings accept, in the order NOTSET, DEBUG, INFO, WARNING, WARN, ERROR, FATAL, CRITICAL. No value and no test changes. The files of the first Task are changed here only where the gate asks for it.\nFiles it changes:\n./.env.example\nsrc/punchlist/config.toml\n./README.md\nsrc/punchlist/config.py\ntests/cli/test_log_level_command.py\ntests/config/test_log_level.py\ntests/config/test_user_config.py\nRead only: src/punchlist/cli.py\nOut of bounds: any value of a setting, any new test, the entry module."
 check = "bash -c 'grep -q \"NOTSET, DEBUG\" .env.example && grep -q \"NOTSET, DEBUG\" src/punchlist/config.toml'"
 expected_output = "src/punchlist/config.toml, the comment above its log level that names the eight accepted words"
 created = 2026-12-25 08:29:55+00:00
+started = 2026-12-25 08:34:11+00:00
 
 [[knowledge]]
 kind = "finding"
