@@ -1,5 +1,5 @@
 id = "U-0004"
-state = "backlog"
+state = "started"
 title = "The two moves of the selection of the overview are named by the naming rule"
 description = "Reported by the lane sonnet-s0007 and confirmed against the rule by the drafter sonnet-s0008. Best done with any rename of the modules that follows the word of the developer for the screens (S-0007#2), so the files are touched once."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-24 07:49:42+00:00
+started = 2026-12-25 10:19:56+00:00
+agent = "haiku-u0004"
 filed_during = "S-0008"
 
 [criterion]
