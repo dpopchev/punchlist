@@ -52,3 +52,13 @@ side = "process"
 about = [
     "setting",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "log level -- the name logging takes as a level, in capitals. Proposed by the lane haiku-b0012 in the terms line of its hand-back on 2026-12-25 and not added: the coordinator suggests leaving it out of the vocabulary, since it is one setting among others and the term setting covers it, and asks the developer. This line was first written in the worktree of B-0012 while its landing ran, at the commit a3923a9 of the branch, which the landing at 3adb7c0 does not hold; so the landing left the branch and the worktree of B-0012 in place, and their removal waits for the word of the developer."
+noted = 2026-12-25 08:42:17+00:00
+mark = "open"
+side = "project"
+about = [
+    "setting",
+]
