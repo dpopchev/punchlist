@@ -13,8 +13,6 @@ from throwaway_machine import Machine
 
 pytestmark = [pytest.mark.functional, pytest.mark.slow]
 
-_NOT_YET = pytest.mark.xfail(strict=True, reason="make release is not there")
-
 _PLAN = "next v0.3.0 (minor: a story; tag with --yes, --minor, --patch)"
 _ONE_FAKE_CHECK = "CHECKS := fake-check\n.PHONY: fake-check\nfake-check:\n\t@touch checked\n"
 
@@ -57,23 +55,18 @@ class TestReleaseWithAPlan:
     def released(self, machine: Machine) -> _Released:
         return _release(machine, f"echo '{_PLAN}'")
 
-    @_NOT_YET
     def test_make_ends_with_status_0(self, released: _Released) -> None:
         assert released.status == 0
 
-    @_NOT_YET
     def test_every_check_ran(self, released: _Released) -> None:
         assert released.checked is True
 
-    @_NOT_YET
     def test_the_wheel_is_the_version_the_plan_names(self, released: _Released) -> None:
         assert released.wheels == "punchlist-0.3.0-py3-none-any.whl"
 
-    @_NOT_YET
     def test_the_plan_is_printed(self, released: _Released) -> None:
         assert _PLAN in released.said
 
-    @_NOT_YET
     def test_the_command_that_tags_is_printed(self, released: _Released) -> None:
         assert "release --yes --approved" in released.said
 
@@ -95,6 +88,5 @@ class TestReleaseWithAPlanRefused:
     def test_no_wheel_is_built(self, released: _Released) -> None:
         assert released.wheels == ""
 
-    @_NOT_YET
     def test_the_refusal_of_the_record_is_shown(self, released: _Released) -> None:
         assert "nothing is completed" in released.said
