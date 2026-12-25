@@ -19,7 +19,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0107"
-state = "started"
+state = "completed"
 title = "Add the functional tests of make install and make release"
 description = "A guard of functional tests of the invariants of the Story. Each scenario copies the working tree into a temporary machine with a fresh git history, tags or commits there with the identity given in the environment of the run, runs make there and runs the installed command from a folder outside the copy. The environment of every such run is built from nothing but the PATH and the cache and Python folders of uv, which are read and never written: the home folder, the XDG folders, the tool folder and the bin folder of uv, the three paths of punchlist and the git identity all point into the temporary folder of the test and nothing is inherited, so no run installs into the folders of the user whatever the environment of the gate is. A shared module holds the machine, the conftest of the functional tests holds its fixtures, and the project file registers the marker slow, which marks the scenarios, and puts the folder of the functional tests on the Python path of pytest so the shared module is found. Every test that fails today stands under a strict xfail mark until the Task that makes it hold; the installed command is looked at only where it exists, so a missing one is an empty version and an assert, never an error. Guards, which pass today: no tag is made, no commit is made, the uninstalled command is gone, make fails with no release target, and no wheel is built when the plan is refused. One assert per test, the marker functional beside slow, fakes and no mock, no call of the entry function.\nFiles it changes:\n./pyproject.toml\ntests/functional/conftest.py\ntests/functional/throwaway_machine.py\ntests/functional/test_install.py\ntests/functional/test_release.py\nRead only: mk/wheel.mk, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the source of the package, the targets of make, any install outside the temporary folder of a test."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_install.py tests/functional/test_release.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -27,6 +27,8 @@ guard = true
 expected_output = "tests/functional/test_install.py, with the tests of the release beside it, the tests of the four invariants, those that fail today under the strict xfail mark of this work item"
 created = 2026-12-25 09:05:03+00:00
 started = 2026-12-25 09:16:54+00:00
+completed = 2026-12-25 09:24:34+00:00
+commit = "bc7beb6b138fd08fb68adfb4dc03b4c9f83c9037"
 
 [[tasks]]
 id = "T-0108"
