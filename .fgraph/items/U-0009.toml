@@ -24,3 +24,13 @@ description = "The order of the tasks under a parent, the rule that says which t
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/task/test_move_tasks.py tests/package/test_store_reads_no_outline.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the arrangement of the tasks under their parents and the two moves of a task among its siblings"
 created = 2026-12-25 11:40:53+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task T-0118 of U-0009 was filed from the draft of the drafter haiku-u0009, made in a clone of main at dd8a2be on 2026-12-25 while S-0016 was being built: its check exits 4 on main and 0 on the sample, make check ends 1123 passed before and make check landing 1124 passed after, the one more test being that the store imports nothing from the column of the tasks. The home chosen is the module of the task, which imports nothing of the package and is read by the store and by the column; not taken: the store, the task list module, and a new module, no term of the record naming the order. The projection of the arranged tasks stays in the module of the column, since the model of the view imports it and is out of bounds while S-0016 is built. The sample patch was made in the scratch clone with an invented author that names Claude: it is a guide the lane reads and never applies, so no such line reaches the repository. One collection error stops a whole run of the suite, so a red test file hides the rest. Run by the drafter, not by the coordinator. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-25 11:41:03+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
