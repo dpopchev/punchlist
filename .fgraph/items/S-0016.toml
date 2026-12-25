@@ -60,13 +60,15 @@ commit = "594dd54650119433c14e70beb7c3272d6f25351d"
 
 [[tasks]]
 id = "T-0115"
-state = "started"
+state = "completed"
 title = "Scroll the columns of the view in its app"
 description = "Give each of the three columns of the app its selected row from the pure function of the model of the view, at the composing and at each key, the keys that arrange included, so the selected row of every column stays in sight and the highlight stays on the focused column alone. The keys h, j, k, l, Enter, J, K and q, the cut of the rows, the titles on the edges of the frame and the line of the sync act as before; the detail keeps its own scroll by j and k. Update the docstring of the app: a column with more rows than its height shows a window that moves only when the selected row would leave it. Remove the strict xfail marks of the functional tests of this work item, which now pass, their definition line and their decorators included. Add tests of J and K at the edge of the window, for the task lists and for the tasks: moved down from the last row shown and moved up from the first row shown, the moved row painted in reverse. J from the last row shown, for both columns, fails on an assert before the change; K from the first row shown passes before it and is kept as a guard. Add to the section of the README on the view that a column longer than the terminal scrolls with the selection, and that no mark shows the rows above or below. One assert per test. The files of the earlier Tasks are changed here only where the gate asks for it.\nFiles it changes:\n./README.md\nsrc/punchlist/view_app.py\ntests/functional/test_column_window.py\ntests/view_app/test_window_arrange.py\nsrc/punchlist/view.py\ntests/view/test_window.py\ntests/view_app/test_column_window.py\nRead only: tests/functional/test_view.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the command, the store, the other pure modules, the pull and the login, any printed line other than the view itself."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_column_window.py tests/view_app/test_window_arrange.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the three columns given their selected row at the composing and at each key, no strict xfail mark of this work item left"
 created = 2026-12-25 10:23:16+00:00
 started = 2026-12-25 11:24:54+00:00
+completed = 2026-12-25 11:42:46+00:00
+commit = "f4aced19a03890ddbd6ee9f103fbad47c5aa0f59"
 
 [[knowledge]]
 kind = "finding"
