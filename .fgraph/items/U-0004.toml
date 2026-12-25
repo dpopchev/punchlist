@@ -18,12 +18,13 @@ then = "it passes with the two functions named moved_down_overview and moved_up_
 
 [[tasks]]
 id = "T-0111"
-state = "backlog"
+state = "started"
 title = "Rename the two moves of the selection of the overview"
 description = "Rename the two pure functions of the overview module that return the overview with its selection one title down and one title up: the first takes the moved down name with the noun overview, the second the moved up name, the form the naming rule gives a pure function that keeps the state and returns the object with other content, and the form the like functions of the outline already have. The definitions change in the overview module; the view module that calls them changes its import and its two calls; the test module of the overview changes its import and its eight calls, the names of its tests kept as they are. No printed line changes, no behavior changes and no new test is written: the suite passes with the same count of tests before and after.\nFiles it changes:\nsrc/punchlist/overview.py\nsrc/punchlist/view.py\ntests/overview/test_overview.py\nRead only: /home/dimitar/.claude/rules/python.md\nOut of bounds: every other module and test, the README, the names of the tests, any rename of a module."
 check = "bash -c '! grep -rq -e select_next -e select_previous src tests && grep -q \"def moved_down_overview\" src/punchlist/overview.py && grep -q \"def moved_up_overview\" src/punchlist/overview.py'"
 expected_output = "src/punchlist/overview.py, the two functions named moved_down_overview and moved_up_overview, no older name left in the source or the tests"
 created = 2026-12-25 10:19:47+00:00
+started = 2026-12-25 10:20:15+00:00
 
 [[knowledge]]
 kind = "finding"
