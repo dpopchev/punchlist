@@ -75,3 +75,15 @@ description = "Bind the key x in the app of the view to the function of the mode
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_mark_done.py tests/view_app/test_toggle_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the key x bound to the change of the selected task, no strict xfail mark of this work item left"
 created = 2026-12-25 14:29:13+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The six Tasks T-0125 to T-0130 of S-0021 were filed from the draft of the drafter sonnet-s0021, made in a clone of main at cc7232e, which holds S-0020, on 2026-12-25. Seen with the real punch in tmux on an invented store before the change: x does nothing, the frame and the checksum of the store file the same. Runs of the draft: the guard 6 passed and 23 xfailed; each later check exits 4 on main and fails on the commit before its Task with its test files applied; make check ends 1269 passed and 23 xfailed after the first Task, 1348 passed after the last, and make check landing passes there. After the change, in the real punch: x marks the row and the detail done, x again opens it, the status holds after q and a new run, and x with the focus on the task lists, on the detail and on an empty task list leaves the checksum of the store file the same. Choices of the draft, open for the developer: x sets no completed time, since no clock is read and Google gives the time at a push, and clears it when a task is made open again; the subtasks and the parent keep their status, where the interface of Google is said to complete the subtasks with their parent, which was not checked; the line of a failed save says the change, not the order, could not be saved, a reworded line of S-0014 and S-0015; the store file gains no field, so nothing remembers the change and a pull puts the status back until the guard of S-0022. A word the drafter offers and no item needs: status -- whether a task is open or done, the word Google gives. The draft wrote its code and tests together and showed each red after, by its test files on the parent; the lane is asked for red first. The temporary volume of the session filled twice during the draft, so the drafter kept its virtual environment on another volume and removed it. Run by the drafter, not by the coordinator. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-25 14:29:22+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "store",
+]
