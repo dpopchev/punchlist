@@ -25,49 +25,64 @@ invariants = [
 
 [[tasks]]
 id = "T-0095"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the order of the tasks"
 description = "A guard: one new test file, which passes on its first run through its marks. It holds the functional tests of the three invariants of the Story over its Given: one task list of three tasks, the first with two subtasks, and a second task list beside it. The view is driven by key presses through the Textual shell with a fake save that keeps each store it was given, and a new run starts from the last store kept. A test that a key which moves nothing could pass for the wrong reason reads its result through a helper that gives nothing drawn when nothing was saved. The tests of the cases with nothing to move and of the focus on the detail carry no mark, since they hold today, and are guards. Every other class is under a strict xfail mark until the Task that makes it hold. One assert per test, the functional marker, fakes and no mock, no call of the entry function.\nFiles it changes:\ntests/functional/test_task_order.py\nRead only: tests/functional/test_list_order.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source of the package; every other test."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_task_order.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_task_order.py, the functional tests of the three invariants under strict xfail marks"
 created = 2026-12-24 17:21:58+00:00
+started = 2026-12-24 17:22:44+00:00
+completed = 2026-12-24 17:26:46+00:00
+commit = "505f90724606d368026d3e2e23fd53de881b37eb"
 
 [[tasks]]
 id = "T-0096"
-state = "backlog"
+state = "completed"
 title = "Add the moves of a task to the outline"
 description = "The model of the outline gains two pure functions, moved_down_tasks and moved_up_tasks, that take the tasks of a task list and the index of a row of the drawn column and return the tasks with that task one place down or up among the tasks under the same parent. The order of the tasks is the position Google gives each one, compared as text among its siblings, and the outline draws by it: so the task and the sibling next to it in the drawn order exchange their positions. The task thus goes past that sibling and the subtasks of that sibling, and its own subtasks go with it, since they stand under their parent. The tuple keeps its order and no other field changes, so the form of the store file is untouched. Where there is nothing to move -- no sibling there, two siblings of one position, an index past the rows, a negative one, no task -- they return the tasks as they were. A task whose parent is not among the tasks counts as a top-level one, as the outline draws it. Nothing calls them yet. The tests are seen failing first on their asserts: both names are added first returning the tasks unchanged. Guards that pass on that first run: the cases with nothing to move, the subtasks keeping their positions, the tuple keeping its order, a subtask keeping its parent, an up move undoing a down move.\nFiles it changes:\nsrc/punchlist/outline.py\ntests/outline/test_move_tasks.py\nRead only: src/punchlist/task.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the store; the view; the pull; the form of the store file."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/outline/test_move_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/outline.py, the two pure moves of a task among the tasks under its parent"
 created = 2026-12-24 17:21:59+00:00
+started = 2026-12-24 17:26:47+00:00
+completed = 2026-12-24 17:30:20+00:00
+commit = "d7f13f4cea5a0d5a6b05c79b73c9ac49a37e4f57"
 
 [[tasks]]
 id = "T-0097"
-state = "backlog"
+state = "completed"
 title = "Add the moves of a task to the store"
 description = "The model of the store gains two pure functions, with_moved_down_task and with_moved_up_task, that take a store, the index of a task list and the index of a row of its column of tasks, and return the store with that task one place down or up among its siblings, through the moves of the outline. Only the tasks of that task list change, and only two positions in them. The order of the task lists, the order of the tuple of the tasks, the titles and the form of the store file do not change, so an older file loads and draws as before. A task list or a row that is not there, and a task with no sibling there, give the store as it was. The docstring of the stored list says that the column orders the tasks by their position. Nothing calls them yet. The tests are seen failing first on their asserts: both names are added first returning the store unchanged. Guards that pass on that first run: the cases with nothing to move, the other task list left as it was, the task lists keeping their places and titles, the saved text holding every task once.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_move_tasks.py\nRead only: src/punchlist/outline.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the view; the pull; the form of the store file."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/store/test_move_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the two pure moves of a task of one task list"
 created = 2026-12-24 17:21:59+00:00
+started = 2026-12-24 17:30:20+00:00
+completed = 2026-12-24 17:33:50+00:00
+commit = "8db4bc17724be84e2bb1fc9f6abbea315e5f3964"
 
 [[tasks]]
 id = "T-0098"
-state = "backlog"
+state = "completed"
 title = "Add the moves of the selected entry to the model of the view"
 description = "The model of the view gains two commands, move_selected_down and move_selected_up, one per key, that take the view, the store and a save. With the focus on the tasks a command calls the move of a task of the store, saves the whole new store once, and returns it with the selection on the row where the moved task now stands, found by its id; the focus, the selected task list and the scroll of the detail are kept. With the focus on the task lists it moves the task list as the commands of S-0014 do. With the focus on the detail, with nothing selected and with nothing to move it returns the same view and store and calls no save: the focus rule is one match over every column in the model, and none is added to the shell. A save that raises is not caught here. The commands of S-0014 stay as they are in this Task, and the shell is not changed yet. The tests use the command marker and fakes: a save that records, one that raises, one that must not be called. They are seen failing first on their asserts: both names are added first returning the view and store unchanged. Guards that pass on that first run: the cases with nothing to move, the focus on the detail, and the focus, the task list and the scroll kept after a move.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_move_selected.py\nRead only: src/punchlist/outline.py, src/punchlist/store.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the Textual shell; the entry module; the pull; the demo."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_move_selected.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the two commands that move the selected task or task list and save the store"
 created = 2026-12-24 17:21:59+00:00
+started = 2026-12-24 17:33:50+00:00
+completed = 2026-12-24 17:37:38+00:00
+commit = "21518995a014cb587eee743ffe85ef63d0c5d7f1"
 
 [[tasks]]
 id = "T-0099"
-state = "backlog"
+state = "completed"
 title = "Bind J and K in the view to the moves of the selected entry"
 description = "The Textual shell binds J and K to the two commands of the model of the view that move the selected entry, and keeps the view and the store the command returns; it holds no rule of its own. The labels of the two bindings and the docstrings of the shell and of the function that runs it say that J and K move a task list or a task. The two commands of S-0014 that moved a task list only are removed from the model of the view, their body staying as the private move of a task list without its focus rule. A save that fails is handled by the shell as before: the line of a failed save in the row under the columns, the view and the store as they were. The README gains a section on the order of the tasks, which says that a pull puts the tasks back in the order Google gives. The xfail marks of the functional tests of the tasks are removed. Of the tests of S-0014, those that said J and K do nothing with the focus on the tasks are removed, those of the focus on the detail are kept, and the tests of the commands use the new names. A new test file of the shell shows a failed save on a task, and a new test file runs the real command as a subprocess over a store file in a temporary folder with every path variable pointing into it, with the keys piped, and reads the file back. The new tests and the functional tests are seen failing first on their asserts, with the marks removed and the shell still bound to the commands of S-0014. Guards that pass on that first run: the cases with nothing to move, the focus on the detail, the exit status 0 of the real command, K on the first task, and the view staying open after a failed save. The files of the earlier Tasks are named below as well and are changed only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\n./README.md\ntests/cli/test_task_order_command.py\ntests/functional/test_list_order.py\ntests/functional/test_task_order.py\ntests/view/test_move_task_lists.py\ntests/view_app/test_move_tasks.py\nsrc/punchlist/outline.py\nsrc/punchlist/store.py\ntests/outline/test_move_tasks.py\ntests/store/test_move_tasks.py\ntests/view/test_move_selected.py\nRead only: src/punchlist/demo.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: what a pull does with a moved task; moving a task under another parent or into another task list; the demo module and its texts."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_task_order.py tests/functional/test_list_order.py tests/view/test_move_task_lists.py tests/view_app/test_move_tasks.py tests/cli/test_task_order_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the shell whose J and K reach the two commands that move a task list or a task"
 created = 2026-12-24 17:21:59+00:00
+started = 2026-12-24 17:37:38+00:00
+completed = 2026-12-24 17:50:40+00:00
+commit = "1771897e9c4e72c4790186c0f0fb4499fa8b629d"
 
 [[knowledge]]
 kind = "finding"

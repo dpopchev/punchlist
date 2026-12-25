@@ -15,8 +15,8 @@ from punchlist.view import (
     Column,
     View,
     column_lines,
-    move_task_list_down,
-    move_task_list_up,
+    move_selected_down,
+    move_selected_up,
     moved_down_view,
     moved_left_view,
     moved_right_view,
@@ -39,10 +39,11 @@ class ViewApp(App[None]):
     """The task lists, the tasks of the selected task list and the detail of the selected task.
 
     The three columns are always on the screen, side by side. j and k move inside the focused
-    column, l and Enter move the focus to the right and h to the left, q leaves. J and K, with the
-    focus on the task lists, move the selected task list one place down or up and save the order
-    at once; a save that fails leaves the order as it was. Under the columns one line says which
-    sync is set up, or that the order could not be saved.
+    column, l and Enter move the focus to the right and h to the left, q leaves. J and K move the
+    selected task list, with the focus on the task lists, or the selected task, with the focus on
+    the tasks, one place down or up and save the order at once; a save that fails leaves the order
+    as it was. Under the columns one line says which sync is set up, or that the order could not
+    be saved.
     """
 
     CSS = """
@@ -55,8 +56,8 @@ class ViewApp(App[None]):
     BINDINGS: ClassVar[list[BindingType]] = [
         Binding("j", "down", "Down"),
         Binding("k", "up", "Up"),
-        Binding("J", "list_down", "Task list down"),
-        Binding("K", "list_up", "Task list up"),
+        Binding("J", "move_down", "Move down"),
+        Binding("K", "move_up", "Move up"),
         Binding("h", "left", "Left"),
         Binding("l", "right", "Right"),
         Binding("enter", "right", "Right", show=False),
@@ -109,13 +110,13 @@ class ViewApp(App[None]):
         """Move the selection of the focused column up, or scroll the detail back."""
         self._move(moved_up_view(self._view, self._store))
 
-    def action_list_down(self) -> None:
-        """Move the selected task list one place down, saved at once."""
-        self._arrange(move_task_list_down)
+    def action_move_down(self) -> None:
+        """Move the selected task list or task one place down, saved at once."""
+        self._arrange(move_selected_down)
 
-    def action_list_up(self) -> None:
-        """Move the selected task list one place up, saved at once."""
-        self._arrange(move_task_list_up)
+    def action_move_up(self) -> None:
+        """Move the selected task list or task one place up, saved at once."""
+        self._arrange(move_selected_up)
 
     def action_right(self) -> None:
         """Move the focus one column to the right."""
@@ -129,6 +130,6 @@ class ViewApp(App[None]):
 def show_view(store: Store, sync: Sync, save: SaveStore) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
-    `save` is given the whole store each time the order of the task lists changes.
+    `save` is given the whole store each time the order of the task lists or of the tasks changes.
     """
     ViewApp(store, sync, save).run()
