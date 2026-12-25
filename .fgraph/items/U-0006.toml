@@ -1,7 +1,7 @@
 id = "U-0006"
 state = "backlog"
 title = "The tests of the reader of a path as text and of the one home of each effect alias sit in the folders the test rule gives them"
-description = "Found by the coordinator reading the change of U-0003 at its hand-back. A smell, no defect: every test passes where it is. Open, and decided by the developer when the item is ordered: the folder of the tests of the one home, since the test rule seats a test by one module or as functional and gives a fact about the package whole no seat (U-0003#1); one test file per owning module is one way, at the cost of its small helper written four times. Left out: any change to what the tests assert."
+description = "Found by the coordinator reading the change of U-0003 at its hand-back. A smell, no defect: every test passes where it is. Decided by the developer on 2026-12-25, on the recommendation of the coordinator: the tests of a fact about the package whole sit in the test folder named package, since the test rule seats a test by one module or as functional and gives such a fact no seat (U-0003#1). Not taken: one test file per owning module, at the cost of its small helper written four times. Left out: any change to what the tests assert."
 about = [
     "store",
 ]
@@ -12,4 +12,4 @@ filed_during = "U-0003"
 [criterion]
 given = "the one test of the reader of a path as text sits in the test folder of the store module, though the reader lives in the text_file module since U-0003, and the tests of the one home of each effect alias sit in a test folder named source, which names no module"
 when = "make check runs"
-then = "it passes with the test of the reader in the test folder of the module that holds the reader, with the tests of the one home in the folder the developer names for them, and with as many tests as before"
+then = "it passes with the test of the reader in the test folder of the module that holds the reader, with the tests of the one home of each effect alias in the test folder named package, and with as many tests as before"
