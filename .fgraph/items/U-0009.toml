@@ -20,13 +20,15 @@ then = "the task moves among the tasks under its parent, is saved and is drawn e
 
 [[tasks]]
 id = "T-0118"
-state = "started"
+state = "completed"
 title = "Move the order of the tasks under a parent"
 description = "The order of the tasks under a parent, the rule that says which task is a top-level one, and the two moves of a task among its siblings move from the module of the column of the tasks to the module of the task, which the store and the column both read. The column keeps its outline, its selection and its one-line projection of the arranged tasks, and reads the arrangement from the module of the task; the store reads the two moves from it and imports nothing from the column any more. The moves keep their behavior: a task goes one place down or up with its subtasks, the two siblings exchange their positions, nothing else changes, and the form of the store file is the same. The public names in the module of the task are the arranged tasks and the two moves, named as they are today; their helpers stay private. The tests of the moves move with them, unchanged but for their import, to the test folder of the module of the task, as a rename made with git; one new test in the test folder named package says the store imports nothing from the column, written first and seen failing on its assert. The docstring of the module of the task says what it now holds. The suite runs as many tests as before and one more.\nFiles it changes:\nsrc/punchlist/outline.py\nsrc/punchlist/store.py\nsrc/punchlist/task.py\ntests/outline/test_move_tasks.py\ntests/task/test_move_tasks.py\ntests/package/test_store_reads_no_outline.py\nRead only: tests/package/test_view_reaches_nothing.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the model of the view and its app, every other module of the source, the form of the store file, what a move does, the two moves of the selection of the outline, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/task/test_move_tasks.py tests/package/test_store_reads_no_outline.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the arrangement of the tasks under their parents and the two moves of a task among its siblings"
 created = 2026-12-25 11:40:53+00:00
 started = 2026-12-25 11:48:07+00:00
+completed = 2026-12-25 12:06:52+00:00
+commit = "fe7b2d5027045411ff1b14ae0c93d8958093743c"
 
 [[knowledge]]
 kind = "finding"
