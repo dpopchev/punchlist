@@ -18,3 +18,13 @@ invariants = [
     "the other columns keep what they show, and a column that fits the terminal never scrolls",
     "after the terminal is made smaller the selected row is shown again at the next key",
 ]
+
+[[tasks]]
+id = "T-0112"
+state = "backlog"
+title = "Add the functional tests of the window of a column"
+description = "Add the functional tests of the criterion of this work item. They drive the app of the view with the test driver of Textual in a terminal of 80 by 12, which leaves each column 9 rows, on invented data: 25 task lists of 30 tasks each, the third holding 2. They read the rows each column paints inside its region and which text is painted in reverse, never the whole text the widget holds, so a row past the bottom of the column is not read as shown. Six tests carry the strict xfail mark of this work item, each class by its decorator, and fail on their asserts now: the selected task list and the selected task past the last row shown are drawn in reverse; the window moves one row when the selection leaves it below, and when it leaves it above; after the terminal is made smaller the selected row is drawn in reverse, before the next key and at it. Nine tests pass on the app as it is and stay as guards: the number of rows shown, the window staying while the selection moves inside it, k back to the first row of the task lists and of the tasks, the tasks of the next task list starting at the first task, the rows left by a smaller terminal, the task lists keeping their window while the tasks scroll, the detail showing its first line, and a column that fits never scrolling. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_column_window.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, tests/functional/test_frame_titles.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, the README, every other test, any printed line."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_column_window.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_column_window.py, the tests of the criterion through the app of the view, six of them under a strict xfail mark of this work item"
+created = 2026-12-25 10:22:47+00:00
