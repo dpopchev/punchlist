@@ -3,8 +3,8 @@ state = "backlog"
 title = "The tour of the demo has a step for moving a task, and none of its notes says that J and K move task lists alone"
 description = "Found at the landing of S-0015 (S-0015#2): since J and K move a task as well, the notes of the demo list Arrange that say J and K work with the focus on the task lists are no longer the whole truth, and the tour has no step for the new move, which the coordinator told the developer on 2026-12-24 it would get once S-0015 landed. The step is added to the demo and the notes are corrected, the text only; the docstring of the app that names the moves is brought in line where it still speaks of task lists alone. Left out: any change to what a key does, a way to write the demo again into a store that exists, and steps for keys that do not exist yet."
 about = [
+    "demo",
     "view",
-    "store",
     "task-list",
     "task",
 ]
