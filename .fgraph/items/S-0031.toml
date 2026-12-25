@@ -44,12 +44,13 @@ commit = "48f905e6dc9cac17ad4e5add34656eadeb5b4e20"
 
 [[tasks]]
 id = "T-0109"
-state = "backlog"
+state = "started"
 title = "Add the release target to the wheel module"
 description = "The wheel module of the Makefile gains release, a target under Package with its description for the help. It runs every check, asks the record for the plan of the release, takes the next version from the first line of the plan, builds the wheel of that version by giving it to the build through the variable that the version plugin reads, the plain one, since the one named after the package is not honoured, prints the plan, prints on a line of its own the command the developer types to tag, and ends with the wheel built. It makes no tag and no commit and pushes nothing. A plan the record refuses, and a plan that names no next version, each end it with a failure line before any wheel is built; it never guesses a version. It clears older wheels before it builds, so one wheel stands in the folder of the build. The strict xfail marks of the tests of the release are removed, their definition lines included, and with the marks off before the change six tests fail on their asserts: the status, the mark of the check, the name of the wheel, the plan printed, the command that tags printed, the refusal shown. The tests replace the record command by a fake script and the checks by one fake check that leaves a mark, so the run is quick.\nFiles it changes:\nmk/wheel.mk\ntests/functional/test_release.py\nRead only: mk/logging.mk, mk/record.mk, mk/aggregates.mk, /home/dimitar/.claude/rules/makefile.md\nOut of bounds: the install, the source of the package, the record, a tag, a push, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_release.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "mk/wheel.mk, holding the target release, with the strict xfail marks of the tests of the release removed"
 created = 2026-12-25 09:05:21+00:00
+started = 2026-12-25 09:28:28+00:00
 
 [[tasks]]
 id = "T-0110"
