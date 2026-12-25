@@ -14,6 +14,11 @@ agent = "sonnet-s0016"
 commit = "34e42d5"
 filed_during = "S-0012"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0016, as a user who is not root (uid 1000), with the real `uv run punch` under env -i in a fresh clone of main at 4076556, which holds the landing 34e42d5, on an invented store of 40 task lists of 3 tasks each but the second, which holds 60, the view in tmux at 110 by 24 on its own socket, each capture kept plain and with its escape codes; 20 rows of a column are shown there. Invariant 1: with the focus on the task lists, j thirty times leaves List 31 marked, in reverse and shown as the last row of a column that scrolled to List 12, and k thirty times brings List 01 back to the top; with the focus on the tasks of the long task list, j thirty times shows Task 12 to Task 31 with Task 31 in reverse, k thirty times Task 01 at the top; J pressed 25 times on Task 01 leaves it selected, in reverse and shown as the last row, 25 places down. Invariant 2: while the tasks scroll, the column of the task lists shows List 01 to List 20 in every capture, and the detail shows the title of the selected task; a task list of three tasks shows them from the top after j five times, the last selected, nothing scrolled. Invariant 3: with List 21 selected as the last row shown, the terminal made 110 by 10 shows List 16 to List 21 with List 21 marked and in reverse before any key, and after j List 17 to List 22 with List 22 marked. The reverse video is on the selected row of the focused column alone in every capture. No Traceback, no process left. The coordinator read the kept frame after the J presses and the kept frame after the resize."
+on = 2026-12-25 11:50:19+00:00
+
 [criterion]
 given = "a store whose task list holds more tasks than the terminal has rows, and an account with more task lists than rows"
 when = "j is pressed in the view until the selection passes the last row shown, then k back to the first"
