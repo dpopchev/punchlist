@@ -26,21 +26,27 @@ invariants = [
 
 [[tasks]]
 id = "T-0119"
-state = "backlog"
+state = "completed"
 title = "Add the step that moves a task to the tour"
 description = "In the module of the demo the task list Arrange gains a step just before its step that says the order is saved. Its title is J and K: move a task, twenty characters, the width of the column. Its notes are three lines: Press l first, to put the focus on the tasks: J and K move the selected task. Then: J moves it one place down and K one place up, among the tasks under its parent. Then: The order is saved at once. The new step takes the fourth place and the fourth id of the task list, the step of the saved order the fifth. A new test module of the demo is written first, five tests, each seen failing on its assert: the task list Arrange holds one step whose title names J and K for a task; its notes tell the reader to press l first; they say the task moves among the tasks under its parent; they say the order is saved at once; the step stands just before the step that says the order is saved. One assert per test, the marker model. Every existing test passes unchanged, the one that reads every task of the demo for a key of the view running one case more.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_move_step.py\nRead only: tests/demo/test_demo.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the other steps and notes of the tour, which are the next Task; the titles, dates and ids of the other task lists; the view and its app; the store module; the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_move_step.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Arrange of the demo with a step that moves a task"
 created = 2026-12-25 12:11:09+00:00
+started = 2026-12-25 12:12:27+00:00
+completed = 2026-12-25 12:20:51+00:00
+commit = "3c9d6eab9314fa6654f311a88b3e35f403e764ff"
 
 [[tasks]]
 id = "T-0120"
-state = "backlog"
+state = "completed"
 title = "Reword the notes of the tour on J and K"
 description = "In the module of the demo three texts are brought in line with what J and K do since a task can be moved. The first line of the note of the first step of the task list Arrange, which says that J and K work with the focus on the task lists, becomes: With the focus on the task lists, J and K move the selected task list. Its second line stays. The note of the step that says the order is saved becomes: Press q and run punch again: the task lists and the tasks stand where you left them. The docstring of the function that builds the task list Arrange names a task as well as a task list. A new test module of the demo is written first, two tests, each seen failing on its assert: no note of the demo says that J and K work with the focus on the task lists; the note of the saved order names the tasks too. One assert per test, the marker model. Every task of the demo still names a key of the view and what it does, which the existing test of that holds. The docstring of the app already names both moves and is not changed. The file of the Task before is changed here only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_alone_notes.py\ntests/demo/test_move_step.py\nRead only: tests/demo/test_demo.py, src/punchlist/view_app.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the titles, ids and dates of the tour; every other note; the view and its app; the store module; the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_alone_notes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the notes of the task list Arrange that name J and K with the focus on the task lists, and the note of the saved order that names the tasks too"
 created = 2026-12-25 12:11:18+00:00
+started = 2026-12-25 12:20:53+00:00
+completed = 2026-12-25 12:34:59+00:00
+commit = "c6c15b1dad988ed1513aba87fdd07c6cf24136b3"
 
 [[knowledge]]
 kind = "finding"

@@ -99,7 +99,7 @@ def _start_here() -> StoredList:
 
 
 def _arrange() -> StoredList:
-    """The second task list: J and K, which move a task list and save the order."""
+    """The second task list: J and K, which move a task list or a task and save the order."""
     key = "punchlist:demo:arrange"
     return StoredList(
         TaskList(key, "Arrange", ""),
@@ -108,7 +108,7 @@ def _arrange() -> StoredList:
                 key,
                 1,
                 "Press h: to lists",
-                "J and K work with the focus on the task lists.\n"
+                "With the focus on the task lists, J and K move the selected task list.\n"
                 "h moves the focus left until it is there.",
             ),
             _step(
@@ -128,8 +128,17 @@ def _arrange() -> StoredList:
             _step(
                 key,
                 4,
+                "J and K: move a task",
+                "Press l first, to put the focus on the tasks: J and K move the selected task.\n"
+                "J moves it one place down and K one place up, among the tasks under its parent.\n"
+                "The order is saved at once.",
+            ),
+            _step(
+                key,
+                5,
                 "Order is saved",
-                "Press q and run punch again: the task lists stand where you left them.",
+                "Press q and run punch again: the task lists and the tasks "
+                "stand where you left them.",
             ),
         ),
     )
