@@ -18,7 +18,7 @@ then = "it passes with the test of the reader in the test folder of the module t
 
 [[tasks]]
 id = "T-0116"
-state = "started"
+state = "completed"
 title = "Move the test of the reader of a path as text"
 description = "The one test of the reader of a path as text sits in the test file of the store module, though the reader is a function of the text file module. Cut that one test out of the test file of the store, which keeps its other tests and the imports they still use, and put it unchanged in a new test file in the test folder of the text file module, with the marker it has. Only its place changes: no name, no assert, no fixture. Every line of the new file stays within the line length of the lint gate. The check fails on the commit before, the new file not being there, and passes after; the suite runs as many tests as before. Filed as a guard since its one output is test files.\nFiles it changes:\ntests/store/test_store_file.py\ntests/text_file/test_read_text_file.py\nRead only: src/punchlist/text_file.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the reader, every other test of the store, the store module, the tests of the folder named source, which are the next Task."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/text_file/test_read_text_file.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -26,6 +26,8 @@ guard = true
 expected_output = "tests/text_file/test_read_text_file.py, the test of the reader unchanged at its new path"
 created = 2026-12-25 10:24:01+00:00
 started = 2026-12-25 10:39:38+00:00
+completed = 2026-12-25 10:46:45+00:00
+commit = "95be9a6077aa11ec0d96689c26a27699ec546bfb"
 
 [[tasks]]
 id = "T-0117"
