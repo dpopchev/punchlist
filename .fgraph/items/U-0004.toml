@@ -13,6 +13,11 @@ agent = "haiku-u0004"
 commit = "df28b02"
 filed_during = "S-0008"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0004, as a user who is not root (uid 1000), in a fresh clone of main at df28b02, its remote removed, every command under env -i with the home folder, the XDG folders and the three paths of punchlist inside one temporary folder. make check exits 0 and ends 1123 passed, the count main had before the change, then all checks passed. A search of the source and the tests finds select_next and select_previous nowhere; moved_down_overview and moved_up_overview are defined in the overview module, imported and called by the view module, which is the caller the words its app of the Then are read as, and by the tests of the overview at five calls. With the real punch in tmux at 110 by 24 on the demo store, j moves the mark of the task lists from Start here to Arrange, j again to Full task, k back to Arrange, the top edge of the frame naming the selected task list each time; no Traceback, no process left. The coordinator read the last lines of the kept output of make check. Limit: the frames of the view were not kept as files, the runner reported them in words."
+on = 2026-12-25 10:45:33+00:00
+
 [criterion]
 given = "the overview module names the two functions that return an overview with its selection moved as select_next and select_previous, active verbs the naming rule of the Python rules keeps for commands, while the like functions of the outline are moved_down_outline and moved_up_outline"
 when = "make check runs"
