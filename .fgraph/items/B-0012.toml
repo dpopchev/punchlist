@@ -19,12 +19,13 @@ seen_on = "228e031"
 
 [[tasks]]
 id = "T-0100"
-state = "backlog"
+state = "started"
 title = "Refuse a log level that logging does not know"
 description = "The settings module gains a closed set of the level names that logging takes, in capitals (NOTSET, DEBUG, INFO, WARNING, WARN, ERROR, FATAL, CRITICAL), as the type of the log level, so a word outside it is refused when the settings are built. The path that already names where a setting that cannot be read is written then gives the one line, before logging is configured and before any command runs; the entry module is not changed and gets no try around the logging. The set is added first in its smallest wrong form, so the new tests fail on their asserts and never on an import. Tests of the settings and of the real command, run as a subprocess with every path in the temporary folder of the test, record the line for the variable and for a config file, the exit status 1, no Traceback and that no store file is written. Guards, which pass on their first run: the eight good names are accepted; a good variable over a bad file gives no error; the exit status 1 of the view and of the run with a config file; no store file written, twice. The one existing test of the settings that passes a level by keyword passes the member of the set. The section on the settings of the README names the accepted words.\nFiles it changes:\n./README.md\nsrc/punchlist/config.py\ntests/cli/test_log_level_command.py\ntests/config/test_log_level.py\ntests/config/test_user_config.py\nRead only: src/punchlist/cli.py, tests/config/test_unreadable_setting.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the entry module, the defaults of the settings, the shipped config file and the example environment file, which are the next Task, and the functional tests."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/config/test_log_level.py tests/cli/test_log_level_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/config.py, the closed set of the level names as the type of the log level of the settings"
 created = 2026-12-25 08:29:50+00:00
+started = 2026-12-25 08:30:26+00:00
 
 [[tasks]]
 id = "T-0101"
