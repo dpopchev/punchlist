@@ -1,11 +1,13 @@
 id = "S-0031"
-state = "started"
+state = "completed"
 title = "make install puts the punch command of the built wheel on this machine, and make release builds the wheel of the version to release"
 description = "Asked by the developer on 2026-12-25: the install and the wheel should be part of make and of the release process of the record; the tree was shown and agreed the same day. The wheel target exists and every landing builds it; the release of the record only tags and has no step to hook into, so the release target of make is the front door that checks, builds and prints the plan. The tests install into temporary folders alone, never into the folders of the user. Chosen by the coordinator and open for the developer: the install through uv as a tool; where the version comes from is decided when the Tasks are drafted. It is about no term: no term of the record names the packaging. Left out: publishing the wheel to an index, a tag made by make, and an install on another machine."
 complexity = "medium"
 created = 2026-12-25 08:28:48+00:00
 started = 2026-12-25 09:16:11+00:00
+completed = 2026-12-25 09:47:56+00:00
 agent = "sonnet-s0031"
+commit = "9efded5"
 
 [criterion]
 given = "a clone of the repository after make sync, with no punch command installed"
