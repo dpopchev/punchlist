@@ -31,3 +31,12 @@ check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\
 guard = true
 expected_output = "tests/functional/test_frame_titles.py, the tests of the criterion through the app of the view, seventeen of them under the strict xfail mark of this work item"
 created = 2026-12-25 08:55:17+00:00
+
+[[tasks]]
+id = "T-0103"
+state = "backlog"
+title = "Add the cut of a row to the model of the view"
+description = "Add to the model of the view the cut of a row to a width counted in terminal cells, and the rows of a column at a width. A row that fits is kept as it is; a longer one is cut to exactly the width and ends in the single character U+2026, the mark Textual draws on the edge of a frame. A wide character counts two cells and one that would cross the end is dropped; a combining mark counts none; a width of 0 or less leaves nothing. The rows of the task lists and of the tasks are cut, their selection mark, their indentation and their done mark counted in the width; the rows of the detail are not cut; a task list with no task gives no row. Both functions are pure. Red first for its own reason: the two functions are added first giving the row and the lines back unchanged, so each test fails on its assert and never on an import. Guards, which pass under that first form: a row that fits is kept, an empty row, a combining mark, rows that fit equal the lines, the detail is never cut, no task gives no row. One assert per test.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_cut.py\nRead only: src/punchlist/overview.py, src/punchlist/outline.py, src/punchlist/detail.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the app of the view, the modules of the columns, the README, any printed line."
+check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view/test_cut.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/view.py, the function that cuts a row to a width and the one that gives the rows of a column at a width"
+created = 2026-12-25 08:55:24+00:00
