@@ -1,0 +1,21 @@
+id = "S-0032"
+state = "backlog"
+title = "The tour of the demo has a step for marking a task done with x"
+description = "Found by the drafter sonnet-s0021 on 2026-12-25: S-0021 leaves the demo unchanged by its bounds, so the tour teaches no key that changes a task but the moves. Left out: a step for each later key of F-0004, which follows as those keys land, and any rewrite of a demo store that exists."
+about = [
+    "demo",
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-25 14:29:28+00:00
+depends_on = [
+    "S-0021",
+]
+filed_during = "S-0021"
+amends = "S-0019"
+
+[criterion]
+given = "a home folder with no store file"
+when = "punch runs"
+then = "the demo it writes holds a step whose title names x and whose notes say that x marks the selected task done or open again with the focus on the tasks, and pressing x on that step marks it done; a demo store written before is opened as it is"
