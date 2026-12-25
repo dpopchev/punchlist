@@ -1,0 +1,24 @@
+id = "S-0023"
+state = "backlog"
+title = "o and O add a task below or above the selected one, its title typed on the bottom row"
+description = "The first text typed in the view: a row at the bottom takes the title, Enter saves and Esc cancels. Left out: adding a task list, which is a later Story, and notes or a due date at the add."
+parent = "F-0004"
+realizes = 3
+about = [
+    "view",
+    "task",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-25 08:26:34+00:00
+
+[criterion]
+given = "a store with a task list holding two tasks, one of them with a subtask"
+when = "o or O is pressed in the view with the focus on the tasks, a title is typed and Enter is pressed"
+invariants = [
+    "o adds an open task below the selected one and O above it, under the same parent, with the typed title, and the new task is selected",
+    "the task is saved at once and holds after q and a new run of punch",
+    "Esc in place of Enter, and Enter on a title that is empty or only spaces, add nothing and save nothing",
+    "on a task list with no task o and O add its first task",
+    "while the title is typed the keys of the view type their letters and move nothing",
+]
