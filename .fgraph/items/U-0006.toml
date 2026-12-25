@@ -33,3 +33,13 @@ check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\
 guard = true
 expected_output = "tests/package/test_one_home.py, with the two other tests of the folder named source beside it, each unchanged at its new path"
 created = 2026-12-25 10:24:11+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0116 and T-0117 of U-0006 were filed as guards from the draft of the drafter haiku-u0006, made in a clone of main at 649c8a3 on 2026-12-25: each check exits 4 on main and 0 on the sample, make check ends 1123 passed before, after the first Task and, as make check landing, after the second. The folder named source holds three test files, not the two the item names: the third, that no module of the view imports one that reaches a server, moves with them to the folder named package by the choice of the coordinator, being a fact about six modules and not about one; not taken: the test folder of the view. The test of the reader goes to a new test folder of the text file module, which the item does not name. No project file, conftest or make layer names the old folder. Run by the drafter, not by the coordinator. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-25 10:24:16+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
