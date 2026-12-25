@@ -149,6 +149,15 @@ def _placed_under(
     return placed
 
 
+def shown_tasks(tasks: Iterable[Task]) -> list[Task]:
+    """The tasks Google does not mark hidden, in the order given; the one home of that rule.
+
+    A subtask of a hidden task is kept, its `parent` naming a task no longer shown. The hidden
+    tasks stay in the store; they are only not given here.
+    """
+    return [task for task in tasks if not task.hidden]
+
+
 def _is_top(task: Task, ids: Collection[str]) -> bool:
     """Whether the task has no parent, or a parent that is not among the given tasks."""
     return task.parent is None or task.parent not in ids
