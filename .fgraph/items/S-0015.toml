@@ -1,5 +1,5 @@
 id = "S-0015"
-state = "started"
+state = "completed"
 title = "A task is moved up or down inside its task list and keeps its place"
 description = "Asked by the developer on 2026-12-24 as a request for later. Google keeps the position of a task and changes it by its move method alone (F-0002#2). Left out, and not decided: what a pull does with a task moved on this machine, which is a question of the sync; moving a task under another parent or into another task list."
 parent = "F-0003"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-24 12:30:42+00:00
 started = 2026-12-24 17:22:20+00:00
+completed = 2026-12-25 08:08:50+00:00
 agent = "sonnet-s0015"
+commit = "fa3097e"
 
 [criterion]
 given = "a store that holds a task list with three tasks, one of them with two subtasks"
