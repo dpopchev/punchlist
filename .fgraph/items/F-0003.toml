@@ -36,6 +36,7 @@ about = [
 kind = "deviation"
 text = "A sixth criterion is added: the task lists and tasks of a real Google account, pulled once, are browsed and arranged in the three columns. Why: the developer said on 2026-12-24 that trying against Google should be part of F-0003, and answered the tree shown for it with \"that is great\" on 2026-12-25, which the coordinator read as his agreement. Until now every run was against stand-ins of Google, and the four stories of the login of F-0001 have no answer. The criterion is realized by a Spike whose run is the developer's. Not taken: closing F-0003 on five criteria with the try as a loose step outside the record."
 noted = 2026-12-25 08:04:47+00:00
+side = "project"
 
 [[knowledge]]
 kind = "deviation"
