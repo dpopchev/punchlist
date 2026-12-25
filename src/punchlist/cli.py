@@ -8,6 +8,7 @@ import time
 import webbrowser
 from collections.abc import Callable, Sequence
 from functools import partial
+from importlib import metadata
 
 from punchlist.account import disconnect_account
 from punchlist.config import ConfigError, Settings, get_settings
@@ -35,9 +36,22 @@ def load_settings_or_exit(load: LoadSettings, out: Out) -> Settings:
         sys.exit(1)
 
 
-def build_parser(open_browser: bool) -> argparse.ArgumentParser:
-    """The parser of the command; --browser defaults to the setting, overriding it for one run."""
+def installed_version(read_version: Callable[[str], str]) -> str:
+    """The line `punch --version` prints: the command and the version of the installed package.
+
+    read_version gives the version of an installed distribution by its name; main() wires the
+    reader of importlib.metadata, a test a fake.
+    """
+    return f"punch {read_version('punchlist')}"
+
+
+def build_parser(open_browser: bool, version: str = "punch") -> argparse.ArgumentParser:
+    """The parser of the command; --browser defaults to the setting, overriding it for one run.
+
+    --version prints the line given and exits 0.
+    """
     parser = argparse.ArgumentParser(prog="punch")
+    parser.add_argument("--version", action="version", version=version)
     commands = parser.add_subparsers(dest="command")
     login = commands.add_parser("login", help="connect the account of Google to this machine")
     login.add_argument(
@@ -60,11 +74,13 @@ def main(argv: Sequence[str] | None = None) -> None:
     store file it first writes the demo, a tour of the view, and opens the view on it. `punch
     login` runs the login; `punch logout` disconnects the account; `punch pull` stores the task
     lists and tasks of the account, the task lists in the order the store holds, and replaces the
-    demo by them. Any other argument is a usage error (exit 2).
+    demo by them. `punch --version` prints the version of the installed package. Any other argument
+    is a usage error (exit 2).
     """
     out = partial(print, flush=True)
     settings = load_settings_or_exit(get_settings, out)
-    args = build_parser(settings.open_browser).parse_args(argv)
+    version = installed_version(metadata.version)
+    args = build_parser(settings.open_browser, version).parse_args(argv)
     command = args.command
     logging.addLevelName(logging.WARNING, "WARN")
     logging.basicConfig(level=settings.log_level, format="[%(levelname)s] %(message)s")
