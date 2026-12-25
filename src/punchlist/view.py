@@ -1,7 +1,7 @@
 """The view of punchlist -- the focused column, what each column has selected, the moves."""
 
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from enum import Enum
 from typing import assert_never
@@ -358,7 +358,16 @@ def focused_row(view: View) -> int:
     The selected task list, the selected task, or the first line of the detail, which has no
     selection of its own.
     """
-    match view.focus:
+    return selected_row(view, view.focus)
+
+
+def selected_row(view: View, column: Column) -> int:
+    """The index of the row a column has selected, whether it has the focus or not.
+
+    The selected task list, the selected task, or the first line of the detail, which has no
+    selection of its own.
+    """
+    match column:
         case Column.LISTS:
             return view.list_selected
         case Column.TASKS:
@@ -366,4 +375,40 @@ def focused_row(view: View) -> int:
         case Column.DETAIL:
             return 0
         case _:
-            assert_never(view.focus)
+            assert_never(column)
+
+
+@dataclass(frozen=True)
+class Window:
+    """The rows of a column that are shown, and the index of the first one among all its rows."""
+
+    top: int
+    rows: tuple[str, ...]
+
+
+def window_top(count: int, selected: int, height: int, top: int) -> int:
+    """The index of the first row shown, for a column of `count` rows at `height` rows.
+
+    The window of the last `top` moves only when the selection would leave it, by as many rows as
+    that takes, as vim scrolls; a selection past the rows stands on the last one. A column that
+    fits the height has the top 0, and the top never leaves empty rows below the last one. With no
+    height, as before the first layout, the top is kept. The same arguments again give the same
+    top, so a paint repeated changes nothing.
+    """
+    if height <= 0:
+        return max(top, 0)
+    last = min(max(selected, 0), count - 1)
+    if last < top:
+        top = last
+    elif last >= top + height:
+        top = last - height + 1
+    return min(max(top, 0), max(count - height, 0))
+
+
+def shown_window(rows: Sequence[str], selected: int, height: int, top: int) -> Window:
+    """The window over the rows of a column: the rows shown at `height`, from the top it gives.
+
+    The top comes from `window_top`; with no height no row is shown.
+    """
+    first = window_top(len(rows), selected, height, top)
+    return Window(first, tuple(rows[first : first + max(height, 0)]))
