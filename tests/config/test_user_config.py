@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from punchlist.config import Settings, get_settings
+from punchlist.config import LogLevel, Settings, get_settings
 
 pytestmark = pytest.mark.edge  # config is an adapter over local files and the environment
 
@@ -89,7 +89,7 @@ class TestWhatBeatsTheFile:
 
     def test_an_explicit_argument(self, tmp_path: Path) -> None:
         _user(tmp_path, 'log_level = "DEBUG"\n')
-        assert Settings(log_level="CRITICAL").log_level == "CRITICAL"
+        assert Settings(log_level=LogLevel.CRITICAL).log_level == "CRITICAL"
 
     def test_the_local_config_file(self, tmp_path: Path) -> None:
         _user(tmp_path, 'log_level = "DEBUG"\n')

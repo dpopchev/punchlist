@@ -20,6 +20,7 @@ this module reads `os.environ` or opens a configuration file.
 
 import os
 import tomllib
+from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
@@ -37,6 +38,19 @@ _SHIPPED_CONFIG = Path(__file__).resolve().with_name("config.toml")
 _LOCAL_CONFIG = Path("local/config.toml")
 _LOCAL_ENV = "local/.env"
 _PREFIX = "PUNCHLIST_"
+
+
+class LogLevel(StrEnum):
+    """The names logging takes as a level, in capitals; any other word is no log level."""
+
+    NOTSET = "NOTSET"
+    DEBUG = "DEBUG"
+    INFO = "INFO"
+    WARNING = "WARNING"
+    WARN = "WARN"
+    ERROR = "ERROR"
+    FATAL = "FATAL"
+    CRITICAL = "CRITICAL"
 
 
 class ConfigError(Exception):
@@ -123,7 +137,7 @@ class Settings(BaseSettings):
     )
 
     # -- PROGRAM configuration (config.toml) ------------------------------------
-    log_level: str = "INFO"
+    log_level: LogLevel = LogLevel.INFO
     open_browser: bool = False
     login_wait_seconds: float = 300.0
 
