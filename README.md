@@ -46,8 +46,11 @@ The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`, `PUN
 `PUNCHLIST_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file `local/config.toml` of the working
 folder, your config file, the file `PUNCHLIST_CONFIG_FILE` names or the shipped one, and the defaults.
 
-A config file that is no TOML, or a value of the wrong type in a file or a variable, ends punch
-with one line that names the file or the variable and the setting, and exit status 1.
+`log_level` takes one of the names of the Python logging module in capitals: `NOTSET`, `DEBUG`,
+`INFO`, `WARNING`, `WARN`, `ERROR`, `FATAL` or `CRITICAL`.
+
+A config file that is no TOML, or a value of the wrong type or no log level in a file or a variable,
+ends punch with one line that names the file or the variable and the setting, and exit status 1.
 
 ## Files
 

@@ -10,6 +10,7 @@
 # file and PUNCHLIST_CONFIG_FILE, and local/config.toml beats it. Environment variables
 # beat every file: PUNCHLIST_LOG_LEVEL=DEBUG overrides log_level.
 
+# log_level is one of NOTSET, DEBUG, INFO, WARNING, WARN, ERROR, FATAL or CRITICAL, in capitals.
 log_level = "INFO"
 open_browser = false
 login_wait_seconds = 300.0
