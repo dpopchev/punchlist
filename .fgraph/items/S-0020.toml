@@ -48,3 +48,15 @@ description = "Make the arrangement of the tasks read the shown tasks, and with 
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_hidden_tasks.py tests/outline/test_outline.py tests/outline/test_selected_task.py tests/task/test_hidden_moves.py tests/store/test_hidden_kept.py tests/view/test_hidden_moves.py tests/view/test_hidden_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the arrangement of the tasks and the moves of a task reading the shown tasks, no strict xfail mark of this work item left"
 created = 2026-12-25 12:44:21+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The three Tasks T-0121 to T-0123 of S-0020 were filed from the draft of the drafter sonnet-s0020, made in a clone of main at 7135540 on 2026-12-25, before S-0019 landed. Seen with the real punch in tmux on an invented store before the change: a hidden task is drawn as the others, and J on the task above it exchanges positions with the hidden one. Checks at the commit before each Task: T-0121 exits 0, a guard, 5 passed and 14 xfailed; T-0122 exits 2; T-0123 exits 1, 51 failed and 46 passed; make check ends 1183 passed and 14 xfailed, 1190, then make check landing 1255 passed with no xfail. Choices of the draft: the rule has one home, a pure function of the module of the task that the arrangement and the moves read; a move exchanges positions with the next shown sibling and leaves the hidden one between as it was; a subtask of a hidden task stands at the top level, as the fourth invariant says. Open, seen in the real run on the sample: such a subtask keeps the position it had under its parent, and positions are comparable under one parent alone, so it sorts among the top-level tasks by a number that means nothing there, a tie with a top-level task makes J on that task change nothing, and a move exchanges positions across two parents; the same holds today for a task whose parent is missing. A fault the draft found and the last Task mends: the model of the view bounded the row of the selected task by all the stored tasks, so a task list of hidden tasks alone would raise on l. The first sync of the drafter fetched 87 megabytes of packages from the package index into a temporary cache, against its brief; every later run was offline. Run by the drafter, not by the coordinator. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-25 12:44:30+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "column",
+    "task",
+]
