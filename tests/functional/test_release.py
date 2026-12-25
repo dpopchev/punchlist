@@ -50,43 +50,45 @@ def _release(machine: Machine, fgraph_script: str) -> _Released:
     )
 
 
+@pytest.fixture(scope="class")
+def released_with_plan(machine: Machine) -> _Released:
+    return _release(machine, f"echo '{_PLAN}'")
+
+
+@pytest.fixture(scope="class")
+def released_refused(machine: Machine) -> _Released:
+    return _release(machine, "echo 'fgraph: error: nothing is completed' >&2; exit 2")
+
+
 class TestReleaseWithAPlan:
-    @pytest.fixture(scope="class")
-    def released(self, machine: Machine) -> _Released:
-        return _release(machine, f"echo '{_PLAN}'")
+    def test_make_ends_with_status_0(self, released_with_plan: _Released) -> None:
+        assert released_with_plan.status == 0
 
-    def test_make_ends_with_status_0(self, released: _Released) -> None:
-        assert released.status == 0
+    def test_every_check_ran(self, released_with_plan: _Released) -> None:
+        assert released_with_plan.checked is True
 
-    def test_every_check_ran(self, released: _Released) -> None:
-        assert released.checked is True
+    def test_the_wheel_is_the_version_the_plan_names(self, released_with_plan: _Released) -> None:
+        assert released_with_plan.wheels == "punchlist-0.3.0-py3-none-any.whl"
 
-    def test_the_wheel_is_the_version_the_plan_names(self, released: _Released) -> None:
-        assert released.wheels == "punchlist-0.3.0-py3-none-any.whl"
+    def test_the_plan_is_printed(self, released_with_plan: _Released) -> None:
+        assert _PLAN in released_with_plan.said
 
-    def test_the_plan_is_printed(self, released: _Released) -> None:
-        assert _PLAN in released.said
+    def test_the_command_that_tags_is_printed(self, released_with_plan: _Released) -> None:
+        assert "release --yes --approved" in released_with_plan.said
 
-    def test_the_command_that_tags_is_printed(self, released: _Released) -> None:
-        assert "release --yes --approved" in released.said
+    def test_no_tag_is_made(self, released_with_plan: _Released) -> None:
+        assert released_with_plan.tags == "v0.2.0"
 
-    def test_no_tag_is_made(self, released: _Released) -> None:
-        assert released.tags == "v0.2.0"
-
-    def test_no_commit_is_made(self, released: _Released) -> None:
-        assert released.head_moved is False
+    def test_no_commit_is_made(self, released_with_plan: _Released) -> None:
+        assert released_with_plan.head_moved is False
 
 
 class TestReleaseWithAPlanRefused:
-    @pytest.fixture(scope="class")
-    def released(self, machine: Machine) -> _Released:
-        return _release(machine, "echo 'fgraph: error: nothing is completed' >&2; exit 2")
+    def test_make_ends_with_a_failure(self, released_refused: _Released) -> None:
+        assert released_refused.status != 0
 
-    def test_make_ends_with_a_failure(self, released: _Released) -> None:
-        assert released.status != 0
+    def test_no_wheel_is_built(self, released_refused: _Released) -> None:
+        assert released_refused.wheels == ""
 
-    def test_no_wheel_is_built(self, released: _Released) -> None:
-        assert released.wheels == ""
-
-    def test_the_refusal_of_the_record_is_shown(self, released: _Released) -> None:
-        assert "nothing is completed" in released.said
+    def test_the_refusal_of_the_record_is_shown(self, released_refused: _Released) -> None:
+        assert "nothing is completed" in released_refused.said

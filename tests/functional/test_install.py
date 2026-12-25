@@ -56,65 +56,71 @@ def _install(machine: Machine) -> _Installed:
     return _Installed(done.returncode, ran.stdout.strip() if ran else "", " ".join(tools))
 
 
+@pytest.fixture(scope="class")
+def installed_with_tag(machine: Machine) -> _Installed:
+    machine.tag("v0.2.0")
+    return _install(machine)
+
+
+@pytest.fixture(scope="class")
+def installed_without_tag(machine: Machine) -> _Installed:
+    return _install(machine)
+
+
+@pytest.fixture(scope="class")
+def installed_twice(machine: Machine) -> _Twice:
+    machine.tag("v0.2.0")
+    first = _install(machine)
+    machine.commit("after the tag")
+    return _Twice(first, _install(machine))
+
+
+@pytest.fixture(scope="class")
+def removed(machine: Machine) -> _Removed:
+    machine.make("install")
+    first = machine.make("uninstall")
+    second = machine.make("uninstall")
+    said = second.stdout + second.stderr
+    return _Removed(first.returncode, second.returncode, said, machine.punch.exists())
+
+
 class TestInstallOnACommitWithATag:
-    @pytest.fixture(scope="class")
-    def installed(self, machine: Machine) -> _Installed:
-        machine.tag("v0.2.0")
-        return _install(machine)
+    def test_make_ends_with_status_0(self, installed_with_tag: _Installed) -> None:
+        assert installed_with_tag.status == 0
 
-    def test_make_ends_with_status_0(self, installed: _Installed) -> None:
-        assert installed.status == 0
+    def test_the_tool_folder_of_the_machine_holds_the_tool(
+        self, installed_with_tag: _Installed
+    ) -> None:
+        assert installed_with_tag.tools == "punchlist"
 
-    def test_the_tool_folder_of_the_machine_holds_the_tool(self, installed: _Installed) -> None:
-        assert installed.tools == "punchlist"
-
-    def test_the_version_is_the_tag(self, installed: _Installed) -> None:
-        assert installed.version == "punch 0.2.0"
+    def test_the_version_is_the_tag(self, installed_with_tag: _Installed) -> None:
+        assert installed_with_tag.version == "punch 0.2.0"
 
 
 class TestInstallOnACommitWithNoTag:
-    @pytest.fixture(scope="class")
-    def installed(self, machine: Machine) -> _Installed:
-        return _install(machine)
-
     def test_the_version_tells_itself_apart_by_a_dev_number_and_the_commit(
-        self, installed: _Installed
+        self, installed_without_tag: _Installed
     ) -> None:
-        assert re.fullmatch(r"punch 0\.1\.dev\d+\+g[0-9a-f]+", installed.version)
+        assert re.fullmatch(r"punch 0\.1\.dev\d+\+g[0-9a-f]+", installed_without_tag.version)
 
 
 class TestInstallAgainOnACommitAfterTheTag:
-    @pytest.fixture(scope="class")
-    def twice(self, machine: Machine) -> _Twice:
-        machine.tag("v0.2.0")
-        first = _install(machine)
-        machine.commit("after the tag")
-        return _Twice(first, _install(machine))
+    def test_the_first_install_is_the_tag(self, installed_twice: _Twice) -> None:
+        assert installed_twice.first.version == "punch 0.2.0"
 
-    def test_the_first_install_is_the_tag(self, twice: _Twice) -> None:
-        assert twice.first.version == "punch 0.2.0"
-
-    def test_the_second_ends_with_status_0(self, twice: _Twice) -> None:
-        assert twice.second.status == 0
+    def test_the_second_ends_with_status_0(self, installed_twice: _Twice) -> None:
+        assert installed_twice.second.status == 0
 
     def test_the_second_replaces_the_command_by_the_wheel_of_the_checkout(
-        self, twice: _Twice
+        self, installed_twice: _Twice
     ) -> None:
-        assert re.fullmatch(r"punch 0\.2\.1\.dev1\+g[0-9a-f]+", twice.second.version)
+        assert re.fullmatch(r"punch 0\.2\.1\.dev1\+g[0-9a-f]+", installed_twice.second.version)
 
-    def test_the_tool_is_installed_once(self, twice: _Twice) -> None:
-        assert twice.second.tools == "punchlist"
+    def test_the_tool_is_installed_once(self, installed_twice: _Twice) -> None:
+        assert installed_twice.second.tools == "punchlist"
 
 
 class TestUninstall:
-    @pytest.fixture(scope="class")
-    def removed(self, machine: Machine) -> _Removed:
-        machine.make("install")
-        first = machine.make("uninstall")
-        second = machine.make("uninstall")
-        said = second.stdout + second.stderr
-        return _Removed(first.returncode, second.returncode, said, machine.punch.exists())
-
     def test_it_ends_with_status_0(self, removed: _Removed) -> None:
         assert removed.first_status == 0
 
