@@ -24,6 +24,7 @@ from punchlist.view import (
     moved_left_view,
     moved_right_view,
     moved_up_view,
+    selected_row,
     shown_window,
     unsaved_line,
 )
@@ -117,10 +118,12 @@ class ViewApp(App[None]):
     The three columns are always on the screen, side by side, in one frame: its top edge shows the
     title of the selected task list and its bottom edge that of the selected task, each whole
     where the edge is wide enough and cut with a mark where it is not. A row of the task lists or
-    of the tasks too long for its column is one row cut with the same mark; the detail wraps. The
-    selected row of the focused column is drawn in reverse. j and k move inside the focused
-    column, l and Enter move the focus to the right and h to the left, q leaves. J and K move the
-    selected task list, with the focus on the task lists, or the selected task, with the focus on
+    of the tasks too long for its column is one row cut with the same mark; the detail wraps. A
+    column with more rows than its height shows a window over them, which moves only when the
+    selected row would leave it, so the selected row of each column is always shown. The selected
+    row of the focused column is drawn in reverse. j and k move inside the focused column, l and
+    Enter move the focus to the right and h to the left, q leaves. J and K move the selected task
+    list, with the focus on the task lists, or the selected task, with the focus on
     the tasks, one place down or up and save the order at once; a save that fails leaves the order
     as it was. Under the columns one line says which sync is set up, or that the order could not
     be saved.
@@ -163,6 +166,7 @@ class ViewApp(App[None]):
                 yield ColumnText(
                     _rows_at(self._view, self._store, column),
                     _highlighted(self._view, column),
+                    selected=selected_row(self._view, column),
                     id=column.value,
                     classes=_classes(self._view, column),
                 )
@@ -183,7 +187,11 @@ class ViewApp(App[None]):
         self._title(self.query_one("#frame", Horizontal))
         for column in Column:
             widget = self.query_one(f"#{column.value}", ColumnText)
-            widget.show(_rows_at(view, self._store, column), _highlighted(view, column))
+            widget.show(
+                _rows_at(view, self._store, column),
+                _highlighted(view, column),
+                selected=selected_row(view, column),
+            )
             widget.set_class(column is view.focus, "focused")
 
     def _arrange(self, move: Callable[[View, Store, SaveStore], Arrangement]) -> None:

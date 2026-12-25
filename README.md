@@ -21,7 +21,12 @@ and cut with `…` where it is not; a task list with no task leaves the bottom e
 A title longer than its column is one row cut with `…`, its mark, indent and done mark counted in
 the width, and is never wrapped; the detail shows the title of the task whole, wrapped. The
 selected row of the column with the focus is drawn in reverse; in the other columns the selected
-row keeps its `>` mark. With the focus on the detail its first line is drawn in reverse. The line
+row keeps its `>` mark. With the focus on the detail its first line is drawn in reverse. A column
+with more rows than the terminal leaves it shows a window over them, which moves only when the
+selected row would leave it, as in vim, so the selected row of each column stays in sight with
+`j`, `k`, `J` and `K`; another task list shows its tasks from the top, and a terminal made smaller
+brings the selected row back into the window. No mark shows the rows above or below the window.
+The detail scrolls by line with `j` and `k`. The line
 that says which sync is set up stays under the frame. `h`, `j`, `k`, `l`, `Enter`, `J`, `K` and
 `q` act as before.
 

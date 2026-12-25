@@ -22,10 +22,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-_UNTIL_THE_WINDOW = pytest.mark.xfail(
-    strict=True, reason="S-0016: a column shows a window over its rows"
-)
-
 _ROWS = 9
 _COLUMNS = ("lists", "tasks", "detail")
 
@@ -110,7 +106,6 @@ def _scenario(keys: Sequence[str], smaller: int | None = None, more: Sequence[st
     return asyncio.run(drive())
 
 
-@_UNTIL_THE_WINDOW
 class TestTheFocusedColumnScrollsToKeepItsSelectedRowInSight:
     def test_a_task_list_past_the_last_row_shown_is_drawn_in_reverse(self) -> None:
         assert _scenario(["j"] * 15).reversed[0] == "> List 16"
@@ -125,7 +120,6 @@ class TestTheFocusedColumnScrollsToKeepItsSelectedRowInSight:
         assert _scenario(["j"] * 15 + ["k"] * 9).lists[0] == "> List 07"
 
 
-@_UNTIL_THE_WINDOW
 class TestTheSelectedRowIsShownAgainAfterTheTerminalIsMadeSmaller:
     def test_the_selected_task_list_is_drawn_in_reverse_at_the_next_key(self) -> None:
         assert _scenario(["j"] * 8, 6, ["j"]).reversed[0] == "> List 10"
