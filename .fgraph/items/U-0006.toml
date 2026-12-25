@@ -18,23 +18,29 @@ then = "it passes with the test of the reader in the test folder of the module t
 
 [[tasks]]
 id = "T-0116"
-state = "backlog"
+state = "completed"
 title = "Move the test of the reader of a path as text"
 description = "The one test of the reader of a path as text sits in the test file of the store module, though the reader is a function of the text file module. Cut that one test out of the test file of the store, which keeps its other tests and the imports they still use, and put it unchanged in a new test file in the test folder of the text file module, with the marker it has. Only its place changes: no name, no assert, no fixture. Every line of the new file stays within the line length of the lint gate. The check fails on the commit before, the new file not being there, and passes after; the suite runs as many tests as before. Filed as a guard since its one output is test files.\nFiles it changes:\ntests/store/test_store_file.py\ntests/text_file/test_read_text_file.py\nRead only: src/punchlist/text_file.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the reader, every other test of the store, the store module, the tests of the folder named source, which are the next Task."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/text_file/test_read_text_file.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/text_file/test_read_text_file.py, the test of the reader unchanged at its new path"
 created = 2026-12-25 10:24:01+00:00
+started = 2026-12-25 10:39:38+00:00
+completed = 2026-12-25 10:46:45+00:00
+commit = "95be9a6077aa11ec0d96689c26a27699ec546bfb"
 
 [[tasks]]
 id = "T-0117"
-state = "backlog"
+state = "completed"
 title = "Move the tests of the package as a whole"
 description = "The three test files of the folder named source hold facts about the package as a whole, not about one module: each effect alias defined in one module and one reader of a path as text; no file of the package, the project file, the make layers or the docs holding the old name; no module of the view importing one that reaches a server. The developer decided that such tests sit in the test folder named package, so the three move there as they are, each as a rename made with git, and the folder named source, empty after the moves, is gone. The new paths have the depth of the old ones, so each test finds the package the same way. No name, no assert and no marker changes; the suite runs as many tests as before. The check fails on the commit before, the new files not being there, and passes after. Filed as a guard since its one output is test files. The files of the Task before are changed here only where the gate asks for it.\nFiles it changes:\ntests/source/test_one_home.py\ntests/package/test_one_home.py\ntests/source/test_old_name_gone.py\ntests/package/test_old_name_gone.py\ntests/source/test_view_reaches_nothing.py\ntests/package/test_view_reaches_nothing.py\ntests/store/test_store_file.py\ntests/text_file/test_read_text_file.py\nRead only: /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the asserts and the names of the three tests, every module of the source, the make layers, the project file."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/package/test_one_home.py tests/package/test_old_name_gone.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/package/test_one_home.py, with the two other tests of the folder named source beside it, each unchanged at its new path"
 created = 2026-12-25 10:24:11+00:00
+started = 2026-12-25 10:46:49+00:00
+completed = 2026-12-25 10:59:54+00:00
+commit = "adfdaa75ad235b6eb319b31cec5590c1e2019522"
 
 [[knowledge]]
 kind = "finding"
