@@ -16,8 +16,6 @@ from throwaway_machine import Machine, machine_in
 
 pytestmark = [pytest.mark.functional, pytest.mark.slow]
 
-_NOT_YET = pytest.mark.xfail(strict=True, reason="make install and make uninstall are not there")
-
 
 @dataclass(frozen=True)
 class _Installed:
@@ -54,7 +52,7 @@ def _install(machine: Machine) -> _Installed:
         if machine.punch.exists()
         else None
     )
-    tools = sorted(path.name for path in (machine.root / "tools").glob("*"))
+    tools = sorted(p.name for p in (machine.root / "tools").glob("*") if p.is_dir())
     return _Installed(done.returncode, ran.stdout.strip() if ran else "", " ".join(tools))
 
 
@@ -64,15 +62,12 @@ class TestInstallOnACommitWithATag:
         machine.tag("v0.2.0")
         return _install(machine)
 
-    @_NOT_YET
     def test_make_ends_with_status_0(self, installed: _Installed) -> None:
         assert installed.status == 0
 
-    @_NOT_YET
     def test_the_tool_folder_of_the_machine_holds_the_tool(self, installed: _Installed) -> None:
         assert installed.tools == "punchlist"
 
-    @_NOT_YET
     def test_the_version_is_the_tag(self, installed: _Installed) -> None:
         assert installed.version == "punch 0.2.0"
 
@@ -82,7 +77,6 @@ class TestInstallOnACommitWithNoTag:
     def installed(self, machine: Machine) -> _Installed:
         return _install(machine)
 
-    @_NOT_YET
     def test_the_version_tells_itself_apart_by_a_dev_number_and_the_commit(
         self, installed: _Installed
     ) -> None:
@@ -97,21 +91,17 @@ class TestInstallAgainOnACommitAfterTheTag:
         machine.commit("after the tag")
         return _Twice(first, _install(machine))
 
-    @_NOT_YET
     def test_the_first_install_is_the_tag(self, twice: _Twice) -> None:
         assert twice.first.version == "punch 0.2.0"
 
-    @_NOT_YET
     def test_the_second_ends_with_status_0(self, twice: _Twice) -> None:
         assert twice.second.status == 0
 
-    @_NOT_YET
     def test_the_second_replaces_the_command_by_the_wheel_of_the_checkout(
         self, twice: _Twice
     ) -> None:
         assert re.fullmatch(r"punch 0\.2\.1\.dev1\+g[0-9a-f]+", twice.second.version)
 
-    @_NOT_YET
     def test_the_tool_is_installed_once(self, twice: _Twice) -> None:
         assert twice.second.tools == "punchlist"
 
@@ -125,18 +115,15 @@ class TestUninstall:
         said = second.stdout + second.stderr
         return _Removed(first.returncode, second.returncode, said, machine.punch.exists())
 
-    @_NOT_YET
     def test_it_ends_with_status_0(self, removed: _Removed) -> None:
         assert removed.first_status == 0
 
     def test_the_command_is_gone(self, removed: _Removed) -> None:
         assert removed.command_left is False
 
-    @_NOT_YET
     def test_with_nothing_installed_it_ends_with_status_0(self, removed: _Removed) -> None:
         assert removed.second_status == 0
 
-    @_NOT_YET
     def test_with_nothing_installed_it_says_so(self, removed: _Removed) -> None:
         assert "not installed" in removed.second_said
 
