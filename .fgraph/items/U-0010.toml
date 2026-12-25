@@ -1,9 +1,11 @@
 id = "U-0010"
-state = "backlog"
+state = "started"
 title = "The tests of make install and make release run with no warning of pytest"
 description = "Seen in the criterion run of S-0031 on main: the suite ends 1123 passed, 6 warnings, each a PytestRemovedIn10Warning for a class-scoped fixture defined as an instance method in the tests of the install and of the release, which the next major version of pytest refuses. A smell, no defect today. It is about no term: no term of the record names the packaging. Left out: any change to what the tests assert or to the targets of make."
 complexity = "low"
 created = 2026-12-25 09:59:14+00:00
+started = 2026-12-25 13:16:59+00:00
+agent = "haiku-u0010"
 filed_during = "S-0031"
 
 [criterion]
