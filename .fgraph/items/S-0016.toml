@@ -55,3 +55,14 @@ description = "Give each of the three columns of the app its selected row from t
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_column_window.py tests/view_app/test_window_arrange.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the three columns given their selected row at the composing and at each key, no strict xfail mark of this work item left"
 created = 2026-12-25 10:23:16+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The four Tasks T-0112 to T-0115 of S-0016 were filed from the draft of the drafter sonnet-s0016, made in a clone of main at 8d3c7cf on 2026-12-25, before U-0004 and U-0006 land. The defect was seen with the real punch in tmux at 110 by 24 on an invented store of 40 task lists and a task list of 60 tasks: after j thirty times the selected row is in neither column and neither column moved, while the edges and the detail follow the selection. Checks at the commit before each Task: T-0112 exits 0, a guard; T-0113 exits 2, T-0114 and T-0115 exit 1; make check ends 1103 passed and 6 xfailed, 1127, 1138, then make check landing 1148 passed with no xfail. On the sample the real punch at 110 by 24 and at 110 by 10 shows the selected row as the last row of both columns. Choices of the draft, open for the developer: the window moves by the fewest rows, as vim with no margin around the selection; the first row shown is kept by the column widget and derived at each paint by a pure function, the view holding no new field; after a smaller terminal the selected row is back at the next paint, before any key, which is more than the third invariant asks; no mark shows that rows stand above or below the window; the tasks column starts at its top each time another task list is selected, so the second invariant is read for the columns whose selection did not change; the detail keeps its own scroll. A test that reads the whole text of the widget passes by itself, so the tests read the painted region. Run by the drafter, not by the coordinator. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-25 10:23:24+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "column",
+]
