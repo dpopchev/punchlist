@@ -1,5 +1,5 @@
 id = "B-0012"
-state = "started"
+state = "completed"
 title = "punch with a log level that is no level says so in one line"
 description = "Seen in the criterion run of U-0007 with a client file in place; the stdout of that run was empty, so the logging is configured before the command is dispatched and the steps need no client file. The value is a text, so the settings accept it and B-0007, the line of a setting that cannot be read, does not catch it. The same value written as log_level in a config file is expected to end the same way, naming that file. Left out: the levels given as numbers."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-24 13:10:27+00:00
 started = 2026-12-25 08:30:04+00:00
+completed = 2026-12-25 08:41:42+00:00
 agent = "haiku-b0012"
+commit = "3adb7c0"
 filed_during = "U-0007"
 
 [criterion]
