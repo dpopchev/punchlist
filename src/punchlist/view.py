@@ -17,10 +17,10 @@ from punchlist.outline import (
 )
 from punchlist.overview import (
     Overview,
+    moved_down_overview,
+    moved_up_overview,
     overview_lines,
     overview_of,
-    select_next,
-    select_previous,
 )
 from punchlist.store import (
     SaveStore,
@@ -208,7 +208,7 @@ def moved_down_view(view: View, store: Store) -> View:
     """
     match view.focus:
         case Column.LISTS:
-            return _with_list_selected(view, select_next(_overview(view, store)).selected)
+            return _with_list_selected(view, moved_down_overview(_overview(view, store)).selected)
         case Column.TASKS:
             return _with_task_selected(view, moved_down_outline(_outline(view, store)).selected)
         case Column.DETAIL:
@@ -224,7 +224,7 @@ def moved_up_view(view: View, store: Store) -> View:
     """
     match view.focus:
         case Column.LISTS:
-            return _with_list_selected(view, select_previous(_overview(view, store)).selected)
+            return _with_list_selected(view, moved_up_overview(_overview(view, store)).selected)
         case Column.TASKS:
             return _with_task_selected(view, moved_up_outline(_outline(view, store)).selected)
         case Column.DETAIL:
