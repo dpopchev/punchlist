@@ -1,0 +1,23 @@
+id = "S-0025"
+state = "backlog"
+title = "dd deletes the selected task with its subtasks"
+description = "Left out: deleting a task list, which is a later Story, and a question before a task is removed, since u takes a removal back."
+parent = "F-0004"
+realizes = 5
+about = [
+    "view",
+    "task",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-25 08:26:38+00:00
+
+[criterion]
+given = "a store with a task list holding a task with two subtasks and another task"
+when = "d is pressed twice in the view with the focus on the tasks"
+invariants = [
+    "the selected task is removed with its subtasks, the selection goes to the task that took its row, or to the last one, and the change is saved at once",
+    "a single d followed by another key removes nothing",
+    "on a task list with no task, and with the focus on the detail, dd removes nothing and nothing is saved",
+    "the removal holds after q and a new run of punch",
+]
