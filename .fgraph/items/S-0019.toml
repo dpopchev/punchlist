@@ -26,12 +26,13 @@ invariants = [
 
 [[tasks]]
 id = "T-0119"
-state = "backlog"
+state = "started"
 title = "Add the step that moves a task to the tour"
 description = "In the module of the demo the task list Arrange gains a step just before its step that says the order is saved. Its title is J and K: move a task, twenty characters, the width of the column. Its notes are three lines: Press l first, to put the focus on the tasks: J and K move the selected task. Then: J moves it one place down and K one place up, among the tasks under its parent. Then: The order is saved at once. The new step takes the fourth place and the fourth id of the task list, the step of the saved order the fifth. A new test module of the demo is written first, five tests, each seen failing on its assert: the task list Arrange holds one step whose title names J and K for a task; its notes tell the reader to press l first; they say the task moves among the tasks under its parent; they say the order is saved at once; the step stands just before the step that says the order is saved. One assert per test, the marker model. Every existing test passes unchanged, the one that reads every task of the demo for a key of the view running one case more.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_move_step.py\nRead only: tests/demo/test_demo.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the other steps and notes of the tour, which are the next Task; the titles, dates and ids of the other task lists; the view and its app; the store module; the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/demo/test_move_step.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Arrange of the demo with a step that moves a task"
 created = 2026-12-25 12:11:09+00:00
+started = 2026-12-25 12:12:27+00:00
 
 [[tasks]]
 id = "T-0120"
