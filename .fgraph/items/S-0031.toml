@@ -32,13 +32,15 @@ commit = "bc7beb6b138fd08fb68adfb4dc03b4c9f83c9037"
 
 [[tasks]]
 id = "T-0108"
-state = "started"
+state = "completed"
 title = "Add the version option to the command line"
 description = "The entry module gains a function that gives the line of the version, the word punch and the version, from a reader of installed versions that is asked for the package by its name. The parser gains the option of the version, which is given that line, a default of the command name alone keeping the existing calls of the parser valid, and exits 0. The entry function wires the reader of the standard metadata module at the edge, the one effect of this Task. Tests go through a fake reader and the parser and never through the entry function. Red first for its own reason: the function and the option are added first in their smallest wrong form, so the four new tests fail on their asserts and never on an import: the line from the fake reader, the name of the distribution asked for, the line printed, the exit status 0. The existing tests of the parser stay as they are and pass. A settings file that cannot be read still ends the command first, since the settings load before the parsing. One assert per test.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/cli/test_version_command.py\nRead only: tests/cli/test_parser.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: make, the wheel, every other command, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli/test_version_command.py tests/cli/test_parser.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, whose option of the version prints punch and the installed version and exits 0"
 created = 2026-12-25 09:05:11+00:00
 started = 2026-12-25 09:24:34+00:00
+completed = 2026-12-25 09:28:27+00:00
+commit = "48f905e6dc9cac17ad4e5add34656eadeb5b4e20"
 
 [[tasks]]
 id = "T-0109"
