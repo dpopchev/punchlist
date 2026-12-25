@@ -11,6 +11,20 @@ saved like any store, so the next run shows it again and the order you give it h
 file that exists is never given the demo, an empty one included. `punch pull` replaces the demo
 by the task lists of your account; `punch login` and `punch logout` never write it.
 
+## The view
+
+The view is one frame around three columns, the task lists, the tasks of the selected task list
+and the detail of the selected task, side by side in the widths 1 : 2 : 2 and divided by vertical
+lines; the columns carry no heading. The top edge of the frame shows the title of the selected task
+list and the bottom edge the title of the selected task, each whole where the edge is wide enough
+and cut with `…` where it is not; a task list with no task leaves the bottom edge with no title.
+A title longer than its column is one row cut with `…`, its mark, indent and done mark counted in
+the width, and is never wrapped; the detail shows the title of the task whole, wrapped. The
+selected row of the column with the focus is drawn in reverse; in the other columns the selected
+row keeps its `>` mark. With the focus on the detail its first line is drawn in reverse. The line
+that says which sync is set up stays under the frame. `h`, `j`, `k`, `l`, `Enter`, `J`, `K` and
+`q` act as before.
+
 ## The order of the task lists
 
 In the view, with the focus on the task lists, `J` moves the selected task list one place down and

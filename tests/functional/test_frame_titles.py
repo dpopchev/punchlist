@@ -23,8 +23,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-_UNTIL_THE_FRAME = pytest.mark.xfail(strict=True, reason="S-0017: the titles stand on a frame")
-
 _LIST = "Weekend groceries for the invented market"
 _TASK = "Plan the weekend trip to the lake house"
 _SUBTASK = "Book the hotel near the station"
@@ -129,7 +127,6 @@ def _scenario(keys: Sequence[str]) -> _Seen:
     return asyncio.run(drive())
 
 
-@_UNTIL_THE_FRAME
 class TestOneFrameStandsAroundTheThreeColumns:
     def test_the_top_edge_shows_the_title_of_the_selected_task_list_whole(self) -> None:
         assert _scenario([]).top.startswith(f"╭─ {_LIST} ─")
@@ -144,7 +141,6 @@ class TestOneFrameStandsAroundTheThreeColumns:
         assert _scenario([]).dividers == ("", "solid", "solid")
 
 
-@_UNTIL_THE_FRAME
 class TestATitleLongerThanItsColumnIsOneRowCutWithAMark:
     def test_a_task_list_is_cut_to_its_column_with_the_mark(self) -> None:
         assert _scenario([]).lists.split("\n")[0] == "> Weekend gr…"
@@ -162,7 +158,6 @@ class TestATitleLongerThanItsColumnIsOneRowCutWithAMark:
         assert _scenario(["j", "j"]).top.endswith("… ─╮")
 
 
-@_UNTIL_THE_FRAME
 class TestMovingTheSelectionChangesTheEdgesAtOnce:
     def test_another_task_list_is_on_the_top_edge(self) -> None:
         assert _scenario(["j"]).top.startswith("╭─ Errands ─")
@@ -174,7 +169,6 @@ class TestMovingTheSelectionChangesTheEdgesAtOnce:
         assert _scenario(["j", "j"]).bottom.strip("╰─╯") == ""
 
 
-@_UNTIL_THE_FRAME
 class TestTheFocusedColumnIsToldApartByItsSelectedRow:
     def test_the_selected_task_list_is_drawn_in_reverse_with_the_focus_on_the_task_lists(
         self,
