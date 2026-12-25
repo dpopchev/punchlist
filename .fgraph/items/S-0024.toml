@@ -1,0 +1,24 @@
+id = "S-0024"
+state = "backlog"
+title = "i edits the title of the selected task or task list"
+description = "Left out: the notes and the due date, edited from the detail in a later Story."
+parent = "F-0004"
+realizes = 4
+about = [
+    "view",
+    "task",
+    "task-list",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-25 08:26:36+00:00
+
+[criterion]
+given = "a store with a task list holding a task"
+when = "i is pressed in the view, the title on the bottom row is changed and Enter is pressed"
+invariants = [
+    "with the focus on the tasks the bottom row holds the title of the selected task, and Enter saves the new title, shown everywhere the view shows it",
+    "with the focus on the task lists the same holds for the title of the selected task list",
+    "Esc, and Enter on a title that is empty or only spaces, leave the title as it was and save nothing",
+    "the new title holds after q and a new run of punch",
+]
