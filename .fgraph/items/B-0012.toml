@@ -32,3 +32,13 @@ description = "The example environment file and the shipped configuration of the
 check = "bash -c 'grep -q \"NOTSET, DEBUG\" .env.example && grep -q \"NOTSET, DEBUG\" src/punchlist/config.toml'"
 expected_output = "src/punchlist/config.toml, the comment above its log level that names the eight accepted words"
 created = 2026-12-25 08:29:55+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0100 and T-0101 of B-0012 were filed from the draft of the drafter haiku-b0012, made in a clone of main at d5100e8: the check of the first exits 4 on the commit before it, a new test file missing, and passes after the sample edit with 29 passed; with the two new test files on an unchanged source 16 failed on asserts and 13 passed, the 13 being the guards the Task names; make check passed after each sample commit and make check landing after the last, 1025 tests, 996 on main. The check of the second Task is a search for the words in the two files, exit 1 before and 0 after in the draft; the coordinator took the temporary folders out of it, since it runs no program, and that exact form was run by no one. Choices of the draft, open for the developer: the level is a closed set of the eight names logging knows, in capitals alone, since logging refuses a lowercase name and a number today and both end in the line now; the line is the one of a setting that cannot be read and ends with the words of the validation, Input should be and the eight names, so it does not say no log level in those words and holds no value, as the line of B-0007 never does; punch --help with a bad level now gives the line and the exit status 1, where it printed the help. Not run by the draft: the login, the logout and the pull with a bad level, held by the order of the entry module, which builds the settings before it dispatches. The first try of the drafter to reproduce with the login command was refused by its session and not run. Filed by the coordinator on 2026-12-25."
+noted = 2026-12-25 08:30:02+00:00
+mark = "open"
+side = "process"
+about = [
+    "setting",
+]
