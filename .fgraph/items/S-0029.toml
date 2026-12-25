@@ -1,0 +1,23 @@
+id = "S-0029"
+state = "backlog"
+title = "o and O add a task list and dd deletes one"
+description = "Left out: moving a task to another task list."
+parent = "F-0004"
+realizes = 9
+about = [
+    "view",
+    "task-list",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-25 08:26:44+00:00
+
+[criterion]
+given = "a store with two task lists, one of them holding tasks"
+when = "o, O or dd is pressed in the view with the focus on the task lists"
+invariants = [
+    "o adds a task list below the selected one and O above it, with the title typed on the bottom row, selected and with no task",
+    "dd on a task list with no task removes it; on one that holds tasks the bottom row asks once, y removes it with its tasks and any other key keeps it",
+    "Esc, and Enter on a title that is empty or only spaces, add nothing; the last task list can be removed, which leaves the view with none",
+    "each change is saved at once and holds after q and a new run of punch",
+]
