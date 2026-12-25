@@ -128,6 +128,14 @@ def _arrange() -> StoredList:
             _step(
                 key,
                 4,
+                "J and K: move a task",
+                "Press l first, to put the focus on the tasks: J and K move the selected task.\n"
+                "J moves it one place down and K one place up, among the tasks under its parent.\n"
+                "The order is saved at once.",
+            ),
+            _step(
+                key,
+                5,
                 "Order is saved",
                 "Press q and run punch again: the task lists stand where you left them.",
             ),
