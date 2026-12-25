@@ -73,3 +73,17 @@ about = [
     "column",
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The tasks of a task list are shown by position compared as text, a tie settled by id, each subtask under its parent and indented, a completed task marked [x] and the others [ ], and a task that Google marks hidden not shown at all: not in the column of the tasks, not in the detail, not on the bottom edge of the frame, and never a sibling in a move by J or K. A task whose parent is not among the shown tasks, a hidden parent and a missing one alike, stands at the top level so no shown task is dropped, and the store keeps every hidden task as it was. Why: the developer decided on 2026-12-25 that completed tasks are shown and hidden ones are not, and S-0020 landed it at 13f55aa with the rule in one function of the module of the task. This replaces the part of S-0008#3 that showed a hidden task as the others; its part on a pushed screen of the tasks was already replaced by the three columns of S-0012. Not taken: a key that shows the hidden tasks, hiding the completed ones, dropping the subtask of a hidden task. Decided by the developer, written by the coordinator on 2026-12-25."
+noted = 2026-12-25 13:16:58+00:00
+side = "project"
+about = [
+    "task",
+    "task-list",
+    "view",
+]
+supersedes = [
+    "S-0008#3",
+]
