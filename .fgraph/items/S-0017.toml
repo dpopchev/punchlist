@@ -63,13 +63,15 @@ commit = "688c03c74085a91f506b61dde14236a1e558f8d2"
 
 [[tasks]]
 id = "T-0105"
-state = "started"
+state = "completed"
 title = "Add the column that draws its rows at its width"
 description = "Add to the shell of the view a column widget: a text widget with markup off that is given a function from a width to rows, and a row to highlight or none. At each paint it asks for the rows at the width inside its padding and draws them joined by a line break, the highlighted row in reverse; it paints again when it is shown other rows and when the terminal is resized, and square brackets stay whole. A row index past the rows highlights nothing. It asks at paint time and never on the resize event, since the width is 0 before the first layout and a first frame drawn there has empty columns. Nothing in the app uses the widget yet. The tests drive it in a small app of their own and read what was painted, the reverse read from the style of the painted segments. Red first for its own reason: the widget is added first painting nothing, so each test fails on its assert. Guards, which pass under that first form: no index, and an index past the rows, highlight nothing. One assert per test.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_column_text.py\nRead only: src/punchlist/view.py, tests/view_app/test_brackets.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the model of the view, the README, any printed line."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/view_app/test_column_text.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, a column widget that asks for its rows at the width it has at each paint and highlights one row"
 created = 2026-12-25 08:55:39+00:00
 started = 2026-12-25 09:04:50+00:00
+completed = 2026-12-25 09:07:37+00:00
+commit = "526619b2e04172b591cd05070d5f7989516fffc2"
 
 [[tasks]]
 id = "T-0106"
