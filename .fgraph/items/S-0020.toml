@@ -15,6 +15,11 @@ agent = "sonnet-s0020"
 commit = "13f55aa"
 amends = "S-0008"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0020, as a user who is not root, with the real `uv run punch` in a fresh clone of main at cc7232e, which holds the landing 13f55aa, the view in tmux at 110 by 24 on its own socket, the home folder, the XDG folders and the three paths of punchlist inside one temporary folder per run, on an invented store: the task list Errands with Alpha (10), Bravo hidden (20, hidden), Charlie (30) with a shown and a hidden subtask, Delta done (40, completed), Hotel hidden (50, hidden) with the subtask Hotel visible child (45), and the task list Cleared of two hidden tasks. Invariant 1: the column of the tasks shows Alpha, Charlie, Charlie visible sub indented, Delta done marked [x] and Hotel visible child, and no hidden title; j over every row, the detail and the bottom edge name the same shown task on each; the store file is the same byte for byte after q. Invariant 2: after l, J on Alpha and q the store file differs in two lines alone, the position of Alpha 10 to 30 and of Charlie 30 to 10; every hidden task keeps its id, position, hidden flag and parent, and the order of the tasks in the file is kept. Invariant 3: one press of J puts Alpha below Charlie and its subtask, past the hidden Bravo, still selected; one press of K brings it back; after J and q a second run draws Charlie, Charlie visible sub, Alpha, Delta done, Hotel visible child and leaves the file as it was. Invariant 4: Hotel visible child stands at the top level with no indent; on Cleared the column of the tasks and the detail are empty and the bottom edge has no title, l leaves the focus on the task lists, since a following K moves Cleared above Errands, and every task of the file is unchanged. Each run exits 0, no Traceback. Limits: the runner kept the store files and the exit statuses of each run, no frame of the view as a file, so the frames are as it reported them; the coordinator read the script that sets the environment of the runs, which sets no variable of the open browser, and the lane's own captures of the same steps in its hand-back agree."
+on = 2026-12-25 13:21:21+00:00
+
 [criterion]
 given = "a store with a task list holding an open task, a completed task, a hidden task between them and a hidden task with a subtask"
 when = "punch runs"
