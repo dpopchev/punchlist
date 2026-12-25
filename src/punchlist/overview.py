@@ -41,13 +41,13 @@ def overview_of(store: Store) -> Overview:
     return Overview(tuple(stored.task_list.title for stored in store.lists))
 
 
-def select_next(overview: Overview) -> Overview:
+def moved_down_overview(overview: Overview) -> Overview:
     """The overview with the selection one title down, kept on the last title."""
     last = max(len(overview.titles) - 1, 0)
     return Overview(overview.titles, min(overview.selected + 1, last))
 
 
-def select_previous(overview: Overview) -> Overview:
+def moved_up_overview(overview: Overview) -> Overview:
     """The overview with the selection one title up, kept on the first title."""
     return Overview(overview.titles, max(overview.selected - 1, 0))
 
