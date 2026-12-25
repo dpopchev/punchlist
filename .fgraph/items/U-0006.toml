@@ -1,5 +1,5 @@
 id = "U-0006"
-state = "started"
+state = "completed"
 title = "The tests of the reader of a path as text and of the one home of each effect alias sit in the folders the test rule gives them"
 description = "Found by the coordinator reading the change of U-0003 at its hand-back. A smell, no defect: every test passes where it is. Decided by the developer on 2026-12-25, on the recommendation of the coordinator: the tests of a fact about the package whole sit in the test folder named package, since the test rule seats a test by one module or as functional and gives such a fact no seat (U-0003#1). Not taken: one test file per owning module, at the cost of its small helper written four times. Left out: any change to what the tests assert."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-24 09:18:55+00:00
 started = 2026-12-25 10:39:06+00:00
+completed = 2026-12-25 11:03:40+00:00
 agent = "haiku-u0006"
+commit = "4c7ab23"
 filed_during = "U-0003"
 
 [criterion]
