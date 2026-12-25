@@ -1,0 +1,22 @@
+id = "S-0028"
+state = "backlog"
+title = "The angle keys make a task a subtask or a top-level task again"
+description = "One level of subtasks alone, as Google keeps them. Left out: deeper levels."
+parent = "F-0004"
+realizes = 8
+about = [
+    "view",
+    "task",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-25 08:26:43+00:00
+
+[criterion]
+given = "a store with a task list holding three top-level tasks"
+when = "> or < is pressed in the view with the focus on the tasks"
+invariants = [
+    "> makes the selected task the last subtask of the top-level task above it, and < makes a subtask a top-level task placed below its former parent; it stays selected and the change is saved at once",
+    "> on the first task of a task list, > on a task that has subtasks, > on a subtask and < on a top-level task change nothing and save nothing",
+    "the change holds after q and a new run of punch",
+]
