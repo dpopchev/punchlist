@@ -1,5 +1,5 @@
 id = "F-0003"
-state = "started"
+state = "completed"
 title = "The task lists and tasks are browsed and arranged on this machine in three columns, with no login needed"
 description = "Asked by the developer on 2026-12-24: punchlist is local first, its view always three columns as in ranger -- the task lists on the left, the titles of the tasks of the selected list in the middle, the detail of the selected task on the right, its fields fixed -- and the login is secondary: its setup steps are shown by punch login alone, and the view opens without it and says that no sync is set up. Left out: adding, editing and removing a task list or a task, the sync with its push and its diffs, and a client that punch ships so the login needs no setup, which belongs to the sync."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 created = 2026-12-24 12:30:13+00:00
 started = 2026-12-24 13:28:02+00:00
+completed = 2026-12-25 08:14:08+00:00
+commit = "fa3097e"
 criteria = [
     "punch shows the task lists, the tasks of the selected task list and the detail of the selected task side by side, moved by h, j, k and l",
     "punch opens its view with no login and nothing pulled, and the view says that no sync is set up",
