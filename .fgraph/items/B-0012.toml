@@ -13,6 +13,11 @@ agent = "haiku-b0012"
 commit = "3adb7c0"
 filed_during = "U-0007"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0012, as a user who is not root (uid 1000), with the real `uv run punch` under env -i in a fresh clone of main at 7548dcf, which holds the landing 3adb7c0, each run with a fresh temporary folder as HOME holding no client file, no token and no store. The steps of the Bug as written, PUNCHLIST_LOG_LEVEL=nonsense with punch login: stdout is the one line \"PUNCHLIST_LOG_LEVEL: the setting log_level cannot be read: Input should be 'NOTSET', 'DEBUG', 'INFO', 'WARNING', 'WARN', 'ERROR', 'FATAL' or 'CRITICAL'\", stderr is empty, the exit status is 1, none of the setup steps of the login is printed and nothing is made under the home folder but the cache of uv. The same line, an empty stderr and the exit status 1 with punch alone and with punch --help, no store file written and no view opened. With no variable and log_level = \"nonsense\" in the config file of the user, punch alone prints the same line opening with the path of that file, exit status 1, no store file. Kept behavior: PUNCHLIST_LOG_LEVEL=DEBUG with punch --help prints the help with the exit status 0. The coordinator read the kept stdout of the first run and of the run with the config file. The line names the variable and the setting and says the value is no log level by listing the names that are one; it never holds the value. Limits: the logout and the pull with a bad level were not run, since they are held by the order of the entry module, which builds the settings before it dispatches."
+on = 2026-12-25 08:42:57+00:00
+
 [criterion]
 observed = "stdout is empty, stderr is a Traceback that ends \"ValueError: Unknown level: 'nonsense'\", raised by logging.basicConfig in the main of the command line, and the exit status is 1"
 expected = "stdout is one line that names the variable PUNCHLIST_LOG_LEVEL and the setting log_level and says that its value is no log level, as the line of a setting that cannot be read is written; stderr holds no Traceback; the exit status is 1; no login, pull or view is started"
