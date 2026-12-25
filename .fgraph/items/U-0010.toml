@@ -15,13 +15,16 @@ then = "it passes with as many tests as before and pytest prints no warning, the
 
 [[tasks]]
 id = "T-0124"
-state = "backlog"
+state = "completed"
 title = "Lift the class-scoped fixtures of the install and release tests"
 description = "The six class-scoped fixtures of the functional tests of the install and of the release are written as methods of their test classes, a form the next major version of pytest refuses and warns of today. Each becomes a fixture of class scope at the level of its module, taking the class-scoped machine and returning the frozen value its tests take as an argument, so no attribute is set on a class. Two fixtures that shared a name in two classes take distinct names at the level of the module, so the argument of the tests that read them is renamed; the fixture of the uninstall keeps its name. No name of a test changes, no assert changes, and the three decoy tests, whose fixture is of function scope, are left as they are. The check runs both test modules with the warning of that removal raised as an error: it exits 1 on the commit before, 22 errors at the setup of the fixtures, and 0 after, 25 passed. The suite runs as many tests as before and ends with no line of warnings. Filed as a guard since its one output is test files.\nFiles it changes:\ntests/functional/test_install.py\ntests/functional/test_release.py\nRead only: tests/functional/conftest.py, tests/functional/throwaway_machine.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the settings of pytest in the project file, a filter that turns the warning into an error for every run included; the make layers; every other test module; the targets of make."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_install.py tests/functional/test_release.py -q -W error::pytest.PytestRemovedIn10Warning; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_install.py, its class-scoped fixtures at module level, and the like in the tests of the release beside it, no warning of pytest left"
 created = 2026-12-25 13:08:46+00:00
+started = 2026-12-25 13:17:33+00:00
+completed = 2026-12-25 13:31:28+00:00
+commit = "621a9bd9b6f48a0a01beb0668a88ceac8f17aa76"
 
 [[knowledge]]
 kind = "finding"
