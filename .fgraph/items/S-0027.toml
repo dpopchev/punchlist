@@ -1,0 +1,25 @@
+id = "S-0027"
+state = "backlog"
+title = "The notes and the due date of a task are edited from the detail"
+description = "It changes what S-0012 landed for the detail: j and k there scroll the text today and will move between its fields. Left out: links, which Google sets, and a time of day for the due date, which Google discards."
+parent = "F-0004"
+realizes = 7
+about = [
+    "view",
+    "detail",
+    "task",
+    "store",
+]
+complexity = "high"
+created = 2026-12-25 08:26:41+00:00
+amends = "S-0012"
+
+[criterion]
+given = "a store with a task that has notes and a due date"
+when = "i or Enter is pressed in the view with the focus on the detail"
+invariants = [
+    "j and k move between the fields of the detail, one of them selected, and i or Enter edits the selected one",
+    "the title and the due date are edited on the bottom row; a due date is typed as a day such as 2027-01-15, an empty one takes the date away, and a value that is no day is refused in one line with nothing saved",
+    "the notes open in the editor the variable EDITOR names, and what it saves becomes the notes; with EDITOR not set, or an editor that ends with an error, nothing changes and one line says so",
+    "each change is saved at once and holds after q and a new run of punch",
+]
