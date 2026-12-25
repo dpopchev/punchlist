@@ -44,6 +44,21 @@ the two tasks, which is how the column orders them. `punch pull` takes the tasks
 them, so it puts the tasks back in the order of Google. With the focus on the detail `J` and `K`
 do nothing.
 
+## Install
+
+`make install` builds the wheel of this checkout and installs it with `uv tool install`, so `punch`
+runs from any folder outside the repository (uv puts it in `~/.local/bin`; `UV_TOOL_DIR` and
+`UV_TOOL_BIN_DIR` name other folders). A second `make install` replaces the first, and `make
+uninstall` removes the command again, saying so when none is installed. `punch --version` prints
+the version of the installed wheel, which comes from the git tags: `punch 0.2.0` on a commit that
+carries the tag `v0.2.0`, `punch 0.2.1.dev1+g1a2b3c4d5` one commit after it, and
+`punch 0.1.dev702+g1a2b3c4d5` where no tag exists; a checkout with changes not committed adds the
+date of the day.
+
+`make release` runs every check, builds the wheel of the version `fgraph release` plans and prints
+that plan, then the command that tags it. It makes no tag and pushes nothing: the tag stays the
+command of the developer.
+
 ## Settings
 
 punch reads its settings from `config.toml` in the folder `punchlist` under `$XDG_CONFIG_HOME`

@@ -19,40 +19,52 @@ invariants = [
 
 [[tasks]]
 id = "T-0107"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of make install and make release"
 description = "A guard of functional tests of the invariants of the Story. Each scenario copies the working tree into a temporary machine with a fresh git history, tags or commits there with the identity given in the environment of the run, runs make there and runs the installed command from a folder outside the copy. The environment of every such run is built from nothing but the PATH and the cache and Python folders of uv, which are read and never written: the home folder, the XDG folders, the tool folder and the bin folder of uv, the three paths of punchlist and the git identity all point into the temporary folder of the test and nothing is inherited, so no run installs into the folders of the user whatever the environment of the gate is. A shared module holds the machine, the conftest of the functional tests holds its fixtures, and the project file registers the marker slow, which marks the scenarios, and puts the folder of the functional tests on the Python path of pytest so the shared module is found. Every test that fails today stands under a strict xfail mark until the Task that makes it hold; the installed command is looked at only where it exists, so a missing one is an empty version and an assert, never an error. Guards, which pass today: no tag is made, no commit is made, the uninstalled command is gone, make fails with no release target, and no wheel is built when the plan is refused. One assert per test, the marker functional beside slow, fakes and no mock, no call of the entry function.\nFiles it changes:\n./pyproject.toml\ntests/functional/conftest.py\ntests/functional/throwaway_machine.py\ntests/functional/test_install.py\ntests/functional/test_release.py\nRead only: mk/wheel.mk, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the source of the package, the targets of make, any install outside the temporary folder of a test."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_install.py tests/functional/test_release.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_install.py, with the tests of the release beside it, the tests of the four invariants, those that fail today under the strict xfail mark of this work item"
 created = 2026-12-25 09:05:03+00:00
+started = 2026-12-25 09:16:54+00:00
+completed = 2026-12-25 09:24:34+00:00
+commit = "bc7beb6b138fd08fb68adfb4dc03b4c9f83c9037"
 
 [[tasks]]
 id = "T-0108"
-state = "backlog"
+state = "completed"
 title = "Add the version option to the command line"
 description = "The entry module gains a function that gives the line of the version, the word punch and the version, from a reader of installed versions that is asked for the package by its name. The parser gains the option of the version, which is given that line, a default of the command name alone keeping the existing calls of the parser valid, and exits 0. The entry function wires the reader of the standard metadata module at the edge, the one effect of this Task. Tests go through a fake reader and the parser and never through the entry function. Red first for its own reason: the function and the option are added first in their smallest wrong form, so the four new tests fail on their asserts and never on an import: the line from the fake reader, the name of the distribution asked for, the line printed, the exit status 0. The existing tests of the parser stay as they are and pass. A settings file that cannot be read still ends the command first, since the settings load before the parsing. One assert per test.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/cli/test_version_command.py\nRead only: tests/cli/test_parser.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: make, the wheel, every other command, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/cli/test_version_command.py tests/cli/test_parser.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, whose option of the version prints punch and the installed version and exits 0"
 created = 2026-12-25 09:05:11+00:00
+started = 2026-12-25 09:24:34+00:00
+completed = 2026-12-25 09:28:27+00:00
+commit = "48f905e6dc9cac17ad4e5add34656eadeb5b4e20"
 
 [[tasks]]
 id = "T-0109"
-state = "backlog"
+state = "completed"
 title = "Add the release target to the wheel module"
 description = "The wheel module of the Makefile gains release, a target under Package with its description for the help. It runs every check, asks the record for the plan of the release, takes the next version from the first line of the plan, builds the wheel of that version by giving it to the build through the variable that the version plugin reads, the plain one, since the one named after the package is not honoured, prints the plan, prints on a line of its own the command the developer types to tag, and ends with the wheel built. It makes no tag and no commit and pushes nothing. A plan the record refuses, and a plan that names no next version, each end it with a failure line before any wheel is built; it never guesses a version. It clears older wheels before it builds, so one wheel stands in the folder of the build. The strict xfail marks of the tests of the release are removed, their definition lines included, and with the marks off before the change six tests fail on their asserts: the status, the mark of the check, the name of the wheel, the plan printed, the command that tags printed, the refusal shown. The tests replace the record command by a fake script and the checks by one fake check that leaves a mark, so the run is quick.\nFiles it changes:\nmk/wheel.mk\ntests/functional/test_release.py\nRead only: mk/logging.mk, mk/record.mk, mk/aggregates.mk, /home/dimitar/.claude/rules/makefile.md\nOut of bounds: the install, the source of the package, the record, a tag, a push, the README."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_release.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "mk/wheel.mk, holding the target release, with the strict xfail marks of the tests of the release removed"
 created = 2026-12-25 09:05:21+00:00
+started = 2026-12-25 09:28:28+00:00
+completed = 2026-12-25 09:32:37+00:00
+commit = "ab7d2f1311f0d91fc3de73225ab3ba00c22e8a59"
 
 [[tasks]]
 id = "T-0110"
-state = "backlog"
+state = "completed"
 title = "Add the install and uninstall targets to the wheel module"
 description = "The wheel module of the Makefile gains install, which builds the wheel and installs it as a tool of uv from the built file, forced and reinstalled so a second run replaces the first, and uninstall, which removes it, or says in a warning that nothing is installed and still ends well; both under Package with their descriptions for the help, both honouring the tool folder and the bin folder that the environment names, and both ending in a done line. The strict xfail marks of the tests of the install are removed, their definition lines included, so the landing gate passes; with the marks off before the change eleven tests fail on their asserts and one passes. The header comment of the wheel module says what the module holds now. The README gains a section on installing punch as a command, on the line of the version in its three forms, on a release tag, after it and with no tag, and on the release target, which tags nothing. The files of the earlier Tasks are changed here only where the gate asks for it.\nFiles it changes:\n./README.md\nmk/wheel.mk\ntests/functional/test_install.py\n./pyproject.toml\nsrc/punchlist/cli.py\ntests/cli/test_version_command.py\ntests/functional/conftest.py\ntests/functional/throwaway_machine.py\ntests/functional/test_release.py\nRead only: mk/logging.mk, /home/dimitar/.claude/rules/makefile.md, /home/dimitar/.claude/rules/python-project.md\nOut of bounds: publishing the wheel, a tag or a push made by make, an install outside the temporary folder of a test, the record."
 check = "bash -c 'D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" && uv run pytest tests/functional/test_install.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "mk/wheel.mk, holding the targets install and uninstall, with the last strict xfail marks removed and the README written"
 created = 2026-12-25 09:05:30+00:00
+started = 2026-12-25 09:32:37+00:00
+completed = 2026-12-25 09:42:44+00:00
+commit = "2dc2d34f22a9f38311b4e36c29cff459b0ea61cf"
 
 [[knowledge]]
 kind = "finding"
