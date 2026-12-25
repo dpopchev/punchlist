@@ -22,3 +22,13 @@ description = "Rename the two pure functions of the overview module that return 
 check = "bash -c '! grep -rq -e select_next -e select_previous src tests && grep -q \"def moved_down_overview\" src/punchlist/overview.py && grep -q \"def moved_up_overview\" src/punchlist/overview.py'"
 expected_output = "src/punchlist/overview.py, the two functions named moved_down_overview and moved_up_overview, no older name left in the source or the tests"
 created = 2026-12-25 10:19:47+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task T-0111 of U-0004 was filed from the draft of the drafter haiku-u0004, made in a clone of main at 649c8a3 on 2026-12-25: its check exits 1 on main and 0 on the sample, make check ends 1123 passed before and make check landing 1123 passed after. The words its app in the Then of the item are read by the coordinator as the view module, the one caller of the two functions today, since the app module names neither; the Then is not rewritten. The drafter doubted that the naming rule asks for the rename, an overview having no lifecycle; the coordinator read the rule and it does: a pure function that keeps the state and returns the object with other content takes the same form as one that returns the next state. One run of the check in a background call of the drafter exited 1 on the sample, four runs in the foreground exited 0, not explained. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-25 10:19:53+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
