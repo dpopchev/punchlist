@@ -168,11 +168,12 @@ def _outline(view: View, store: Store) -> Outline:
 
 
 def _selected_task(view: View, store: Store) -> Task | None:
-    """The task the view has selected, None when the selected task list holds none."""
+    """The task the view has selected, None when the selected task list shows none."""
     stored = _stored_list(view, store)
-    if stored is None or view.task_selected >= len(stored.tasks):
+    shown = outline_tasks(stored.tasks) if stored else ()
+    if view.task_selected >= len(shown):
         return None
-    return outline_tasks(stored.tasks)[view.task_selected]
+    return shown[view.task_selected]
 
 
 def _last_detail_line(view: View, store: Store) -> int:
@@ -237,7 +238,7 @@ def moved_right_view(view: View, store: Store) -> View:
     """The view after l or Enter: the focus one column to the right, every selection kept.
 
     The focus stays where there is nothing to the right: on the detail, and on the task lists
-    when the selected task list holds no task.
+    when the selected task list shows no task, one with none or with hidden tasks alone.
     """
     match view.focus:
         case Column.LISTS:
@@ -273,8 +274,8 @@ def moved_left_view(view: View, store: Store) -> View:
 def column_lines(view: View, store: Store, column: Column) -> list[str]:
     """The lines of one column: the task lists, the tasks of the selected one, or the detail.
 
-    The detail starts at the line the view has scrolled to. A task list with no task gives no
-    line of tasks and none of detail.
+    The detail starts at the line the view has scrolled to. A task list that shows no task, as
+    one with none or with hidden tasks alone, gives no line of tasks and none of detail.
     """
     match column:
         case Column.LISTS:
@@ -341,8 +342,8 @@ class Edges:
 def frame_titles(view: View, store: Store) -> Edges:
     """The titles of the edges: the selected task list on the top, the selected task below.
 
-    Each is given whole, the frame cuts it to its width. A task list with no task has no title
-    on the bottom edge, and a store with no task list none on either.
+    Each is given whole, the frame cuts it to its width. A task list that shows no task has no
+    title on the bottom edge, and a store with no task list none on either.
     """
     stored = _stored_list(view, store)
     task = _selected_task(view, store)

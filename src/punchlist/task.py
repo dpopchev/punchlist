@@ -1,5 +1,5 @@
-"""The tasks of a task list -- the Task type, its status and links, its form of Google, and the
-order of its tasks under a parent with the moves among the siblings."""
+"""The tasks of a task list -- the Task type, its status and links, its form of Google, which of
+them are shown, and the order of the shown ones under a parent with the moves among the siblings."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -164,11 +164,12 @@ def _is_top(task: Task, ids: Collection[str]) -> bool:
 
 
 def arranged_tasks(tasks: Iterable[Task]) -> list[tuple[Task, int]]:
-    """Each task with its depth, in the order of the rows; the one arrangement of both views.
+    """Each shown task with its depth, in the order of the rows; the one arrangement of both views.
 
-    A task whose parent is not among the tasks stands at the top level, so none is dropped.
+    A hidden task is left out. A task whose parent is not among the shown tasks, a hidden parent
+    included, stands at the top level, so no shown task is dropped.
     """
-    given = list(tasks)
+    given = shown_tasks(tasks)
     ids = {task.id for task in given}
     children: dict[str, list[Task]] = {}
     for task in given:
@@ -191,18 +192,21 @@ def _swapped_positions(tasks: Sequence[Task], first: Task, second: Task) -> tupl
 def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` exchanged with its sibling `step` places on.
 
-    The siblings are the tasks under one parent, in the order of the rows; a task whose parent is
-    not among the tasks is a top-level one. With no sibling there, or one of the same position,
-    nothing is exchanged and the tasks are given back as they were.
+    The row is a row of the shown tasks. The siblings are the shown tasks under one parent, in the
+    order of the rows, so a hidden task is never one; a task whose parent is not among the shown
+    tasks is a top-level one. With no sibling there, or one of the same position, nothing is
+    exchanged and the tasks are given back as they were. A hidden task keeps its position, and
+    only the two exchanged change.
     """
     arranged = [task for task, _ in arranged_tasks(tasks)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    ids = {each.id for each in tasks}
+    shown = shown_tasks(tasks)
+    ids = {each.id for each in shown}
     parent = None if _is_top(task, ids) else task.parent
     siblings = _ordered(
-        each for each in tasks if (None if _is_top(each, ids) else each.parent) == parent
+        each for each in shown if (None if _is_top(each, ids) else each.parent) == parent
     )
     place = siblings.index(task) + step
     if not 0 <= place < len(siblings) or siblings[place].position == task.position:
@@ -213,10 +217,10 @@ def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ..
 def moved_down_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` one place down among its siblings.
 
-    It and the next sibling exchange their positions, so it goes below that sibling and the
-    subtasks of that sibling, and its own subtasks, which stand under it, go with it. The tuple
-    keeps its order, and the last sibling, a row past the last and a negative one leave the tasks
-    as they were.
+    It and the next shown sibling exchange their positions, a hidden one between them standing
+    still, so it goes below that sibling and the subtasks of that sibling, and its own subtasks,
+    which stand under it, go with it. The tuple keeps its order, and the last shown sibling, a row
+    past the last and a negative one leave the tasks as they were.
     """
     return _moved_tasks(tasks, index, 1)
 

@@ -21,8 +21,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-_UNTIL_HIDING = pytest.mark.xfail(strict=True, reason="S-0020: a hidden task is not shown")
-
 
 def _task(
     id: str,
@@ -127,51 +125,41 @@ def _list_ids(store: Store) -> list[str]:
 
 
 class TestTheColumnOfTheTasksDoesNotShowAHiddenTask:
-    @_UNTIL_HIDING
     def test_the_column_holds_the_tasks_that_are_shown_by_position(self) -> None:
         assert _scenario(_TO_ALPHA).tasks == (
             "> [ ] Alpha\n  [ ] Charlie\n    [ ] Charlie sub\n  [x] Delta done\n  [ ] Hotel child"
         )
 
-    @_UNTIL_HIDING
     def test_no_hidden_title_is_in_the_column(self) -> None:
         assert "hidden" not in _scenario(_TO_ALPHA).tasks
 
-    @_UNTIL_HIDING
     def test_a_visible_subtask_of_a_hidden_task_stands_at_the_top_level(self) -> None:
         assert _scenario(_TO_ALPHA).tasks.splitlines()[-1] == "  [ ] Hotel child"
 
 
 class TestTheDetailAndTheBottomEdgeAreOfAShownTask:
-    @_UNTIL_HIDING
     def test_the_second_row_has_the_detail_of_the_next_shown_task(self) -> None:
         assert _scenario(_TO_CHARLIE).detail.startswith("Title: Charlie")
 
-    @_UNTIL_HIDING
     def test_the_second_row_has_the_title_of_the_next_shown_task_on_the_edge(self) -> None:
         assert _scenario(_TO_CHARLIE).bottom == "Charlie"
 
-    @_UNTIL_HIDING
     def test_the_last_row_has_the_detail_of_the_visible_subtask_of_a_hidden_task(self) -> None:
         assert _scenario(_TO_HOTEL_CHILD).detail.startswith("Title: Hotel child")
 
 
 class TestJAndKPassAHiddenTask:
-    @_UNTIL_HIDING
     def test_one_j_exchanges_the_task_with_the_next_shown_one(self) -> None:
         assert _scenario([*_TO_ALPHA, "J"]).tasks == (
             "  [ ] Charlie\n    [ ] Charlie sub\n> [ ] Alpha\n  [x] Delta done\n  [ ] Hotel child"
         )
 
-    @_UNTIL_HIDING
     def test_one_k_exchanges_the_task_with_the_previous_shown_one(self) -> None:
         assert _scenario([*_TO_CHARLIE, "K"]).tasks.splitlines()[0] == "> [ ] Charlie"
 
-    @_UNTIL_HIDING
     def test_the_hidden_task_between_keeps_its_position_after_a_move(self) -> None:
         assert _positions(_last_saved([*_TO_ALPHA, "J"]))["b"] == "20"
 
-    @_UNTIL_HIDING
     def test_the_two_exchanged_tasks_are_the_only_positions_that_change(self) -> None:
         moved = _positions(_last_saved([*_TO_ALPHA, "J"]))
         before = _positions(_STORE)
@@ -179,7 +167,6 @@ class TestJAndKPassAHiddenTask:
 
 
 class TestAHiddenTaskIsKept:
-    @_UNTIL_HIDING
     def test_every_hidden_task_is_as_it_was_after_a_move(self) -> None:
         assert _hidden(_last_saved([*_TO_ALPHA, "J"])) == _hidden(_STORE)
 
@@ -192,15 +179,12 @@ class TestAHiddenTaskIsKept:
 
 
 class TestATaskListOfHiddenTasksReadsAsOneWithNoTask:
-    @_UNTIL_HIDING
     def test_its_column_of_the_tasks_is_empty(self) -> None:
         assert _scenario(_TO_CLEARED).tasks == ""
 
-    @_UNTIL_HIDING
     def test_its_bottom_edge_is_bare(self) -> None:
         assert _scenario(_TO_CLEARED).bottom == ""
 
-    @_UNTIL_HIDING
     def test_l_does_nothing_there_so_a_k_still_moves_the_task_list(self) -> None:
         assert _list_ids(_last_saved([*_TO_CLEARED, "l", "K"])) == ["l2", "l1"]
 
