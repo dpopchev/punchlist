@@ -103,3 +103,15 @@ about = [
     "store",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The term demo is a term of the record since 2026-12-25, with the meaning proposed for it and the relation is-a store, added by the coordinator on the word of the developer (\"all go\") with no Spike. S-0018 and B-0013, completed, take no tag of it; S-0019, which changes the demo, is about it."
+noted = 2026-12-25 08:25:30+00:00
+side = "project"
+about = [
+    "demo",
+]
+supersedes = [
+    "S-0018#2",
+]
