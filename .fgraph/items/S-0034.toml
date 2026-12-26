@@ -1,0 +1,25 @@
+id = "S-0034"
+state = "backlog"
+title = "The tour of the demo has a step for adding a task with o, and none of its notes says that l does nothing on the empty task list"
+description = "Found by the drafter sonnet-s0023 on 2026-12-26: once S-0023 lands, l puts the focus on the tasks of a task list that shows none, and a note of the demo still says that l does nothing there. The same item gives the tour its step for o and O, as S-0019 did for the move of a task and S-0032 does for x. Left out: steps for the keys of the later Stories of F-0004, and any change of the demo a store already holds."
+about = [
+    "demo",
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-26 12:17:33+00:00
+depends_on = [
+    "S-0023",
+]
+filed_during = "S-0023"
+amends = "S-0018"
+
+[criterion]
+given = "a home folder with no store file"
+when = "punch runs"
+invariants = [
+    "no note of the demo says that l does nothing on the task list that holds no task: the note that leads there says that l steps into its empty tasks and that o adds its first task",
+    "the demo holds a step that names o and O and what each does, and every task of the demo still names a key of the view and what it does",
+    "a store that holds the demo as an older punch wrote it opens as it is, with no task added or changed",
+]
