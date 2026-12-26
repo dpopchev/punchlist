@@ -57,4 +57,5 @@ def test_a_store_that_held_none_takes_the_order_google_gives() -> None:
 def test_a_task_list_kept_holds_the_title_and_the_tasks_google_gave() -> None:
     held = _store("a", title="held", task="old")
     read = _store("a", title="read", task="new")
-    assert pulled_store(held, read) == read
+    kept = pulled_store(held, read).lists[0]
+    assert (kept.task_list, kept.tasks) == (read.lists[0].task_list, read.lists[0].tasks)

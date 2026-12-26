@@ -61,8 +61,13 @@ def build_parser(open_browser: bool, version: str = "punch") -> argparse.Argumen
         help="open the consent link in the browser for this run",
     )
     commands.add_parser("logout", help="revoke the token at Google and remove it from this machine")
-    commands.add_parser(
+    pull = commands.add_parser(
         "pull", help="store the task lists and tasks of the account on this machine"
+    )
+    pull.add_argument(
+        "--force",
+        action="store_true",
+        help="pull even when that replaces a change made on this machine since the last pull",
     )
     return parser
 
@@ -74,8 +79,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     marks a task done or open again; with no store file it first writes the demo, a tour of the
     view, and opens the view on it. `punch login` runs the login; `punch logout` disconnects the
     account; `punch pull` stores the task lists and tasks of the account, the task lists in the
-    order the store holds, and replaces the demo by them. `punch --version` prints the version of
-    the installed package. Any other argument is a usage error (exit 2).
+    order the store holds, and replaces the demo by them; it refuses, with the status 1, to replace
+    a change made on this machine since the last pull unless `--force` is given.
+    `punch --version` prints the version of the installed package. Any other argument is a usage
+    error (exit 2).
     """
     out = partial(print, flush=True)
     settings = load_settings_or_exit(get_settings, out)
@@ -99,6 +106,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 write_text=write_store_text,
                 now=time.time,
                 out=out,
+                force=args.force,
             )
         )
     if command == "logout":

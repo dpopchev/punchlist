@@ -1,6 +1,7 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
 them are shown, and the order of the shown ones under a parent with the moves among the siblings
-and the change of a task to the other status."""
+and the change of a task to the other status, with the base of a pull -- the tasks as the last
+pull brought them -- and the count of the tasks changed since."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -263,3 +264,73 @@ def toggled_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
         return tuple(tasks)
     chosen = arranged[index]
     return tuple(toggled_task(task) if task.id == chosen.id else task for task in tasks)
+
+
+@dataclass(frozen=True)
+class BaseTask:
+    """What a change made on this machine can differ in, of one task as the last pull gave it.
+
+    The id, the status, the parent and the position; the completed time is not kept, since it
+    follows the status at Google and adds nothing to what is seen.
+    """
+
+    id: str
+    status: TaskStatus
+    parent: str | None
+    position: str
+
+
+def base_task_to_json(entry: BaseTask) -> dict[str, object]:
+    """The keys of one entry of a base, every one written, a parent of None kept."""
+    return {
+        "id": entry.id,
+        "status": entry.status.value,
+        "parent": entry.parent,
+        "position": entry.position,
+    }
+
+
+def base_task_from_json(raw: object) -> BaseTask:
+    """Build one entry of a base from its keys.
+
+    Raises TaskError for a value that is no object, an entry with no id, a status outside the
+    enum, or a parent or a position that is no text.
+    """
+    if not isinstance(raw, dict):
+        raise TaskError("an entry of the base is no object")
+    identity = raw.get("id")
+    if not isinstance(identity, str) or not identity:
+        raise TaskError("an entry of the base has no id")
+    position = raw.get("position")
+    if not isinstance(position, str):
+        raise TaskError("an entry of the base has a position that is no text")
+    parent = raw.get("parent")
+    if parent is not None and not isinstance(parent, str):
+        raise TaskError("an entry of the base has a parent that is no text")
+    try:
+        status = TaskStatus(raw.get("status"))
+    except ValueError:
+        raise TaskError("an entry of the base has a status Google does not give") from None
+    return BaseTask(identity, status, parent, position)
+
+
+def _based(task: Task) -> BaseTask:
+    """The entry of the task in a base."""
+    return BaseTask(task.id, task.status, task.parent, task.position)
+
+
+def based_tasks(tasks: Iterable[Task]) -> tuple[BaseTask, ...]:
+    """The base of the tasks, one entry each, in the order given."""
+    return tuple(_based(task) for task in tasks)
+
+
+def changed_task_count(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> int:
+    """How many of the tasks differ from their entry in the base; 0 for no base.
+
+    One per task, so a moved pair is two and a change undone is none. A task with no entry in the
+    base is not counted, since no key adds a task yet.
+    """
+    if base is None:
+        return 0
+    entries = {entry.id: entry for entry in base}
+    return sum(1 for task in tasks if task.id in entries and entries[task.id] != _based(task))
