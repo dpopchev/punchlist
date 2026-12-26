@@ -112,12 +112,13 @@ commit = "090d80418a02c65795e3a157abf7139f14ff10c4"
 
 [[tasks]]
 id = "T-0144"
-state = "backlog"
+state = "started"
 title = "Add the maker of the id of a task added on this machine"
 description = "The one place where the id of a task added on this machine is made is the entry module, as an effect the view is given. The id is the word local, a dash and the 32 hex digits of a random identifier of the standard library, and two calls give two ids. Google gives no id of that form; a later push tells an added task by its having no entry in the base of its task list, and the form is a second sign alone. Nothing calls the function yet: the last Task gives it to the view. Red first for its own reason: the function first giving the word and the dash with no digits, so the new tests fail on their asserts. One assert per test, the marker edge.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/cli/test_new_task_id.py\nRead only: src/punchlist/view.py, tests/cli/test_parser.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the task, of the store and of the view, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/cli/test_new_task_id.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, the function new_task_id"
 created = 2026-12-26 12:16:52+00:00
+started = 2026-12-26 13:20:36+00:00
 
 [[tasks]]
 id = "T-0145"
