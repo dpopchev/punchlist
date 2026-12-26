@@ -26,13 +26,14 @@ invariants = [
 
 [[tasks]]
 id = "T-0131"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of the guard of the pull"
 description = "Add the four invariants of the Story as functional tests of the run of the pull over fakes, in the form of the functional tests of the pull that exist: the answers of Google are a fake that counts its requests, the store is kept as text by a fake save, and a change is made with the functions of the store the way the view makes it, never through the command and never through an address. The tests that fail today, eleven in the sample, carry one strict xfail mark whose definition line names the Story: after a pull and a task marked done, a second pull prints the one line of the refusal with the count, in the singular for one change and the plural for more, ends with the status 1, sends no request and leaves the text of the store as it was; a task made open again and a task moved count too, a move as two; a pull asked to go on replaces the store, and the pull after it runs with no refusal. The tests that hold already, ten in the sample, carry no mark and stay as guards: a pull with no change pulls as today; a task marked and unmarked again, and a task moved and moved back, are no change; a task list moved is none and keeps its place; a store written before, with no base, pulls as today; the demo is replaced. The tests of the pull asked to go on may fail under the mark for the missing option of the run until the Task that adds it. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_pull_keeps_changes.py\nRead only: tests/functional/test_pull.py, tests/functional/test_mark_done.py, src/punchlist/pull.py, src/punchlist/store.py, src/punchlist/task.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_keeps_changes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_pull_keeps_changes.py, the tests of the four invariants as a pull over fakes, those that fail today under a strict xfail mark of this work item"
 created = 2026-12-26 09:10:18+00:00
+started = 2026-12-26 09:12:05+00:00
 
 [[tasks]]
 id = "T-0132"
