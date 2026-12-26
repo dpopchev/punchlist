@@ -40,13 +40,15 @@ commit = "ddaa3396725c28de00f95acdf6681daf5657889c"
 
 [[tasks]]
 id = "T-0138"
-state = "started"
+state = "completed"
 title = "Add the position between two positions"
 description = "Add to the module of the task a pure function that gives a position, a text, that sorts strictly between a lower and an upper position compared as text, the way the column of the tasks orders the siblings. An end left open is given as none: before the first sibling, after the last, and for a task list that holds none. It changes no other position, since every changed position counts as a change against the base of a pull. The symbols of a position are the full stop and the ten digits in the order of text; the full stop sorts below the digits and Google gives none, so there is room below a position of twenty zeros and between a position and the same position followed by a zero. The function gives none where no text fits: equal ends, ends in the wrong order, a symbol outside the eleven, or an upper end that is the lower one followed by full stops alone. A result never ends in a full stop, so room is left on both of its sides. The tests state the cases with the positions of twenty digits that Google gives and with the short ones of the fixtures, among them: both ends open, one end open, two ends with room between, two ends next to each other, and each refused pair. Red first for its own reason: the function first giving none always, so the new tests fail on their asserts and not on an import. One assert per test, the marker model. The docstring of the module names it.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_position_between.py\nRead only: tests/task/test_move_tasks.py, tests/task/test_changed_tasks.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the store, of the view and of the entry, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_position_between.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the pure function position_between"
 created = 2026-12-26 12:15:53+00:00
 started = 2026-12-26 12:29:27+00:00
+completed = 2026-12-26 12:36:14+00:00
+commit = "cb2ef5e1fbbf152179cb996a2a09f4748dc81d85"
 
 [[tasks]]
 id = "T-0139"
