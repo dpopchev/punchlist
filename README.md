@@ -55,6 +55,18 @@ the two tasks, which is how the column orders them. `punch pull` takes the tasks
 them, so it puts the tasks back in the order of Google. With the focus on the detail `J` and `K`
 do nothing.
 
+## Done and open
+
+With the focus on the tasks, `x` marks the selected task done when it is open, and open again when
+it is done. The row reads `[x]` or `[ ]` at once, the detail gives the status, the task stays
+selected, and the change is saved to the store at once, so it holds after `q` and a new run. A task
+made open again holds no completed time; one marked done holds none either, since the time is not
+read on this machine and no sync pushes it yet. The subtasks and the parent of the task keep their
+status. With the focus on the task lists or on the detail, and on a task list that shows no task,
+`x` does nothing and saves nothing. No sync pushes the change yet, so `punch pull` puts the status
+back as Google has it. If the store cannot be saved, the line under the columns says that the change
+could not be saved and the task stays as it was.
+
 ## Install
 
 `make install` builds the wheel of this checkout and installs it with `uv tool install`, so `punch`

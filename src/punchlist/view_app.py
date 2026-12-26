@@ -26,6 +26,7 @@ from punchlist.view import (
     moved_up_view,
     selected_row,
     shown_window,
+    toggle_selected_task,
     unsaved_line,
 )
 
@@ -124,9 +125,10 @@ class ViewApp(App[None]):
     row of the focused column is drawn in reverse. j and k move inside the focused column, l and
     Enter move the focus to the right and h to the left, q leaves. J and K move the selected task
     list, with the focus on the task lists, or the selected task, with the focus on
-    the tasks, one place down or up and save the order at once; a save that fails leaves the order
-    as it was. Under the columns one line says which sync is set up, or that the change could not
-    be saved.
+    the tasks, one place down or up and save the order at once. x, with the focus on the tasks,
+    marks the selected task done, or open again, and saves the change at once; with the focus
+    elsewhere it does nothing. A save that fails leaves the order or the status as it was. Under
+    the columns one line says which sync is set up, or that the change could not be saved.
     """
 
     CSS = """
@@ -144,6 +146,7 @@ class ViewApp(App[None]):
         Binding("k", "up", "Up"),
         Binding("J", "move_down", "Move down"),
         Binding("K", "move_up", "Move up"),
+        Binding("x", "mark_done", "Done"),
         Binding("h", "left", "Left"),
         Binding("l", "right", "Right"),
         Binding("enter", "right", "Right", show=False),
@@ -221,6 +224,10 @@ class ViewApp(App[None]):
         """Move the selected task list or task one place up, saved at once."""
         self._arrange(move_selected_up)
 
+    def action_mark_done(self) -> None:
+        """Mark the selected task done, or open again, saved at once; a no-op off the tasks."""
+        self._arrange(toggle_selected_task)
+
     def action_right(self) -> None:
         """Move the focus one column to the right."""
         self._move(moved_right_view(self._view, self._store))
@@ -233,6 +240,7 @@ class ViewApp(App[None]):
 def show_view(store: Store, sync: Sync, save: SaveStore) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
-    `save` is given the whole store each time the order of the task lists or of the tasks changes.
+    `save` is given the whole store each time the order of the task lists or of the tasks, or the
+    status of a task, changes.
     """
     ViewApp(store, sync, save).run()
