@@ -1,5 +1,5 @@
 id = "S-0024"
-state = "backlog"
+state = "started"
 title = "i edits the title of the selected task or task list"
 description = "Left out: the notes and the due date, edited from the detail in a later Story."
 parent = "F-0004"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-25 08:26:36+00:00
+started = 2026-12-26 14:54:39+00:00
+agent = "sonnet-s0024"
 
 [criterion]
 given = "a store with a task list holding a task"
