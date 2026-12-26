@@ -1,4 +1,5 @@
-"""The view of punchlist -- the focused column, what each column has selected, the moves."""
+"""The view of punchlist -- the focused column, what each column has selected, the moves, and the
+change of the status of the selected task."""
 
 import unicodedata
 from collections.abc import Callable, Sequence
@@ -31,6 +32,7 @@ from punchlist.store import (
     moved_up_store,
     with_moved_down_task,
     with_moved_up_task,
+    with_toggled_task,
 )
 from punchlist.task import Task
 
@@ -88,18 +90,18 @@ def _row_of(store: Store, list_index: int, task_id: str) -> int:
     return [task.id for task in outline_tasks(store.lists[list_index].tasks)].index(task_id)
 
 
-def _moved_task(
+def _changed_task(
     view: View,
     store: Store,
     save: SaveStore,
-    moved: Callable[[Store, int, int], Store],
+    changed: Callable[[Store, int, int], Store],
 ) -> Arrangement:
-    """The arrangement after the selected task moved by `moved`, saved when it moved.
+    """The arrangement after the selected task changed by `changed`, saved when it changed.
 
-    The selection follows the task to the row where it stands after the move.
+    The selection follows the task to the row where it stands after the change.
     """
     task = _selected_task(view, store)
-    arranged = moved(store, view.list_selected, view.task_selected)
+    arranged = changed(store, view.list_selected, view.task_selected)
     if task is None or arranged == store:
         return Arrangement(view, store)
     save(arranged)
@@ -121,7 +123,7 @@ def move_selected_down(view: View, store: Store, save: SaveStore) -> Arrangement
         case Column.LISTS:
             return _moved_task_list(view, store, save, moved_down_store, 1)
         case Column.TASKS:
-            return _moved_task(view, store, save, with_moved_down_task)
+            return _changed_task(view, store, save, with_moved_down_task)
         case Column.DETAIL:
             return Arrangement(view, store)
         case _:
@@ -137,8 +139,26 @@ def move_selected_up(view: View, store: Store, save: SaveStore) -> Arrangement:
         case Column.LISTS:
             return _moved_task_list(view, store, save, moved_up_store, -1)
         case Column.TASKS:
-            return _moved_task(view, store, save, with_moved_up_task)
+            return _changed_task(view, store, save, with_moved_up_task)
         case Column.DETAIL:
+            return Arrangement(view, store)
+        case _:
+            assert_never(view.focus)
+
+
+def toggle_selected_task(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Give the selected task the other status, open or completed: change, save whole, follow.
+
+    Only with the focus on the tasks and a task selected; with the focus on the task lists or on
+    the detail, on a task list that shows no task, on a row that is not there and on a store with
+    no task list nothing changes and nothing is saved. The task stays selected, and the other
+    selections and the scroll of the detail are kept. Raises what `save` raises, StoreError or
+    OSError; the caller then goes on with the view and the store it had.
+    """
+    match view.focus:
+        case Column.TASKS:
+            return _changed_task(view, store, save, with_toggled_task)
+        case Column.LISTS | Column.DETAIL:
             return Arrangement(view, store)
         case _:
             assert_never(view.focus)
