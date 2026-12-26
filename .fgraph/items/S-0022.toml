@@ -16,6 +16,11 @@ completed = 2026-12-26 10:12:55+00:00
 agent = "sonnet-s0022"
 commit = "4cf496c"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0022 on 2026-12-26 in a clone of main at 038ba18, which holds 4cf496c, with the real command uv run --locked punch pull against a stand-in server on 127.0.0.1 that logged every request (2 task lists, 6 tasks, invented), the changes made with x and J in the real view in tmux. Invariant 1: after x and J on the first task the pull printed \"Nothing pulled: 2 changes made on this machine since the last pull would be replaced. Run punch pull --force to pull anyway.\", exit 1, twice, the stand-in saw 0 requests and the sha256 of the store was the same before and after. Invariant 2: punch pull --force printed \"Stored 2 task lists and 6 tasks.\", exit 0, 3 requests, the store byte for byte that of the first pull; the pull after it ran with no refusal, exit 0. Invariant 3: after x twice and J then K on two tasks the store was byte for byte the pulled one and the pull ran, exit 0, 3 requests. Invariant 4: x on an open task and x on a completed one each refused with 1 change, J on a task refused with 2 changes, each with 0 requests and the store unchanged; J on the task lists pulled with exit 0 and the moved task list kept its place. Edge chosen by the runner: a store with the key base taken out of every list, holding the same changes, was pulled with no question, exit 0, as the README says of a store written before. No Traceback in any output. The coordinator read the kept lines of the runs of invariants 1 and 2 and one frame. Limit: the stand-in is no Google; no run against the real account was made."
+on = 2026-12-26 10:17:21+00:00
+
 [criterion]
 given = "a store that holds a change made on this machine since the last pull, with a token and a client file in place"
 when = "punch pull runs"
