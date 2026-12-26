@@ -52,12 +52,13 @@ commit = "9af236912e0fabf4f5e1d0bace935432e17385c4"
 
 [[tasks]]
 id = "T-0148"
-state = "backlog"
+state = "started"
 title = "Add the retitling of a task of a stored task list"
 description = "The module of the task gains a pure function, retitled_tasks, that gives the tasks of a task list with the task of a shown row given a title and nothing else changed: no position, no time of any kind, no hidden task. A row that is not there and a title equal to the one the task holds give the tasks as they were. The module of the store gains the matching pure function that retitles the task of a row of one task list, through the private function that the change of status, the moves and the adding of a task already use: the base, the other task lists and their order are kept, and where nothing changed, an index of a task list outside the store included, the store that comes back is the very one given. Red first for its own reason: each function first giving back what it was given, so the new tests fail on their asserts and not on an import. One assert per test, the marker model. The docstrings of the two modules name the retitling.\nFiles it changes:\nsrc/punchlist/task.py\nsrc/punchlist/store.py\ntests/task/test_retitled_tasks.py\ntests/store/test_retitle_tasks.py\nRead only: src/punchlist/outline.py, tests/task/test_toggled_tasks.py, tests/store/test_toggle_tasks.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the view and of the entry, the form of the store file, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_retitled_tasks.py tests/store/test_retitle_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the pure function with_retitled_task"
 created = 2026-12-26 14:53:38+00:00
+started = 2026-12-26 15:19:50+00:00
 
 [[tasks]]
 id = "T-0149"
