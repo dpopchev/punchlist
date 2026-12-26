@@ -35,9 +35,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-# The tests of the behavior of dd, which fail until the key is bound; the last Task removes it.
-_NOT_BOUND = pytest.mark.xfail(strict=True, reason="S-0025: dd is not bound to the view yet")
-
 
 def _task(
     id: str, title: str, position: str, parent: str | None = None, *, hidden: bool = False
@@ -164,7 +161,6 @@ def _kept(seen: _Seen, store: Store = _STORE) -> Store:
     return store_from_text(store_to_text((store, *seen.saved)[-1]))
 
 
-@_NOT_BOUND
 class TestDDOnATaskWithSubtasks:
     def test_the_task_and_its_subtasks_leave_the_tasks(self) -> None:
         assert _scenario([*_TO_ALPHA, *_DD]).tasks == "> [ ] Bravo"
@@ -205,7 +201,6 @@ class TestDDKeepsWhatItDoesNotTouch:
         assert json.loads(text)["format"] == 1
 
 
-@_NOT_BOUND
 class TestDDOnASubtask:
     def test_the_subtask_leaves_the_tasks(self) -> None:
         tasks = _scenario([*_TO_ALPHA_ONE, *_DD]).tasks
@@ -221,7 +216,6 @@ class TestDDOnASubtask:
         assert _marked(_scenario([*_TO_ALPHA_TWO, *_DD])) == "Bravo"
 
 
-@_NOT_BOUND
 class TestDDOnTheLastTask:
     def test_the_selection_goes_to_the_last_one(self) -> None:
         assert _marked(_scenario([*_TO_BRAVO, *_DD])) == "Alpha two"
@@ -236,7 +230,6 @@ class TestDDOnTheLastTask:
         assert _scenario([*_TO_BRAVO, *_DD]).detail.startswith("Title: Alpha two")
 
 
-@_NOT_BOUND
 class TestTwoDeletions:
     def test_the_tasks_are_empty_after_the_last_one_goes(self) -> None:
         assert _scenario([*_TO_ALPHA, *_DD, *_DD]).tasks == ""
@@ -273,35 +266,27 @@ class TestASingleD:
     def test_d_then_h_then_d_saves_nothing(self) -> None:
         assert _scenario([*_TO_ALPHA, "d", "h", "d"]).saved == ()
 
-    @_NOT_BOUND
     def test_the_key_after_d_is_swallowed_j_moves_nothing(self) -> None:
         assert _marked(_scenario([*_TO_ALPHA, "d", "j"])) == "Alpha"
 
-    @_NOT_BOUND
     def test_the_key_after_d_is_swallowed_x_marks_nothing_done(self) -> None:
         assert _scenario([*_TO_ALPHA, "d", "x"]).saved == ()
 
-    @_NOT_BOUND
     def test_the_key_after_d_is_swallowed_l_moves_no_focus(self) -> None:
         assert _scenario([*_TO_ALPHA, "d", "l"]).focused == "tasks"
 
-    @_NOT_BOUND
     def test_the_key_after_d_is_swallowed_h_moves_no_focus(self) -> None:
         assert _scenario([*_TO_ALPHA, "d", "h"]).focused == "tasks"
 
-    @_NOT_BOUND
     def test_the_key_after_d_is_swallowed_o_opens_no_row(self) -> None:
         assert _scenario([*_TO_ALPHA, "d", "o"]).title is None
 
-    @_NOT_BOUND
     def test_escape_after_d_is_used_up_and_the_next_dd_deletes(self) -> None:
         assert len(_scenario([*_TO_ALPHA, "d", "escape", *_DD]).saved) == 1
 
-    @_NOT_BOUND
     def test_the_key_after_d_is_used_up_and_the_next_dd_deletes(self) -> None:
         assert len(_scenario([*_TO_ALPHA, "d", "j", *_DD]).saved) == 1
 
-    @_NOT_BOUND
     def test_the_dd_after_a_swallowed_key_deletes_the_selected_task_not_a_moved_one(self) -> None:
         assert _ids(_last_saved(_scenario([*_TO_ALPHA, "d", "j", *_DD]))) == ["b"]
 
@@ -354,7 +339,6 @@ class TestASaveThatFails:
     def test_the_tasks_are_as_they_were(self) -> None:
         assert _scenario([*_TO_ALPHA, *_DD], save=_failing_save).tasks == _FIRST_FRAME
 
-    @_NOT_BOUND
     def test_the_line_says_the_change_could_not_be_saved(self) -> None:
         line = _scenario([*_TO_ALPHA, *_DD], save=_failing_save).line
         assert line == unsaved_line(OSError("disk full"))
@@ -362,13 +346,11 @@ class TestASaveThatFails:
     def test_the_selected_task_stays_selected(self) -> None:
         assert _marked(_scenario([*_TO_ALPHA, *_DD], save=_failing_save)) == "Alpha"
 
-    @_NOT_BOUND
     def test_the_next_dd_tries_again(self) -> None:
         keys = [*_TO_ALPHA, *_DD, "j", *_DD]
         assert _scenario(keys, save=_failing_save).line == unsaved_line(OSError("disk full"))
 
 
-@_NOT_BOUND
 class TestTheRemovalHoldsAfterANewRun:
     def test_a_new_run_shows_the_tasks_without_it(self) -> None:
         kept = _kept(_scenario([*_TO_ALPHA, *_DD]))
@@ -383,7 +365,6 @@ class TestTheRemovalHoldsAfterANewRun:
         assert len(json.loads(text)["lists"][0]["base"]) == len(_TASKS)
 
 
-@_NOT_BOUND
 class TestTheGuardOfThePull:
     def test_a_task_with_its_subtasks_counts_one_each_the_hidden_one_too(self) -> None:
         assert local_change_count(_last_saved(_scenario([*_TO_ALPHA, *_DD]))) == 4

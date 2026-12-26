@@ -104,6 +104,23 @@ holds a title changed since the last pull; asked to go on, it puts the title bac
 If the store cannot be saved, the line under the columns says that the change could not be saved
 and the title stays as it was.
 
+## Deleting a task
+
+With the focus on the tasks, `d` pressed twice, `dd`, deletes the selected task with all its
+subtasks, the hidden ones among them, so no subtask is left without its parent. The change is saved
+at once and holds after `q` and a new run; the selection goes to the task that took the row of the
+deleted one, or to the last task when the last one was deleted, and the detail shows it from the
+top. The first `d` shows nothing and arms the deletion; any other key, `Esc` included, ends it and
+does nothing else, as `d` and an invalid motion do in vim: `d` and then `j` moves nothing, `d` and
+then `l` moves no focus, and the next `d` starts again. No question is asked before a task is
+deleted. While the row of the title is open, from `o`, `O` or `i`, `d` types its letter and arms
+nothing. With the focus on the task lists or on the detail, on a task list that shows no task and
+in a store with no task list `dd` does nothing and saves nothing; a task list is not deleted yet.
+No sync pushes the change yet, so `punch pull` refuses first, while the store holds a task deleted
+since the last pull; asked to go on with `punch pull --force`, it brings the task back as Google
+has it. If the store cannot be saved, the line under the columns says that the change could not be
+saved and the tasks stay as they were.
+
 ## The pull and the changes made here
 
 `punch pull` refuses to replace a change made on this machine since the last pull. While the store
@@ -111,15 +128,17 @@ holds one it prints one line, `Nothing pulled: 1 change made on this machine sin
 would be replaced. Run punch pull --force to pull anyway.`, with the count of the changes and
 `changes` for more than one, sends no request, changes no file and exits with the status 1.
 A change is a task marked done or open again, a task moved, a task added, a task given another
-title and a task list given another title; a moved task counts as two since it exchanges its
-position with another. A task marked and marked back, moved and moved back, or given its title
-back, is none, a task added counts one however it is changed after, and a task list moved is not
-one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces the changes by
-the account, a task added included, which is gone after it, as no sync pushes it, and a title
-changed, which is Google's again; the next `punch pull` then runs with no refusal. A store that was
-never pulled, the demo and a store written before this one count no change, so the first
-`punch pull` replaces it with no question, as it replaces the demo. A store pulled before the
-titles were kept reads each title as it stands, so a title changed from then on is counted.
+title, a task deleted and a task list given another title; a moved task counts as two since it
+exchanges its position with another, and a task deleted counts one, each of its subtasks, the hidden
+ones too, one more. A task marked and marked back, moved and moved back, or given its title back, is
+none, a task added counts one however it is changed after, and none once it is deleted, and a task
+list moved is not one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces
+the changes by the account, a task added included, which is gone after it, as no sync pushes it, a
+title changed, which is Google's again, and a task deleted, which is back; the next `punch pull`
+then runs with no refusal. A store that was never pulled, the demo and a store written before this
+one count no change, so the first `punch pull` replaces it with no question, as it replaces the
+demo. A store pulled before the titles were kept reads each title as it stands, so a title changed
+from then on is counted.
 
 ## Install
 
