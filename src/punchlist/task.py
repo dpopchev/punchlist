@@ -1,8 +1,8 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
 them are shown, and the order of the shown ones under a parent with the moves among the siblings
-and the change of a task to the other status, a task added among its siblings, the position of a
-task between two others, with the base of a pull -- the tasks as the last pull brought them -- and
-the count of the tasks changed since."""
+and the change of a task to the other status, the change of its title, a task added among its
+siblings, the position of a task between two others, with the base of a pull -- the tasks as the
+last pull brought them -- and the count of the tasks changed since."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -274,6 +274,22 @@ def toggled_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
         return tuple(tasks)
     chosen = arranged[index]
     return tuple(toggled_task(task) if task.id == chosen.id else task for task in tasks)
+
+
+def retitled_tasks(tasks: Sequence[Task], index: int, title: str) -> tuple[Task, ...]:
+    """The tasks with the one in the row at `index` given that title, and no other field changed.
+
+    The row is a row of the shown tasks, so a hidden task is never reached. The tuple keeps its
+    order and every other task, the position and the updated time of the task included, since the
+    clock is not read on this machine. A row past the last, a negative one and a title the task
+    holds already leave the tasks as they were. The title is taken as given: dropping its spaces
+    is the work of the view.
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    chosen = arranged[index]
+    return tuple(replace(task, title=title) if task.id == chosen.id else task for task in tasks)
 
 
 # The symbols of a position, in the order they sort as text: the digits of Google and the full

@@ -1,4 +1,7 @@
-"""The store of punchlist -- the copy of the task lists and tasks kept on this machine."""
+"""The store of punchlist -- the copy of the task lists and tasks kept on this machine.
+
+Its changes are the toggling, the moving, the retitling and the adding of a task.
+"""
 
 import json
 import os
@@ -19,6 +22,7 @@ from punchlist.task import (
     changed_task_count,
     moved_down_tasks,
     moved_up_tasks,
+    retitled_tasks,
     task_from_json,
     task_to_json,
     toggled_tasks,
@@ -178,6 +182,18 @@ def with_toggled_task(store: Store, list_index: int, task_index: int) -> Store:
     a row that is not there leaves the store as it is, the very same object.
     """
     return _with_changed_task(store, list_index, task_index, toggled_tasks)
+
+
+def with_retitled_task(store: Store, list_index: int, task_index: int, title: str) -> Store:
+    """The store with the task in the row `task_index` of the task list `list_index` retitled.
+
+    The row is the row of the column of the tasks of that task list, which shows no hidden task.
+    The task is given that title and no other field changes; every hidden task, the order of the
+    tasks in the tuple, the positions, the base and every other task list stay as they were, so
+    the retitled task differs from its entry in the base. A task list or a row that is not there
+    and a title the task holds already leave the store as it is, the very same object.
+    """
+    return _with_changed_task(store, list_index, task_index, partial(retitled_tasks, title=title))
 
 
 def with_added_task(
