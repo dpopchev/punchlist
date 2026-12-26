@@ -75,12 +75,13 @@ commit = "4e447f3f03e914ededde018ee96d0a47922b4dbb"
 
 [[tasks]]
 id = "T-0135"
-state = "backlog"
+state = "started"
 title = "Add the option force to the pull command"
 description = "The command of the pull takes the option --force: off when it is not given, and a usage error with the exit status 2 on the login, on the logout and with no command. The entry passes it to the run of the pull; the entry module holds no decision of its own. The docstring of the entry says that the pull refuses over a change made on this machine unless the option is given. Tests of the parser first, each seen failing on its assert with the option first added in a wrong form, on by default. The tests also run the real command in a subprocess against a server of the test on the loopback address, in the form of the tests of the pull command that exist, on a store file written by the test that holds a base and one task marked done: with no option it prints the one line, ends with the status 1, the server saw no request and the file is as it was; with the option it ends with the status 0 and the file is replaced. No test reaches another address, and the home folder, the token, the client file and the store of each test are inside its temporary folder. One assert per test, one marker.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/cli/test_pull_force.py\nRead only: src/punchlist/pull.py, src/punchlist/store.py, tests/cli/test_pull_command.py, tests/cli/test_parser.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the store, of the task and of the pull, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/cli/test_pull_force.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, the option --force of the command punch pull, passed to the run of the pull"
 created = 2026-12-26 09:11:01+00:00
+started = 2026-12-26 09:40:57+00:00
 
 [[tasks]]
 id = "T-0136"
