@@ -58,7 +58,7 @@ class _Opened:
 
     def _show(self, store: Store, sync: Sync) -> None:
         async def drive() -> None:
-            app = ViewApp(store, sync, lambda store: None)
+            app = ViewApp(store, sync, lambda store: None, lambda: "new")
             async with app.run_test() as pilot:
                 await pilot.pause()
                 for name in ("lists", "tasks", "detail", "sync"):

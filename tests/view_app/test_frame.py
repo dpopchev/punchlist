@@ -37,7 +37,7 @@ def _rows(store: Store, keys: Sequence[str], size: tuple[int, int]) -> tuple[str
     """Run the app, press the keys and return the top edge, the bottom edge and the task lists."""
 
     async def drive() -> tuple[str, str, str]:
-        app = ViewApp(store, Sync.LOCAL_ONLY, lambda saved: None)
+        app = ViewApp(store, Sync.LOCAL_ONLY, lambda saved: None, lambda: "new")
         async with app.run_test(size=size) as pilot:
             await pilot.pause()
             if keys:

@@ -33,7 +33,7 @@ def _shown(column: str) -> str:
     """Run the app over the invented store in 110 by 24 and return the text of one column."""
 
     async def drive() -> str:
-        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None)
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None, lambda: "new")
         async with app.run_test(size=(110, 24)) as pilot:
             await pilot.pause()
             return str(app.query_one(f"#{column}", Static).render())

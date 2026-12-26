@@ -30,7 +30,7 @@ def _drawn(store: Store, sync: Sync) -> _Drawn:
     """Run the app over the store and the sync and read the sync line from the screen."""
 
     async def drive() -> _Drawn:
-        app = ViewApp(store, sync, lambda store: None)
+        app = ViewApp(store, sync, lambda store: None, lambda: "new")
         async with app.run_test() as pilot:
             await pilot.pause()
             line = app.query_one("#sync", Static)

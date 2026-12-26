@@ -10,6 +10,7 @@ a base, as a store a pull left; the second holds none. The bottom row is the Inp
 import asyncio
 from collections.abc import Sequence
 from dataclasses import dataclass
+from itertools import count
 
 import pytest
 from textual.widgets import Input, Static
@@ -21,10 +22,6 @@ from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
-
-_UNTIL_S0023 = pytest.mark.xfail(
-    strict=True, reason="S-0023: o and O add a task below or above the selected one"
-)
 
 
 def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
@@ -69,11 +66,15 @@ def _text(app: ViewApp, column: str) -> str:
 
 
 def _scenario(keys: Sequence[str], store: Store = _STORE) -> _Seen:
-    """Open the view of the store, press the keys, and return what was drawn and saved."""
+    """Open the view of the store, press the keys, and return what was drawn and saved.
+
+    The ids of the tasks added are n1, n2 and so on.
+    """
     saved: list[Store] = []
+    numbers = count(1)
 
     async def drive() -> _Seen:
-        app = ViewApp(store, Sync.LOCAL_ONLY, saved.append)
+        app = ViewApp(store, Sync.LOCAL_ONLY, saved.append, lambda: f"n{next(numbers)}")
         async with app.run_test() as pilot:
             await pilot.pause()
             await pilot.press(*keys)
@@ -129,28 +130,22 @@ def _kept(seen: _Seen, store: Store = _STORE) -> Store:
 
 
 class TestOAddsATaskBelow:
-    @_UNTIL_S0023
     def test_its_row_stands_below_the_selected_task(self) -> None:
         assert _below(_TO_ALPHA).tasks.splitlines()[:2] == ["  [ ] Alpha", "> [ ] New"]
 
-    @_UNTIL_S0023
     def test_the_new_task_is_the_selected_one(self) -> None:
         marked = [row for row in _below(_TO_ALPHA).tasks.splitlines() if row[0] == ">"]
         assert marked == ["> [ ] New"]
 
-    @_UNTIL_S0023
     def test_the_detail_is_that_of_the_new_task(self) -> None:
         assert _below(_TO_ALPHA).detail.startswith("Title: New")
 
-    @_UNTIL_S0023
     def test_the_detail_gives_its_status_as_open(self) -> None:
         assert _below(_TO_ALPHA).detail.splitlines()[:2] == ["Title: New", "Status: open"]
 
-    @_UNTIL_S0023
     def test_the_other_rows_are_as_they_were(self) -> None:
         assert _below(_TO_ALPHA).tasks.splitlines()[2:] == ["  [ ] Bravo", "    [ ] Bravo sub"]
 
-    @_UNTIL_S0023
     def test_on_a_task_with_a_subtask_it_stands_after_the_subtree(self) -> None:
         assert _below(_TO_BRAVO).tasks.splitlines() == [
             "  [ ] Alpha",
@@ -159,92 +154,74 @@ class TestOAddsATaskBelow:
             "> [ ] New",
         ]
 
-    @_UNTIL_S0023
     def test_on_a_subtask_it_is_a_sibling_subtask(self) -> None:
         assert _below(_TO_BRAVO_SUB).tasks.splitlines()[-2:] == [
             "    [ ] Bravo sub",
             ">   [ ] New",
         ]
 
-    @_UNTIL_S0023
     def test_the_saved_task_has_the_typed_title(self) -> None:
         assert _new_task(_last_saved(_below(_TO_ALPHA))).title == "New"
 
-    @_UNTIL_S0023
     def test_the_saved_task_is_open_with_no_completed_time(self) -> None:
         added = _new_task(_last_saved(_below(_TO_ALPHA)))
         assert (added.status, added.completed) == (TaskStatus.NEEDS_ACTION, None)
 
-    @_UNTIL_S0023
     def test_the_saved_task_has_the_parent_of_the_selected_one(self) -> None:
         assert _new_task(_last_saved(_below(_TO_BRAVO_SUB))).parent == "b"
 
-    @_UNTIL_S0023
     def test_the_saved_task_of_a_top_level_task_has_no_parent(self) -> None:
         assert _new_task(_last_saved(_below(_TO_BRAVO))).parent is None
 
-    @_UNTIL_S0023
     def test_the_title_is_saved_without_the_spaces_around_it(self) -> None:
         assert _new_task(_last_saved(_below(_TO_ALPHA, "  New one "))).title == "New one"
 
-    @_UNTIL_S0023
     def test_no_other_task_changes(self) -> None:
         saved = _last_saved(_below(_TO_ALPHA))
         assert [task for task in _tasks(saved) if task in _TASKS] == list(_TASKS)
 
 
 class TestOAddsATaskAbove:
-    @_UNTIL_S0023
     def test_on_the_first_task_it_stands_first(self) -> None:
         seen = _scenario([*_TO_ALPHA, "O", *_typed("New"), "enter"])
         assert seen.tasks.splitlines()[:2] == ["> [ ] New", "  [ ] Alpha"]
 
-    @_UNTIL_S0023
     def test_on_the_second_task_it_stands_between(self) -> None:
         seen = _scenario([*_TO_BRAVO, "O", *_typed("New"), "enter"])
         assert seen.tasks.splitlines()[:3] == ["  [ ] Alpha", "> [ ] New", "  [ ] Bravo"]
 
-    @_UNTIL_S0023
     def test_on_a_subtask_it_is_a_sibling_subtask_above_it(self) -> None:
         seen = _scenario([*_TO_BRAVO_SUB, "O", *_typed("New"), "enter"])
         assert seen.tasks.splitlines()[-2:] == [">   [ ] New", "    [ ] Bravo sub"]
 
-    @_UNTIL_S0023
     def test_the_new_task_is_the_selected_one(self) -> None:
         seen = _scenario([*_TO_BRAVO, "O", *_typed("New"), "enter"])
         assert [row for row in seen.tasks.splitlines() if row[0] == ">"] == ["> [ ] New"]
 
-    @_UNTIL_S0023
     def test_the_saved_task_has_the_typed_title(self) -> None:
         seen = _scenario([*_TO_BRAVO, "O", *_typed("New"), "enter"])
         assert _new_task(_last_saved(seen)).title == "New"
 
-    @_UNTIL_S0023
     def test_no_other_task_changes(self) -> None:
         saved = _last_saved(_scenario([*_TO_BRAVO, "O", *_typed("New"), "enter"]))
         assert [task for task in _tasks(saved) if task in _TASKS] == list(_TASKS)
 
 
 class TestTheTaskIsSavedAtOnce:
-    @_UNTIL_S0023
     def test_one_store_is_saved(self) -> None:
         assert len(_below(_TO_ALPHA).saved) == 1
 
-    @_UNTIL_S0023
     def test_the_saved_store_holds_the_task_after_the_selected_one(self) -> None:
         saved = _last_saved(_below(_TO_ALPHA))
         assert [task.title for task in _tasks(saved)] == ["Alpha", "Bravo", "Bravo sub", "New"]
 
-    @_UNTIL_S0023
     def test_a_new_run_shows_the_task(self) -> None:
         kept = _kept(_below(_TO_ALPHA))
         assert _scenario(_TO_ALPHA, kept).tasks.splitlines()[1] == "  [ ] New"
 
-    @_UNTIL_S0023
     def test_the_task_counts_as_a_change_made_here(self) -> None:
         assert local_change_count(_last_saved(_below(_TO_ALPHA))) == 1
 
-    @_UNTIL_S0023
     def test_two_tasks_count_as_two_changes(self) -> None:
         keys = [*_TO_ALPHA, "o", *_typed("One"), "enter", "o", *_typed("Two"), "enter"]
         assert local_change_count(_last_saved(_scenario(keys))) == 2
@@ -263,7 +240,6 @@ class TestEscInPlaceOfEnter:
     def test_the_bottom_row_is_gone(self) -> None:
         assert _added([*_TO_ALPHA, "o"], enter="escape").title is None
 
-    @_UNTIL_S0023
     def test_the_next_row_opens_empty(self) -> None:
         assert _scenario([*_TO_ALPHA, "o", "x", "escape", "o"]).title == ""
 
@@ -289,27 +265,22 @@ class TestEnterOnATitleThatIsEmptyOrOnlySpaces:
 
 
 class TestOnATaskListWithNoTask:
-    @_UNTIL_S0023
     def test_o_adds_its_first_task(self) -> None:
         saved = _last_saved(_scenario([*_TO_CLEARED, "o", *_typed("First"), "enter"]))
         assert [task.title for task in _tasks(saved, 1)] == ["First"]
 
-    @_UNTIL_S0023
     def test_o_selects_it(self) -> None:
         seen = _scenario([*_TO_CLEARED, "o", *_typed("First"), "enter"])
         assert seen.tasks == "> [ ] First"
 
-    @_UNTIL_S0023
     def test_capital_o_adds_its_first_task(self) -> None:
         saved = _last_saved(_scenario([*_TO_CLEARED, "O", *_typed("First"), "enter"]))
         assert [task.title for task in _tasks(saved, 1)] == ["First"]
 
-    @_UNTIL_S0023
     def test_the_other_task_list_is_as_it_was(self) -> None:
         saved = _last_saved(_scenario([*_TO_CLEARED, "o", *_typed("First"), "enter"]))
         assert saved.lists[:1] == _STORE.lists[:1]
 
-    @_UNTIL_S0023
     def test_a_new_run_shows_it(self) -> None:
         seen = _scenario([*_TO_CLEARED, "o", *_typed("First"), "enter"])
         assert _scenario(_TO_CLEARED, _kept(seen)).tasks == "> [ ] First"
@@ -318,29 +289,23 @@ class TestOnATaskListWithNoTask:
 class TestWhileTheTitleIsTyped:
     _KEYS = "jkhlxqJKoO"
 
-    @_UNTIL_S0023
     def test_the_row_holds_the_letters_typed(self) -> None:
         assert _scenario([*_TO_ALPHA, "o", *self._KEYS]).title == self._KEYS
 
-    @_UNTIL_S0023
     def test_the_tasks_are_as_they_were(self) -> None:
         assert _scenario([*_TO_ALPHA, "o", *self._KEYS]).tasks == _FIRST_FRAME
 
-    @_UNTIL_S0023
     def test_nothing_is_saved(self) -> None:
         assert _scenario([*_TO_ALPHA, "o", *self._KEYS]).saved == ()
 
-    @_UNTIL_S0023
     def test_the_selection_stays_on_the_task(self) -> None:
         seen = _scenario([*_TO_BRAVO, "o", "j"])
         assert [row for row in seen.tasks.splitlines() if row[0] == ">"] == ["> [ ] Bravo"]
 
-    @_UNTIL_S0023
     def test_the_letters_typed_are_the_title_saved(self) -> None:
         saved = _last_saved(_scenario([*_TO_ALPHA, "o", *self._KEYS, "enter"]))
         assert _new_task(saved).title == self._KEYS
 
-    @_UNTIL_S0023
     def test_q_in_the_title_does_not_leave_the_view(self) -> None:
         seen = _scenario([*_TO_ALPHA, "o", "q", "enter"])
         assert _new_task(_last_saved(seen)).title == "q"

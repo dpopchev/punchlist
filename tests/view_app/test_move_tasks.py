@@ -44,7 +44,7 @@ def _seen(keys: Sequence[str]) -> _Seen:
             raise OSError("disk full")
 
     async def drive() -> _Seen:
-        app = ViewApp(_STORE, Sync.LOCAL_ONLY, save)
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY, save, lambda: "new")
         async with app.run_test() as pilot:
             await pilot.pause()
             await pilot.press(*keys)

@@ -85,14 +85,14 @@ def build_parser(open_browser: bool, version: str = "punch") -> argparse.Argumen
 def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
-    `punch` opens the view of the store and saves it when the user moves a task list or a task, or
-    marks a task done or open again; with no store file it first writes the demo, a tour of the
-    view, and opens the view on it. `punch login` runs the login; `punch logout` disconnects the
-    account; `punch pull` stores the task lists and tasks of the account, the task lists in the
-    order the store holds, and replaces the demo by them; it refuses, with the status 1, to replace
-    a change made on this machine since the last pull unless `--force` is given.
-    `punch --version` prints the version of the installed package. Any other argument is a usage
-    error (exit 2).
+    `punch` opens the view of the store and saves it when the user moves a task list or a task,
+    marks a task done or open again, or adds a task, naming it by `new_task_id`; with no store
+    file it first writes the demo, a tour of the view, and opens the view on it. `punch login`
+    runs the login; `punch logout` disconnects the account; `punch pull` stores the task lists
+    and tasks of the account, the task lists in the order the store holds, and replaces the demo
+    by them; it refuses, with the status 1, to replace a change made on this machine since the
+    last pull, a task added included, unless `--force` is given. `punch --version` prints the
+    version of the installed package. Any other argument is a usage error (exit 2).
     """
     out = partial(print, flush=True)
     settings = load_settings_or_exit(get_settings, out)
@@ -137,7 +137,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 store_exists=partial(store_file_exists, settings.store_path),
                 save=save,
                 token_is_stored=partial(token_is_stored, settings.token_path),
-                show=partial(show_view, save=save),
+                show=partial(show_view, save=save, new_id=new_task_id),
                 out=out,
             )
         )
