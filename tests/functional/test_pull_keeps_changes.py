@@ -9,7 +9,6 @@ import json
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
 import pytest
 
@@ -123,7 +122,6 @@ class _Machine:
             raise AssertionError("no renewal is expected")
 
         self.lines = []
-        arguments: dict[str, Any] = {"force": True} if force else {}
         self.statuses.append(
             run(
                 client_path=_CLIENT_PATH,
@@ -138,7 +136,7 @@ class _Machine:
                 write_text=self.write_text,
                 now=lambda: _NOW,
                 out=self.lines.append,
-                **arguments,
+                force=force,
             )
         )
 

@@ -16,6 +16,7 @@ from punchlist.store import (
     StoreError,
     WriteStoreText,
     load_store,
+    local_change_count,
     pulled_store,
     save_store,
 )
@@ -122,6 +123,23 @@ def _held_store(store_path: Path, read_text: ReadText) -> Store:
         return Store()
 
 
+def pull_refusal(held: Store, *, force: bool) -> str | None:
+    """The one line that refuses the pull, None when it may go on.
+
+    The pull is refused when the held store holds a change made on this machine since the last
+    pull and it is not asked to go on; the line says how many changes would be replaced and how
+    to pull anyway.
+    """
+    count = local_change_count(held)
+    if force or count == 0:
+        return None
+    changes = "1 change" if count == 1 else f"{count} changes"
+    return (
+        f"Nothing pulled: {changes} made on this machine since the last pull would be replaced. "
+        "Run punch pull --force to pull anyway."
+    )
+
+
 def run(
     *,
     client_path: Path,
@@ -136,12 +154,15 @@ def run(
     write_text: WriteStoreText,
     now: Now,
     out: Out,
+    force: bool = False,
 ) -> int:
     """Pull the account into the store: return the exit status, 0 when stored, 1 otherwise.
 
     Everything is read before anything is written, so a failure leaves the store as it was.
     The task lists the store held keep their places, one new at Google goes last and one deleted
-    there is gone.
+    there is gone. A held store that holds a change made on this machine is not replaced unless
+    `force` is given: the line of `pull_refusal` is printed, no request is sent and the status is
+    1; it is decided after the login and the client file are read and before any renewal.
     Nothing of the token, the client secret or a task is given to `out`.
     """
     try:
@@ -156,6 +177,11 @@ def run(
             f"The client file is missing or unusable: {client_path}. "
             "Run punch login to see how to make one."
         )
+        return 1
+    held = _held_store(store_path, read_text)
+    refusal = pull_refusal(held, force=force)
+    if refusal is not None:
+        out(refusal)
         return 1
     try:
         token = valid_token(
@@ -183,7 +209,7 @@ def run(
     except (TaskListError, TaskError, PageError) as error:
         out(f"The answer of Google could not be read: {error}. The store is as it was.")
         return 1
-    store = pulled_store(_held_store(store_path, read_text), read)
+    store = pulled_store(held, read)
     try:
         save_store(store_path, store, write_text=write_text)
     except (OSError, StoreError) as error:
