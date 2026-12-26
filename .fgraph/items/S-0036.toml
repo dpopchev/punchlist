@@ -1,0 +1,24 @@
+id = "S-0036"
+state = "backlog"
+title = "The tour of the demo has a step for deleting a task with dd"
+description = "Found by the drafter of S-0025 on 2026-12-26: the tour of the demo has no step for dd, as it has none yet for x, o and i (S-0032, S-0034, S-0035). Filed for after F-0004, with those; the coordinator will propose at the close of F-0004 to work the tour steps of its keys as one item. Left out: a step for u, for the detail fields, for the angle keys, for the task lists and for the help, each filed with its own Story."
+about = [
+    "demo",
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-26 17:17:14+00:00
+depends_on = [
+    "S-0025",
+]
+filed_during = "S-0025"
+amends = "S-0018"
+
+[criterion]
+given = "a home folder with no store file"
+when = "punch runs"
+invariants = [
+    "one task of the demo names the keys dd and says that they delete the selected task with its subtasks, and its notes say that another key after a single d takes it back",
+    "every task of the demo still names a key of the view and what it does, and a store that exists is given no new task",
+]
