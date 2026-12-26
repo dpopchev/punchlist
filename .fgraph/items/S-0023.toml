@@ -100,12 +100,13 @@ commit = "638eab6b522871aaa33c0fc1f39e68bf38d2837b"
 
 [[tasks]]
 id = "T-0143"
-state = "backlog"
+state = "started"
 title = "Move the focus onto the tasks of a task list that shows none"
 description = "The fourth invariant of the Story has o add the first task of a task list with no task while the focus is on the tasks, and that focus cannot be reached today: l and Enter do nothing on a task list that shows no task, as S-0012 and S-0020 landed it. The module of the view now puts the focus on the tasks whenever a task list is selected, one with no task and one whose tasks are all hidden included; with no task list in the store it stays where it is. From the tasks the focus goes on to the detail only when a task is selected, as today, and h goes back to the task lists. On the tasks of a task list that shows none, j, k, J, K, x, l and Enter do nothing and save nothing. The new tests are written first and seen failing on their asserts on the view as it is. The existing tests that state the old rule are turned to the new one, in the four files named below and nowhere else: the test of the focus and the test of the hidden tasks that say l does nothing there, the two functional tests of the view on l and Enter on an empty task list, and the functional tests of the hidden tasks that press l before another key. The note of the demo that says l does nothing on the empty task list is not changed here; it is the work of an item filed for it. One assert per test, the markers the files have.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_focus_empty_tasks.py\ntests/view/test_focus.py\ntests/view/test_hidden_tasks.py\ntests/functional/test_view.py\ntests/functional/test_hidden_tasks.py\nRead only: src/punchlist/view_app.py, src/punchlist/demo.py, src/punchlist/outline.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the demo and its tests, the module of the app of the view, the README, which the last Task changes."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_focus_empty_tasks.py tests/view/test_focus.py tests/view/test_hidden_tasks.py tests/functional/test_view.py tests/functional/test_hidden_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the move to the right that puts the focus on the tasks of a selected task list whether it shows a task or not"
 created = 2026-12-26 12:16:43+00:00
+started = 2026-12-26 13:11:44+00:00
 
 [[tasks]]
 id = "T-0144"
