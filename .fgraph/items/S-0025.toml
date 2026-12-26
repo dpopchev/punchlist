@@ -63,13 +63,15 @@ commit = "995a6dd0f122bda2544ca63dbbdede0f1247a39f"
 
 [[tasks]]
 id = "T-0155"
-state = "started"
+state = "completed"
 title = "Add the decision of the view on a deleted task"
 description = "The module of the view decides where dd deletes and what a deletion does, with no effect of its own. One function, deletes_task, is true only with the focus on the tasks and a task selected: the app asks it whether the first d arms, so a d in the detail, on the task lists, on a task list that shows no task and in a store with no task list arms nothing and uses up no key. One function, deleted_task, takes the view, the store and the save and returns the arrangement, as the function that edits a title does: change, save whole, follow. It gives the store through the function of the store that removes a task, saves once, and keeps the focus and the selected task list; the selection of the tasks stays on the same row, which the task that followed has taken, goes to the last row when the last task went, and to the first when none is left; the scroll of the detail starts again. Where deletes_task is false nothing changes and nothing is saved. An error of the save goes to the caller, as for a title edited. Red first for its own reason: deletes_task first giving false and deleted_task the arrangement it was given, so the new tests fail on their asserts and not on an import. One assert per test, the marker command, a fake save, no mock. No existing test is turned. The docstring of the module names the deletion.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_delete_task.py\nRead only: src/punchlist/store.py, src/punchlist/outline.py, tests/view/test_edit_title.py, tests/view/test_add_task.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the module of the app of the view, the modules of the store, of the task and of the entry, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_delete_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the pure functions deletes_task and deleted_task"
 created = 2026-12-26 17:16:37+00:00
 started = 2026-12-26 17:51:54+00:00
+completed = 2026-12-26 18:01:40+00:00
+commit = "1ad81426ce45926557278d614206931de9de192e"
 
 [[tasks]]
 id = "T-0156"
