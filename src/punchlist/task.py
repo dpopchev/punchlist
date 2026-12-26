@@ -1,9 +1,11 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
-them are shown, and the order of the shown ones under a parent with the moves among the siblings."""
+them are shown, and the order of the shown ones under a parent with the moves among the siblings
+and the change of a task to the other status."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from enum import StrEnum
+from typing import assert_never
 
 
 class TaskError(ValueError):
@@ -231,3 +233,33 @@ def moved_up_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     As `moved_down_tasks`, the first sibling being the one it leaves alone.
     """
     return _moved_tasks(tasks, index, -1)
+
+
+def toggled_task(task: Task) -> Task:
+    """The task with the other status: open becomes completed, completed becomes open.
+
+    A completed task made open holds no completed time, since Google never gives an open task
+    one; an open task made completed gets none here, the clock is not read on this machine. Every
+    other field stays as it was.
+    """
+    match task.status:
+        case TaskStatus.NEEDS_ACTION:
+            return replace(task, status=TaskStatus.COMPLETED)
+        case TaskStatus.COMPLETED:
+            return replace(task, status=TaskStatus.NEEDS_ACTION, completed=None)
+        case _:
+            assert_never(task.status)
+
+
+def toggled_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+    """The tasks with the one in the row at `index` given the other status.
+
+    The row is a row of the shown tasks, so a hidden task is never reached; its subtasks and its
+    parent keep their status. The tuple keeps its order and every other task, and a row past the
+    last and a negative one leave the tasks as they were.
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    chosen = arranged[index]
+    return tuple(toggled_task(task) if task.id == chosen.id else task for task in tasks)
