@@ -51,13 +51,15 @@ commit = "70cc36452971abad9a39be1d0afcb83c933f1941"
 
 [[tasks]]
 id = "T-0133"
-state = "started"
+state = "completed"
 title = "Keep a base beside the tasks of each task list in the store"
 description = "A stored task list gains an optional base, the tasks as the last pull brought them in the form the module of the task gives, none by default. The text of the store writes it as one optional key beside the tasks of the task list and writes no such key for a task list with none, so the text of a store with no base is byte for byte what it was; a store file written before loads as holding no base; the number of the format stays 1. An empty list is a base that holds no task. A base that is null or no list, or an entry with no id, a status outside the two words or a position that is no text, is refused with the error of the store, one line, as a damaged file is today; the module of the task gains the reading and the writing of one entry, its error turned into that of the store here. The store gives the count of the changes it holds, summed over its task lists: a task list with no base holds none, and moving a task list changes no count. The change of status of a task, the moves of a task and the moves of a task list keep the base as it was. Nothing writes a base yet: the store a pull leaves is not changed here, so a real pull still replaces as today and the strict marks stay on. Red first for its own reason: the count first as 0 and the reading first as no base, so the new tests fail on their asserts. One assert per test, the marker model.\nFiles it changes:\nsrc/punchlist/store.py\nsrc/punchlist/task.py\ntests/store/test_store_base.py\nRead only: src/punchlist/task_list.py, tests/store/test_store_text.py, tests/store/test_toggle_tasks.py, tests/store/test_hidden_kept.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the store a pull leaves, the modules of the pull, of the view and of the entry, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_store_base.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the optional base of a stored task list, its form in the store file and the pure function local_change_count"
 created = 2026-12-26 09:10:39+00:00
 started = 2026-12-26 09:26:45+00:00
+completed = 2026-12-26 09:33:25+00:00
+commit = "ee4bc443a2b8f42806de6d0c45de3080e30cf73b"
 
 [[tasks]]
 id = "T-0134"
