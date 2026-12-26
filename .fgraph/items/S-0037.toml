@@ -1,0 +1,24 @@
+id = "S-0037"
+state = "backlog"
+title = "The tour of the demo has a step for undoing a change with u"
+description = "Filed by the coordinator on 2026-12-26 while the Tasks of S-0026 were filed: the draft of S-0026 leaves the demo and its tests untouched, so the tour has no step for u once u lands. It follows the steps filed for x, for o, for i and for dd, and the developer may have them worked as one item. Left out: any change of what u does, a step for a key that is not yet bound."
+about = [
+    "demo",
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-26 19:40:32+00:00
+depends_on = [
+    "S-0026",
+]
+filed_during = "S-0026"
+amends = "S-0018"
+
+[criterion]
+given = "a home folder with no store file"
+when = "punch runs"
+invariants = [
+    "one task of the demo names the key u and says that it takes back the last change made in the view, one change per press, and that nothing is kept after q",
+    "every task of the demo still names a key of the view and what it does, and no note of the demo says that a deleted task cannot be brought back",
+]
