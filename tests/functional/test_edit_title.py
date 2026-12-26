@@ -32,10 +32,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-_UNTIL_S0024 = pytest.mark.xfail(
-    strict=True, reason="S-0024: i edits the title of the selected task or task list"
-)
-
 
 def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
     """An invented open task."""
@@ -142,68 +138,54 @@ def _kept(seen: _Seen, store: Store = _STORE) -> Store:
 
 
 class TestIOnATask:
-    @_UNTIL_S0024
     def test_the_row_holds_the_title_of_the_selected_task(self) -> None:
         assert _scenario([*_TO_ALPHA, "i"]).title == "Alpha"
 
-    @_UNTIL_S0024
     def test_the_cursor_stands_at_the_end_of_the_title(self) -> None:
         assert _scenario([*_TO_ALPHA, "i"]).cursor == 5
 
-    @_UNTIL_S0024
     def test_the_row_holds_the_title_of_a_subtask(self) -> None:
         assert _scenario([*_TO_BRAVO_SUB, "i"]).title == "Bravo sub"
 
-    @_UNTIL_S0024
     def test_a_letter_typed_goes_after_the_title(self) -> None:
         assert _scenario([*_TO_ALPHA, "i", "!"]).title == "Alpha!"
 
     def test_opening_the_row_saves_nothing(self) -> None:
         assert _scenario([*_TO_ALPHA, "i"]).saved == ()
 
-    @_UNTIL_S0024
     def test_enter_shows_the_new_title_in_the_tasks(self) -> None:
         assert _renamed_alpha().tasks == "> [ ] Zed\n  [ ] Bravo\n    [ ] Bravo sub"
 
-    @_UNTIL_S0024
     def test_enter_shows_the_new_title_in_the_detail(self) -> None:
         assert _renamed_alpha().detail.startswith("Title: Zed")
 
-    @_UNTIL_S0024
     def test_enter_shows_the_new_title_on_the_bottom_edge(self) -> None:
         assert _renamed_alpha().bottom == "Zed"
 
     def test_enter_closes_the_row(self) -> None:
         assert _renamed_alpha().title is None
 
-    @_UNTIL_S0024
     def test_enter_saves_one_store(self) -> None:
         assert len(_renamed_alpha().saved) == 1
 
-    @_UNTIL_S0024
     def test_the_saved_store_holds_the_new_title(self) -> None:
         assert _titles(_last_saved(_renamed_alpha())) == ["Zed", "Bravo", "Bravo sub"]
 
-    @_UNTIL_S0024
     def test_the_title_is_saved_without_the_spaces_around_it(self) -> None:
         assert _titles(_last_saved(_renamed_alpha("  Zed ")))[0] == "Zed"
 
-    @_UNTIL_S0024
     def test_the_task_stays_selected(self) -> None:
         marked = [row for row in _renamed_alpha().tasks.splitlines() if row[0] == ">"]
         assert marked == ["> [ ] Zed"]
 
-    @_UNTIL_S0024
     def test_a_subtask_is_renamed(self) -> None:
         saved = _last_saved(_edited(_TO_BRAVO_SUB, 3, "Zed"))
         assert _titles(saved) == ["Alpha", "Bravo", "Bravo Zed"]
 
-    @_UNTIL_S0024
     def test_only_the_title_of_the_task_changes(self) -> None:
         saved = _last_saved(_renamed_alpha())
         assert [task for task in saved.lists[0].tasks if task.title != "Zed"] == list(_TASKS[1:])
 
-    @_UNTIL_S0024
     def test_the_task_list_is_as_it_was(self) -> None:
         assert _last_saved(_renamed_alpha()).lists[0].task_list == _STORE.lists[0].task_list
 
@@ -212,48 +194,39 @@ class TestIOnATask:
 
 
 class TestTheTitleHoldsAfterANewRun:
-    @_UNTIL_S0024
     def test_a_new_run_shows_it_in_the_tasks(self) -> None:
         kept = _kept(_renamed_alpha())
         assert _scenario(_TO_ALPHA, kept).tasks.splitlines()[0] == "> [ ] Zed"
 
-    @_UNTIL_S0024
     def test_the_text_of_the_store_holds_it(self) -> None:
         text = store_to_text(_last_saved(_renamed_alpha()))
         assert json.loads(text)["lists"][0]["tasks"][0]["title"] == "Zed"
 
-    @_UNTIL_S0024
     def test_a_task_list_renamed_shows_it_in_a_new_run(self) -> None:
         kept = _kept(_edited([], 7, "Chores"))
         assert _scenario([], kept).top == "Chores"
 
 
 class TestTheGuardOfThePull:
-    @_UNTIL_S0024
     def test_one_edit_is_one_change(self) -> None:
         assert local_change_count(_last_saved(_renamed_alpha())) == 1
 
-    @_UNTIL_S0024
     def test_the_pull_is_refused_with_that_change(self) -> None:
         refusal = pull_refusal(_last_saved(_renamed_alpha()), force=False)
         assert (refusal or "").startswith("Nothing pulled: 1 change made on this machine")
 
-    @_UNTIL_S0024
     def test_two_edits_are_two_changes(self) -> None:
         keys = [*_TO_ALPHA, "i", "!", "enter", "j", "i", "!", "enter"]
         assert local_change_count(_last_saved(_scenario(keys))) == 2
 
-    @_UNTIL_S0024
     def test_a_title_edited_back_counts_none(self) -> None:
         seen = _scenario([*_TO_ALPHA, "i", "!", "enter", "i", "backspace", "enter"])
         assert (len(seen.saved), local_change_count(_last_saved(seen))) == (2, 0)
 
-    @_UNTIL_S0024
     def test_a_title_edited_twice_is_one_change(self) -> None:
         keys = [*_TO_ALPHA, "i", "!", "enter", "i", "!", "enter"]
         assert local_change_count(_last_saved(_scenario(keys))) == 1
 
-    @_UNTIL_S0024
     def test_the_count_holds_in_a_new_run(self) -> None:
         assert local_change_count(_kept(_renamed_alpha())) == 1
 
@@ -261,7 +234,6 @@ class TestTheGuardOfThePull:
         keys = [*_TO_ALPHA, "o", *_typed("New"), "enter", "i", "!", "enter", "i", "!", "enter"]
         assert local_change_count(_last_saved(_scenario(keys))) == 1
 
-    @_UNTIL_S0024
     def test_a_store_written_before_the_title_was_kept_counts_the_edit(self) -> None:
         document = json.loads(store_to_text(_STORE))
         for entry in document["lists"][0]["base"]:
@@ -272,59 +244,47 @@ class TestTheGuardOfThePull:
 
 
 class TestIOnATaskList:
-    @_UNTIL_S0024
     def test_the_row_holds_the_title_of_the_selected_task_list(self) -> None:
         assert _scenario(["i"]).title == "Errands"
 
-    @_UNTIL_S0024
     def test_the_cursor_stands_at_the_end_of_the_title(self) -> None:
         assert _scenario(["i"]).cursor == 7
 
-    @_UNTIL_S0024
     def test_the_row_holds_the_title_of_the_second_task_list(self) -> None:
         assert _scenario(["j", "i"]).title == "Cleared"
 
-    @_UNTIL_S0024
     def test_enter_shows_the_new_title_in_the_task_lists(self) -> None:
         assert _edited([], 7, "Chores").lists == "> Chores\n  Cleared"
 
-    @_UNTIL_S0024
     def test_enter_shows_the_new_title_on_the_top_edge(self) -> None:
         assert _edited([], 7, "Chores").top == "Chores"
 
     def test_enter_closes_the_row(self) -> None:
         assert _edited([], 7, "Chores").title is None
 
-    @_UNTIL_S0024
     def test_the_saved_store_holds_the_new_title(self) -> None:
         saved = _last_saved(_edited([], 7, "Chores"))
         assert [stored.task_list.title for stored in saved.lists] == ["Chores", "Cleared"]
 
-    @_UNTIL_S0024
     def test_one_store_is_saved(self) -> None:
         assert len(_edited([], 7, "Chores").saved) == 1
 
     def test_the_tasks_are_as_they_were(self) -> None:
         assert _edited([], 7, "Chores").tasks == _FIRST_FRAME
 
-    @_UNTIL_S0024
     def test_the_task_list_stays_selected(self) -> None:
         assert _edited(["j"], 7, "Chores").lists == "  Errands\n> Chores"
 
-    @_UNTIL_S0024
     def test_a_rename_is_one_change(self) -> None:
         assert local_change_count(_last_saved(_edited([], 7, "Chores"))) == 1
 
-    @_UNTIL_S0024
     def test_a_rename_edited_back_counts_none(self) -> None:
         seen = _scenario(["i", "!", "enter", "i", "backspace", "enter"])
         assert (len(seen.saved), local_change_count(_last_saved(seen))) == (2, 0)
 
-    @_UNTIL_S0024
     def test_the_count_holds_in_a_new_run(self) -> None:
         assert local_change_count(_kept(_edited([], 7, "Chores"))) == 1
 
-    @_UNTIL_S0024
     def test_the_pull_is_refused_with_that_change(self) -> None:
         refusal = pull_refusal(_last_saved(_edited([], 7, "Chores")), force=False)
         assert (refusal or "").startswith("Nothing pulled: 1 change made on this machine")
@@ -346,7 +306,6 @@ class TestEscInPlaceOfEnter:
     def test_on_a_task_list_the_task_lists_are_as_they_were(self) -> None:
         assert _edited([], 7, "Chores", "escape").lists == "> Errands\n  Cleared"
 
-    @_UNTIL_S0024
     def test_the_next_row_holds_the_title_again(self) -> None:
         assert _scenario([*_TO_ALPHA, "i", "!", "escape", "i"]).title == "Alpha"
 
@@ -399,29 +358,23 @@ class TestEnterOnTheTitleAsItWas:
 class TestWhileTheTitleIsTyped:
     _KEYS = "jkhlxqJKoOi"
 
-    @_UNTIL_S0024
     def test_the_row_holds_the_title_and_the_letters_typed(self) -> None:
         assert _scenario([*_TO_ALPHA, "i", *self._KEYS]).title == "Alpha" + self._KEYS
 
-    @_UNTIL_S0024
     def test_the_tasks_are_as_they_were(self) -> None:
         assert _scenario([*_TO_ALPHA, "i", *self._KEYS]).tasks == _FIRST_FRAME
 
-    @_UNTIL_S0024
     def test_nothing_is_saved(self) -> None:
         assert _scenario([*_TO_ALPHA, "i", *self._KEYS]).saved == ()
 
-    @_UNTIL_S0024
     def test_the_letters_typed_are_the_title_saved(self) -> None:
         saved = _last_saved(_scenario([*_TO_ALPHA, "i", *self._KEYS, "enter"]))
         assert _titles(saved)[0] == "Alpha" + self._KEYS
 
-    @_UNTIL_S0024
     def test_q_does_not_leave_the_view(self) -> None:
         saved = _last_saved(_scenario([*_TO_ALPHA, "i", "q", "enter"]))
         assert _titles(saved)[0] == "Alphaq"
 
-    @_UNTIL_S0024
     def test_the_letters_typed_on_a_task_list_stay_in_the_row(self) -> None:
         assert _scenario(["i", *self._KEYS]).title == "Errands" + self._KEYS
 
