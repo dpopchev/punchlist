@@ -2,7 +2,8 @@
 them are shown, and the order of the shown ones under a parent with the moves among the siblings
 and the change of a task to the other status, the change of its title, a task added among its
 siblings, the position of a task between two others, with the base of a pull -- the tasks as the
-last pull brought them -- and the count of the tasks changed since."""
+last pull brought them -- and the count of the tasks changed since, and the removal of a task with
+the tasks below it."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -292,6 +293,40 @@ def retitled_tasks(tasks: Sequence[Task], index: int, title: str) -> tuple[Task,
     return tuple(replace(task, title=title) if task.id == chosen.id else task for task in tasks)
 
 
+def _subtree_ids(tasks: Iterable[Task], root: str) -> set[str]:
+    """The id of the task `root` and the ids of every task below it, by the parent each names.
+
+    A hidden task is one below it as well as a shown one, whatever stands between them.
+    """
+    children: dict[str, list[str]] = {}
+    for task in tasks:
+        if task.parent is not None:
+            children.setdefault(task.parent, []).append(task.id)
+    found = {root}
+    pending = [root]
+    while pending:
+        for child in children.get(pending.pop(), []):
+            if child not in found:
+                found.add(child)
+                pending.append(child)
+    return found
+
+
+def removed_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+    """The tasks without the one in the row at `index` and every task below it.
+
+    The row is a row of the shown tasks, so a hidden task is never reached, but its subtasks are
+    those of the parent they name: the hidden ones below the task go with it, so no task is left
+    naming a parent that is gone. The other tasks keep their order and every field, the positions
+    of the siblings included. A row past the last and a negative one leave the tasks as they were.
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    gone = _subtree_ids(tasks, arranged[index].id)
+    return tuple(task for task in tasks if task.id not in gone)
+
+
 # The symbols of a position, in the order they sort as text: the digits of Google and the full
 # stop, which sorts below them and is one a position Google gives never holds.
 _SYMBOLS = ".0123456789"
@@ -455,13 +490,19 @@ def based_tasks(tasks: Iterable[Task]) -> tuple[BaseTask, ...]:
 
 
 def changed_task_count(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> int:
-    """How many of the tasks differ from their entry in the base, or have none; 0 for no base.
+    """How many changes the tasks hold against the base: 0 for no base.
 
-    One per task, so a moved pair is two and a change undone is none. A task with no entry in the
-    base is one added on this machine since the base was written, and counts one, whatever is done
-    to it after; a task list with no base counts none.
+    A change is a task that differs from its entry in the base or has none, and an entry that has
+    no task. One per task, so a moved pair is two and a change undone is none. A task with no
+    entry in the base is one added on this machine since the base was written, and counts one,
+    whatever is done to it after. An entry with no task is one deleted on this machine, and counts
+    one: a task deleted with its subtasks counts one for each, and a task added and then deleted
+    has no entry and counts none. A task list with no base counts none.
     """
     if base is None:
         return 0
+    held = list(tasks)
     entries = {entry.id: entry for entry in base}
-    return sum(1 for task in tasks if entries.get(task.id) != _based(task))
+    ids = {task.id for task in held}
+    changed = sum(1 for task in held if entries.get(task.id) != _based(task))
+    return changed + sum(1 for entry in base if entry.id not in ids)
