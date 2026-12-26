@@ -51,12 +51,13 @@ commit = "9786ccec12888e8d30b275640802957692034357"
 
 [[tasks]]
 id = "T-0154"
-state = "backlog"
+state = "started"
 title = "Add the removal of a task of a stored task list"
 description = "The module of the store gains a pure function, with_removed_task, that gives the store without the task of a row of one task list and without its subtasks, through the private function that the change of status, the moves, the retitling and the adding of a task already use: the base, the base title, the other task lists and the order of the tuple are kept, and where nothing changed, an index of a task list outside the store and a row that is not there included, the store that comes back is the very one given. The base keeps the entries of the removed tasks, which is how the count of the changes made on this machine sees them, so the format of the store stays 1 and nothing new is written. The new tests cover the count after a removal, 3 for a task with two subtasks, 1 for a subtask, 0 for a task list with no base and 4 for two removals in a row, the store that a pull asked to go on gives holding none, and the text of the store read back equal to the store. Red first for its own reason: the function first giving the store back, so the new tests fail on their asserts and not on an import. One assert per test, the marker model. No existing test is turned. The docstring of the module names the removal.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_remove_tasks.py\nRead only: src/punchlist/task.py, tests/store/test_retitle_tasks.py, tests/store/test_add_tasks.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the task, of the view and of the entry, the number of the format of the store, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_remove_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the pure function with_removed_task"
 created = 2026-12-26 17:16:27+00:00
+started = 2026-12-26 17:42:11+00:00
 
 [[tasks]]
 id = "T-0155"
