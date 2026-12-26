@@ -110,3 +110,15 @@ about = [
     "store",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "base -- the tasks of a task list as the last pull brought them (id, status, parent, position), kept beside the tasks of that task list in the store. Proposed by the lane sonnet-s0022 in the terms line of its hand-back on 2026-12-26, as the drafter proposed it in S-0022#1; the code carries the name as the type BaseTask and the field base of a stored task list. Not added as a term: it waits for the word of the developer, who was asked on 2026-12-26. From the same hand-back, checked by the coordinator against the six commits and the whole change of the source and the README, the tests not read: 1455 tests pass at the last commit and the landing gate passes; the count line of make check after the fifth Task was not read by the lane; the gate that fgraph runs at a commit uses the environment of its server, so its temporary files may land on the memory-backed volume; the README says a moved task counts as two changes."
+noted = 2026-12-26 10:14:01+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "store",
+    "task",
+]
