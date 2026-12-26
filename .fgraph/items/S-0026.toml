@@ -75,3 +75,15 @@ about = [
     "store",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0026 handed S-0026 back on 2026-12-26 with its three Tasks completed at three commits, none with an attribution line, and it landed at ba79df2. Its runs, reported by the lane and not repeated by the coordinator: the guard 21 passed and 64 xfailed; the second Task red with 10 failed on asserts under the stubs and then 14 passed; the third red with 9 failed under an action that does nothing and then 102 passed with the mark removed; make check 2152 and 2166 passed with 64 xfailed, and make check landing 2247 passed with the gate saying no criterion xfail mark is on. With the real punch in tmux at 80 by 24 on an invented store, each key in a write of its own: x then u, J on a task then u, and dd on a task with two subtasks then u each gave the sha256 of the store file of the start again, the task selected and the frame of the start; x, dd, J and then u three times stepped back one change per press and a fourth u changed nothing; u with nothing to undo changed nothing; after x and q, with the status 0, a new run and u changed nothing. Its probe, d, d and u in one write, left the store as it was, which does not tell whether both ran or neither did. Differences from the draft: none in substance, some README lines rewrapped. No existing test turned, no file outside the briefs, no term proposed, no new defect; the limit of the draft stands, one whole store kept per saved change of a run with no bound. Checked by the coordinator: the log of the branch, every changed line of the source and of the README, and each Task completed at its commit; the tests not read. For the review of the developer."
+noted = 2026-12-26 20:43:52+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "store",
+    "task",
+]
