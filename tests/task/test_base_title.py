@@ -44,20 +44,21 @@ class TestTheTitleOfAnEntry:
         assert base_task_from_json(base_task_to_json(entry), {}) == entry
 
     def test_the_title_of_the_keys_is_the_title_read(self) -> None:
-        assert base_task_from_json({**_KEYS, "title": "Old"}, {"a": "Now"}).title == "Old"
+        held = {"a": _task("a", "Now")}
+        assert base_task_from_json({**_KEYS, "title": "Old"}, held).title == "Old"
 
     def test_an_empty_title_is_read_as_it_is(self) -> None:
-        assert base_task_from_json({**_KEYS, "title": ""}, {"a": "Now"}).title == ""
+        assert base_task_from_json({**_KEYS, "title": ""}, {"a": _task("a", "Now")}).title == ""
 
 
 class TestAnEntryWithNoTitle:
     def test_it_takes_the_title_the_task_of_its_id_holds(self) -> None:
-        assert base_task_from_json(_KEYS, {"a": "Now"}) == BaseTask(
-            "a", TaskStatus.NEEDS_ACTION, None, "10", "Now"
+        assert base_task_from_json(_KEYS, {"a": _task("a", "Now")}) == BaseTask(
+            "a", TaskStatus.NEEDS_ACTION, None, "10", "Now", "", None
         )
 
     def test_it_is_empty_where_no_task_has_its_id(self) -> None:
-        assert base_task_from_json(_KEYS, {"b": "Bravo"}).title == ""
+        assert base_task_from_json(_KEYS, {"b": _task("b", "Bravo")}).title == ""
 
     @pytest.mark.parametrize("title", [None, 3, ["a"]])
     def test_a_title_that_is_no_text_is_refused(self, title: object) -> None:

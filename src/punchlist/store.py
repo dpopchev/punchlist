@@ -308,16 +308,16 @@ def store_to_text(store: Store) -> str:
 def _base_from_json(raw: dict[str, object], tasks: Sequence[Task]) -> tuple[BaseTask, ...] | None:
     """The base of a stored list's JSON, None when it has no base key.
 
-    An entry with no title takes that of the task of its id in `tasks`. Raises StoreError for a
-    base that is no list; an entry it refuses raises TaskError.
+    An entry with no title, no notes or no due date takes that of the task of its id in `tasks`.
+    Raises StoreError for a base that is no list; an entry it refuses raises TaskError.
     """
     if "base" not in raw:
         return None
     base = raw["base"]
     if not isinstance(base, list):
         raise StoreError("a list of the store has a base that is no list")
-    titles = {task.id: task.title for task in tasks}
-    return tuple(base_task_from_json(item, titles) for item in base)
+    held = {task.id: task for task in tasks}
+    return tuple(base_task_from_json(item, held) for item in base)
 
 
 def _base_title_from_json(raw: dict[str, object], title: str) -> str | None:

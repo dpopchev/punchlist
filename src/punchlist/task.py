@@ -3,7 +3,11 @@ them are shown, and the order of the shown ones under a parent with the moves am
 and the change of a task to the other status, the change of its title, a task added among its
 siblings, the position of a task between two others, with the base of a pull -- the tasks as the
 last pull brought them -- and the count of the tasks changed since, and the removal of a task with
-the tasks below it."""
+the tasks below it.
+
+An entry of the base holds the title, the notes and the due date of its task, so a change of any
+of them made on this machine counts, and a store written before an entry held one reads it as
+the task holds it."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -427,8 +431,9 @@ def added_tasks(
 class BaseTask:
     """What a change made on this machine can differ in, of one task as the last pull gave it.
 
-    The id, the status, the parent, the position and the title; the completed time is not kept,
-    since it follows the status at Google and adds nothing to what is seen.
+    The id, the status, the parent, the position, the title, the notes and the due date; the
+    completed time is not kept, since it follows the status at Google and adds nothing to what is
+    seen.
     """
 
     id: str
@@ -436,27 +441,32 @@ class BaseTask:
     parent: str | None
     position: str
     title: str
+    notes: str
+    due: str | None
 
 
 def base_task_to_json(entry: BaseTask) -> dict[str, object]:
-    """The keys of one entry of a base, every one written, a parent of None kept."""
+    """The keys of one entry of a base, every one written, a parent and a due date of None kept."""
     return {
         "id": entry.id,
         "status": entry.status.value,
         "parent": entry.parent,
         "position": entry.position,
         "title": entry.title,
+        "notes": entry.notes,
+        "due": entry.due,
     }
 
 
-def base_task_from_json(raw: object, titles: Mapping[str, str]) -> BaseTask:
+def base_task_from_json(raw: object, held: Mapping[str, Task]) -> BaseTask:
     """Build one entry of a base from its keys.
 
-    An entry with no title key, as a store wrote it before the title was kept, takes the title
-    that `titles` gives for its id, the title of the task as it stands, since none could be
-    changed on this machine then; for an id it has none for the title is empty. Raises TaskError
-    for a value that is no object, an entry with no id, a status outside the enum, or a parent, a
-    position or a title that is no text.
+    An entry with no title key, no notes key or no due key, as a store wrote it before that part
+    was kept, takes the part of the task `held` gives for its id, as it stands, since none could
+    be changed on this machine then; for an id it has no task for, the title and the notes are
+    empty and the due date is None. Raises TaskError for a value that is no object, an entry with
+    no id, a status outside the enum, a parent, a position, a title or notes that are no text, or
+    a due date that is neither text nor None.
     """
     if not isinstance(raw, dict):
         raise TaskError("an entry of the base is no object")
@@ -473,15 +483,24 @@ def base_task_from_json(raw: object, titles: Mapping[str, str]) -> BaseTask:
         status = TaskStatus(raw.get("status"))
     except ValueError:
         raise TaskError("an entry of the base has a status Google does not give") from None
-    title = raw.get("title", titles.get(identity, ""))
+    task = held.get(identity)
+    title = raw.get("title", "" if task is None else task.title)
     if not isinstance(title, str):
         raise TaskError("an entry of the base has a title that is no text")
-    return BaseTask(identity, status, parent, position, title)
+    notes = raw.get("notes", "" if task is None else task.notes)
+    if not isinstance(notes, str):
+        raise TaskError("an entry of the base has notes that are no text")
+    due = raw.get("due", None if task is None else task.due)
+    if due is not None and not isinstance(due, str):
+        raise TaskError("an entry of the base has a due date that is no text")
+    return BaseTask(identity, status, parent, position, title, notes, due)
 
 
 def _based(task: Task) -> BaseTask:
     """The entry of the task in a base."""
-    return BaseTask(task.id, task.status, task.parent, task.position, task.title)
+    return BaseTask(
+        task.id, task.status, task.parent, task.position, task.title, task.notes, task.due
+    )
 
 
 def based_tasks(tasks: Iterable[Task]) -> tuple[BaseTask, ...]:
