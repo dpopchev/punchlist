@@ -56,5 +56,5 @@ def test_h_keeps_the_scroll_of_the_detail() -> None:
     assert moved_left_view(View(Column.DETAIL, 0, 0, 2), _STORE).detail_scrolled == 2
 
 
-def test_l_on_a_task_list_with_no_task_leaves_the_focus_on_the_task_lists() -> None:
-    assert moved_right_view(View(list_selected=1), _STORE) == View(list_selected=1)
+def test_l_on_a_task_list_with_no_task_focuses_its_empty_tasks() -> None:
+    assert moved_right_view(View(list_selected=1), _STORE) == View(Column.TASKS, 1)

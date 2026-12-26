@@ -30,9 +30,10 @@ brings the selected row back into the window. No mark shows the rows above or be
 The detail scrolls by line with `j` and `k`. A task that Google marks hidden is not shown in the
 column of the tasks, nor in the detail or on the bottom edge, and no key shows it; a completed task
 is shown, marked `[x]`. A subtask whose parent is hidden stands at the top level, and a task list
-whose tasks are all hidden reads as one with no task: its column is empty and `l` does nothing
-there. The store keeps every hidden task as it was, `punch pull` included. The line that says which
-sync is set up stays under the frame. `h`, `j`, `k`, `l`, `Enter`, `J`, `K` and `q` act as before.
+whose tasks are all hidden reads as one with no task: its column is empty, and `l` and `Enter` put
+the focus on it, where `o` adds the first task. The store keeps every hidden task as it was,
+`punch pull` included. The line that says which sync is set up stays under the frame. `h`, `j`,
+`k`, `l`, `Enter`, `J`, `K` and `q` act as before.
 
 ## The order of the task lists
 
@@ -68,18 +69,38 @@ while the store holds a task marked since the last pull; asked to go on, it puts
 Google has it. If the store cannot be saved, the line under the columns says that the change could
 not be saved and the task stays as it was.
 
+## Adding a task
+
+With the focus on the tasks, `o` adds a task below the selected one and `O` above it, under the
+same parent: below a task with subtasks it stands after the last of them, and beside a subtask it
+is another subtask of the same task. A row opens at the bottom of the screen, under the line that
+says which sync is set up, and takes the title. While it is open the keys of the view, `j`, `k`,
+`h`, `l`, `x`, `q`, `J`, `K`, `o` and `O`, type their letters and move nothing. `Enter` saves the
+task at once and closes the row; the task is open, selected, and holds after `q` and a new run.
+`Esc` closes the row and adds nothing, and so does `Enter` on a title that is empty or only
+spaces, which saves nothing. The spaces around the title are dropped, and the row takes no more
+than the 1024 characters of a title at Google: a letter typed past them, or a paste that does not
+fit, is not taken. A task list that shows no task takes its first task the same way, after `l`
+puts the focus on its empty column. With the focus on the task lists or on the detail `o` and `O`
+do nothing. The position of the new task sorts it just next to the selected one, and no other task
+changes its position. A task added has no notes and no due date, and no sync pushes it yet. If the
+store cannot be saved, the line under the columns says that the change could not be saved and no
+task is added.
+
 ## The pull and the changes made here
 
 `punch pull` refuses to replace a change made on this machine since the last pull. While the store
 holds one it prints one line, `Nothing pulled: 1 change made on this machine since the last pull
 would be replaced. Run punch pull --force to pull anyway.`, with the count of the changes and
 `changes` for more than one, sends no request, changes no file and exits with the status 1.
-A change is a task marked done or open again and a task moved, a moved task counting as two since
-it exchanges its position with another; a task marked and marked back, or moved and moved back, is
-none, and a task list moved is not one, since a pull keeps its place. `punch pull --force` pulls
-anyway and replaces the changes by the account; the next `punch pull` then runs with no refusal. A
-store that was never pulled, the demo and a store written before this one count no change, so the
-first `punch pull` replaces it with no question, as it replaces the demo.
+A change is a task marked done or open again, a task moved and a task added, a moved task
+counting as two since it exchanges its position with another; a task marked and marked back, or
+moved and moved back, is none, a task added counts one however it is changed after, and a task list
+moved is not one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces the
+changes by the account, a task added included, which is gone after it, as no sync pushes it; the
+next `punch pull` then runs with no refusal. A store that was never pulled, the demo and a store
+written before this one count no change, so the first `punch pull` replaces it with no question,
+as it replaces the demo.
 
 ## Install
 

@@ -83,7 +83,7 @@ def _scenario(keys: Sequence[str], smaller: int | None = None, more: Sequence[st
     press `more`, and read the columns."""
 
     async def drive() -> _Seen:
-        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None)
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None, lambda: "new")
         async with app.run_test(size=(80, 12)) as pilot:
             await pilot.pause()
             if keys:

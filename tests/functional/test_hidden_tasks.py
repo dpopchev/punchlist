@@ -86,7 +86,7 @@ def _scenario(keys: Sequence[str]) -> _Seen:
     saved: list[Store] = []
 
     async def drive() -> _Seen:
-        app = ViewApp(_STORE, Sync.LOCAL_ONLY, saved.append)
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY, saved.append, lambda: "new")
         async with app.run_test() as pilot:
             await pilot.pause()
             if keys:
@@ -185,8 +185,11 @@ class TestATaskListOfHiddenTasksReadsAsOneWithNoTask:
     def test_its_bottom_edge_is_bare(self) -> None:
         assert _scenario(_TO_CLEARED).bottom == ""
 
-    def test_l_does_nothing_there_so_a_k_still_moves_the_task_list(self) -> None:
-        assert _list_ids(_last_saved([*_TO_CLEARED, "l", "K"])) == ["l2", "l1"]
+    def test_l_puts_the_focus_on_its_empty_tasks_so_a_k_moves_no_task_list(self) -> None:
+        assert _scenario([*_TO_CLEARED, "l", "K"]).saved == ()
+
+    def test_h_gives_the_focus_back_so_a_k_moves_the_task_list(self) -> None:
+        assert _list_ids(_last_saved([*_TO_CLEARED, "l", "h", "K"])) == ["l2", "l1"]
 
 
 class TestWhatTheViewAlreadyKeeps:

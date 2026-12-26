@@ -72,8 +72,8 @@ class TestChangedTaskCount:
         tasks = toggled_tasks(toggled_tasks(_TASKS, 0), 2)
         assert changed_task_count(tasks, based_tasks(_TASKS)) == 2
 
-    def test_a_task_with_no_entry_counts_none(self) -> None:
-        assert changed_task_count((*_TASKS, _task("z", "99")), based_tasks(_TASKS)) == 0
+    def test_a_task_with_no_entry_counts_one(self) -> None:
+        assert changed_task_count((*_TASKS, _task("z", "99")), based_tasks(_TASKS)) == 1
 
-    def test_a_base_with_no_task_counts_none(self) -> None:
-        assert changed_task_count(_TASKS, ()) == 0
+    def test_a_base_with_no_task_counts_every_task(self) -> None:
+        assert changed_task_count(_TASKS, ()) == 4

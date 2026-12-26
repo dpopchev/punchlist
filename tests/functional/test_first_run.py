@@ -110,7 +110,7 @@ class _Machine:
 
         def show(store: Store, sync: Sync) -> None:
             async def drive() -> None:
-                app = ViewApp(store, sync, self.save)
+                app = ViewApp(store, sync, self.save, lambda: "new")
                 async with app.run_test() as pilot:
                     await pilot.pause()
                     if keys:

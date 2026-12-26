@@ -44,7 +44,7 @@ def _seen(keys: Sequence[str]) -> _Seen:
     attempts: list[Store] = []
 
     async def drive() -> _Seen:
-        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: _full_once(attempts))
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: _full_once(attempts), lambda: "new")
         async with app.run_test() as pilot:
             await pilot.pause()
             await pilot.press(*keys)

@@ -1,7 +1,8 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
 them are shown, and the order of the shown ones under a parent with the moves among the siblings
-and the change of a task to the other status, with the base of a pull -- the tasks as the last
-pull brought them -- and the count of the tasks changed since."""
+and the change of a task to the other status, a task added among its siblings, the position of a
+task between two others, with the base of a pull -- the tasks as the last pull brought them -- and
+the count of the tasks changed since."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -192,6 +193,20 @@ def _swapped_positions(tasks: Sequence[Task], first: Task, second: Task) -> tupl
     )
 
 
+def _siblings(tasks: Sequence[Task], task: Task) -> list[Task]:
+    """The shown tasks under the parent of `task`, `task` among them, in the order of the rows.
+
+    A hidden task is never one, and a task whose parent is not among the shown tasks is a
+    top-level one.
+    """
+    shown = shown_tasks(tasks)
+    ids = {each.id for each in shown}
+    parent = None if _is_top(task, ids) else task.parent
+    return _ordered(
+        each for each in shown if (None if _is_top(each, ids) else each.parent) == parent
+    )
+
+
 def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` exchanged with its sibling `step` places on.
 
@@ -205,12 +220,7 @@ def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ..
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    shown = shown_tasks(tasks)
-    ids = {each.id for each in shown}
-    parent = None if _is_top(task, ids) else task.parent
-    siblings = _ordered(
-        each for each in shown if (None if _is_top(each, ids) else each.parent) == parent
-    )
+    siblings = _siblings(tasks, task)
     place = siblings.index(task) + step
     if not 0 <= place < len(siblings) or siblings[place].position == task.position:
         return tuple(tasks)
@@ -264,6 +274,102 @@ def toggled_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
         return tuple(tasks)
     chosen = arranged[index]
     return tuple(toggled_task(task) if task.id == chosen.id else task for task in tasks)
+
+
+# The symbols of a position, in the order they sort as text: the digits of Google and the full
+# stop, which sorts below them and is one a position Google gives never holds.
+_SYMBOLS = ".0123456789"
+
+# The symbol a position grows by when it has no bound above, or is cut between two next ones.
+_MIDDLE = "5"
+
+
+def _is_position(text: str) -> bool:
+    """Whether the text holds symbols of a position alone, the empty text included."""
+    return all(char in _SYMBOLS for char in text)
+
+
+def _rank(text: str, index: int) -> int:
+    """The rank of the symbol of the text at the index, 0 past its end."""
+    return _SYMBOLS.index(text[index]) if index < len(text) else 0
+
+
+def _between(lower: str, upper: str) -> str | None:
+    """A position strictly between `lower` and `upper`, where `lower` sorts before `upper`.
+
+    It keeps what both begin with and then takes a symbol between theirs; where theirs are next to
+    each other it takes the symbol of `lower` and follows what `lower` has left with the middle
+    symbol. The position never ends in the full stop, so a place is left above it and below it.
+    """
+    shared = 0
+    while shared < len(upper) and _rank(lower, shared) == _SYMBOLS.index(upper[shared]):
+        shared += 1
+    if shared == len(upper):
+        return None
+    low, high = _rank(lower, shared), _SYMBOLS.index(upper[shared])
+    if high - low > 1:
+        return upper[:shared] + _SYMBOLS[(low + high + 1) // 2]
+    return upper[:shared] + _SYMBOLS[low] + lower[shared + 1 :] + _MIDDLE
+
+
+def position_between(lower: str | None, upper: str | None) -> str | None:
+    """A position that sorts, as text, strictly after `lower` and strictly before `upper`.
+
+    None for a bound is no bound: a position for a task with no sibling at all, before the first
+    one or after the last one. Positions are text of the digits Google gives, compared as text, so
+    a shorter text sorts before a longer one it begins; the full stop is added below the digits so
+    that a place is left under the first position of Google, which is a run of zeros. The position
+    given never ends in the full stop, so a place is left above it and below it, and no position
+    of another task changes. None when no text sorts between: the bounds are equal or in the wrong
+    order, a bound holds another symbol, or the upper one is the lower one and full stops.
+    """
+    low = lower or ""
+    if not _is_position(low) or not _is_position(upper or ""):
+        return None
+    if upper is None:
+        return low + _MIDDLE
+    return _between(low, upper) if low < upper else None
+
+
+def _new_task(task_id: str, title: str, parent: str | None, position: str) -> Task:
+    """An open task made on this machine: no notes, no time of any kind, no link."""
+    return Task(
+        task_id, title, "", TaskStatus.NEEDS_ACTION, None, None, "", parent, position, False, ()
+    )
+
+
+def added_tasks(
+    tasks: Sequence[Task], index: int, *, title: str, task_id: str, below: bool
+) -> tuple[Task, ...]:
+    """The tasks with a new open task of that title and id beside the one in the row at `index`.
+
+    The row is a row of the shown tasks. The new task has the parent of that task and a position
+    that sorts, among its shown siblings, just below it (`below`) or just above it, so the column
+    draws it right after the task and its subtasks, or right before it. It is the last of the
+    tuple, and no other task changes, not even in its position. It holds no notes, no time and no
+    link: the clock is not read on this machine. A task list that shows no task, as one with none
+    or with hidden tasks alone, gets its first task at the top level at row 0. A row that is not
+    there, an id the tasks hold, and a place that is none, as beside a sibling of the same
+    position, give the tasks as they were.
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if any(task.id == task_id for task in tasks):
+        return tuple(tasks)
+    if not arranged:
+        return (*tasks, _new_task(task_id, title, None, _MIDDLE))
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    task = arranged[index]
+    siblings = _siblings(tasks, task)
+    place = siblings.index(task)
+    before = siblings[place - 1].position if place > 0 else None
+    after = siblings[place + 1].position if place + 1 < len(siblings) else None
+    position = (
+        position_between(task.position, after) if below else position_between(before, task.position)
+    )
+    if position is None:
+        return tuple(tasks)
+    return (*tasks, _new_task(task_id, title, task.parent, position))
 
 
 @dataclass(frozen=True)
@@ -325,12 +431,13 @@ def based_tasks(tasks: Iterable[Task]) -> tuple[BaseTask, ...]:
 
 
 def changed_task_count(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> int:
-    """How many of the tasks differ from their entry in the base; 0 for no base.
+    """How many of the tasks differ from their entry in the base, or have none; 0 for no base.
 
     One per task, so a moved pair is two and a change undone is none. A task with no entry in the
-    base is not counted, since no key adds a task yet.
+    base is one added on this machine since the base was written, and counts one, whatever is done
+    to it after; a task list with no base counts none.
     """
     if base is None:
         return 0
     entries = {entry.id: entry for entry in base}
-    return sum(1 for task in tasks if task.id in entries and entries[task.id] != _based(task))
+    return sum(1 for task in tasks if entries.get(task.id) != _based(task))

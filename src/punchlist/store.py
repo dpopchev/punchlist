@@ -5,12 +5,14 @@ import os
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from enum import Enum
+from functools import partial
 from pathlib import Path
 
 from punchlist.task import (
     BaseTask,
     Task,
     TaskError,
+    added_tasks,
     base_task_from_json,
     base_task_to_json,
     based_tasks,
@@ -93,8 +95,9 @@ class Store:
 def local_change_count(store: Store) -> int:
     """How many changes the store holds that were made on this machine since the last pull.
 
-    The sum, over its task lists, of the tasks that differ from the base of their list; a task
-    list with no base holds none, and moving a task list changes no count.
+    The sum, over its task lists, of the tasks that differ from the base of their list or have no
+    entry in it, as one added here; a task list with no base holds none, and moving a task list
+    changes no count.
     """
     return sum(changed_task_count(stored.tasks, stored.base) for stored in store.lists)
 
@@ -175,6 +178,27 @@ def with_toggled_task(store: Store, list_index: int, task_index: int) -> Store:
     a row that is not there leaves the store as it is, the very same object.
     """
     return _with_changed_task(store, list_index, task_index, toggled_tasks)
+
+
+def with_added_task(
+    store: Store, list_index: int, task_index: int, *, title: str, task_id: str, below: bool
+) -> Store:
+    """The store with a new open task of that title and id beside the task in the row `task_index`.
+
+    The row is the row of the column of the tasks of the task list `list_index`, which shows no
+    hidden task. The new task is below that task and its subtasks, or above it (`below` false),
+    under the same parent; a task list that shows no task gets its first task at row 0. It is the
+    last of the tuple and no other task changes, no position and no hidden task; the base and
+    every other task list stay as they were, so the new task has no entry in the base. A task list
+    or a row that is not there, an id the task list holds, and a place that is none, give the
+    store as it is, the very same object.
+    """
+    return _with_changed_task(
+        store,
+        list_index,
+        task_index,
+        partial(added_tasks, title=title, task_id=task_id, below=below),
+    )
 
 
 def pulled_store(held: Store, read: Store) -> Store:

@@ -93,7 +93,7 @@ def _scenario(keys: Sequence[str]) -> _Seen:
     """Open the view of the store in 80 by 24, press the keys and read the screen."""
 
     async def drive() -> _Seen:
-        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None)
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None, lambda: "new")
         async with app.run_test(size=(80, 24)) as pilot:
             await pilot.pause()
             if keys:

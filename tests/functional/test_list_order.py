@@ -72,7 +72,7 @@ def _scenario(keys: Sequence[str], store: Store = _STORE) -> _Seen:
     saved: list[Store] = []
 
     async def drive() -> _Seen:
-        app = ViewApp(store, Sync.LOCAL_ONLY, saved.append)
+        app = ViewApp(store, Sync.LOCAL_ONLY, saved.append, lambda: "new")
         async with app.run_test() as pilot:
             await pilot.pause()
             if keys:

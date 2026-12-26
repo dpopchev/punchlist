@@ -1,5 +1,5 @@
-"""The view of punchlist -- the focused column, what each column has selected, the moves, and the
-change of the status of the selected task."""
+"""The view of punchlist -- the focused column, what each column has selected, the moves, the
+change of the status of the selected task, and the adding of a task by the title typed."""
 
 import unicodedata
 from collections.abc import Callable, Sequence
@@ -30,6 +30,7 @@ from punchlist.store import (
     StoreError,
     moved_down_store,
     moved_up_store,
+    with_added_task,
     with_moved_down_task,
     with_moved_up_task,
     with_toggled_task,
@@ -164,6 +165,66 @@ def toggle_selected_task(view: View, store: Store, save: SaveStore) -> Arrangeme
             assert_never(view.focus)
 
 
+# The most characters a title holds: the limit of a title at Google.
+TITLE_LIMIT = 1024
+
+# Gives the id of a task added on this machine, one that no task holds; the entry binds it.
+NewId = Callable[[], str]
+
+
+def new_task_title(typed: str) -> str | None:
+    """The title of a new task from the text typed, None when it holds nothing but spaces.
+
+    The spaces around the text are dropped and the spaces inside it kept; a text longer than the
+    limit of a title is cut to it, and a cut that ends in a space drops it.
+    """
+    title = typed.strip()[:TITLE_LIMIT].rstrip()
+    return title or None
+
+
+def opens_title_row(view: View, store: Store) -> bool:
+    """Whether o and O open the row for a title: the focus is on the tasks of a task list.
+
+    A task list that shows no task, as one with none or with hidden tasks alone, takes its first
+    task there too. With the focus on the task lists or on the detail, and in a store with no task
+    list, no row opens.
+    """
+    match view.focus:
+        case Column.TASKS:
+            return _stored_list(view, store) is not None
+        case Column.LISTS | Column.DETAIL:
+            return False
+        case _:
+            assert_never(view.focus)
+
+
+def added_task(
+    view: View, store: Store, save: SaveStore, new_id: NewId, typed: str, *, below: bool
+) -> Arrangement:
+    """Add a task of the title typed below or above the selected one: change, save whole, follow.
+
+    The task is open, under the parent of the selected task, and has the id `new_id` gives; the
+    selected task list takes its first task when it shows none. A title that is empty or holds
+    spaces alone and a row that does not open (`opens_title_row`) leave the view and the store as
+    they were, nothing is saved and `new_id` is not asked; a place that is none leaves them so
+    too, after the id was asked. The new task is selected, its detail from the top, and the other
+    selections are kept. Raises what `save` raises, StoreError or OSError; the caller then goes on
+    with the view and the store it had.
+    """
+    title = new_task_title(typed)
+    if title is None or not opens_title_row(view, store):
+        return Arrangement(view, store)
+    task_id = new_id()
+    arranged = with_added_task(
+        store, view.list_selected, view.task_selected, title=title, task_id=task_id, below=below
+    )
+    if arranged == store:
+        return Arrangement(view, store)
+    save(arranged)
+    selected = _row_of(arranged, view.list_selected, task_id)
+    return Arrangement(replace(view, task_selected=selected, detail_scrolled=0), arranged)
+
+
 def unsaved_line(error: OSError | StoreError) -> str:
     """The line that says why the change could not be saved, and that the store is as it was."""
     return f"The change could not be saved: {error}. The store is as it was."
@@ -257,18 +318,22 @@ def moved_up_view(view: View, store: Store) -> View:
 def moved_right_view(view: View, store: Store) -> View:
     """The view after l or Enter: the focus one column to the right, every selection kept.
 
-    The focus stays where there is nothing to the right: on the detail, and on the task lists
-    when the selected task list shows no task, one with none or with hidden tasks alone.
+    From the task lists the focus goes to the tasks of the selected task list, one that shows no
+    task too, as one with none or with hidden tasks alone, so o and O can add its first task. From
+    the tasks it goes to the detail of the selected task, and stays where no task is selected.
+    The focus stays on the task lists where the store holds none, and on the detail.
     """
     match view.focus:
         case Column.LISTS:
             return (
-                replace(view, focus=Column.TASKS)
+                replace(view, focus=Column.TASKS) if _stored_list(view, store) is not None else view
+            )
+        case Column.TASKS:
+            return (
+                replace(view, focus=Column.DETAIL)
                 if _selected_task(view, store) is not None
                 else view
             )
-        case Column.TASKS:
-            return replace(view, focus=Column.DETAIL)
         case Column.DETAIL:
             return view
         case _:

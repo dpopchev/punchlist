@@ -61,7 +61,7 @@ def _after(keys: Sequence[str], column: str) -> str:
     """Open the view in 80 by 12, 9 rows to a column, press the keys, read the reverse."""
 
     async def drive() -> str:
-        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None)
+        app = ViewApp(_STORE, Sync.LOCAL_ONLY, lambda store: None, lambda: "new")
         async with app.run_test(size=(80, 12)) as pilot:
             await pilot.pause()
             await pilot.press(*keys)
