@@ -1,5 +1,6 @@
 """The view of punchlist -- the focused column, what each column has selected, the moves, the
-change of the status of the selected task, and the adding of a task by the title typed."""
+change of the status of the selected task, the adding of a task by the title typed and the edit
+of the title of the selected task or task list."""
 
 import unicodedata
 from collections.abc import Callable, Sequence
@@ -33,6 +34,8 @@ from punchlist.store import (
     with_added_task,
     with_moved_down_task,
     with_moved_up_task,
+    with_retitled_list,
+    with_retitled_task,
     with_toggled_task,
 )
 from punchlist.task import Task
@@ -173,7 +176,7 @@ NewId = Callable[[], str]
 
 
 def new_task_title(typed: str) -> str | None:
-    """The title of a new task from the text typed, None when it holds nothing but spaces.
+    """The title from the text typed, of a new task or an edit, None when it holds only spaces.
 
     The spaces around the text are dropped and the spaces inside it kept; a text longer than the
     limit of a title is cut to it, and a cut that ends in a space drops it.
@@ -223,6 +226,60 @@ def added_task(
     save(arranged)
     selected = _row_of(arranged, view.list_selected, task_id)
     return Arrangement(replace(view, task_selected=selected, detail_scrolled=0), arranged)
+
+
+def title_to_edit(view: View, store: Store) -> str | None:
+    """The title the row opened by i holds: that of the selected task or of the selected task list.
+
+    With the focus on the tasks it is the title of the selected task, whole as the store holds
+    it; with the focus on the task lists it is that of the selected task list. With the focus on
+    the detail, on a task list that shows no task and in a store with no task list there is none,
+    and no row opens.
+    """
+    match view.focus:
+        case Column.TASKS:
+            task = _selected_task(view, store)
+            return None if task is None else task.title
+        case Column.LISTS:
+            stored = _stored_list(view, store)
+            return None if stored is None else stored.task_list.title
+        case Column.DETAIL:
+            return None
+        case _:
+            assert_never(view.focus)
+
+
+def edited_title(view: View, store: Store, save: SaveStore, typed: str) -> Arrangement:
+    """Give the selected task or task list the title typed: change, save whole, follow.
+
+    The title is that of `new_task_title`. A text that is the title it was opened with, as it
+    stands, a title that is empty or only spaces, a title the store holds already after its spaces
+    are dropped, and a view that opens no row (`title_to_edit`) leave the view and the store as
+    they were and save nothing. The selections and the scroll of the detail are kept, and the
+    task stays selected. Raises what `save` raises, StoreError or OSError; the caller then goes
+    on with the view and the store it had.
+    """
+    title = new_task_title(typed)
+    if title is None or typed == title_to_edit(view, store):
+        return Arrangement(view, store)
+    match view.focus:
+        case Column.TASKS:
+            return _changed_task(
+                view,
+                store,
+                save,
+                lambda held, list_index, row: with_retitled_task(held, list_index, row, title),
+            )
+        case Column.LISTS:
+            arranged = with_retitled_list(store, view.list_selected, title)
+            if arranged == store:
+                return Arrangement(view, store)
+            save(arranged)
+            return Arrangement(view, arranged)
+        case Column.DETAIL:
+            return Arrangement(view, store)
+        case _:
+            assert_never(view.focus)
 
 
 def unsaved_line(error: OSError | StoreError) -> str:
