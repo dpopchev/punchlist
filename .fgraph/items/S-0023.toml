@@ -1,5 +1,5 @@
 id = "S-0023"
-state = "started"
+state = "completed"
 title = "o and O add a task below or above the selected one, its title typed on the bottom row"
 description = "The first text typed in the view: a row at the bottom takes the title, Enter saves and Esc cancels. Left out: adding a task list, which is a later Story, and notes or a due date at the add."
 parent = "F-0004"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-25 08:26:34+00:00
 started = 2026-12-26 12:17:36+00:00
+completed = 2026-12-26 14:05:52+00:00
 agent = "sonnet-s0023"
+commit = "aed0312"
 
 [criterion]
 given = "a store with a task list holding two tasks, one of them with a subtask"
