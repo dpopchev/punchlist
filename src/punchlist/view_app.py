@@ -21,6 +21,8 @@ from punchlist.view import (
     View,
     added_task,
     column_rows,
+    deleted_task,
+    deletes_task,
     edited_title,
     focused_row,
     frame_titles,
@@ -180,7 +182,7 @@ class TitleRow(Input):
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above"}
-    | {"edit_title", "left", "right", "quit"}
+    | {"edit_title", "delete", "left", "right", "quit"}
 )
 
 
@@ -221,9 +223,14 @@ class ViewApp(App[None]):
     on the task lists, the cursor at its end: Enter saves the new title at once, shown everywhere
     the view shows it, and Esc, Enter on a title that is empty or only spaces, and Enter on the
     title as it was, change nothing and save nothing; with the focus on the detail, or on a task
-    list that shows no task, i does nothing. A save that fails leaves the order, the
-    status or the tasks as they were. Under the columns one line says which sync is set up, or that
-    the change could not be saved; the row of the title stands under it while it is typed.
+    list that shows no task, i does nothing. d pressed twice, with the focus on the tasks, deletes
+    the selected task with its subtasks and saves the change at once; the selection goes to the
+    task that took its row, or to the last one. The first d shows nothing and any other key, Esc
+    included, ends it and does nothing else; with the focus elsewhere, on a task list that shows
+    no task, and while the row of the title is open, d arms nothing. A save that fails leaves the
+    order, the status or the tasks as they were. Under the columns one line says which sync is set
+    up, or that the change could not be saved; the row of the title stands under it while it is
+    typed.
     """
 
     CSS = """
@@ -246,6 +253,7 @@ class ViewApp(App[None]):
         Binding("o", "add_below", "Add below"),
         Binding("O", "add_above", "Add above"),
         Binding("i", "edit_title", "Edit title"),
+        Binding("d", "delete", "Delete"),
         Binding("h", "left", "Left"),
         Binding("l", "right", "Right"),
         Binding("enter", "right", "Right", show=False),
@@ -262,6 +270,7 @@ class ViewApp(App[None]):
         self._below = True
         self._editing = False
         self._opened = self._view
+        self._armed = False
 
     def compose(self) -> ComposeResult:
         """Yield one frame around the three columns, its titles on its edges, and the sync line."""
@@ -312,6 +321,22 @@ class ViewApp(App[None]):
         self._move(arranged.view)
         self.query_one("#sync", Static).update(sync_line(self._sync))
 
+    async def on_event(self, event: events.Event) -> None:
+        """Use up the key that follows a first d, whatever it is: it does nothing and ends it.
+
+        A key is read here before any binding or widget sees it, so j moves nothing, l and h move
+        no focus, Esc closes nothing, and the next key acts as always. The second d is let through.
+        """
+        if (
+            self._armed
+            and isinstance(event, events.Key)
+            and not event.is_forwarded
+            and event.key != "d"
+        ):
+            self._armed = False
+            return
+        await super().on_event(event)
+
     def action_down(self) -> None:
         """Move the selection of the focused column down, or scroll the detail."""
         self._move(moved_down_view(self._view, self._store))
@@ -341,6 +366,14 @@ class ViewApp(App[None]):
         """
         row = next(iter(self.query(TitleRow)), None)
         return not (row is not None and row.is_open and action in _VIEW_ACTIONS)
+
+    def action_delete(self) -> None:
+        """Arm the deletion with a first d where it deletes a task; a second d deletes it, saved."""
+        if self._armed:
+            self._armed = False
+            self._arrange(deleted_task)
+            return
+        self._armed = deletes_task(self._view, self._store)
 
     def _open_title(self, *, below: bool) -> None:
         """Open the row at the bottom for the title of a task added below or above the selected."""
@@ -397,7 +430,7 @@ def show_view(store: Store, sync: Sync, save: SaveStore, new_id: NewId) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
     `save` is given the whole store each time the order of the task lists or of the tasks, the
-    status of a task, the title of a task or task list, or the tasks of a task list, changes;
-    `new_id` names each task added.
+    status of a task, the title of a task or task list, or the tasks of a task list, changes, a
+    task deleted included; `new_id` names each task added.
     """
     ViewApp(store, sync, save, new_id).run()

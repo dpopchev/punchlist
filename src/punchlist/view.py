@@ -1,6 +1,6 @@
 """The view of punchlist -- the focused column, what each column has selected, the moves, the
-change of the status of the selected task, the adding of a task by the title typed and the edit
-of the title of the selected task or task list."""
+change of the status of the selected task, the adding of a task by the title typed, the edit of
+the title of the selected task or task list and the deletion of the selected task."""
 
 import unicodedata
 from collections.abc import Callable, Sequence
@@ -34,6 +34,7 @@ from punchlist.store import (
     with_added_task,
     with_moved_down_task,
     with_moved_up_task,
+    with_removed_task,
     with_retitled_list,
     with_retitled_task,
     with_toggled_task,
@@ -280,6 +281,43 @@ def edited_title(view: View, store: Store, save: SaveStore, typed: str) -> Arran
             return Arrangement(view, store)
         case _:
             assert_never(view.focus)
+
+
+def deletes_task(view: View, store: Store) -> bool:
+    """Whether dd deletes a task: the focus is on the tasks and the selected task list shows one.
+
+    With the focus on the task lists or on the detail, on a task list that shows no task, as one
+    with none or with hidden tasks alone, on a row that is not there and in a store with no task
+    list there is no task to delete.
+    """
+    match view.focus:
+        case Column.TASKS:
+            return _selected_task(view, store) is not None
+        case Column.LISTS | Column.DETAIL:
+            return False
+        case _:
+            assert_never(view.focus)
+
+
+def deleted_task(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Delete the selected task with every task below it: change, save whole, follow the row.
+
+    Only where `deletes_task`; elsewhere nothing changes and nothing is saved. The task goes with
+    its subtasks, the hidden ones too. The selection stays at the row, where the task that took it
+    stands, and goes to the last one when the last task was deleted, or to the first row when none
+    is left; the detail starts from the top, and the focus and the selected task list are kept.
+    Raises what `save` raises, StoreError or OSError; the caller then goes on with the view and the
+    store it had.
+    """
+    if not deletes_task(view, store):
+        return Arrangement(view, store)
+    arranged = with_removed_task(store, view.list_selected, view.task_selected)
+    if arranged == store:
+        return Arrangement(view, store)
+    save(arranged)
+    left = len(outline_tasks(arranged.lists[view.list_selected].tasks))
+    selected = min(view.task_selected, max(left - 1, 0))
+    return Arrangement(replace(view, task_selected=selected, detail_scrolled=0), arranged)
 
 
 def unsaved_line(error: OSError | StoreError) -> str:
