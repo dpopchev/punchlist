@@ -18,3 +18,14 @@ criteria = [
     "A later run of gtasks prints the task lists without opening the browser",
     "gtasks logout disconnects the account, and the next run starts the login again",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The stories S-0002, S-0003, S-0004 and S-0005 get their answers from a run of the developer against his own Google account, made once the Feature F-0004 is completed, and not before. Why: punchlist is local first, and the developer tests the login when the changes on this machine are in. Until then the four stories keep no answer, a release tag stays refused by them, and the Risks R-0001 and R-0002 stay open; the first pull against Google is seen in the same run. Not taken: an answer from the stand-ins of the tests, a run before F-0004, a release that lets the four through. Decided by the developer on 2026-12-26."
+noted = 2026-12-26 07:52:05+00:00
+side = "project"
+about = [
+    "login",
+    "account",
+    "sync",
+]
