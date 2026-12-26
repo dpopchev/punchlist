@@ -16,6 +16,11 @@ completed = 2026-12-26 14:05:52+00:00
 agent = "sonnet-s0023"
 commit = "aed0312"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0023 on 2026-12-26 in a clone of main at 5255f10, the real uv run --locked punch in tmux at 80x24 on an invented store with a base (task list Home: Alpha, its subtask Alpha sub, Beta; task list Empty), each key in its own write, the build punch 0.1.dev962+g5255f10c4. Invariant 1: l o New Enter drew Alpha, Alpha sub, > New, Beta, New at the top level, open, the detail Title: New; O Sub0 on Alpha sub drew > Sub0 above it under Alpha; O Top on the first row drew > Top above Alpha. Invariant 2: the store was written before q, and after q and a new run the column showed Top, Alpha, Sub0, Alpha sub, New, Beta, the store hash unchanged by the new run. Invariant 3: o x y Esc, O Enter, o two spaces Enter and O one space Enter left the store hash 5fd94c10f1a998af at every step and the three tasks as they were, the row closed. Invariant 4: on Empty, j l o First Enter drew > [ ] First and the store held it at the top level; in a second start j l O Up Enter did the same; each held after q and a new run. Invariant 5: after l o the keys j k h l x q J K o O, one at a time, read jkhlxqJKoO in the row, nothing moved, nothing was marked, punch did not quit and the store hash stayed until Enter, which added the task of that title. No Traceback in any run. Limits: the exit status of the view was not captured, and the runner kept no frame of the five runs, only what it reports. Apart from the verdict, the edge of B-0015 was seen again: o a b q Enter in one write left the row open and empty, no task added, the store unchanged, punch running; the coordinator read that kept frame."
+on = 2026-12-26 14:10:35+00:00
+
 [criterion]
 given = "a store with a task list holding two tasks, one of them with a subtask"
 when = "o or O is pressed in the view with the focus on the tasks, a title is typed and Enter is pressed"
