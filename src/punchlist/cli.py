@@ -5,6 +5,7 @@ import logging
 import secrets
 import sys
 import time
+import uuid
 import webbrowser
 from collections.abc import Callable, Sequence
 from functools import partial
@@ -43,6 +44,15 @@ def installed_version(read_version: Callable[[str], str]) -> str:
     reader of importlib.metadata, a test a fake.
     """
     return f"punch {read_version('punchlist')}"
+
+
+def new_task_id() -> str:
+    """The id of a task added on this machine: `local-` and a random uuid in hex.
+
+    Google has no part in it, so the id is one it never gives, and the pull that follows replaces
+    the task by those it gives. It is the effect the view is given to name a new task.
+    """
+    return f"local-{uuid.uuid4().hex}"
 
 
 def build_parser(open_browser: bool, version: str = "punch") -> argparse.ArgumentParser:
