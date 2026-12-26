@@ -1,0 +1,24 @@
+id = "S-0035"
+state = "backlog"
+title = "The tour of the demo has a step for editing a title with i"
+description = "Found by the drafter sonnet-s0024 on 2026-12-26: the tour of the demo has no step for i, and the demo is out of bounds for S-0024. It follows the steps for x and for o, each an item of its own. Left out: the steps for the keys that later stories of F-0004 add, and any change of the tasks the demo holds today."
+about = [
+    "demo",
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-26 14:54:37+00:00
+depends_on = [
+    "S-0024",
+]
+filed_during = "S-0024"
+amends = "S-0018"
+
+[criterion]
+given = "a home folder with no store file"
+when = "punch runs"
+invariants = [
+    "one task of the demo names the key i and says that it edits the title of the selected task or task list on the bottom row, where Enter saves and Esc cancels",
+    "a store file that exists is opened as it is and gets no task of the demo",
+]
