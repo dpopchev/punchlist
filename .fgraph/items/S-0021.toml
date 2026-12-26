@@ -25,58 +25,76 @@ invariants = [
 
 [[tasks]]
 id = "T-0125"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the key x"
 description = "Add the three invariants of the Story as functional tests through the app of the view with the test driver of Textual, in a terminal of 80 by 24, with a fake save that keeps what was saved and a new app over the last store kept for the new run, never through the command. The invented store: a task list with an open task, a hidden one, a completed one with its completed time and a task with a subtask, a task list with one task, and a task list with none. The tests that need x, twenty-three in the sample, carry a strict xfail mark whose one definition line names the Story, and each fails on its assert once the mark is off: x on an open task marks its row done, the detail gives its status as done and it stays selected; x on a completed task makes it open again; x pressed twice leaves it as it was; each x is saved once; the saved task has the other status, and one made open again holds no completed time; the other tasks, the hidden one, the other task lists and the order of the tasks are as they were; a new run shows what was saved. The six that hold already carry no mark and stay as guards: x with the focus on the task lists, on the detail and on a task list with no task changes no row and saves nothing. A test under the strict mark must demand a saved change, so none passes for a wrong reason. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_mark_done.py\nRead only: tests/functional/test_task_order.py, tests/functional/test_hidden_tasks.py, src/punchlist/view_app.py, src/punchlist/view.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, the demo and its tests, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_mark_done.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_mark_done.py, the tests of the criterion through the app of the view, those that need x under a strict xfail mark of this work item"
 created = 2026-12-25 14:28:21+00:00
+started = 2026-12-26 07:47:32+00:00
+completed = 2026-12-26 07:56:42+00:00
+commit = "09d193effb8a7ffbf68c3eb8ed9786b8c29fbf4f"
 
 [[tasks]]
 id = "T-0126"
-state = "backlog"
+state = "completed"
 title = "Add the change of a task to the other status"
 description = "Add to the module of the task two pure functions. The first gives one task with the other status: an open task becomes completed, its completed time left as it is, which is none for an open task; a completed task becomes open with no completed time, since an open task that holds one is a state Google never gives; the hidden flag, the time of the last update, the position, the parent and every other field stay as they were. It reads the status by an exhaustive match closed by the assertion that no case is left. The second gives the tasks of a task list with the task in a row given the other status, in the form of the move of a task down: the row is a row of the shown arrangement, so a hidden task is never reached; the tuple keeps its order and every other task; a row past the last and a negative one give the tasks as they were. No clock is read: no completed time is set on this machine, and a later push lets Google give it. The subtasks and the parent of the task keep their status. Nothing runs these functions yet, so the strict marks of the Task before stay on. Red first for its own reason: each function is added first in its smallest wrong form, returning what it is given, so the new tests fail on their asserts and not on an import. One assert per test, the marker model. The docstring of the module names the change.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_toggled_tasks.py\nRead only: tests/task/test_move_tasks.py, tests/task/test_hidden_moves.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the store, of the view and of its app, the arrangement and the moves of the module of the task, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_toggled_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the pure functions toggled_task and toggled_tasks"
 created = 2026-12-25 14:28:31+00:00
+started = 2026-12-26 07:56:43+00:00
+completed = 2026-12-26 08:01:04+00:00
+commit = "e4283def1957913bbf8014c7b65e7527ba5fcc46"
 
 [[tasks]]
 id = "T-0127"
-state = "backlog"
+state = "completed"
 title = "Add the change of status of a task to the store"
 description = "Add to the module of the store a pure function that gives the store with the task in a row of one task list given the other status, in the form of the move of a task down in a store: the row is a row of the shown arrangement of that task list; every hidden task, the order of the tasks in the tuple, the positions and every other task list stay as they were; a task list or a row that is not there gives the store as it is, the very same object, so the caller can tell that nothing changed. The private helper that applies a change of the tasks of one task list, which the two moves use, is renamed to say change and not move; the two moves keep their behavior and their tests pass unchanged. The form of the store file gains no field. Red first for its own reason: the function is added first in its smallest wrong form, returning the store given, so the new tests fail on their asserts. One assert per test, the marker model.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_toggle_tasks.py\nRead only: src/punchlist/task.py, tests/store/test_move_tasks.py, tests/store/test_hidden_kept.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the view and of its app, the reading and the writing of the store file, the pull, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_toggle_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the pure function with_toggled_task"
 created = 2026-12-25 14:28:40+00:00
+started = 2026-12-26 08:01:04+00:00
+completed = 2026-12-26 08:04:30+00:00
+commit = "e4078363b5d2d2eca335f37da05a9388b6739d13"
 
 [[tasks]]
 id = "T-0128"
-state = "backlog"
+state = "completed"
 title = "Reword the line of a save that fails"
 description = "The line the view shows under the columns when a save fails says today that the order could not be saved. The key x will save a change that is no order, so the line says from now on that the change could not be saved, then why, then that the store is as it was; the rest of the line is kept. The docstring of the function of the model of the view that gives the line, and the docstring of the app of the view where it speaks of the order alone, follow. Tests first: the two tests of the function that gives the line move from the tests of the moves of the task lists in the model of the view to a test file of their own and hold the new words; the test of the app of the view for a failed save of a moved task list, and the one for a moved task, are renamed from the order to the change and hold the new words. These four fail on their asserts before the line is reworded; no other test changes. No doc shows this line, so the README is not changed.\nFiles it changes:\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\ntests/view/test_unsaved_line.py\ntests/view/test_move_task_lists.py\ntests/view_app/test_move_task_lists.py\ntests/view_app/test_move_tasks.py\nRead only: ./README.md, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the keys of the app of the view, the modules of the store and of the task, the functional tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_unsaved_line.py tests/view_app/test_move_task_lists.py tests/view_app/test_move_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the line of a failed save saying the change, not the order, could not be saved"
 created = 2026-12-25 14:28:51+00:00
+started = 2026-12-26 08:04:30+00:00
+completed = 2026-12-26 08:08:55+00:00
+commit = "797543a08d10d06d2845402782a17d13386af3f3"
 
 [[tasks]]
 id = "T-0129"
-state = "backlog"
+state = "completed"
 title = "Add the change of the selected task to the model of the view"
 description = "Add to the model of the view the function the key x will run, in the form of the functions that J and K run for a task: it takes the view, the store and the injected save, and gives the arrangement of the two. With the focus on the tasks and a task selected, the store with that task given the other status is saved once and kept; the selected task list, the selected row and the scroll of the detail stay, since a change of status moves no row. With the focus on the task lists or on the detail, on a task list that shows no task, on a row that is not there and on a store with no task list, the view and the store are given back as they were and nothing is saved. What the save raises is raised to the caller, as for a move. The private helper that applies a change of the selected task, which the two moves of a task use, is renamed to say change and not move; the moves keep their behavior and their tests pass unchanged. Nothing binds the key yet, so the strict marks of the functional tests stay on. Red first for its own reason: the function is added first in its smallest wrong form, giving the view and the store back, so the new tests fail on their asserts. One assert per test, one marker, a fake save that keeps what it is given and one that raises, no mock.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_toggle_selected.py\nRead only: src/punchlist/store.py, src/punchlist/task.py, tests/view/test_hidden_moves.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the app of the view and its keys, the modules of the store and of the task, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_toggle_selected.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the function toggle_selected_task that x will run"
 created = 2026-12-25 14:29:01+00:00
+started = 2026-12-26 08:08:55+00:00
+completed = 2026-12-26 08:13:24+00:00
+commit = "4dc243a65030cf9ba85784967885eb912c28cf2c"
 
 [[tasks]]
 id = "T-0130"
-state = "backlog"
+state = "completed"
 title = "Bind the key x in the app of the view"
 description = "Bind the key x in the app of the view to the function of the model of the view that changes the selected task, run through the same path as J and K, with the save injected at the entry: the row, the detail and the bottom edge are drawn again after it, and a save that fails leaves the store as it was and says so in the line under the columns. The action of the app is not named toggle, a name the framework of the view already holds for another action and the type checker refuses as an override; it is named for marking a task done. Tests of the app first, each seen failing on its assert: x marks the row, x again opens it, a failed save shows the line and keeps the row, and an x after a failed save still works. Then the strict xfail marks of the functional tests of this work item are removed, their definition line included, and those tests pass. The README gains a section on done and open: x with the focus on the tasks marks the selected task done or open again and saves at once; no completed time is given on this machine; the subtasks and the parent keep their status; with the focus on the task lists or on the detail x does nothing; no sync pushes the change yet and a pull puts the status back as Google has it; every line within 100 columns. The docstrings the change makes untrue follow: of the app of the view, where it lists what is saved, and of the entry module, where it says when the store is saved; the entry module changes in its docstring alone. The demo is not changed. The files of the earlier Tasks are changed here only where the gate asks for it.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/cli.py\n./README.md\ntests/functional/test_mark_done.py\ntests/view_app/test_toggle_tasks.py\nsrc/punchlist/task.py\nsrc/punchlist/store.py\nsrc/punchlist/view.py\ntests/task/test_toggled_tasks.py\ntests/store/test_toggle_tasks.py\ntests/view/test_toggle_selected.py\ntests/view/test_unsaved_line.py\ntests/view/test_move_task_lists.py\ntests/view_app/test_move_task_lists.py\ntests/view_app/test_move_tasks.py\nRead only: src/punchlist/demo.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the demo and its tests, the form of the store file, the pull and its guard, a completed time read from a clock, the status of the subtasks."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_mark_done.py tests/view_app/test_toggle_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the key x bound to the change of the selected task, no strict xfail mark of this work item left"
 created = 2026-12-25 14:29:13+00:00
+started = 2026-12-26 08:13:24+00:00
+completed = 2026-12-26 08:24:45+00:00
+commit = "3b9d04560ed9835da8de1501770cfed9033c1bed"
 
 [[knowledge]]
 kind = "finding"
