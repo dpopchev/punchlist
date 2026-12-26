@@ -51,9 +51,9 @@ exchanges its position with the next task shown, and the hidden one keeps its ow
 move with it, it stays selected, and the order is saved to the store at once, so it holds after `q`
 and a new run. On the first shown task under a parent `K` changes nothing, nor `J` on the last, and
 a task never leaves its parent or its task list. A move exchanges the positions of
-the two tasks, which is how the column orders them. `punch pull` takes the tasks as Google gives
-them, so it puts the tasks back in the order of Google. With the focus on the detail `J` and `K`
-do nothing.
+the two tasks, which is how the column orders them. `punch pull` refuses first, while the store
+holds a moved task since the last pull; asked to go on, it takes the tasks as Google gives them and
+so puts them back in the order of Google. With the focus on the detail `J` and `K` do nothing.
 
 ## Done and open
 
@@ -63,9 +63,23 @@ selected, and the change is saved to the store at once, so it holds after `q` an
 made open again holds no completed time; one marked done holds none either, since the time is not
 read on this machine and no sync pushes it yet. The subtasks and the parent of the task keep their
 status. With the focus on the task lists or on the detail, and on a task list that shows no task,
-`x` does nothing and saves nothing. No sync pushes the change yet, so `punch pull` puts the status
-back as Google has it. If the store cannot be saved, the line under the columns says that the change
-could not be saved and the task stays as it was.
+`x` does nothing and saves nothing. No sync pushes the change yet, so `punch pull` refuses first,
+while the store holds a task marked since the last pull; asked to go on, it puts the status back as
+Google has it. If the store cannot be saved, the line under the columns says that the change could
+not be saved and the task stays as it was.
+
+## The pull and the changes made here
+
+`punch pull` refuses to replace a change made on this machine since the last pull. While the store
+holds one it prints one line, `Nothing pulled: 1 change made on this machine since the last pull
+would be replaced. Run punch pull --force to pull anyway.`, with the count of the changes and
+`changes` for more than one, sends no request, changes no file and exits with the status 1.
+A change is a task marked done or open again and a task moved, a moved task counting as two since
+it exchanges its position with another; a task marked and marked back, or moved and moved back, is
+none, and a task list moved is not one, since a pull keeps its place. `punch pull --force` pulls
+anyway and replaces the changes by the account; the next `punch pull` then runs with no refusal. A
+store that was never pulled, the demo and a store written before this one count no change, so the
+first `punch pull` replaces it with no question, as it replaces the demo.
 
 ## Install
 

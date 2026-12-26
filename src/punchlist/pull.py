@@ -1,6 +1,8 @@
 """The pull of punchlist -- the task lists and tasks of the account, read from Google to a store.
 
 The order of the task lists is the user's: a pull keeps it and takes nothing of it from Google.
+A pull refuses to replace a change made on this machine since the last pull unless it is asked
+to go on, and the store it leaves holds the base of each task list, so it holds no such change.
 """
 
 from collections.abc import Callable, Iterator

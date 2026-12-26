@@ -13,6 +13,7 @@ from punchlist.task import (
     TaskError,
     base_task_from_json,
     base_task_to_json,
+    based_tasks,
     changed_task_count,
     moved_down_tasks,
     moved_up_tasks,
@@ -182,18 +183,23 @@ def pulled_store(held: Store, read: Store) -> Store:
     A task list is the same task list by its id. One the held store has stays in its place among
     the held ones; one it has not, new at Google, goes after them in the order Google gave; one
     held and not read, deleted at Google, is gone. A task list is whole as Google gave it, its
-    title and its tasks included. The held store is the order alone.
+    title and its tasks included, and holds the base of those tasks, so the store holds no change
+    made on this machine; this is the one place a base is written. The held store is the order
+    alone.
     """
     place: dict[str, int] = {}
     for stored in held.lists:
         place.setdefault(stored.task_list.id, len(place))
-    return Store(
-        tuple(sorted(read.lists, key=lambda stored: place.get(stored.task_list.id, len(place))))
-    )
+    ordered = sorted(read.lists, key=lambda stored: place.get(stored.task_list.id, len(place)))
+    return Store(tuple(replace(stored, base=based_tasks(stored.tasks)) for stored in ordered))
 
 
 def store_to_text(store: Store) -> str:
-    """The indented JSON of the store, format 1, ending in a newline; one store, one text."""
+    """The indented JSON of the store, format 1, ending in a newline; one store, one text.
+
+    A task list that holds a base writes it as the key base after its tasks; one with none writes
+    no such key.
+    """
     document: dict[str, object] = {
         "format": _FORMAT,
         "lists": [

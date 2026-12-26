@@ -30,10 +30,6 @@ from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 
-_UNTIL_S0022 = pytest.mark.xfail(
-    strict=True, reason="S-0022: punch pull refuses to replace a change made on this machine"
-)
-
 _CLIENT_PATH = Path("/fake/config/client.json")
 _TOKEN_PATH = Path("/fake/state/token.json")
 _STORE_PATH = Path("/fake/state/store.json")
@@ -185,25 +181,20 @@ class TestAPullAfterAMarkedTaskIsRefused:
         machine.pull()
         return machine
 
-    @_UNTIL_S0022
     def test_it_prints_one_line_with_the_count_and_the_option(self, machine: _Machine) -> None:
         assert machine.lines == [_ONE]
 
-    @_UNTIL_S0022
     def test_the_status_is_one(self, machine: _Machine) -> None:
         assert machine.statuses[-1] == 1
 
-    @_UNTIL_S0022
     def test_no_request_is_sent(self, machine: _Machine) -> None:
         assert machine.requests == []
 
-    @_UNTIL_S0022
     def test_no_file_is_changed(self, machine: _Machine) -> None:
         assert machine.text == machine.before
 
 
 class TestAPullAfterATaskMadeOpenAgainIsRefused:
-    @_UNTIL_S0022
     def test_the_line_counts_one_change(self) -> None:
         machine = _pulled()
         machine.toggle(_BRAVO)
@@ -212,7 +203,6 @@ class TestAPullAfterATaskMadeOpenAgainIsRefused:
 
 
 class TestAPullAfterTwoMarkedTasksIsRefused:
-    @_UNTIL_S0022
     def test_the_line_counts_two_changes(self) -> None:
         machine = _pulled()
         machine.toggle(_ALPHA)
@@ -222,7 +212,6 @@ class TestAPullAfterTwoMarkedTasksIsRefused:
 
 
 class TestAPullAfterAMovedTaskIsRefused:
-    @_UNTIL_S0022
     def test_the_two_tasks_that_exchanged_positions_are_counted(self) -> None:
         machine = _pulled()
         machine.move_down(_ALPHA)
@@ -240,19 +229,15 @@ class TestAPullAskedToPullAnyway:
         machine.pull(force=True)
         return machine
 
-    @_UNTIL_S0022
     def test_it_is_the_pull_after_the_refusal_that_exits_zero(self, machine: _Machine) -> None:
         assert machine.statuses == [0, 1, 0]
 
-    @_UNTIL_S0022
     def test_it_replaces_the_store(self, machine: _Machine) -> None:
         assert machine.text != machine.before
 
-    @_UNTIL_S0022
     def test_only_the_two_pulls_that_were_not_refused_asked_google(self, machine: _Machine) -> None:
         assert len(machine.requests) == 6
 
-    @_UNTIL_S0022
     def test_the_store_then_holds_no_change_made_on_this_machine(self, machine: _Machine) -> None:
         machine.pull()
         assert machine.statuses == [0, 1, 0, 0]
