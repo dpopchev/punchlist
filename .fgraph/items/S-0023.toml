@@ -147,3 +147,15 @@ about = [
     "task",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0023 handed S-0023 back on 2026-12-26 with its nine Tasks completed at nine commits, none with an attribution line, after one stop at its limit of turns and one resume. What it reports, run by the lane and not by the coordinator: make check ended 1468 passed and 36 xfailed after the first Task and 1737 passed after the last, where make check landing passed; with the real punch in tmux on an invented store, o, O, o on a subtask, o on a task with subtasks, o on a task list with no task, Esc, Enter on three spaces and the title jkq behaved as the Story says and held after q and a new run. It differs from the draft in four places, each for the review of the developer: the decision of the view asks for the id before it knows whether a position fits, so an id is asked and dropped where two siblings hold the same position; the test file of the focus on empty tasks holds five tests that passed on their first run, for j, k, J, K and x on the empty tasks; the docstring of the count of the changed tasks has its own wording; the last Task holds 1737 tests where the draft held 1732. One defect the lane saw is filed as B-0015: keys sent in the same write as o are lost. Two lines of the README over 100 columns stood before this item and are the work of U-0011. The coordinator read every changed line of the source and the README, and no test."
+noted = 2026-12-26 14:06:09+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "store",
+]
