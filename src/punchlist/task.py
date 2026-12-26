@@ -1,7 +1,8 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
 them are shown, and the order of the shown ones under a parent with the moves among the siblings
-and the change of a task to the other status, with the base of a pull -- the tasks as the last
-pull brought them -- and the count of the tasks changed since."""
+and the change of a task to the other status, the position of a task added between two others,
+with the base of a pull -- the tasks as the last pull brought them -- and the count of the tasks
+changed since."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -264,6 +265,61 @@ def toggled_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
         return tuple(tasks)
     chosen = arranged[index]
     return tuple(toggled_task(task) if task.id == chosen.id else task for task in tasks)
+
+
+# The symbols of a position, in the order they sort as text: the digits of Google and the full
+# stop, which sorts below them and is one a position Google gives never holds.
+_SYMBOLS = ".0123456789"
+
+# The symbol a position grows by when it has no bound above, or is cut between two next ones.
+_MIDDLE = "5"
+
+
+def _is_position(text: str) -> bool:
+    """Whether the text holds symbols of a position alone, the empty text included."""
+    return all(char in _SYMBOLS for char in text)
+
+
+def _rank(text: str, index: int) -> int:
+    """The rank of the symbol of the text at the index, 0 past its end."""
+    return _SYMBOLS.index(text[index]) if index < len(text) else 0
+
+
+def _between(lower: str, upper: str) -> str | None:
+    """A position strictly between `lower` and `upper`, where `lower` sorts before `upper`.
+
+    It keeps what both begin with and then takes a symbol between theirs; where theirs are next to
+    each other it takes the symbol of `lower` and follows what `lower` has left with the middle
+    symbol. The position never ends in the full stop, so a place is left above it and below it.
+    """
+    shared = 0
+    while shared < len(upper) and _rank(lower, shared) == _SYMBOLS.index(upper[shared]):
+        shared += 1
+    if shared == len(upper):
+        return None
+    low, high = _rank(lower, shared), _SYMBOLS.index(upper[shared])
+    if high - low > 1:
+        return upper[:shared] + _SYMBOLS[(low + high + 1) // 2]
+    return upper[:shared] + _SYMBOLS[low] + lower[shared + 1 :] + _MIDDLE
+
+
+def position_between(lower: str | None, upper: str | None) -> str | None:
+    """A position that sorts, as text, strictly after `lower` and strictly before `upper`.
+
+    None for a bound is no bound: a position for a task with no sibling at all, before the first
+    one or after the last one. Positions are text of the digits Google gives, compared as text, so
+    a shorter text sorts before a longer one it begins; the full stop is added below the digits so
+    that a place is left under the first position of Google, which is a run of zeros. The position
+    given never ends in the full stop, so a place is left above it and below it, and no position
+    of another task changes. None when no text sorts between: the bounds are equal or in the wrong
+    order, a bound holds another symbol, or the upper one is the lower one and full stops.
+    """
+    low = lower or ""
+    if not _is_position(low) or not _is_position(upper or ""):
+        return None
+    if upper is None:
+        return low + _MIDDLE
+    return _between(low, upper) if low < upper else None
 
 
 @dataclass(frozen=True)
