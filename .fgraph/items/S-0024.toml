@@ -112,3 +112,16 @@ about = [
     "task-list",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0024 handed S-0024 back on 2026-12-26 with its six Tasks completed at six commits, none with an attribution line, and it landed at 62c608d. Its report: make check ends 1768 passed and 43 xfailed after the first Task and make check landing 1975 passed after the last, the wheel built; each Task after the guard was seen red on its asserts first, five tests of T-0149 on a missing key and two of T-0151 on an index, as it names them. Its run of the real punch in tmux on an invented store, each key in its own write: i on a task and on a task list opened the row holding the title, an added character and Enter showed the new title in the column, the detail and the edge of the frame and held after q and a new run; Esc, Enter on spaces and Enter on the unchanged title left the checksum of the store as it was. Differences from the draft it names: none in behavior; stubs written first in two Tasks, a longer docstring of the function that gives the title typed, the docstring of the module of the store naming the retitling. The entry module was named by the last Task and not changed. Its probe, i X Enter in one write, opened the row and lost the X and the Enter, filed as B-0016 beside B-0015. The coordinator read the commits, every changed line of the source and of the README, and each Task completed at its commit; it read no test. Kept by the coordinator, for the review of the developer."
+noted = 2026-12-26 16:22:17+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "task-list",
+    "store",
+]
