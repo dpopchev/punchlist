@@ -125,7 +125,7 @@ class ViewApp(App[None]):
     Enter move the focus to the right and h to the left, q leaves. J and K move the selected task
     list, with the focus on the task lists, or the selected task, with the focus on
     the tasks, one place down or up and save the order at once; a save that fails leaves the order
-    as it was. Under the columns one line says which sync is set up, or that the order could not
+    as it was. Under the columns one line says which sync is set up, or that the change could not
     be saved.
     """
 

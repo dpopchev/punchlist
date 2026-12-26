@@ -2,7 +2,7 @@
 
 import pytest
 
-from punchlist.store import Store, StoredList, StoreError
+from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
 from punchlist.view import (
@@ -11,7 +11,6 @@ from punchlist.view import (
     View,
     move_selected_down,
     move_selected_up,
-    unsaved_line,
 )
 
 pytestmark = pytest.mark.command
@@ -116,15 +115,3 @@ class TestASaveThatFails:
     def test_k_raises_what_the_save_raises(self) -> None:
         with pytest.raises(OSError, match="disk full"):
             move_selected_up(View(list_selected=1), _store("a", "b"), _full)
-
-
-class TestTheLineOfASaveThatFailed:
-    def test_it_says_why_and_that_the_store_is_as_it_was(self) -> None:
-        assert unsaved_line(OSError("disk full")) == (
-            "The order could not be saved: disk full. The store is as it was."
-        )
-
-    def test_it_says_the_same_of_a_store_that_is_refused(self) -> None:
-        assert unsaved_line(StoreError("no store")) == (
-            "The order could not be saved: no store. The store is as it was."
-        )

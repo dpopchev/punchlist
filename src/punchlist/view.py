@@ -145,8 +145,8 @@ def move_selected_up(view: View, store: Store, save: SaveStore) -> Arrangement:
 
 
 def unsaved_line(error: OSError | StoreError) -> str:
-    """The line that says why the order could not be saved, and that the store is as it was."""
-    return f"The order could not be saved: {error}. The store is as it was."
+    """The line that says why the change could not be saved, and that the store is as it was."""
+    return f"The change could not be saved: {error}. The store is as it was."
 
 
 def _stored_list(view: View, store: Store) -> StoredList | None:

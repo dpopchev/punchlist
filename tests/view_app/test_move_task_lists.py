@@ -21,7 +21,7 @@ _STORE = Store(
     )
 )
 _SYNC_LINE = "Local only: no sync is set up."
-_UNSAVED_LINE = "The order could not be saved: disk full. The store is as it was."
+_UNSAVED_LINE = "The change could not be saved: disk full. The store is as it was."
 
 
 @dataclass(frozen=True)
@@ -58,7 +58,7 @@ def _seen(keys: Sequence[str]) -> _Seen:
 
 
 class TestASaveThatFails:
-    def test_the_line_under_the_columns_says_the_order_was_not_saved(self) -> None:
+    def test_the_line_under_the_columns_says_the_change_was_not_saved(self) -> None:
         assert _seen(["J"]).line == _UNSAVED_LINE
 
     def test_the_task_lists_stay_in_the_places_they_had(self) -> None:
