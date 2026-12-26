@@ -376,14 +376,15 @@ def added_tasks(
 class BaseTask:
     """What a change made on this machine can differ in, of one task as the last pull gave it.
 
-    The id, the status, the parent and the position; the completed time is not kept, since it
-    follows the status at Google and adds nothing to what is seen.
+    The id, the status, the parent, the position and the title; the completed time is not kept,
+    since it follows the status at Google and adds nothing to what is seen.
     """
 
     id: str
     status: TaskStatus
     parent: str | None
     position: str
+    title: str
 
 
 def base_task_to_json(entry: BaseTask) -> dict[str, object]:
@@ -393,14 +394,18 @@ def base_task_to_json(entry: BaseTask) -> dict[str, object]:
         "status": entry.status.value,
         "parent": entry.parent,
         "position": entry.position,
+        "title": entry.title,
     }
 
 
-def base_task_from_json(raw: object) -> BaseTask:
+def base_task_from_json(raw: object, titles: Mapping[str, str]) -> BaseTask:
     """Build one entry of a base from its keys.
 
-    Raises TaskError for a value that is no object, an entry with no id, a status outside the
-    enum, or a parent or a position that is no text.
+    An entry with no title key, as a store wrote it before the title was kept, takes the title
+    that `titles` gives for its id, the title of the task as it stands, since none could be
+    changed on this machine then; for an id it has none for the title is empty. Raises TaskError
+    for a value that is no object, an entry with no id, a status outside the enum, or a parent, a
+    position or a title that is no text.
     """
     if not isinstance(raw, dict):
         raise TaskError("an entry of the base is no object")
@@ -417,12 +422,15 @@ def base_task_from_json(raw: object) -> BaseTask:
         status = TaskStatus(raw.get("status"))
     except ValueError:
         raise TaskError("an entry of the base has a status Google does not give") from None
-    return BaseTask(identity, status, parent, position)
+    title = raw.get("title", titles.get(identity, ""))
+    if not isinstance(title, str):
+        raise TaskError("an entry of the base has a title that is no text")
+    return BaseTask(identity, status, parent, position, title)
 
 
 def _based(task: Task) -> BaseTask:
     """The entry of the task in a base."""
-    return BaseTask(task.id, task.status, task.parent, task.position)
+    return BaseTask(task.id, task.status, task.parent, task.position, task.title)
 
 
 def based_tasks(tasks: Iterable[Task]) -> tuple[BaseTask, ...]:

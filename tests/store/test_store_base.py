@@ -36,7 +36,7 @@ def _based(id: str, tasks: tuple[Task, ...]) -> StoredList:
 
 _ONE = (_task("a", "1"), _task("b", "2"))
 _STORE = Store((_based("l1", _ONE), _based("l2", (_task("x", "1"),))))
-_ENTRY = {"id": "a", "status": "needsAction", "parent": None, "position": "1"}
+_ENTRY = {"id": "a", "status": "needsAction", "parent": None, "position": "1", "title": "a"}
 
 
 def _text_with_base(base: object) -> str:
