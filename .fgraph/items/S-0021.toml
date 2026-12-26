@@ -62,13 +62,15 @@ commit = "e4078363b5d2d2eca335f37da05a9388b6739d13"
 
 [[tasks]]
 id = "T-0128"
-state = "started"
+state = "completed"
 title = "Reword the line of a save that fails"
 description = "The line the view shows under the columns when a save fails says today that the order could not be saved. The key x will save a change that is no order, so the line says from now on that the change could not be saved, then why, then that the store is as it was; the rest of the line is kept. The docstring of the function of the model of the view that gives the line, and the docstring of the app of the view where it speaks of the order alone, follow. Tests first: the two tests of the function that gives the line move from the tests of the moves of the task lists in the model of the view to a test file of their own and hold the new words; the test of the app of the view for a failed save of a moved task list, and the one for a moved task, are renamed from the order to the change and hold the new words. These four fail on their asserts before the line is reworded; no other test changes. No doc shows this line, so the README is not changed.\nFiles it changes:\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\ntests/view/test_unsaved_line.py\ntests/view/test_move_task_lists.py\ntests/view_app/test_move_task_lists.py\ntests/view_app/test_move_tasks.py\nRead only: ./README.md, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the keys of the app of the view, the modules of the store and of the task, the functional tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_unsaved_line.py tests/view_app/test_move_task_lists.py tests/view_app/test_move_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the line of a failed save saying the change, not the order, could not be saved"
 created = 2026-12-25 14:28:51+00:00
 started = 2026-12-26 08:04:30+00:00
+completed = 2026-12-26 08:08:55+00:00
+commit = "797543a08d10d06d2845402782a17d13386af3f3"
 
 [[tasks]]
 id = "T-0129"
