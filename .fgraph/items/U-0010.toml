@@ -10,6 +10,11 @@ agent = "haiku-u0010"
 commit = "32922f6"
 filed_during = "S-0031"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0010 in a fresh clone of main, which holds the landing 32922f6, kept on disk beside the repository and removed after the run, the home folder, the XDG folders and the temporary folder of the run inside one folder made for it. make check exits 0 and its count line reads \"1263 passed in 263.23s (0:04:23)\" with no word of warnings, followed by \"[DONE] tests passed\" and \"[DONE] all checks passed\"; no line of its output holds PytestRemovedIn10Warning; the two test modules of the install and of the release collect 25 tests, as before the change. The coordinator read the last lines of the kept output. The count before the change is that of the gate of S-0020 at its landing, 1263 passed and 6 warnings, as its lane printed it. A first run of this criterion was cut off by the full temporary volume of the session and gave no answer; this is the second."
+on = 2026-12-26 07:54:30+00:00
+
 [criterion]
 given = "the functional tests of the install and of the release, whose class-scoped fixtures are written as methods of their test classes"
 when = "make check runs"
