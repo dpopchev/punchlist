@@ -18,6 +18,7 @@ from punchlist.view import (
     Arrangement,
     Column,
     NewId,
+    Past,
     View,
     added_task,
     column_rows,
@@ -33,11 +34,14 @@ from punchlist.view import (
     moved_right_view,
     moved_up_view,
     opens_title_row,
+    recorded_change,
     selected_row,
     shown_window,
     title_to_edit,
     toggle_selected_task,
+    undone_change,
     unsaved_line,
+    without_last_change,
 )
 
 # The rows a column draws at a width in cells.
@@ -182,7 +186,7 @@ class TitleRow(Input):
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above"}
-    | {"edit_title", "delete", "left", "right", "quit"}
+    | {"edit_title", "delete", "undo", "left", "right", "quit"}
 )
 
 
@@ -227,8 +231,12 @@ class ViewApp(App[None]):
     the selected task with its subtasks and saves the change at once; the selection goes to the
     task that took its row, or to the last one. The first d shows nothing and any other key, Esc
     included, ends it and does nothing else; with the focus elsewhere, on a task list that shows
-    no task, and while the row of the title is open, d arms nothing. A save that fails leaves the
-    order, the status or the tasks as they were. Under the columns one line says which sync is set
+    no task, and while the row of the title is open, d arms nothing. u, with the focus anywhere,
+    takes back the last change made in this run, one per press, back to the store the run opened
+    with: the store as it was before that change is saved whole, and the view comes back as it was
+    then; with no change left it does nothing and saves nothing, and while the row of the title
+    is open it types its letter. A save that fails leaves the order, the status, the tasks or the
+    change not taken back as they were. Under the columns one line says which sync is set
     up, or that the change could not be saved; the row of the title stands under it while it is
     typed.
     """
@@ -254,6 +262,7 @@ class ViewApp(App[None]):
         Binding("O", "add_above", "Add above"),
         Binding("i", "edit_title", "Edit title"),
         Binding("d", "delete", "Delete"),
+        Binding("u", "undo", "Undo"),
         Binding("h", "left", "Left"),
         Binding("l", "right", "Right"),
         Binding("enter", "right", "Right", show=False),
@@ -271,6 +280,7 @@ class ViewApp(App[None]):
         self._editing = False
         self._opened = self._view
         self._armed = False
+        self._past: Past = ()
 
     def compose(self) -> ComposeResult:
         """Yield one frame around the three columns, its titles on its edges, and the sync line."""
@@ -310,16 +320,26 @@ class ViewApp(App[None]):
             )
             widget.set_class(column is view.focus, "focused")
 
-    def _arrange(self, move: Callable[[View, Store, SaveStore], Arrangement]) -> None:
-        """Keep the arrangement the move gives and draw it; a save that fails is said in a line."""
+    def _arrange(
+        self, move: Callable[[View, Store, SaveStore], Arrangement], *, recorded: bool = True
+    ) -> bool:
+        """Keep the arrangement the move gives and draw it; a save that fails is said in a line.
+
+        A change that gave another store is added to the past, which u takes back, unless the move
+        is itself one taken back (`recorded` false). Whether the arrangement was kept is returned.
+        """
+        before = Arrangement(self._view, self._store)
         try:
             arranged = move(self._view, self._store, self._save)
         except (OSError, StoreError) as error:
             self.query_one("#sync", Static).update(unsaved_line(error))
-            return
+            return False
+        if recorded:
+            self._past = recorded_change(self._past, before, arranged)
         self._store = arranged.store
         self._move(arranged.view)
         self.query_one("#sync", Static).update(sync_line(self._sync))
+        return True
 
     async def on_event(self, event: events.Event) -> None:
         """Use up the key that follows a first d, whatever it is: it does nothing and ends it.
@@ -374,6 +394,14 @@ class ViewApp(App[None]):
             self._arrange(deleted_task)
             return
         self._armed = deletes_task(self._view, self._store)
+
+    def action_undo(self) -> None:
+        """Take back the last change made in this run, saved at once; with none left, do nothing."""
+        past = self._past
+        if self._arrange(
+            lambda view, store, save: undone_change(view, store, save, past), recorded=False
+        ):
+            self._past = without_last_change(past)
 
     def _open_title(self, *, below: bool) -> None:
         """Open the row at the bottom for the title of a task added below or above the selected."""
@@ -431,6 +459,7 @@ def show_view(store: Store, sync: Sync, save: SaveStore, new_id: NewId) -> None:
 
     `save` is given the whole store each time the order of the task lists or of the tasks, the
     status of a task, the title of a task or task list, or the tasks of a task list, changes, a
-    task deleted included; `new_id` names each task added.
+    task deleted included, and the store as it was before each change taken back with u;
+    `new_id` names each task added.
     """
     ViewApp(store, sync, save, new_id).run()

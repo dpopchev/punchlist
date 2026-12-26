@@ -113,13 +113,27 @@ deleted one, or to the last task when the last one was deleted, and the detail s
 top. The first `d` shows nothing and arms the deletion; any other key, `Esc` included, ends it and
 does nothing else, as `d` and an invalid motion do in vim: `d` and then `j` moves nothing, `d` and
 then `l` moves no focus, and the next `d` starts again. No question is asked before a task is
-deleted. While the row of the title is open, from `o`, `O` or `i`, `d` types its letter and arms
-nothing. With the focus on the task lists or on the detail, on a task list that shows no task and
-in a store with no task list `dd` does nothing and saves nothing; a task list is not deleted yet.
-No sync pushes the change yet, so `punch pull` refuses first, while the store holds a task deleted
-since the last pull; asked to go on with `punch pull --force`, it brings the task back as Google
-has it. If the store cannot be saved, the line under the columns says that the change could not be
-saved and the tasks stay as they were.
+deleted, since `u` takes the deletion back. While the row of the title is open, from `o`, `O` or
+`i`, `d` types its letter and arms nothing. With the focus on the task lists or on the detail, on a
+task list that shows no task and in a store with no task list `dd` does nothing and saves nothing;
+a task list is not deleted yet. No sync pushes the change yet, so `punch pull` refuses first, while
+the store holds a task deleted since the last pull; asked to go on with `punch pull --force`, it
+brings the task back as Google has it. If the store cannot be saved, the line under the columns
+says that the change could not be saved and the tasks stay as they were.
+
+## Undoing a change
+
+`u` takes back the last change made in this run of the view, with the focus on any column: a task
+list or a task moved, a task marked done or open again, a task added, a title edited and a task
+deleted with its subtasks. Each press takes back one change, so a second `u` takes back the change
+before it, as far back as the store the view opened with and no further. The store as it was before
+the change is saved whole and at once, so it holds after `q` and a new run, and the view comes back
+as it was then, with the same focus, the same task list and the same task selected. Nothing is kept
+after `q`, so a change made in an earlier run is not undone, and `u` with no change left does
+nothing and saves nothing. While the row of the title is open, `u` types its letter; a `u` after a
+first `d` is the key that ends it and undoes nothing. There is no redo yet. If the store cannot be
+saved, the line under the columns says that the change could not be saved, and the change stays,
+so that the next `u` tries it again.
 
 ## The pull and the changes made here
 
@@ -135,10 +149,11 @@ none, a task added counts one however it is changed after, and none once it is d
 list moved is not one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces
 the changes by the account, a task added included, which is gone after it, as no sync pushes it, a
 title changed, which is Google's again, and a task deleted, which is back; the next `punch pull`
-then runs with no refusal. A store that was never pulled, the demo and a store written before this
-one count no change, so the first `punch pull` replaces it with no question, as it replaces the
-demo. A store pulled before the titles were kept reads each title as it stands, so a title changed
-from then on is counted.
+then runs with no refusal. A change taken back with `u` counts none, as the store comes back whole,
+so a task deleted and brought back leaves the next `punch pull` free to run. A store that was never
+pulled, the demo and a store written before this one count no change, so the first `punch pull`
+replaces it with no question, as it replaces the demo. A store pulled before the titles were kept
+reads each title as it stands, so a title changed from then on is counted.
 
 ## Install
 
