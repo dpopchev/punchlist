@@ -1,0 +1,25 @@
+id = "S-0038"
+state = "backlog"
+title = "The tour of the demo has a step for editing the notes and the due date in the detail, and none of its notes says that j and k scroll a long detail"
+description = "Filed during S-0027 by the coordinator on 2026-12-27: once S-0027 lands, j and k in the detail move between its fields, so the note of the demo that says a long detail scrolls with j and k is untrue, and the tour names no key for editing the notes or the due date. Every task of the demo names a key of the view and what it does (B-0013), so the new step does too. Left out: any change of the view, the keys of the other steps, and a demo store that already exists, which is never rewritten."
+about = [
+    "demo",
+    "view",
+    "detail",
+    "task",
+]
+complexity = "low"
+created = 2026-12-26 23:23:50+00:00
+depends_on = [
+    "S-0027",
+]
+filed_during = "S-0027"
+amends = "S-0018"
+
+[criterion]
+given = "a home folder with no store file"
+when = "punch runs"
+invariants = [
+    "the demo holds a task that names i and Enter on the detail and says what they do: the title and the due date are typed on the bottom row, and the notes open in the editor the variable EDITOR names",
+    "no task of the demo says that j and k scroll the detail: the task that said so says that they move between its fields, and every other task of the demo is as it was",
+]
