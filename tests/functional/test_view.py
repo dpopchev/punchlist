@@ -202,11 +202,14 @@ class TestATaskListWithNoTask:
     def test_the_detail_is_empty(self) -> None:
         assert _scenario(_NONE).detail == ""
 
-    def test_l_leaves_the_focus_on_the_task_lists(self) -> None:
-        assert _scenario([*_NONE, "l"]).focused == ("lists",)
+    def test_l_puts_the_focus_on_its_empty_tasks(self) -> None:
+        assert _scenario([*_NONE, "l"]).focused == ("tasks",)
 
-    def test_enter_leaves_the_focus_on_the_task_lists(self) -> None:
-        assert _scenario([*_NONE, "enter"]).focused == ("lists",)
+    def test_enter_puts_the_focus_on_its_empty_tasks(self) -> None:
+        assert _scenario([*_NONE, "enter"]).focused == ("tasks",)
+
+    def test_l_on_its_empty_tasks_leaves_the_focus_there(self) -> None:
+        assert _scenario([*_NONE, "l", "l"]).focused == ("tasks",)
 
     def test_h_on_the_task_lists_does_nothing(self) -> None:
         assert _scenario(["h"]) == _scenario([])

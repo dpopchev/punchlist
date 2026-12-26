@@ -318,18 +318,22 @@ def moved_up_view(view: View, store: Store) -> View:
 def moved_right_view(view: View, store: Store) -> View:
     """The view after l or Enter: the focus one column to the right, every selection kept.
 
-    The focus stays where there is nothing to the right: on the detail, and on the task lists
-    when the selected task list shows no task, one with none or with hidden tasks alone.
+    From the task lists the focus goes to the tasks of the selected task list, one that shows no
+    task too, as one with none or with hidden tasks alone, so o and O can add its first task. From
+    the tasks it goes to the detail of the selected task, and stays where no task is selected.
+    The focus stays on the task lists where the store holds none, and on the detail.
     """
     match view.focus:
         case Column.LISTS:
             return (
-                replace(view, focus=Column.TASKS)
+                replace(view, focus=Column.TASKS) if _stored_list(view, store) is not None else view
+            )
+        case Column.TASKS:
+            return (
+                replace(view, focus=Column.DETAIL)
                 if _selected_task(view, store) is not None
                 else view
             )
-        case Column.TASKS:
-            return replace(view, focus=Column.DETAIL)
         case Column.DETAIL:
             return view
         case _:

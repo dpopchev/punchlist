@@ -71,8 +71,8 @@ class TestATaskListOfHiddenTasksAlone:
     def test_the_top_edge_keeps_the_title_of_the_task_list(self) -> None:
         assert frame_titles(_CLEARED, _STORE).top == "Cleared"
 
-    def test_l_leaves_the_focus_on_the_task_lists(self) -> None:
-        assert moved_right_view(_CLEARED, _STORE).focus is Column.LISTS
+    def test_l_focuses_its_empty_tasks(self) -> None:
+        assert moved_right_view(_CLEARED, _STORE).focus is Column.TASKS
 
     def test_j_in_the_tasks_names_no_task(self) -> None:
         view = replace(_CLEARED, focus=Column.TASKS)
