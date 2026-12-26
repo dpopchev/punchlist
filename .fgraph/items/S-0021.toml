@@ -38,13 +38,15 @@ commit = "09d193effb8a7ffbf68c3eb8ed9786b8c29fbf4f"
 
 [[tasks]]
 id = "T-0126"
-state = "started"
+state = "completed"
 title = "Add the change of a task to the other status"
 description = "Add to the module of the task two pure functions. The first gives one task with the other status: an open task becomes completed, its completed time left as it is, which is none for an open task; a completed task becomes open with no completed time, since an open task that holds one is a state Google never gives; the hidden flag, the time of the last update, the position, the parent and every other field stay as they were. It reads the status by an exhaustive match closed by the assertion that no case is left. The second gives the tasks of a task list with the task in a row given the other status, in the form of the move of a task down: the row is a row of the shown arrangement, so a hidden task is never reached; the tuple keeps its order and every other task; a row past the last and a negative one give the tasks as they were. No clock is read: no completed time is set on this machine, and a later push lets Google give it. The subtasks and the parent of the task keep their status. Nothing runs these functions yet, so the strict marks of the Task before stay on. Red first for its own reason: each function is added first in its smallest wrong form, returning what it is given, so the new tests fail on their asserts and not on an import. One assert per test, the marker model. The docstring of the module names the change.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_toggled_tasks.py\nRead only: tests/task/test_move_tasks.py, tests/task/test_hidden_moves.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the store, of the view and of its app, the arrangement and the moves of the module of the task, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_toggled_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the pure functions toggled_task and toggled_tasks"
 created = 2026-12-25 14:28:31+00:00
 started = 2026-12-26 07:56:43+00:00
+completed = 2026-12-26 08:01:04+00:00
+commit = "e4283def1957913bbf8014c7b65e7527ba5fcc46"
 
 [[tasks]]
 id = "T-0127"
