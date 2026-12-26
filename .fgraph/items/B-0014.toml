@@ -1,0 +1,19 @@
+id = "B-0014"
+state = "backlog"
+title = "x pressed twice on a completed task leaves it with the completed time it had"
+description = "Found by the drafter sonnet-s0022 on 2026-12-26 while drafting the base of a pull: the change of a task to open clears its completed time, so a second change gives it back the status and not the time Google gave. The drafter saw it by the function of the store applied twice, not by the keys in the view; the steps above are the same through the view. S-0022 works around it by leaving the completed time out of what a change is compared on. Left out: a completed time read from a clock for a task marked done on this machine."
+about = [
+    "task",
+    "store",
+    "view",
+]
+complexity = "low"
+created = 2026-12-26 09:10:06+00:00
+filed_during = "S-0022"
+amends = "S-0021"
+
+[criterion]
+observed = "exit status 0; the store file differs from the one written: the task reads status completed and no completed time"
+expected = "exit status 0; the store file is the same as the one written: the task reads status completed and the completed time it had"
+steps = "1. Write a store file that holds one task list with one task of the status completed and a completed time. 2. Run punch with the path of the store set to that file. 3. Press l, x, x, q. 4. Print the status and the completed time of the task from the store file."
+seen_on = "fa40d59"
