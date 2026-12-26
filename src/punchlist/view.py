@@ -1,6 +1,7 @@
 """The view of punchlist -- the focused column, what each column has selected, the moves, the
 change of the status of the selected task, the adding of a task by the title typed, the edit of
-the title of the selected task or task list and the deletion of the selected task."""
+the title of the selected task or task list, the deletion of the selected task and the undoing of
+the last change of the run."""
 
 import unicodedata
 from collections.abc import Callable, Sequence
@@ -318,6 +319,37 @@ def deleted_task(view: View, store: Store, save: SaveStore) -> Arrangement:
     left = len(outline_tasks(arranged.lists[view.list_selected].tasks))
     selected = min(view.task_selected, max(left - 1, 0))
     return Arrangement(replace(view, task_selected=selected, detail_scrolled=0), arranged)
+
+
+# The view and the store as they were before each change this run saved, the oldest first.
+Past = tuple[Arrangement, ...]
+
+
+def recorded_change(past: Past, before: Arrangement, after: Arrangement) -> Past:
+    """The past with `before` at its end when the change gave another store, else as it was.
+
+    A change that left the store as it was saved nothing, so there is nothing to take back.
+    """
+    return past if after.store == before.store else (*past, before)
+
+
+def undone_change(view: View, store: Store, save: SaveStore, past: Past) -> Arrangement:
+    """Take back the last change of the past: its store saved whole, its view as it was.
+
+    The store comes back whole, the base and the base title included, so the count of the changes
+    made on this machine is what it was. With an empty past nothing changes and nothing is saved.
+    Raises what `save` raises, StoreError or OSError; the caller then goes on with the view, the
+    store and the past it had.
+    """
+    if not past:
+        return Arrangement(view, store)
+    save(past[-1].store)
+    return past[-1]
+
+
+def without_last_change(past: Past) -> Past:
+    """The past with its last change dropped, an empty past staying empty."""
+    return past[:-1]
 
 
 def unsaved_line(error: OSError | StoreError) -> str:
