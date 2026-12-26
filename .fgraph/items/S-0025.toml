@@ -16,6 +16,11 @@ completed = 2026-12-26 18:36:30+00:00
 agent = "sonnet-s0025"
 commit = "e2e1c59"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0025 on 2026-12-26 in a plain clone of main at 71c379f, which holds the landing e2e1c59, with the real command uv run --locked punch in tmux on its own socket at 80 by 24, each key in a write of its own, on a store written by hand with invented data (Errands: Alpha with Alpha one and Alpha two, Bravo, Charlie; Empty with no task), a capture of the frame and the sha256 of the store file after each key. Invariant 1 holds: l, d left the frame and the store as they were (6c6b9fafce28); the second d changed the store at once (b919273f1e36), the column showed Bravo and Charlie alone with Bravo selected and its title on the bottom edge; j, d, d on Charlie, the last task, left Bravo alone and selected (a6751a206d90). Invariant 2 holds on a task list of three tasks: with Bravo selected, d then j left the selection on Bravo and d then Esc left it on Bravo, the store at 41d7c86b8438 on every step, and a later j alone moved to Charlie. Invariant 3 holds: dd on the task list Empty and dd after two presses of l from Errands left the store at 6c6b9fafce28 on every step and all five tasks shown; the frame does not show which column has the focus, so the focus on the detail is inferred from the two presses of l. Invariant 4 holds: after l, d, d and q a new run showed Bravo and Charlie, Bravo selected, and the store stayed at b919273f1e36 after its q. The view exited 0 after every q and no run printed a traceback. The coordinator read the kept frames of the runs 1 and 2 and they show what the runner reports. Reported apart and not counted: d and j sent in one write moved the selection to Alpha one, and a single d after it removed Alpha one, which is B-0017. A first try of run 1 was spoiled by a slip of the runner's script, discarded and run again on a fresh store."
+on = 2026-12-26 18:41:18+00:00
+
 [criterion]
 given = "a store with a task list holding a task with two subtasks and another task"
 when = "d is pressed twice in the view with the focus on the tasks"
