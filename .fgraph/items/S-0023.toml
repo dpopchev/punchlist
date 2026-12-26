@@ -64,12 +64,13 @@ commit = "2bb267506cae559a5eba1fb57bcbe1a6b89ff78f"
 
 [[tasks]]
 id = "T-0140"
-state = "backlog"
+state = "started"
 title = "Add a task to a stored task list"
 description = "Add to the module of the store a pure function that takes a store, the index of a task list, the index of a shown row, a title, an id and whether the new task goes below or above, and returns the store with the one task added in that task list, by the function of the Task before, through the private function that the change of status and the moves of a task already use. The base of that task list, the other task lists and their order are kept as they were. Where nothing was added, an index of a task list outside the store included, the store that comes back is the one given. Red first for its own reason: the function first giving the store back, so the new tests fail on their asserts. One assert per test, the marker model.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_add_tasks.py\nRead only: src/punchlist/task.py, tests/store/test_toggle_tasks.py, tests/store/test_store_base.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the task, of the view and of the entry, the form of the store file, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_add_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the pure function with_added_task"
 created = 2026-12-26 12:16:12+00:00
+started = 2026-12-26 12:43:31+00:00
 
 [[tasks]]
 id = "T-0141"
