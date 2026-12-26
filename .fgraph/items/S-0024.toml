@@ -17,6 +17,11 @@ completed = 2026-12-26 16:22:02+00:00
 agent = "sonnet-s0024"
 commit = "62c608d"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0024 on 2026-12-26 in a plain clone of main at 1fd05d6, which holds 62c608d, with the real command uv run --locked punch in tmux on its own socket at 80 by 24, each key in its own write, on an invented store written by hand (Errands: Alpha, Beta, Beta child; Empty). Invariant 1: after l and i the bottom row read Alpha; 2 and Z typed gave Alpha2Z with the sha256 of the store unchanged; Enter showed Alpha2Z in the column of the tasks, in the detail and on the bottom edge, the row closed and the sha256 changed. Invariant 2: i on the task lists gave Errands on the row; after 2, Z and Enter the column of the task lists and the top edge showed Errands2Z and the sha256 changed. Invariant 3: Esc after a typed letter, Enter on an emptied row and Enter on a row of two spaces, each on the task lists and on the tasks, left the frame and the sha256 as they were. Invariant 4: a new run showed Errands2Z and Alpha2Z in every place, the sha256 unchanged by it. The view exited 0 after q in every counted run and no Traceback was printed. The coordinator read the kept frames of invariants 1, 2 and 4. Limits: the frames of invariant 3 drop blank lines, so the row of spaces is not seen in them; the first store of the runner, with notes null, was refused by punch in one line and is not counted. Apart from the criterion, the edge i X Enter in one write opened the row and lost the X and the Enter, the store unchanged, and the q sent after went into the open row so that run has no exit status: the defect of B-0016, seen a second time."
+on = 2026-12-26 16:26:42+00:00
+
 [criterion]
 given = "a store with a task list holding a task"
 when = "i is pressed in the view, the title on the bottom row is changed and Enter is pressed"
