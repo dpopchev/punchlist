@@ -280,6 +280,40 @@ class BaseTask:
     position: str
 
 
+def base_task_to_json(entry: BaseTask) -> dict[str, object]:
+    """The keys of one entry of a base, every one written, a parent of None kept."""
+    return {
+        "id": entry.id,
+        "status": entry.status.value,
+        "parent": entry.parent,
+        "position": entry.position,
+    }
+
+
+def base_task_from_json(raw: object) -> BaseTask:
+    """Build one entry of a base from its keys.
+
+    Raises TaskError for a value that is no object, an entry with no id, a status outside the
+    enum, or a parent or a position that is no text.
+    """
+    if not isinstance(raw, dict):
+        raise TaskError("an entry of the base is no object")
+    identity = raw.get("id")
+    if not isinstance(identity, str) or not identity:
+        raise TaskError("an entry of the base has no id")
+    position = raw.get("position")
+    if not isinstance(position, str):
+        raise TaskError("an entry of the base has a position that is no text")
+    parent = raw.get("parent")
+    if parent is not None and not isinstance(parent, str):
+        raise TaskError("an entry of the base has a parent that is no text")
+    try:
+        status = TaskStatus(raw.get("status"))
+    except ValueError:
+        raise TaskError("an entry of the base has a status Google does not give") from None
+    return BaseTask(identity, status, parent, position)
+
+
 def _based(task: Task) -> BaseTask:
     """The entry of the task in a base."""
     return BaseTask(task.id, task.status, task.parent, task.position)

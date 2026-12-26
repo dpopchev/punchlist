@@ -8,8 +8,12 @@ from enum import Enum
 from pathlib import Path
 
 from punchlist.task import (
+    BaseTask,
     Task,
     TaskError,
+    base_task_from_json,
+    base_task_to_json,
+    changed_task_count,
     moved_down_tasks,
     moved_up_tasks,
     task_from_json,
@@ -55,11 +59,13 @@ class StoredList:
 
     The tuple keeps the order the tasks were read in, the hidden ones too; the column of the tasks
     orders the shown ones by their positions, so the move of a task changes the positions of two
-    tasks and nothing more.
+    tasks and nothing more. The base is the tasks as the last pull brought them, None for a task
+    list that holds none; only a pull writes it, so a change made here is what differs from it.
     """
 
     task_list: TaskList
     tasks: tuple[Task, ...]
+    base: tuple[BaseTask, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -81,6 +87,15 @@ class Store:
     def task_count(self) -> int:
         """How many tasks the store holds, in all its task lists."""
         return sum(len(stored.tasks) for stored in self.lists)
+
+
+def local_change_count(store: Store) -> int:
+    """How many changes the store holds that were made on this machine since the last pull.
+
+    The sum, over its task lists, of the tasks that differ from the base of their list; a task
+    list with no base holds none, and moving a task list changes no count.
+    """
+    return sum(changed_task_count(stored.tasks, stored.base) for stored in store.lists)
 
 
 def _swapped(lists: tuple[StoredList, ...], first: int) -> tuple[StoredList, ...]:
@@ -185,11 +200,29 @@ def store_to_text(store: Store) -> str:
             {
                 **task_list_to_json(stored.task_list),
                 "tasks": [task_to_json(t) for t in stored.tasks],
+                **(
+                    {}
+                    if stored.base is None
+                    else {"base": [base_task_to_json(entry) for entry in stored.base]}
+                ),
             }
             for stored in store.lists
         ],
     }
     return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
+
+
+def _base_from_json(raw: dict[str, object]) -> tuple[BaseTask, ...] | None:
+    """The base of a stored list's JSON, None when it has no base key.
+
+    Raises StoreError for a base that is no list; an entry it refuses raises TaskError.
+    """
+    if "base" not in raw:
+        return None
+    base = raw["base"]
+    if not isinstance(base, list):
+        raise StoreError("a list of the store has a base that is no list")
+    return tuple(base_task_from_json(item) for item in base)
 
 
 def _stored_list_from_json(raw: object) -> StoredList:
@@ -199,7 +232,11 @@ def _stored_list_from_json(raw: object) -> StoredList:
     tasks = raw.get("tasks")
     if not isinstance(tasks, list):
         raise StoreError("a list of the store has no tasks")
-    return StoredList(task_list_from_json(raw), tuple(task_from_json(item) for item in tasks))
+    return StoredList(
+        task_list_from_json(raw),
+        tuple(task_from_json(item) for item in tasks),
+        _base_from_json(raw),
+    )
 
 
 def store_from_text(text: str) -> Store:
