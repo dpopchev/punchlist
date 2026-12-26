@@ -1,5 +1,5 @@
 id = "S-0022"
-state = "backlog"
+state = "started"
 title = "punch pull refuses to replace a change made on this machine unless it is asked to"
 description = "What the store remembers of a change made on this machine is decided when its Tasks are drafted; it is also what a push and its diffs will read. It settles S-0015#1 for now: a pull that is asked to replace puts the tasks back in the order of Google. Left out: the push, a diff of the changes, and a merge of both sides."
 parent = "F-0004"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-25 08:26:33+00:00
+started = 2026-12-26 09:11:27+00:00
+agent = "sonnet-s0022"
 
 [criterion]
 given = "a store that holds a change made on this machine since the last pull, with a token and a client file in place"
