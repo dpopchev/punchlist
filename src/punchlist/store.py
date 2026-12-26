@@ -95,8 +95,9 @@ class Store:
 def local_change_count(store: Store) -> int:
     """How many changes the store holds that were made on this machine since the last pull.
 
-    The sum, over its task lists, of the tasks that differ from the base of their list; a task
-    list with no base holds none, and moving a task list changes no count.
+    The sum, over its task lists, of the tasks that differ from the base of their list or have no
+    entry in it, as one added here; a task list with no base holds none, and moving a task list
+    changes no count.
     """
     return sum(changed_task_count(stored.tasks, stored.base) for stored in store.lists)
 

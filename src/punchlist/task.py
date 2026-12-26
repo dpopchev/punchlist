@@ -431,12 +431,13 @@ def based_tasks(tasks: Iterable[Task]) -> tuple[BaseTask, ...]:
 
 
 def changed_task_count(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> int:
-    """How many of the tasks differ from their entry in the base; 0 for no base.
+    """How many of the tasks differ from their entry in the base, or have none; 0 for no base.
 
     One per task, so a moved pair is two and a change undone is none. A task with no entry in the
-    base is not counted, since no key adds a task yet.
+    base is one added on this machine since the base was written, and counts one, whatever is done
+    to it after; a task list with no base counts none.
     """
     if base is None:
         return 0
     entries = {entry.id: entry for entry in base}
-    return sum(1 for task in tasks if task.id in entries and entries[task.id] != _based(task))
+    return sum(1 for task in tasks if entries.get(task.id) != _based(task))
