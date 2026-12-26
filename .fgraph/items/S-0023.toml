@@ -88,12 +88,13 @@ commit = "9026a2083ee10134c3fa4131d2d0cfdeec869195"
 
 [[tasks]]
 id = "T-0142"
-state = "backlog"
+state = "started"
 title = "Add the decisions of the view on a typed title"
 description = "The module of the view decides what a typed title does, with no effect of its own. One function gives the title of a typed text: the spaces around it dropped, cut to the 1024 characters a title has at Google, and none for a text that is empty or only spaces; the limit is one named constant. One says whether the row of the title may open: the focus is on the tasks and a task list is selected. One takes the view, the store, the save, a callable that gives a new id, the typed text and whether the task goes below or above, and returns the arrangement, as the function that marks a task done does: for a title that is none, a view where the row may not open, or a store that comes back unchanged, the arrangement is the one given, nothing is saved and no id is asked; otherwise it asks for one id, adds the task through the function of the store, saves once, and selects the new row in the column of the tasks with the detail at its top. An error of the save goes to the caller, as for a task marked done. The id is never made here: the type of the callable is named in this module and the caller gives it. Red first for its own reason: each function first in its smallest wrong form, so the new tests fail on their asserts. One assert per test, the marker command, a fake save and a fake giver of ids, no mock. The docstring of the module names the adding.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_add_task.py\nRead only: src/punchlist/store.py, src/punchlist/task.py, tests/view/test_toggle_selected.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the app of the view and of the entry, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_add_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the pure functions new_task_title, opens_title_row and added_task"
 created = 2026-12-26 12:16:32+00:00
+started = 2026-12-26 13:03:58+00:00
 
 [[tasks]]
 id = "T-0143"
