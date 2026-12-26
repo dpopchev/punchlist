@@ -76,13 +76,15 @@ commit = "ff48f11b63dc08d5b12d3dea3f35af451ea0502d"
 
 [[tasks]]
 id = "T-0150"
-state = "started"
+state = "completed"
 title = "Add the decision of the view on an edited title"
 description = "The module of the view decides what i edits and what an edited title does, with no effect of its own. One function, title_to_edit, gives the whole stored title of the selected task with the focus on the tasks, or of the selected task list with the focus on the task lists, and none where no row opens: the focus on the detail, a task list that shows no task with the focus on its tasks, a row that is not there, a store with no task list. One function, edited_title, takes the view, the store, the save and the typed text and returns the arrangement, as the function that adds a task does: change, save whole, follow. It uses the trimming and the limit of 1024 characters that the title of a new task has. Nothing changes and nothing is saved for a title that is empty or only spaces, for a typed text equal to the stored title as it stands, compared before the trimming so that a stored title with spaces around it is kept, for a trimmed title equal to the one held, and for a view where no row opens. Otherwise it gives the store through the function of the store that retitles a task or the one that retitles a task list, saves once, and keeps the view with every selection and the scroll of the detail. An error of the save goes to the caller, as for a task added. Red first for its own reason: each function first in its smallest wrong form, so the new tests fail on their asserts and not on an import. One assert per test, the marker command, a fake save, no mock. The docstring of the module names the editing.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_edit_title.py\nRead only: tests/view/test_add_task.py, tests/view/test_toggle_selected.py, src/punchlist/store.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the module of the app of the view, the modules of the store, of the task and of the entry, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_edit_title.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the pure functions title_to_edit and edited_title"
 created = 2026-12-26 14:54:01+00:00
 started = 2026-12-26 15:38:01+00:00
+completed = 2026-12-26 15:46:44+00:00
+commit = "533b7af252ddaf4926e2ef8b9e8d6606fd713861"
 
 [[tasks]]
 id = "T-0151"
