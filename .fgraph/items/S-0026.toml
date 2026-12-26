@@ -1,5 +1,5 @@
 id = "S-0026"
-state = "started"
+state = "completed"
 title = "u undoes the last change made in the view"
 description = "Left out: a redo, and an undo that outlives the run."
 parent = "F-0004"
@@ -13,7 +13,9 @@ about = [
 complexity = "medium"
 created = 2026-12-25 08:26:39+00:00
 started = 2026-12-26 19:40:34+00:00
+completed = 2026-12-26 20:43:38+00:00
 agent = "sonnet-s0026"
+commit = "ba79df2"
 
 [criterion]
 given = "a view in which a task was marked done and then another task was deleted"
