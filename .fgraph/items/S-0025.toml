@@ -98,3 +98,15 @@ about = [
     "task",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0025 handed S-0025 back on 2026-12-26 with its five Tasks completed at five commits, none with an attribution line, and it landed at e2e1c59. Its runs, reported by the lane and not repeated by the coordinator: the guard 25 passed and 42 xfailed; each later Task seen red on asserts with the stub its description names (13, 7, 7 and 14 failed) and then green; make check 2000, 2021, 2040 and 2063 passed with 42 xfailed, and make check landing 2131 passed with the gate saying no criterion xfail mark is on and the wheel built. With the real punch in tmux at 80 by 24 on an invented store, each key in a write of its own: dd on a subtask removed it alone and the next subtask took the row; dd on the parent removed it with its remaining subtask and the next task was selected; d then j and d then Esc changed neither the frame nor the store; dd on the empty task list and in the detail changed nothing; the removal held after q and a new run. Limits the lane names: d then j and d then Esc were run on a task list with one task, where a move could not be seen, so that j moves nothing rests on the tests; the frame does not show which column has the focus. Its probe of keys in one write found that the rule on a pending d does not hold there, filed as B-0017. Differences from the draft: the code retyped and not applied; the function of the store placed before that of the retitled task list; the docstring of the entry changed as the Task says. No existing test turned, no file outside the briefs, no term proposed. Checked by the coordinator: the log of the branch, every changed line of the source and of the README, and each Task completed at its commit; the tests not read. For the review of the developer."
+noted = 2026-12-26 18:36:46+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "store",
+]
