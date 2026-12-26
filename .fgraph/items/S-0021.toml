@@ -16,6 +16,11 @@ completed = 2026-12-26 08:29:00+00:00
 agent = "sonnet-s0021"
 commit = "96a6fff"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0021, as a user who is not root, with the real `uv run punch` in a fresh clone of main at fa40d59, which holds the landing 96a6fff, kept on disk beside the repository and removed after, the view in tmux at 110 by 24 on its own socket, the home folder, the XDG folders and the three paths of punchlist inside one fresh folder per run, on an invented store: the task list Errands with Buy milk open, Pay rent completed with a completed time, Fix sink with the subtask Call plumber, and the task list Empty with none. Invariant 1: after l and x the row of Buy milk reads [x], the detail gives Status: done and the mark of the selection stays on it; after j and x the row of Pay rent reads [ ], the detail gives Status: open and it stays selected; Fix sink and Call plumber do not change. Invariant 2: after l, x and q, exit 0, the store file holds Buy milk completed with no completed time, Pay rent completed with its time and the two others open; a second run draws Buy milk [x] with Status: done and leaves the file as it was. Invariant 3: x with the focus on the task lists, then l, l, x with the focus on the detail leave seven frames identical; j onto Empty, l, x leave three frames identical; the checksum of the store file is the same before and after; exit 0. No Traceback in any frame. The coordinator read the kept frame after the second x of the first run and the first frame of the second run of invariant 2. Limits: the first run was ended by ending its tmux server, not by q, so it has no exit status; the frames are text and do not show which column holds the focus, which is read from the keys sent; a task marked done holds no completed time, as S-0021#1 gives it."
+on = 2026-12-26 08:31:45+00:00
+
 [criterion]
 given = "a store with a task list holding an open task and a completed task"
 when = "x is pressed in the view with the focus on the tasks"
