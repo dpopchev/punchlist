@@ -1,8 +1,8 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
 them are shown, and the order of the shown ones under a parent with the moves among the siblings
-and the change of a task to the other status, the position of a task added between two others,
-with the base of a pull -- the tasks as the last pull brought them -- and the count of the tasks
-changed since."""
+and the change of a task to the other status, a task added among its siblings, the position of a
+task between two others, with the base of a pull -- the tasks as the last pull brought them -- and
+the count of the tasks changed since."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -193,6 +193,20 @@ def _swapped_positions(tasks: Sequence[Task], first: Task, second: Task) -> tupl
     )
 
 
+def _siblings(tasks: Sequence[Task], task: Task) -> list[Task]:
+    """The shown tasks under the parent of `task`, `task` among them, in the order of the rows.
+
+    A hidden task is never one, and a task whose parent is not among the shown tasks is a
+    top-level one.
+    """
+    shown = shown_tasks(tasks)
+    ids = {each.id for each in shown}
+    parent = None if _is_top(task, ids) else task.parent
+    return _ordered(
+        each for each in shown if (None if _is_top(each, ids) else each.parent) == parent
+    )
+
+
 def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` exchanged with its sibling `step` places on.
 
@@ -206,12 +220,7 @@ def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ..
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    shown = shown_tasks(tasks)
-    ids = {each.id for each in shown}
-    parent = None if _is_top(task, ids) else task.parent
-    siblings = _ordered(
-        each for each in shown if (None if _is_top(each, ids) else each.parent) == parent
-    )
+    siblings = _siblings(tasks, task)
     place = siblings.index(task) + step
     if not 0 <= place < len(siblings) or siblings[place].position == task.position:
         return tuple(tasks)
@@ -320,6 +329,47 @@ def position_between(lower: str | None, upper: str | None) -> str | None:
     if upper is None:
         return low + _MIDDLE
     return _between(low, upper) if low < upper else None
+
+
+def _new_task(task_id: str, title: str, parent: str | None, position: str) -> Task:
+    """An open task made on this machine: no notes, no time of any kind, no link."""
+    return Task(
+        task_id, title, "", TaskStatus.NEEDS_ACTION, None, None, "", parent, position, False, ()
+    )
+
+
+def added_tasks(
+    tasks: Sequence[Task], index: int, *, title: str, task_id: str, below: bool
+) -> tuple[Task, ...]:
+    """The tasks with a new open task of that title and id beside the one in the row at `index`.
+
+    The row is a row of the shown tasks. The new task has the parent of that task and a position
+    that sorts, among its shown siblings, just below it (`below`) or just above it, so the column
+    draws it right after the task and its subtasks, or right before it. It is the last of the
+    tuple, and no other task changes, not even in its position. It holds no notes, no time and no
+    link: the clock is not read on this machine. A task list that shows no task, as one with none
+    or with hidden tasks alone, gets its first task at the top level at row 0. A row that is not
+    there, an id the tasks hold, and a place that is none, as beside a sibling of the same
+    position, give the tasks as they were.
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if any(task.id == task_id for task in tasks):
+        return tuple(tasks)
+    if not arranged:
+        return (*tasks, _new_task(task_id, title, None, _MIDDLE))
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    task = arranged[index]
+    siblings = _siblings(tasks, task)
+    place = siblings.index(task)
+    before = siblings[place - 1].position if place > 0 else None
+    after = siblings[place + 1].position if place + 1 < len(siblings) else None
+    position = (
+        position_between(task.position, after) if below else position_between(before, task.position)
+    )
+    if position is None:
+        return tuple(tasks)
+    return (*tasks, _new_task(task_id, title, task.parent, position))
 
 
 @dataclass(frozen=True)
