@@ -14,6 +14,7 @@ from punchlist.task import (
     moved_up_tasks,
     task_from_json,
     task_to_json,
+    toggled_tasks,
 )
 from punchlist.task_list import TaskList, TaskListError, task_list_from_json, task_list_to_json
 from punchlist.text_file import ReadText, read_text_file
@@ -107,17 +108,21 @@ def moved_up_store(store: Store, index: int) -> Store:
     return Store(_swapped(store.lists, index - 1))
 
 
-def _with_moved_task(
+def _with_changed_task(
     store: Store,
     list_index: int,
     task_index: int,
-    moved: Callable[[Sequence[Task], int], tuple[Task, ...]],
+    changed: Callable[[Sequence[Task], int], tuple[Task, ...]],
 ) -> Store:
-    """The store with the tasks of the task list at `list_index` as `moved` gives them."""
+    """The store with the tasks of the task list at `list_index` as `changed` gives them.
+
+    The store itself comes back when the task list is not there or `changed` leaves its tasks as
+    they were.
+    """
     if not 0 <= list_index < store.list_count:
         return store
     stored = store.lists[list_index]
-    tasks = moved(stored.tasks, task_index)
+    tasks = changed(stored.tasks, task_index)
     if tasks == stored.tasks:
         return store
     return Store(
@@ -134,7 +139,7 @@ def with_moved_down_task(store: Store, list_index: int, task_index: int) -> Stor
     list stay as they were. A task list or a row that is not there, and a task with no shown
     sibling below it, leave the store as it is.
     """
-    return _with_moved_task(store, list_index, task_index, moved_down_tasks)
+    return _with_changed_task(store, list_index, task_index, moved_down_tasks)
 
 
 def with_moved_up_task(store: Store, list_index: int, task_index: int) -> Store:
@@ -142,7 +147,18 @@ def with_moved_up_task(store: Store, list_index: int, task_index: int) -> Store:
 
     As `with_moved_down_task`, the first sibling being the one it leaves alone.
     """
-    return _with_moved_task(store, list_index, task_index, moved_up_tasks)
+    return _with_changed_task(store, list_index, task_index, moved_up_tasks)
+
+
+def with_toggled_task(store: Store, list_index: int, task_index: int) -> Store:
+    """The store with the task in the row `task_index` of the task list `list_index` toggled.
+
+    The row is the row of the column of the tasks of that task list, which shows no hidden task.
+    The task is given the other status, open or completed; every hidden task, the order of the
+    tasks in the tuple, the positions and every other task list stay as they were. A task list or
+    a row that is not there leaves the store as it is, the very same object.
+    """
+    return _with_changed_task(store, list_index, task_index, toggled_tasks)
 
 
 def pulled_store(held: Store, read: Store) -> Store:
