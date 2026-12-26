@@ -39,13 +39,15 @@ commit = "6e8b43ad2d93ede17acf46e62ee12fbd2563f86e"
 
 [[tasks]]
 id = "T-0132"
-state = "started"
+state = "completed"
 title = "Add the base of a pull and the count of the changed tasks"
 description = "Add to the module of the task the base of a pull: a frozen type that keeps of one task what a change made on this machine can differ in, its id, its status, its parent and its position, and nothing else; a pure function that gives the base of some tasks; and a pure function that counts, of some tasks and a base, the tasks whose entry in the base differs from them, one per task. With no base the count is 0. A task marked done and open again is none, and so is a task moved and moved back; a moved pair is two. A task that has no entry in the base is not counted, since no key adds a task yet. The completed time is not in the base: marking a completed task open and done again leaves it without the time Google gave, a fault filed apart, and the time follows the status at Google, so it adds nothing to what is seen. Nothing reads these yet, so the strict marks of the Task before stay on. Red first for its own reason: each function is added first in its smallest wrong form, an empty base and a count of 0, so the new tests fail on their asserts and not on an import. One assert per test, the marker model. The docstring of the module names the base.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_changed_tasks.py\nRead only: src/punchlist/store.py, tests/task/test_toggled_tasks.py, tests/task/test_move_tasks.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the store, of the pull and of the entry, the form of the store file, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_changed_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the type BaseTask and the pure functions based_tasks and changed_task_count"
 created = 2026-12-26 09:10:28+00:00
 started = 2026-12-26 09:20:04+00:00
+completed = 2026-12-26 09:26:45+00:00
+commit = "70cc36452971abad9a39be1d0afcb83c933f1941"
 
 [[tasks]]
 id = "T-0133"
