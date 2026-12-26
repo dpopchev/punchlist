@@ -50,13 +50,15 @@ commit = "e4283def1957913bbf8014c7b65e7527ba5fcc46"
 
 [[tasks]]
 id = "T-0127"
-state = "started"
+state = "completed"
 title = "Add the change of status of a task to the store"
 description = "Add to the module of the store a pure function that gives the store with the task in a row of one task list given the other status, in the form of the move of a task down in a store: the row is a row of the shown arrangement of that task list; every hidden task, the order of the tasks in the tuple, the positions and every other task list stay as they were; a task list or a row that is not there gives the store as it is, the very same object, so the caller can tell that nothing changed. The private helper that applies a change of the tasks of one task list, which the two moves use, is renamed to say change and not move; the two moves keep their behavior and their tests pass unchanged. The form of the store file gains no field. Red first for its own reason: the function is added first in its smallest wrong form, returning the store given, so the new tests fail on their asserts. One assert per test, the marker model.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_toggle_tasks.py\nRead only: src/punchlist/task.py, tests/store/test_move_tasks.py, tests/store/test_hidden_kept.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the view and of its app, the reading and the writing of the store file, the pull, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_toggle_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the pure function with_toggled_task"
 created = 2026-12-25 14:28:40+00:00
 started = 2026-12-26 08:01:04+00:00
+completed = 2026-12-26 08:04:30+00:00
+commit = "e4078363b5d2d2eca335f37da05a9388b6739d13"
 
 [[tasks]]
 id = "T-0128"
