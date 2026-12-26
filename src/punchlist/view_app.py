@@ -21,6 +21,7 @@ from punchlist.view import (
     View,
     added_task,
     column_rows,
+    edited_title,
     focused_row,
     frame_titles,
     move_selected_down,
@@ -32,6 +33,7 @@ from punchlist.view import (
     opens_title_row,
     selected_row,
     shown_window,
+    title_to_edit,
     toggle_selected_task,
     unsaved_line,
 )
@@ -107,9 +109,15 @@ class ColumnText(Static):
 # What the row of the title says while it is empty.
 _TITLE_HINT = "Title of the new task: Enter saves, Esc cancels"
 
+# What the row says while it is emptied on the way to another title.
+_EDIT_HINT = "Title: Enter saves, Esc cancels"
+
 
 class TitleRow(Input):
-    """The row at the bottom that takes the title of a new task, shown only while it is typed.
+    """The row at the bottom that takes a title, shown only while it is typed.
+
+    It takes the title of a new task, empty at first, or the title to edit, held at first with the
+    cursor at its end.
 
     It is disabled and not shown otherwise, so it never holds the focus. While it is open it takes
     the keys that type a letter, so the keys of the view move nothing, and Enter and Esc too, all
@@ -125,16 +133,27 @@ class TitleRow(Input):
             self.text = text
 
     def __init__(self) -> None:
-        super().__init__(id="title", max_length=TITLE_LIMIT, placeholder=_TITLE_HINT, disabled=True)
+        super().__init__(
+            id="title",
+            max_length=TITLE_LIMIT,
+            placeholder=_TITLE_HINT,
+            select_on_focus=False,
+            disabled=True,
+        )
 
     @property
     def is_open(self) -> bool:
         """Whether the row is shown and takes the keys."""
         return self.display
 
-    def open(self) -> None:
-        """Show the row empty and give it the focus at once, so the next key already types in it."""
-        self.value = ""
+    def open(self, title: str = "", hint: str = _TITLE_HINT) -> None:
+        """Show the row holding `title` and give it the focus at once, the next key types in it.
+
+        The cursor stands at the end of the title, and nothing of it is selected.
+        """
+        self.placeholder = hint
+        self.value = title
+        self.cursor_position = len(title)
         self.disabled = False
         self.display = True
         self.app.set_focus(self)
@@ -161,7 +180,7 @@ class TitleRow(Input):
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above"}
-    | {"left", "right", "quit"}
+    | {"edit_title", "left", "right", "quit"}
 )
 
 
@@ -197,7 +216,12 @@ class ViewApp(App[None]):
     elsewhere it does nothing. o and O, with the focus on the tasks, open a row at the bottom for
     the title of a new task below or above the selected one: the keys type their letters there and
     move nothing, Enter saves the task at once and selects it, and Esc, or Enter on a title that is
-    empty or only spaces, closes the row and adds nothing. A save that fails leaves the order, the
+    empty or only spaces, closes the row and adds nothing. i opens the same row holding the title
+    of the selected task, with the focus on the tasks, or of the selected task list, with the focus
+    on the task lists, the cursor at its end: Enter saves the new title at once, shown everywhere
+    the view shows it, and Esc, Enter on a title that is empty or only spaces, and Enter on the
+    title as it was, change nothing and save nothing; with the focus on the detail, or on a task
+    list that shows no task, i does nothing. A save that fails leaves the order, the
     status or the tasks as they were. Under the columns one line says which sync is set up, or that
     the change could not be saved; the row of the title stands under it while it is typed.
     """
@@ -221,6 +245,7 @@ class ViewApp(App[None]):
         Binding("x", "mark_done", "Done"),
         Binding("o", "add_below", "Add below"),
         Binding("O", "add_above", "Add above"),
+        Binding("i", "edit_title", "Edit title"),
         Binding("h", "left", "Left"),
         Binding("l", "right", "Right"),
         Binding("enter", "right", "Right", show=False),
@@ -235,6 +260,7 @@ class ViewApp(App[None]):
         self._new_id = new_id
         self._view = View()
         self._below = True
+        self._editing = False
         self._opened = self._view
 
     def compose(self) -> ComposeResult:
@@ -321,6 +347,7 @@ class ViewApp(App[None]):
         if not opens_title_row(self._view, self._store):
             return
         self._below = below
+        self._editing = False
         self._opened = self._view
         self.query_one(TitleRow).open()
 
@@ -332,9 +359,25 @@ class ViewApp(App[None]):
         """Open the row for the title of a task to add above the selected one."""
         self._open_title(below=False)
 
+    def action_edit_title(self) -> None:
+        """Open the row holding the title of the selected task or task list, to edit it."""
+        title = title_to_edit(self._view, self._store)
+        if title is None:
+            return
+        self._editing = True
+        self._opened = self._view
+        self.query_one(TitleRow).open(title, _EDIT_HINT)
+
     def on_title_row_typed(self, event: TitleRow.Typed) -> None:
-        """Add the task of the title typed, saved at once, against the task selected at o."""
+        """Save the title typed at once: a task added, or the title edited, against the opened view.
+
+        The view is the one the row was opened against, o or O adding below or above the task then
+        selected, and i giving the title to the task or task list then selected.
+        """
         opened = self._opened
+        if self._editing:
+            self._arrange(lambda view, store, save: edited_title(opened, store, save, event.text))
+            return
         self._arrange(
             lambda view, store, save: added_task(
                 opened, store, save, self._new_id, event.text, below=self._below
@@ -354,6 +397,7 @@ def show_view(store: Store, sync: Sync, save: SaveStore, new_id: NewId) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
     `save` is given the whole store each time the order of the task lists or of the tasks, the
-    status of a task, or the tasks of a task list, changes; `new_id` names each task added.
+    status of a task, the title of a task or task list, or the tasks of a task list, changes;
+    `new_id` names each task added.
     """
     ViewApp(store, sync, save, new_id).run()

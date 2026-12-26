@@ -31,12 +31,12 @@ def _task(id: str, position: str, *, done: bool = False) -> Task:
 
 def _based(id: str, tasks: tuple[Task, ...]) -> StoredList:
     """A task list whose base is its tasks as they stand."""
-    return StoredList(TaskList(id, id, ""), tasks, based_tasks(tasks))
+    return StoredList(TaskList(id, id, ""), tasks, based_tasks(tasks), id)
 
 
 _ONE = (_task("a", "1"), _task("b", "2"))
 _STORE = Store((_based("l1", _ONE), _based("l2", (_task("x", "1"),))))
-_ENTRY = {"id": "a", "status": "needsAction", "parent": None, "position": "1"}
+_ENTRY = {"id": "a", "status": "needsAction", "parent": None, "position": "1", "title": "a"}
 
 
 def _text_with_base(base: object) -> str:

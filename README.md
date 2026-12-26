@@ -87,20 +87,39 @@ changes its position. A task added has no notes and no due date, and no sync pus
 store cannot be saved, the line under the columns says that the change could not be saved and no
 task is added.
 
+## Editing a title
+
+With the focus on the tasks, `i` opens the row at the bottom, under the line that says which sync
+is set up, holding the title of the selected task with the cursor at its end; with the focus on the
+task lists it holds the title of the selected task list. While it is open the keys of the view,
+`j`, `k`, `h`, `l`, `x`, `q`, `J`, `K`, `o`, `O` and `i`, type their letters and move nothing.
+`Enter` saves the new title at once and closes the row; the title shows wherever the view shows it,
+the detail and the edges of the frame included, and holds after `q` and a new run. `Esc` closes the
+row and changes nothing, and so do `Enter` on a title that is empty or only spaces and `Enter` on
+the title as it was, which save nothing. The spaces around the title are dropped, and the row takes
+no more than the 1024 characters of a title at Google. With the focus on the detail, on a task list
+that shows no task and in a store with no task list `i` does nothing; the notes and the due date
+are not edited yet. No sync pushes the change yet, so `punch pull` refuses first, while the store
+holds a title changed since the last pull; asked to go on, it puts the title back as Google has it.
+If the store cannot be saved, the line under the columns says that the change could not be saved
+and the title stays as it was.
+
 ## The pull and the changes made here
 
 `punch pull` refuses to replace a change made on this machine since the last pull. While the store
 holds one it prints one line, `Nothing pulled: 1 change made on this machine since the last pull
 would be replaced. Run punch pull --force to pull anyway.`, with the count of the changes and
 `changes` for more than one, sends no request, changes no file and exits with the status 1.
-A change is a task marked done or open again, a task moved and a task added, a moved task
-counting as two since it exchanges its position with another; a task marked and marked back, or
-moved and moved back, is none, a task added counts one however it is changed after, and a task list
-moved is not one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces the
-changes by the account, a task added included, which is gone after it, as no sync pushes it; the
-next `punch pull` then runs with no refusal. A store that was never pulled, the demo and a store
-written before this one count no change, so the first `punch pull` replaces it with no question,
-as it replaces the demo.
+A change is a task marked done or open again, a task moved, a task added, a task given another
+title and a task list given another title; a moved task counts as two since it exchanges its
+position with another. A task marked and marked back, moved and moved back, or given its title
+back, is none, a task added counts one however it is changed after, and a task list moved is not
+one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces the changes by
+the account, a task added included, which is gone after it, as no sync pushes it, and a title
+changed, which is Google's again; the next `punch pull` then runs with no refusal. A store that was
+never pulled, the demo and a store written before this one count no change, so the first
+`punch pull` replaces it with no question, as it replaces the demo. A store pulled before the
+titles were kept reads each title as it stands, so a title changed from then on is counted.
 
 ## Install
 
