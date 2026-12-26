@@ -25,13 +25,14 @@ invariants = [
 
 [[tasks]]
 id = "T-0125"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of the key x"
 description = "Add the three invariants of the Story as functional tests through the app of the view with the test driver of Textual, in a terminal of 80 by 24, with a fake save that keeps what was saved and a new app over the last store kept for the new run, never through the command. The invented store: a task list with an open task, a hidden one, a completed one with its completed time and a task with a subtask, a task list with one task, and a task list with none. The tests that need x, twenty-three in the sample, carry a strict xfail mark whose one definition line names the Story, and each fails on its assert once the mark is off: x on an open task marks its row done, the detail gives its status as done and it stays selected; x on a completed task makes it open again; x pressed twice leaves it as it was; each x is saved once; the saved task has the other status, and one made open again holds no completed time; the other tasks, the hidden one, the other task lists and the order of the tasks are as they were; a new run shows what was saved. The six that hold already carry no mark and stay as guards: x with the focus on the task lists, on the detail and on a task list with no task changes no row and saves nothing. A test under the strict mark must demand a saved change, so none passes for a wrong reason. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_mark_done.py\nRead only: tests/functional/test_task_order.py, tests/functional/test_hidden_tasks.py, src/punchlist/view_app.py, src/punchlist/view.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, the demo and its tests, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_mark_done.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_mark_done.py, the tests of the criterion through the app of the view, those that need x under a strict xfail mark of this work item"
 created = 2026-12-25 14:28:21+00:00
+started = 2026-12-26 07:47:32+00:00
 
 [[tasks]]
 id = "T-0126"
