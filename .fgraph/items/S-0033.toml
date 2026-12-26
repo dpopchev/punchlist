@@ -1,0 +1,27 @@
+id = "S-0033"
+state = "backlog"
+title = "Completed tasks stand below the open ones in the column of the tasks"
+description = "Asked by the developer on 2026-12-26 after trying x: he likes the tasks marked done moved to the bottom as a list of the completed ones to see, as a feature request apart from F-0004; the tree was shown and agreed the same day, with both behaviors of the selection after x kept as a setting on his word. The setting is after_done, with the values stay and follow, stay shipped, read from the config file of the user and from the variable PUNCHLIST_AFTER_DONE as the other settings are. It changes two landed behaviors: the order of the column by position alone, which S-0020#2 gives and this replaces for the completed tasks, and the selection that stays on the task after x, which S-0021 landed and which becomes the value follow. It is a rule of what the view shows: no position is written, so the order of Google is not changed by it. Left out: a heading row above the completed tasks with their count, a key that folds them away, any change of what a pull or a push does with a completed task, and the tour of the demo."
+about = [
+    "view",
+    "column",
+    "task",
+    "setting",
+]
+complexity = "medium"
+created = 2026-12-26 08:40:45+00:00
+depends_on = [
+    "S-0021",
+]
+amends = "S-0021"
+
+[criterion]
+given = "a store with a task list that holds open and completed tasks mixed, some of them subtasks of one parent"
+when = "punch runs"
+invariants = [
+    "the column of the tasks shows the open tasks first in their order and the completed ones below them in theirs, and the same among the subtasks of one parent; a completed parent stands below with all its subtasks",
+    "x on an open task puts it down among the completed ones at once, and x on a completed task puts it back among the open ones at the place its position gives it",
+    "nothing but the status is saved by x: the position and the parent of every task in the store file are as they were",
+    "J and K move a task among the tasks of its own group, open or completed, under the same parent, and never past the other group",
+    "with the shipped default the selection stays on the row after x, so the task that takes that row is selected; with the setting after_done at follow the selection goes with the task; any other value of the setting is refused in one line that names it, before the view opens, with the exit status 1",
+]
