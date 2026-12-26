@@ -39,12 +39,13 @@ commit = "559e54206baf317dc8cd439dd34a68a42c7bfc4b"
 
 [[tasks]]
 id = "T-0153"
-state = "backlog"
+state = "started"
 title = "Add the removal of a task with its subtasks to the tasks of a task list"
 description = "The module of the task gains a pure function, removed_tasks, that gives the tasks of a task list without the task of a shown row and without every task below it by the parent each names, the hidden ones included and a task reached through a hidden one too, so no task stays whose parent is gone. The tuple keeps its order and every field of the tasks that stay. A row past the last and a negative one give the tasks as they were. A subtask shown at the top level because its parent is hidden is removed alone, its hidden parent staying. The count of the changed tasks gains one rule: it adds one for each entry of the base whose id no task holds, so a deleted task that the last pull brought counts one and each deleted subtask one more, while a task added on this machine and then deleted has no entry and counts none; with no base the count stays none. Red first for its own reason: removed_tasks first giving back the tasks as they were and the count as it is today, so the new tests fail on their asserts and not on an import. One assert per test, the marker model. No existing test is turned. The docstring of the module and that of the count name the removal.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_removed_tasks.py\ntests/task/test_removed_task_count.py\nRead only: src/punchlist/store.py, tests/task/test_changed_tasks.py, tests/task/test_retitled_tasks.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the store, of the view and of the entry, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_removed_tasks.py tests/task/test_removed_task_count.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the pure function removed_tasks and a count of the changed tasks that counts the entries of the base no task has"
 created = 2026-12-26 17:16:18+00:00
+started = 2026-12-26 17:31:56+00:00
 
 [[tasks]]
 id = "T-0154"
