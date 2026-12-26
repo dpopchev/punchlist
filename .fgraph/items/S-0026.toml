@@ -17,6 +17,11 @@ completed = 2026-12-26 20:43:38+00:00
 agent = "sonnet-s0026"
 commit = "ba79df2"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0026 on 2026-12-26 in a plain clone of main at c8e968d, which holds the landing ba79df2, with the real command uv run --locked punch in tmux on its own socket at 80 by 24, each key in a write of its own, on a store written by hand with invented data (Errands: Alpha with Alpha one and Alpha two, Bravo, Charlie; Empty), a capture of the frame and the sha256 of the store file after each key, the reference being the store as punch writes it, 6c6b9fafce28. Invariant 1 holds: x on Bravo (72aec531cf6e), then dd on Alpha (b8e2c6dfc578, Bravo selected); the first u brought Alpha back in its row with both subtasks, Alpha selected, Bravo still done, the store at 72aec531cf6e at once; the second u opened Bravo again, Bravo selected, the store at the reference. Invariant 2 holds: K on a task list, J on a task, x, a task added with o and a typed title, a title edited with i, and dd were each followed by u, and after each u the store was at the reference and the selection where it was before the change. Invariant 3 holds: u with no change left gave the same frame and the same sha, before any change and after the one change was taken back, three presses in a row included; that nothing was saved rests on the sha, the time of the file not being read. Invariant 4 holds: after x and q a new run and u left the task done and the store at b0fa0b81a74d. The view exited 0 after every q and no run printed a traceback. Reported apart: after dd and u, x on the restored task and u twice opened the task again and the second u changed nothing, the deletion not coming back. The coordinator read the kept frames of the two undos of run 1 and they show what the runner reports."
+on = 2026-12-26 20:48:29+00:00
+
 [criterion]
 given = "a view in which a task was marked done and then another task was deleted"
 when = "u is pressed"
