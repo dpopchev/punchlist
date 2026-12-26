@@ -1,5 +1,5 @@
 id = "S-0025"
-state = "backlog"
+state = "started"
 title = "dd deletes the selected task with its subtasks"
 description = "Left out: deleting a task list, which is a later Story, and a question before a task is removed, since u takes a removal back."
 parent = "F-0004"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-25 08:26:38+00:00
+started = 2026-12-26 17:17:16+00:00
+agent = "sonnet-s0025"
 
 [criterion]
 given = "a store with a task list holding a task with two subtasks and another task"
