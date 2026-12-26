@@ -1,5 +1,5 @@
 id = "S-0027"
-state = "backlog"
+state = "started"
 title = "The notes and the due date of a task are edited from the detail"
 description = "It changes what S-0012 landed for the detail: j and k there scroll the text today and will move between its fields. Left out: links, which Google sets, and a time of day for the due date, which Google discards."
 parent = "F-0004"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-25 08:26:41+00:00
+started = 2026-12-26 23:23:52+00:00
+agent = "opus-s0027"
 amends = "S-0012"
 
 [criterion]
