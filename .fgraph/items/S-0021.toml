@@ -1,5 +1,5 @@
 id = "S-0021"
-state = "started"
+state = "completed"
 title = "x marks the selected task done, or open again, and it holds after quitting"
 description = "The first change of a task made in the view. Left out: the guard of the pull, which is the next Story, so until it lands a pull puts the task back as Google has it; the day a task was completed beyond what the detail already shows."
 parent = "F-0004"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-25 08:26:31+00:00
 started = 2026-12-26 07:46:52+00:00
+completed = 2026-12-26 08:29:00+00:00
 agent = "sonnet-s0021"
+commit = "96a6fff"
 
 [criterion]
 given = "a store with a task list holding an open task and a completed task"
