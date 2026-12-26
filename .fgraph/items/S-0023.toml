@@ -52,13 +52,15 @@ commit = "cb2ef5e1fbbf152179cb996a2a09f4748dc81d85"
 
 [[tasks]]
 id = "T-0139"
-state = "started"
+state = "completed"
 title = "Add a task beside a shown task"
 description = "Add to the module of the task a pure function that takes the tasks of a task list, the index of a shown row, a title, an id and whether the new task goes below or above, and returns the tasks with one open task added, last in the tuple. The new task has the id given, the title given, no notes, no due date, no completed time, no links, and the parent of the task of that row. Its position is the one the function of the Task before gives between the task of the row and its next shown sibling under the same parent for below, its previous one for above, the siblings ordered as the column orders them and the hidden ones left out, as the moves do. So below a task with subtasks the new task stands after its subtree, as its next sibling, and beside a subtask it is a subtask of the same parent. Where the task list shows no task the new task is its first, at the top level. Where the index is outside the shown rows, the id is already held by a task, or no position fits, the tasks come back unchanged. No other task changes in any field. The finding of the shown siblings of a task, which the moves hold today, may be taken out into one private function that both read, with no change of what the moves do. Red first for its own reason: the function first giving the tasks back unchanged, so the new tests fail on their asserts. One assert per test, the marker model. The docstring of the module names the adding.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_added_tasks.py\nRead only: src/punchlist/outline.py, tests/task/test_move_tasks.py, tests/task/test_toggled_tasks.py, /home/dimitar/.claude/rules/python.md, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: the modules of the store, of the view and of the entry, the count of the changes, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_added_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the pure function added_tasks"
 created = 2026-12-26 12:16:04+00:00
 started = 2026-12-26 12:36:14+00:00
+completed = 2026-12-26 12:43:31+00:00
+commit = "2bb267506cae559a5eba1fb57bcbe1a6b89ff78f"
 
 [[tasks]]
 id = "T-0140"
