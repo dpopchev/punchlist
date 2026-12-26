@@ -1,0 +1,17 @@
+id = "B-0015"
+state = "backlog"
+title = "Keys that reach punch in the same write as o are typed into the title of the new task"
+description = "Seen by the lane sonnet-s0023 in its run of the real punch in tmux on the branch of S-0023, once on purpose and twice by accident: keys sent in the same tmux send-keys call as o, or as Esc, did not reach the title, and a later separate call typed into the row. The tests of the app post events to the app and cover no write of a real terminal. The cause is not known: the lane suspects the terminal or tmux, as Esc followed at once by a key reads as Alt and a burst may arrive as one chunk; a theory, not checked. Typing by hand, each key in its own write, adds the task as written. Left out: the keys sent in one write with Esc, which is a second case to look at once the cause is known."
+about = [
+    "view",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-26 13:59:09+00:00
+filed_during = "S-0023"
+
+[criterion]
+observed = "With the focus on the tasks, the keys o, a, b, q and Enter sent to the terminal in one write open the row of the title and leave it empty and open: a, b, q and Enter are neither typed into the row nor acted on by the view. No task is added, the store file is unchanged, the view keeps running and exits with no status."
+expected = "The row of the title opens, takes a, b and q in the order they came, and Enter saves a task of the title abq below the selected task: the column of the tasks shows it selected, the row is closed, and the store file holds one task more."
+steps = "In a fresh temporary folder D, with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and XDG_DATA_HOME set under D and PUNCHLIST_STORE_PATH set to a store file under D that holds one task list with one open task (a store file is written by hand in the format of the store, since no command of punch writes a chosen store):\ntmux -L probe new-session -d -x 80 -y 24 'uv run --locked punch'\ntmux -L probe send-keys l\ntmux -L probe send-keys o a b q Enter\ntmux -L probe capture-pane -p\ntmux -L probe kill-server\nThe captured frame shows the row of the title open and empty and no task abq."
+seen_on = "cdf3a41"
