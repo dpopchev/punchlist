@@ -31,7 +31,7 @@ def _task(id: str, position: str, *, done: bool = False) -> Task:
 
 def _based(id: str, tasks: tuple[Task, ...]) -> StoredList:
     """A task list whose base is its tasks as they stand."""
-    return StoredList(TaskList(id, id, ""), tasks, based_tasks(tasks))
+    return StoredList(TaskList(id, id, ""), tasks, based_tasks(tasks), id)
 
 
 _ONE = (_task("a", "1"), _task("b", "2"))

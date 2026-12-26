@@ -20,7 +20,7 @@ def _task(id: str, position: str, parent: str | None = None, *, hidden: bool = F
 _FIRST = (_task("b", "3"), _task("h", "2", hidden=True), _task("a1", "1", "a"), _task("a", "1"))
 _STORE = Store(
     (
-        StoredList(TaskList("l1", "One", ""), _FIRST, based_tasks(_FIRST)),
+        StoredList(TaskList("l1", "One", ""), _FIRST, based_tasks(_FIRST), "One"),
         StoredList(TaskList("l2", "Two", ""), (_task("x", "1"), _task("y", "2"))),
         StoredList(TaskList("l3", "Three", ""), ()),
     )

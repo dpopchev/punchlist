@@ -68,11 +68,13 @@ class StoredList:
     orders the shown ones by their positions, so the move of a task changes the positions of two
     tasks and nothing more. The base is the tasks as the last pull brought them, None for a task
     list that holds none; only a pull writes it, so a change made here is what differs from it.
+    The base title is the title of the task list as that pull brought it, None where the base is.
     """
 
     task_list: TaskList
     tasks: tuple[Task, ...]
     base: tuple[BaseTask, ...] | None = None
+    base_title: str | None = None
 
 
 @dataclass(frozen=True)
@@ -100,10 +102,18 @@ def local_change_count(store: Store) -> int:
     """How many changes the store holds that were made on this machine since the last pull.
 
     The sum, over its task lists, of the tasks that differ from the base of their list or have no
-    entry in it, as one added here; a task list with no base holds none, and moving a task list
-    changes no count.
+    entry in it, as one added here, and of the task lists whose title differs from the base title,
+    one each; a task list with no base holds none, a rename edited back is none, and moving a task
+    list changes no count.
     """
-    return sum(changed_task_count(stored.tasks, stored.base) for stored in store.lists)
+    return sum(
+        changed_task_count(stored.tasks, stored.base) + _renamed(stored) for stored in store.lists
+    )
+
+
+def _renamed(stored: StoredList) -> int:
+    """1 when the task list holds a base title and its title is another, else 0."""
+    return int(stored.base_title is not None and stored.task_list.title != stored.base_title)
 
 
 def _swapped(lists: tuple[StoredList, ...], first: int) -> tuple[StoredList, ...]:
@@ -196,6 +206,23 @@ def with_retitled_task(store: Store, list_index: int, task_index: int, title: st
     return _with_changed_task(store, list_index, task_index, partial(retitled_tasks, title=title))
 
 
+def with_retitled_list(store: Store, list_index: int, title: str) -> Store:
+    """The store with the task list at `list_index` given that title and nothing else changed.
+
+    Its tasks, its base, its base title and every other task list stay as they were, and so does
+    the updated time of the task list, since the clock is not read on this machine; the task list
+    differs from its base title until it is given the title back. An index that is not there and a
+    title the task list holds already give the store as it is, the very same object.
+    """
+    if not 0 <= list_index < store.list_count:
+        return store
+    stored = store.lists[list_index]
+    if stored.task_list.title == title:
+        return store
+    retitled = replace(stored, task_list=replace(stored.task_list, title=title))
+    return Store((*store.lists[:list_index], retitled, *store.lists[list_index + 1 :]))
+
+
 def with_added_task(
     store: Store, list_index: int, task_index: int, *, title: str, task_id: str, below: bool
 ) -> Store:
@@ -223,22 +250,27 @@ def pulled_store(held: Store, read: Store) -> Store:
     A task list is the same task list by its id. One the held store has stays in its place among
     the held ones; one it has not, new at Google, goes after them in the order Google gave; one
     held and not read, deleted at Google, is gone. A task list is whole as Google gave it, its
-    title and its tasks included, and holds the base of those tasks, so the store holds no change
-    made on this machine; this is the one place a base is written. The held store is the order
-    alone.
+    title and its tasks included, and holds the base of those tasks and the base title, so the
+    store holds no change made on this machine; this is the one place a base is written. The held
+    store is the order alone.
     """
     place: dict[str, int] = {}
     for stored in held.lists:
         place.setdefault(stored.task_list.id, len(place))
     ordered = sorted(read.lists, key=lambda stored: place.get(stored.task_list.id, len(place)))
-    return Store(tuple(replace(stored, base=based_tasks(stored.tasks)) for stored in ordered))
+    return Store(
+        tuple(
+            replace(stored, base=based_tasks(stored.tasks), base_title=stored.task_list.title)
+            for stored in ordered
+        )
+    )
 
 
 def store_to_text(store: Store) -> str:
     """The indented JSON of the store, format 1, ending in a newline; one store, one text.
 
-    A task list that holds a base writes it as the key base after its tasks; one with none writes
-    no such key.
+    A task list that holds a base writes it as the key base after its tasks, and a base title as
+    the key base_title after it; one with none writes no such key.
     """
     document: dict[str, object] = {
         "format": _FORMAT,
@@ -251,6 +283,7 @@ def store_to_text(store: Store) -> str:
                     if stored.base is None
                     else {"base": [base_task_to_json(entry) for entry in stored.base]}
                 ),
+                **({} if stored.base_title is None else {"base_title": stored.base_title}),
             }
             for stored in store.lists
         ],
@@ -273,6 +306,21 @@ def _base_from_json(raw: dict[str, object], tasks: Sequence[Task]) -> tuple[Base
     return tuple(base_task_from_json(item, titles) for item in base)
 
 
+def _base_title_from_json(raw: dict[str, object], title: str) -> str | None:
+    """The base title of a stored list's JSON.
+
+    A list that has a base and no key base_title, as a store wrote it before the title was kept,
+    takes its title as it stands, since none could be changed on this machine then; a list with
+    neither has none. Raises StoreError for a base title that is no text.
+    """
+    if "base_title" in raw:
+        base_title = raw["base_title"]
+        if not isinstance(base_title, str):
+            raise StoreError("a list of the store has a base title that is no text")
+        return base_title
+    return title if "base" in raw else None
+
+
 def _stored_list_from_json(raw: object) -> StoredList:
     """Build a stored list from its JSON; raises StoreError, TaskListError or TaskError."""
     if not isinstance(raw, dict):
@@ -281,7 +329,13 @@ def _stored_list_from_json(raw: object) -> StoredList:
     if not isinstance(tasks, list):
         raise StoreError("a list of the store has no tasks")
     stored_tasks = tuple(task_from_json(item) for item in tasks)
-    return StoredList(task_list_from_json(raw), stored_tasks, _base_from_json(raw, stored_tasks))
+    task_list = task_list_from_json(raw)
+    return StoredList(
+        task_list,
+        stored_tasks,
+        _base_from_json(raw, stored_tasks),
+        _base_title_from_json(raw, task_list.title),
+    )
 
 
 def store_from_text(text: str) -> Store:
