@@ -53,12 +53,13 @@ commit = "c6bdc02aa072e28d14241f5ed53c801fa784927f"
 
 [[tasks]]
 id = "T-0162"
-state = "backlog"
+state = "started"
 title = "Add the change of the notes and of the due date of a stored task"
 description = "The task module gains three pure functions: one returns the tasks with the notes of the task at an index replaced, another the tasks with its due date replaced (none takes it away), and a third gives the due date of a day in the form of Google, the day at midnight UTC with milliseconds, with a doctest.\nThe store gains two changes that return the store with the task in a row given those notes or that due date, through the one change of a task the store already has, the base kept. A place that is not there gives the very store.\nTests: one assert each, seen failing on asserts first.\nFiles it changes:\nsrc/punchlist/task.py\nsrc/punchlist/store.py\ntests/task/test_noted_and_dated_tasks.py\ntests/store/test_note_and_date_tasks.py\nRead only: src/punchlist/view.py, tests/store/test_store_base.py\nOut of bounds: the view, the app, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_noted_and_dated_tasks.py tests/store/test_note_and_date_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, with the store with the notes of a task changed and the store with its due date changed"
 created = 2026-12-26 23:22:40+00:00
+started = 2026-12-26 23:55:42+00:00
 
 [[tasks]]
 id = "T-0163"
