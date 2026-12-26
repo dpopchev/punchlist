@@ -34,9 +34,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-# The tests of the behavior of u, which fail until the key is bound; the last Task removes it.
-_NOT_BOUND = pytest.mark.xfail(strict=True, reason="S-0026: u is not bound to the view yet")
-
 
 def _task(
     id: str, title: str, position: str, parent: str | None = None, *, hidden: bool = False
@@ -207,7 +204,6 @@ def _kept(seen: _Seen, store: Store = _STORE) -> Store:
     return store_from_text(store_to_text((store, *seen.saved)[-1]))
 
 
-@_NOT_BOUND
 class TestUAfterADeleteAndAMark:
     def test_the_deleted_task_is_back_in_its_row_with_its_subtasks(self) -> None:
         tasks = _scenario([*_GIVEN, *_U]).tasks
@@ -238,7 +234,6 @@ class TestUKeepsWhatItDoesNotTouch:
         assert _scenario([*_GIVEN, *_U]).line == _SYNC_LINE
 
 
-@_NOT_BOUND
 class TestASecondU:
     def test_the_task_marked_is_open_again(self) -> None:
         assert _last_saved(_scenario([*_GIVEN, *_U, *_U])) == _STORE
@@ -278,29 +273,24 @@ class TestAUWithNothingToUndo:
 
 
 class TestEveryKindOfChangeIsUndone:
-    @_NOT_BOUND
     @_KINDS
     def test_the_store_saved_is_the_store_as_it_was(self, keys: list[str]) -> None:
         assert _last_saved(_scenario([*keys, *_U])) == _STORE
 
-    @_NOT_BOUND
     @_KINDS
     def test_the_text_of_the_store_is_that_of_the_store_as_it_was(self, keys: list[str]) -> None:
         text = store_to_text(_last_saved(_scenario([*keys, *_U])))
         assert text == store_to_text(_STORE)
 
-    @_NOT_BOUND
     @_KINDS
     def test_the_change_and_its_undo_are_two_saves(self, keys: list[str]) -> None:
         assert len(_scenario([*keys, *_U]).saved) == 2
 
-    @_NOT_BOUND
     @_COUNTED
     def test_the_change_counts_none_once_undone(self, keys: list[str]) -> None:
         assert local_change_count(_last_saved(_scenario([*keys, *_U]))) == 0
 
 
-@_NOT_BOUND
 class TestTheSelectionGoesBackToTheViewBeforeTheChange:
     def test_a_task_moved_has_the_tasks_in_their_first_rows(self) -> None:
         assert _scenario([*_TO_ALPHA, "J", *_U]).tasks == _FIRST_FRAME
@@ -329,7 +319,6 @@ class TestTheSelectionGoesBackToTheViewBeforeTheChange:
         assert _marked(_scenario([*_TO_BRAVO, *_DD, *_U])) == "Bravo"
 
 
-@_NOT_BOUND
 class TestSeveralChangesAreUndoneOneByOne:
     def test_three_changes_and_three_us_bring_the_store_back_to_the_first(self) -> None:
         keys = [*_TO_BRAVO, "x", "k", "k", "k", "J", *_DD, *_U, *_U, *_U]
@@ -356,18 +345,15 @@ class TestAUDoesNotReachBeforeThisRun:
         kept = _kept(_scenario([*_TO_ALPHA, *_DD]))
         assert _scenario([*_TO_ALPHA, *_U], kept).saved == ()
 
-    @_NOT_BOUND
     def test_a_new_run_undoes_only_its_own_change(self) -> None:
         kept = _kept(_scenario([*_TO_ALPHA, *_DD]))
         keys = [*_TO_ALPHA, "x", *_U, *_U]
         assert len(_scenario(keys, kept).saved) == 2
 
-    @_NOT_BOUND
     def test_a_new_run_undoes_to_the_store_it_opened_with(self) -> None:
         kept = _kept(_scenario([*_TO_ALPHA, *_DD]))
         assert _last_saved(_scenario([*_TO_ALPHA, "x", *_U, *_U], kept)) == kept
 
-    @_NOT_BOUND
     def test_the_undo_holds_after_a_new_run(self) -> None:
         kept = _kept(_scenario([*_TO_ALPHA, *_DD, *_U]))
         assert _scenario(_TO_ALPHA, kept).tasks == _FIRST_FRAME
@@ -387,7 +373,6 @@ class TestWhileTheTitleIsTyped:
         saved = _last_saved(_scenario([*_TO_ALPHA, "o", *_U, "enter"]))
         assert [task.title for task in saved.lists[0].tasks][-1] == "u"
 
-    @_NOT_BOUND
     def test_u_undoes_again_once_the_row_is_closed(self) -> None:
         keys = [*_TO_BRAVO, "x", "o", "escape", *_U]
         assert _last_saved(_scenario(keys)) == _STORE
@@ -397,7 +382,6 @@ class TestAPendingDThenU:
     def test_the_u_is_used_up_and_undoes_nothing(self) -> None:
         assert len(_scenario([*_TO_BRAVO, "x", "d", *_U]).saved) == 1
 
-    @_NOT_BOUND
     def test_the_next_u_undoes(self) -> None:
         assert _last_saved(_scenario([*_TO_BRAVO, "x", "d", *_U, *_U])) == _STORE
 
@@ -419,7 +403,6 @@ class TestASaveThatFailsOnTheUndoKeeps:
         assert seen.line == _SYNC_LINE
 
 
-@_NOT_BOUND
 class TestASaveThatFailsOnTheUndo:
     def test_the_line_says_the_change_could_not_be_saved(self) -> None:
         seen = _scenario([*_TO_BRAVO, "x", *_U], save=_failing_on(2))
@@ -431,11 +414,9 @@ class TestASaveThatFailsOnTheUndo:
 
 
 class TestTheGuardOfThePull:
-    @_NOT_BOUND
     def test_a_task_deleted_and_brought_back_counts_none(self) -> None:
         assert local_change_count(_last_saved(_scenario([*_TO_ALPHA, *_DD, *_U]))) == 0
 
-    @_NOT_BOUND
     def test_the_pull_is_not_refused_after_the_undo(self) -> None:
         saved = _last_saved(_scenario([*_TO_ALPHA, *_DD, *_U]))
         assert pull_refusal(saved, force=False) is None
@@ -446,29 +427,23 @@ class TestTheGuardOfThePull:
             "Nothing pulled: 4 changes made on this machine"
         )
 
-    @_NOT_BOUND
     def test_the_count_of_the_changes_left_is_that_of_the_first(self) -> None:
         assert local_change_count(_last_saved(_scenario([*_GIVEN, *_U]))) == 1
 
-    @_NOT_BOUND
     def test_the_count_after_both_are_undone_is_none(self) -> None:
         assert local_change_count(_last_saved(_scenario([*_GIVEN, *_U, *_U]))) == 0
 
-    @_NOT_BOUND
     def test_the_task_list_with_its_base_whole_is_as_it_was_after_the_undo(self) -> None:
         saved = _last_saved(_scenario([*_TO_ALPHA, *_DD, *_U]))
         assert saved.lists[0] == _STORE.lists[0]
 
-    @_NOT_BOUND
     def test_the_task_list_with_its_base_title_is_as_it_was_after_the_undo(self) -> None:
         saved = _last_saved(_scenario(["i", *_typed("Zed"), "enter", *_U]))
         assert saved.lists[0] == _STORE.lists[0]
 
-    @_NOT_BOUND
     def test_the_count_holds_in_a_new_run(self) -> None:
         assert local_change_count(_kept(_scenario([*_TO_ALPHA, *_DD, *_U]))) == 0
 
-    @_NOT_BOUND
     def test_a_task_added_here_and_undone_leaves_no_entry_of_it(self) -> None:
         keys = [*_TO_ALPHA, "o", *_typed("New"), "enter", *_U]
         assert "n1" not in _ids(_last_saved(_scenario(keys)))
