@@ -27,7 +27,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0137"
-state = "started"
+state = "completed"
 title = "Add the functional tests of adding a task with o and O"
 description = "Add the five invariants of the Story as functional tests that drive the view as a user does, in the form of the functional tests of marking a task done: keys pressed, the frame read, the store and what a fake save was given read. They build the view with the arguments it has today, on an invented store that holds a base, a task with subtasks, a subtask and a task list with no task. The tests that need the new behavior, 36 in the sample, carry one strict xfail mark whose definition line names the Story: o adds an open task below the selected one and O above it, under the same parent, with the typed title, and the new task is selected; below a task with subtasks it stands after them, and beside a subtask it is a subtask; it is saved once and a second view over what was saved shows it in its place; on a task list with no task o and O add its first task; while the title is typed j, k, h, l, x, q, J, K, o and O type their letters and move nothing. The tests that hold already, 13 in the sample, carry no mark and stay as guards: Esc and Enter on blanks save nothing and leave the tasks as they were, no row stays at the bottom, o does nothing with the focus on the task lists or on the detail, and the line of the sync stays. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_add_task.py\nRead only: tests/functional/test_mark_done.py, tests/functional/test_pull_keeps_changes.py, src/punchlist/view_app.py, src/punchlist/view.py, src/punchlist/store.py, /home/dimitar/.claude/rules/python-tests.md\nOut of bounds: every file of the source, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_add_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -35,6 +35,8 @@ guard = true
 expected_output = "tests/functional/test_add_task.py, the tests of the five invariants driven through the view, those that fail today under one strict xfail mark of this work item"
 created = 2026-12-26 12:15:40+00:00
 started = 2026-12-26 12:18:18+00:00
+completed = 2026-12-26 12:29:27+00:00
+commit = "ddaa3396725c28de00f95acdf6681daf5657889c"
 
 [[tasks]]
 id = "T-0138"
