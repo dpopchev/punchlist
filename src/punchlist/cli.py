@@ -48,10 +48,10 @@ def installed_version(read_version: Callable[[str], str]) -> str:
 
 
 def new_task_id() -> str:
-    """The id of a task added on this machine: `local-` and a random uuid in hex.
+    """The id of a task or a task list added on this machine: `local-` and a random uuid in hex.
 
     Google has no part in it, so the id is one it never gives, and the pull that follows replaces
-    the task by those it gives. It is the effect the view is given to name a new task.
+    the task or task list by those it gives. It is the effect the view is given to name a new one.
     """
     return f"local-{uuid.uuid4().hex}"
 
@@ -87,16 +87,17 @@ def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
     `punch` opens the view of the store and saves it when the user moves a task list or a task,
-    marks a task done or open again, adds a task, naming it by `new_task_id`, gives a task or a
-    task list another title, gives a task its notes, in the editor the variable EDITOR names, or a
-    due date, makes a task a subtask or a top-level task again with > and <, or deletes a task with
-    its subtasks, and takes the last change of the run back with u; with no store file it first
-    writes the demo, a tour of the view, and opens the view on it. `punch login`
-    runs the login; `punch logout` disconnects the account; `punch pull` stores the task lists
-    and tasks of the account, the task lists in the order the store holds, and replaces the demo
-    by them; it refuses, with the status 1, to replace a change made on this machine since the
-    last pull, a task added included, unless `--force` is given. `punch --version` prints the
-    version of the installed package. Any other argument is a usage error (exit 2).
+    marks a task done or open again, adds a task, naming it by `new_task_id`, gives a task or a task
+    list another title, gives a task its notes, in the editor the variable EDITOR names, or a due
+    date, makes a task a subtask or a top-level task again with > and <, deletes a task with its
+    subtasks, adds a task list, naming it by `new_task_id` too, or deletes one with its tasks, and
+    takes the last change of the run back with u; with no store file it first writes the demo, a
+    tour of the view, and opens the view on it. `punch login` runs the login; `punch logout`
+    disconnects the account; `punch pull` stores the task lists and tasks of the account, the task
+    lists in the order the store holds, and replaces the demo by them; it refuses, with the status
+    1, to replace a change made on this machine since the last pull, a task added, a task list added
+    or deleted included, unless `--force` is given. `punch --version` prints the version of the
+    installed package. Any other argument is a usage error (exit 2).
     """
     out = partial(print, flush=True)
     settings = load_settings_or_exit(get_settings, out)

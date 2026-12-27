@@ -313,11 +313,12 @@ class TestWhileTheTitleIsTyped:
 
 
 class TestOWithTheFocusNotOnTheTasks:
-    def test_on_the_task_lists_the_row_does_not_open(self) -> None:
-        assert _scenario(["o"]).title is None
+    def test_on_the_detail_the_row_does_not_open(self) -> None:
+        assert _scenario(["l", "l", "o"]).title is None
 
-    def test_on_the_task_lists_nothing_is_saved(self) -> None:
-        assert _scenario(["o", *_typed("New"), "enter"]).saved == ()
+    def test_on_the_task_lists_no_task_is_added(self) -> None:
+        saved = _scenario(["o", *_typed("New"), "enter"]).saved
+        assert saved[-1].task_count == _STORE.task_count
 
     def test_on_the_detail_nothing_is_saved(self) -> None:
         assert _scenario(["l", "l", "o", *_typed("New"), "enter"]).saved == ()

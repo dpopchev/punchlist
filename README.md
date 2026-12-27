@@ -50,6 +50,30 @@ so it holds after `q` and a new run. Google gives a task list no position, so th
 on this machine alone and no sync pushes it. `punch pull` keeps the places of the task lists the
 store holds, puts one new at Google last and drops one deleted there.
 
+## Adding and deleting a task list
+
+With the focus on the task lists, `o` adds a task list below the selected one and `O` above it. A
+row opens at the bottom of the screen, under the line that says which sync is set up, and takes the
+title as the row of a task does: while it is open the keys of the view type their letters and move
+nothing, `Enter` saves the task list at once and closes the row, and `Esc`, or `Enter` on a title
+that is empty or only spaces, closes it and adds nothing and saves nothing. The spaces around the
+title are dropped and the row takes no more than the 1024 characters of a title. The new task list
+is selected, holds no task and has no detail; the focus stays on the task lists. In a store with no
+task list `o` and `O` add the first one. With the focus on the tasks, `o` and `O` still add a task.
+
+`dd`, with the focus on the task lists, deletes the selected task list. One with no task is deleted
+at once. One that holds tasks, the hidden ones too, asks first on the row at the bottom, `Delete
+this task list with its 3 tasks? y deletes, any other key keeps`, once: `y` deletes the task list
+with its tasks, and any other key, `Esc` and `d` included, keeps it and does nothing else. The first
+`d` shows nothing, as when a task is deleted. The selection goes to the task list that took the
+row of the deleted one, or to the last one; the last task list can be deleted, which leaves the
+view with no task list, no task and no detail, its edges bare, where `o` and `O` add one and `j`,
+`k`, `l`, `x`, `i` and `dd` do nothing. Each change is saved to the store at once, so it holds
+after `q` and a new run, and `u` takes it back, a task list deleted with all its tasks. If the
+store cannot be saved, the line under the columns says that the change could not be saved and the
+task lists stay as they were. A task list made here has no id of Google's, and no sync pushes it or
+its deletion yet; see the pull below.
+
 ## The order of the tasks
 
 With the focus on the tasks, `J` moves the selected task one place down and `K` one place up among
@@ -108,8 +132,8 @@ task at once and closes the row; the task is open, selected, and holds after `q`
 spaces, which saves nothing. The spaces around the title are dropped, and the row takes no more
 than the 1024 characters of a title at Google: a letter typed past them, or a paste that does not
 fit, is not taken. A task list that shows no task takes its first task the same way, after `l`
-puts the focus on its empty column. With the focus on the task lists or on the detail `o` and `O`
-do nothing. The position of the new task sorts it just next to the selected one, and no other task
+puts the focus on its empty column. With the focus on the detail `o` and `O` do nothing, and with
+the focus on the task lists they add a task list. The position of the new task sorts it just next to the selected one, and no other task
 changes its position. A task added has no notes and no due date, and no sync pushes it yet. If the
 store cannot be saved, the line under the columns says that the change could not be saved and no
 task is added.
@@ -164,18 +188,19 @@ top. The first `d` shows nothing and arms the deletion; any other key, `Esc` inc
 does nothing else, as `d` and an invalid motion do in vim: `d` and then `j` moves nothing, `d` and
 then `l` moves no focus, and the next `d` starts again. No question is asked before a task is
 deleted, since `u` takes the deletion back. While the row of the title is open, from `o`, `O` or
-`i`, `d` types its letter and arms nothing. With the focus on the task lists or on the detail, on a
-task list that shows no task and in a store with no task list `dd` does nothing and saves nothing;
-a task list is not deleted yet. No sync pushes the change yet, so `punch pull` refuses first, while
-the store holds a task deleted since the last pull; asked to go on with `punch pull --force`, it
-brings the task back as Google has it. If the store cannot be saved, the line under the columns
+`i`, `d` types its letter and arms nothing. With the focus on the detail, on a task list that shows
+no task and in a store with no task list `dd` does nothing and saves nothing; with the focus on the
+task lists it deletes a task list. No sync pushes the change yet, so `punch pull` refuses first,
+while the store holds a task deleted since the last pull; asked to go on with `punch pull --force`,
+it brings the task back as Google has it. If the store cannot be saved, the line under the columns
 says that the change could not be saved and the tasks stay as they were.
 
 ## Undoing a change
 
 `u` takes back the last change made in this run of the view, with the focus on any column: a task
 list or a task moved, a task made a subtask or a top-level task again, a task marked done or open
-again, a task added, a title, the notes or the due date edited and a task deleted with its subtasks.
+again, a task added, a title, the notes or the due date edited, a task deleted with its subtasks and
+a task list added or deleted, with its tasks.
 Each press takes back one change, so a second `u` takes back the change before it, as far back as
 the store the view opened with and no further. The store as it was before the change is saved whole
 and at once, so it holds after `q` and a new run, and the view comes back as it was then, with the
@@ -193,21 +218,26 @@ holds one it prints one line, `Nothing pulled: 1 change made on this machine sin
 would be replaced. Run punch pull --force to pull anyway.`, with the count of the changes and
 `changes` for more than one, sends no request, changes no file and exits with the status 1. A change
 is a task marked done or open again, a task moved, a task made a subtask or a top-level task again,
-a task added, a task given another title, other notes or another due date, a task deleted and a task
-list given another title; a task counts one however many of its title, its notes and its due date
-changed, and none once each is given back; a moved task counts as two since it exchanges its
-position with another, a task made a subtask or a top-level task again counts one, its parent and
-its position changed together, and the two keys one after the other leave one, since the position it
-takes is not the one it had, and a task deleted counts one, each of its subtasks, the hidden ones
-too, one more. A task marked and marked back, moved and moved back, or given its title back, is
-none, a task added counts one however it is changed after, and none once it is deleted, and a task
-list moved is not one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces
-the changes by the account, a task added included, which is gone after it, as no sync pushes it, a
-title, notes or due date changed, which is Google's again, and a task deleted, which is back; the
-next `punch pull` then runs with no refusal. A change taken back with `u` counts none, as the store
-comes back whole, so a task deleted and brought back leaves the next `punch pull` free to run. A
-store that was never pulled, the demo and a store written before this one count no change, so the
-first `punch pull` replaces it with no question, as it replaces the demo. A store pulled before the
+a task added, a task given another title, other notes or another due date, a task deleted, a task
+list given another title, a task list added and a task list deleted; a task counts one however many
+of its title, its notes and its due date changed, and none once each is given back; a moved task
+counts as two since it exchanges its position with another, a task made a subtask or a top-level
+task again counts one, its parent and its position changed together, and the two keys one after the
+other leave one, since the position it takes is not the one it had, and a task deleted counts one,
+each of its subtasks, the hidden ones too, one more; a task list added counts one, and one more for
+each task added to it, and a task list deleted counts one and one for each task it held at the last
+pull, whatever was changed in it before, since the store remembers it as deleted apart from its task
+lists. A task marked and marked back, moved and moved back, or given its title back, is none, a task
+added counts one however it is changed after, and none once it is deleted, a task list added and
+then deleted is none, and a task list moved is not one, since a pull keeps its place. `punch pull
+--force` pulls anyway and replaces the changes by the account, a task added included, which is gone
+after it, as no sync pushes it, a task list added, which is gone too, a title, notes or due date
+changed, which is Google's again, and a task or a task list deleted, which is back, a task list last
+among those the store holds; the next `punch pull` then runs with no refusal. A change taken back
+with `u` counts none, as the store comes back whole, so a task deleted and brought back leaves the
+next `punch pull` free to run. A store that was never pulled, the demo and a store written before
+this one count no change, so the first `punch pull` replaces it with no question, as it replaces
+the demo. A store pulled before the
 titles, the notes or the due dates were kept reads each of them as it stands, so a change made from
 then on is counted.
 

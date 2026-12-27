@@ -24,9 +24,12 @@ from punchlist.view import (
     NewId,
     Past,
     View,
+    added_list,
     added_task,
     column_rows,
+    deleted_list,
     deleted_task,
+    deletes_list,
     deletes_task,
     due_from_typed,
     edited_due,
@@ -37,12 +40,14 @@ from punchlist.view import (
     focused_row,
     frame_titles,
     indent_selected_task,
+    list_deletion_question,
     move_selected_down,
     move_selected_up,
     moved_down_view,
     moved_left_view,
     moved_right_view,
     moved_up_view,
+    opens_list_title_row,
     opens_title_row,
     outdent_selected_task,
     recorded_change,
@@ -144,6 +149,9 @@ class ColumnText(Static):
 
 # What the row of the title says while it is empty.
 _TITLE_HINT = "Title of the new task: Enter saves, Esc cancels"
+
+# What the row of the title says while it is empty, for a task list.
+_LIST_HINT = "Title of the new task list: Enter saves, Esc cancels"
 
 # What the row says while it is emptied on the way to another title.
 _EDIT_HINT = "Title: Enter saves, Esc cancels"
@@ -262,8 +270,11 @@ class ViewApp(App[None]):
     focus elsewhere it does nothing. o and O, with the focus on the tasks, open a row at the bottom
     for the title of a new task below or above the selected one: the keys type their letters there
     and move nothing, Enter saves the task at once and selects it, and Esc, or Enter on a title that
-    is empty or only spaces, closes the row and adds nothing. i opens the same row holding the title
-    of the selected task, with the focus on the tasks or on the title of the detail, or of the
+    is empty or only spaces, closes the row and adds nothing. With the focus on the task lists o and
+    O open the same row for the title of a task list added below or above the selected one, which
+    Enter saves at once and selects, with no task, the first one in a store with none. i opens the
+    same row holding the title of the selected task, with the focus on the tasks or on the title of
+    the detail, or of the
     selected task list, with the focus on the task lists, the cursor at its end: Enter saves the new
     title at once, shown everywhere the view shows it, and Esc, Enter on a title that is empty or
     only spaces, and Enter on the title as it was, change nothing and save nothing; on a task list
@@ -276,14 +287,18 @@ class ViewApp(App[None]):
     the change at once; the task stays selected, and a first task, a task with subtasks, a subtask
     for > and a top-level task for < change nothing and save nothing. d pressed twice, with the
     focus on the tasks, deletes the selected task with its subtasks and saves the change at once;
-    the selection goes to the task that took its row, or to the last one. The first d shows nothing
-    and any other key, Esc included, ends it and does nothing else; with the focus elsewhere, on a
-    task list that shows no task, and while the row at the bottom is open, d arms nothing. u, with
-    the focus anywhere, takes back the last change made in this run, one per press, back to the
-    store the run opened with: the store as it was before that change is saved whole, and the view
-    comes back as it was then; with no change left it does nothing and saves nothing, and while the
-    row at the bottom is open it types its letter. A save that fails leaves the order, the status,
-    the tasks, the fields or the change not taken back as they were. Under the columns one line
+    the selection goes to the task that took its row, or to the last one. With the focus on the task
+    lists dd deletes the selected task list the same way when it holds no task; when it holds
+    tasks, the hidden ones too, the row at the bottom asks once, y deletes it with its tasks and any
+    other key, Esc included, keeps it and does nothing else. The first d shows nothing and any
+    other key, Esc included, ends it and does nothing else; with the focus on the detail, on a task
+    list that shows no task, in a store with no task list, and while the row at the bottom is open,
+    d arms nothing. u, with the focus anywhere, takes back the last change made in this run, one
+    per press, back to the store the run opened with: the store as it was before that change is
+    saved whole, and the view comes back as it was then; with no change left it does nothing and
+    saves nothing, and while the row at the bottom is open it types its letter. A save that fails
+    leaves the order, the status, the tasks, the fields or the change not taken back as they were.
+    Under the columns one line
     says which sync is set up, that the change could not be saved, or why a field was not edited;
     the row at the bottom stands under it while it is typed.
     """
@@ -297,6 +312,7 @@ class ViewApp(App[None]):
     #tasks, #detail { width: 2fr; border-left: solid $panel; }
     #sync { height: 1; padding: 0 1; }
     #title { dock: bottom; height: 1; border: none; padding: 0 1; display: none; }
+    #ask { dock: bottom; height: 1; padding: 0 1; display: none; }
     """
 
     BINDINGS: ClassVar[list[BindingType]] = [
@@ -337,6 +353,7 @@ class ViewApp(App[None]):
         self._editing: DetailField | None = None
         self._opened = self._view
         self._armed = False
+        self._asking = False
         self._past: Past = ()
 
     def compose(self) -> ComposeResult:
@@ -354,6 +371,7 @@ class ViewApp(App[None]):
                     classes=_classes(self._view, column),
                 )
         yield Static(sync_line(self._sync), id="sync", markup=False)
+        yield Static("", id="ask", markup=False)
         yield TitleRow()
 
     def _title(self, frame: Horizontal) -> None:
@@ -401,19 +419,24 @@ class ViewApp(App[None]):
         return True
 
     async def on_event(self, event: events.Event) -> None:
-        """Use up the key that follows a first d, whatever it is: it does nothing and ends it.
+        """Use up the key that follows a first d, and the key that answers a question.
 
         A key is read here before any binding or widget sees it, so j moves nothing, l and h move
-        no focus, Esc closes nothing, and the next key acts as always. The second d is let through.
+        no focus, Esc closes nothing, and the next key acts as always. The second d is let through
+        after a first. The answer to the question that dd asks about a task list is y, which
+        deletes the task list; any other key, Esc and d included, closes the question and keeps it,
+        and does nothing else.
         """
-        if (
-            self._armed
-            and isinstance(event, events.Key)
-            and not event.is_forwarded
-            and event.key != "d"
-        ):
-            self._armed = False
-            return
+        if isinstance(event, events.Key) and not event.is_forwarded:
+            if self._asking:
+                self._asking = False
+                self.query_one("#ask", Static).display = False
+                if event.key == "y":
+                    self._arrange(deleted_list)
+                return
+            if self._armed and event.key != "d":
+                self._armed = False
+                return
         await super().on_event(event)
 
     def action_down(self) -> None:
@@ -455,12 +478,28 @@ class ViewApp(App[None]):
         return not (row is not None and row.is_open and action in _VIEW_ACTIONS)
 
     def action_delete(self) -> None:
-        """Arm the deletion with a first d where it deletes a task; a second d deletes it, saved."""
+        """Arm the deletion with a first d where it deletes a task or a task list; a second d
+        deletes the task, or the task list that holds no task, saved, or asks about the one that
+        holds tasks."""
         if self._armed:
             self._armed = False
+            self._delete()
+            return
+        self._armed = deletes_task(self._view, self._store) or deletes_list(self._view, self._store)
+
+    def _delete(self) -> None:
+        """Delete the selected task or a task list with no task, or ask about one that has some."""
+        if not deletes_list(self._view, self._store):
             self._arrange(deleted_task)
             return
-        self._armed = deletes_task(self._view, self._store)
+        question = list_deletion_question(self._view, self._store)
+        if question is None:
+            self._arrange(deleted_list)
+            return
+        self._asking = True
+        ask = self.query_one("#ask", Static)
+        ask.update(question)
+        ask.display = True
 
     def action_undo(self) -> None:
         """Take back the last change made in this run, saved at once; with none left, do nothing."""
@@ -471,20 +510,22 @@ class ViewApp(App[None]):
             self._past = without_last_change(past)
 
     def _open_title(self, *, below: bool) -> None:
-        """Open the row at the bottom for the title of a task added below or above the selected."""
-        if not opens_title_row(self._view, self._store):
+        """Open the row at the bottom for the title of a task, or with the focus on the task lists
+        of a task list, added below or above the selected one."""
+        lists = opens_list_title_row(self._view, self._store)
+        if not lists and not opens_title_row(self._view, self._store):
             return
         self._below = below
         self._editing = None
         self._opened = self._view
-        self.query_one(TitleRow).open()
+        self.query_one(TitleRow).open(hint=_LIST_HINT if lists else _TITLE_HINT)
 
     def action_add_below(self) -> None:
-        """Open the row for the title of a task to add below the selected one."""
+        """Open the row for the title of a task, or task list, to add below the selected one."""
         self._open_title(below=True)
 
     def action_add_above(self) -> None:
-        """Open the row for the title of a task to add above the selected one."""
+        """Open the row for the title of a task, or task list, to add above the selected one."""
         self._open_title(below=False)
 
     def action_edit(self) -> None:
@@ -547,12 +588,19 @@ class ViewApp(App[None]):
     def on_title_row_typed(self, event: TitleRow.Typed) -> None:
         """Save what the row typed at once, against the view the row was opened on.
 
-        o or O add a task below or above the task then selected; i, or Enter in the detail, give
+        o or O add a task below or above the task then selected, or with the focus on the task lists
+        a task list below or above the task list then selected; i, or Enter in the detail, give
         the title to the task or task list then selected, or the due date typed to the task. A due
         date that is no day is said in one line and saves nothing.
         """
         opened = self._opened
         match self._editing:
+            case None if opened.focus is Column.LISTS:
+                self._arrange(
+                    lambda view, store, save: added_list(
+                        opened, store, save, self._new_id, event.text, below=self._below
+                    )
+                )
             case None:
                 self._arrange(
                     lambda view, store, save: added_task(
@@ -595,8 +643,9 @@ def show_view(
 
     `save` is given the whole store each time the order of the task lists or of the tasks, the
     status of a task, the title of a task or task list, the notes or the due date of a task, the
-    parent of a task, or the tasks of a task list, changes, a task deleted included, and the store
-    as it was before each change taken back with u; `new_id` names each task added, and
-    `edit_notes` is given the notes to edit and gives back what the editor saved.
+    parent of a task, or the tasks of a task list, changes, a task deleted included, a task list
+    added or deleted, and the store as it was before each change taken back with u; `new_id` names
+    each task and each task list added, and `edit_notes` is given the notes to edit and gives back
+    what the editor saved.
     """
     ViewApp(store, sync, save, new_id, edit_notes).run()
