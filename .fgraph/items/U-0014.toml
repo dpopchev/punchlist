@@ -1,0 +1,16 @@
+id = "U-0014"
+state = "backlog"
+title = "Cut the slowest test of the task-list keys from 64 seconds to under 10"
+description = "Seen by the coordinator on 2026-12-27 in the slowest durations of the criterion run of U-0011: tests/functional/test_edit_task_lists.py::TestTheRowOfTheTitle::test_the_title_is_cut_to_the_limit_of_a_title takes 64.11 seconds, the next slowest test 7 seconds; the test came with S-0029. Every landing runs the suite as its gate, so the minute is paid at each one. The cause is not looked into: the test most likely types more than a thousand keys one by one. No behavior changes. Left out: the time of the suite as a whole, and the tests of the install, which build a wheel."
+about = [
+    "view",
+    "task-list",
+]
+complexity = "low"
+created = 2026-12-27 12:38:50+00:00
+filed_during = "U-0011"
+
+[criterion]
+given = "main at 7676023, where the functional test of the title of a new task list cut to the limit of a title takes 64 seconds of a suite of about 14 minutes"
+when = "make check runs"
+then = "it passes with as many tests as before, and the list of the slowest durations it prints holds no test of the task-list keys longer than 10 seconds; the test still proves that a title is cut to the 1024 characters of a title"
