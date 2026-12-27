@@ -46,3 +46,12 @@ description = "The app module gains the panel of the keys as a modal screen of T
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_key_panel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the class KeysScreen, a modal screen that draws the list of the keys and closes on ?, Esc and q"
 created = 2026-12-27 09:43:43+00:00
+
+[[tasks]]
+id = "T-0179"
+state = "backlog"
+title = "Scroll the panel of the keys with j and k"
+description = "The panel of the keys gains two bindings and one action named action_scroll_list: j scrolls the list one row down and k one row up, each stopping at the first and at the last row. The arrow keys and every other key do nothing in the panel, since its box takes no focus and the scroll bindings of Textual stay inactive. The tests, with the marker view, push the screen themselves at 80 columns by 12 rows, where the list does not fit. Tests first, seen failing on their asserts without the two bindings: 5 of 10 failed in the draft; the test of the arrow keys and those that say j moves nothing behind the panel hold already. No binding of ? is added here.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_key_panel_scroll.py\nRead only: tests/view_app/test_key_panel.py src/punchlist/keys.py\nOut of bounds: a binding of ? in the app, the README, the functional tests, the demo."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_key_panel_scroll.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/view_app.py, the bindings of j and k of the panel and its action that scrolls the list"
+created = 2026-12-27 09:43:52+00:00
