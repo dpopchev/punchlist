@@ -14,6 +14,11 @@ completed = 2026-12-27 11:25:08+00:00
 agent = "sonnet-s0030"
 commit = "03cb9fe"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0030 on 2026-12-27 in a clone of main at 38bd974, which holds 03cb9fe, with the real punch in tmux at 80 by 24 on an invented store of two task lists; the coordinator read two kept frames and one exit file. Invariant 1 holds: ? shows a box titled Keys with the groups Moving, Task lists, Tasks, Detail, Undoing, Quitting and This list, with a row for j k, h l, Enter, J K for the task lists and for the tasks, o O, i, dd, x, the angle keys, u, q, ?, ? Esc q and j k of the panel; twenty j reach the last row. Invariant 2 holds: ?, Esc and q each close the panel to a frame equal to the one before it and q there leaves punch running; x, o, O, i, d, J, K, u, h, l, Enter, the angle keys and the four arrows pressed over the panel leave it shown, and the sha256 of the store is the same in all 30 frames; the last q exits 0 with no Traceback. Invariant 3 holds for the text of the frames: with a task selected in the column of the tasks, and with a field selected in the detail, the frame after closing equals the frame before ?. Edge, apart: ? typed in the open title row reads Alpha? and opens no panel; ? after a first d opens nothing and a following single d deletes nothing; ? over the question of dd on a task list of two tasks closes the question and keeps the task list. Limits: the exit status of the first run was not kept, a fault of the driver of the runner, and the session had ended after q; the reverse video of the selected field is not seen in a plain frame, so the focus kept is shown by the tests alone; at 80 by 12 the runner pressed j twelve times and did not reach the last row, so that edge is inconclusive in its run, the lane having reached it with forty presses in its own probe."
+on = 2026-12-27 11:29:49+00:00
+
 [criterion]
 given = "the view of punch open"
 when = "? is pressed"
