@@ -61,3 +61,14 @@ about = [
     "view",
     "task-list",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The four Tasks T-0181 to T-0184 of U-0011 were filed from the draft of the drafter haiku-u0011, made in a clone of main at 0c722a0, which holds S-0030, on 2026-12-27. Run by the drafter, not by the coordinator: each check exits 1 on main and 0 after its own sample edit, the check of the last one 0 only once the three rewraps are in; make check on the last sample commit gave 3166 passed, as many as main, exit 0. What it found stale: the two docstrings of the module of the outline, which the Then names; the line of 136 columns in the section on adding a task and the line cut short in the section on the pull, both of U-0011#1; and two lines of 101 and 102 columns in the section on the settings, which U-0011#1 does not name and the Then covers, no line of the README being longer than 100 columns. The lines 85 and 87 that the description names no longer pass 100 columns. Read by the drafter and found to hold: the docstrings of the store, of the view and of the module of the task on the hidden tasks, and the sections of the README on the view, on the order of the tasks and on the subtasks. Changes by the coordinator to the draft: the files of the earlier Tasks stand under their own heading in the last Task, and the Task of the docstrings names the module of the task as read only. Limit: the patches of the drafter were not read by the coordinator."
+noted = 2026-12-27 11:49:39+00:00
+mark = "open"
+side = "project"
+about = [
+    "column",
+    "task",
+]
