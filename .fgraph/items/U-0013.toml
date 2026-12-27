@@ -17,3 +17,14 @@ invariants = [
     "the section Subtasks of the README says that > changes nothing on a task drawn at the top level only because its parent is hidden, as the task module does, and no longer that such a task takes > as any top-level task does",
     "the functional tests of the angle keys hold no constant that no test uses, and the suite passes with the count of tests it had",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The README says that > then < always leaves one change for a pull, since the position the task takes is not the one it had, and the run of S-0028 on main showed a store where that is untrue: with the three tasks at the positions 1, 2 and 3, > then < on the middle one left the store file equal to the one before, by its sha256, so the task took its old position back and counts none. Seen by the runner sonnet-s0028 on 2026-12-27 on a store never pulled, so the count of the guard itself was not read. Open: whether the sentence of the README is reworded here to say that the two keys may leave one change, or the behavior is changed so they always leave none. Not taken: a change of the criterion of U-0013 without the word of the developer."
+noted = 2026-12-27 04:51:53+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "pull",
+]
