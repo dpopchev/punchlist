@@ -20,7 +20,7 @@ seen_on = "912d070"
 
 [[tasks]]
 id = "T-0202"
-state = "started"
+state = "completed"
 title = "Add the functional test of the keys of one write after i"
 description = "Add a functional test of the criterion of B-0016, in the manner of the test of the keys of one write after o. The fault no longer shows since B-0015 made every key of the view but q a priority binding of the app, so this Task changes no behavior: it is a guard whose check passes on its first run, and it keeps the fix from being lost for the key i. The test drives the app of the view with the test driver of Textual in a terminal of 80 by 24 with a fake save that keeps what it is given, never the command. The keys of one write are delivered by the simulate_key of the app with no wait between them, so all are in the queue before the first is read. The data is invented: one task list Errands with one open task Alpha. One class holds three tests for the focus on the task lists: the title of the task list is ErrandsX after i, X and Enter; the row of the title is closed at the end; i and X with no Enter leave the row open holding ErrandsX. A second class holds the same three for the focus on the tasks, after l, with the title AlphaX. Each test has one assert; the module has the one category marker functional and no xfail mark. No doc shows a text this Task changes.\nFiles it changes:\ntests/functional/test_keys_after_i.py\nRead only: src/punchlist/view_app.py, tests/functional/test_keys_after_o.py\nOut of bounds: the app of the view and every other file; the keys sent in one write with Esc; the key d, which is B-0017."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_after_i.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -28,6 +28,8 @@ guard = true
 expected_output = "tests/functional/test_keys_after_i.py, six tests of the keys i, X and Enter sent in one burst on the task lists and on the tasks"
 created = 2026-12-27 23:28:35+00:00
 started = 2026-12-27 23:29:12+00:00
+completed = 2026-12-27 23:45:29+00:00
+commit = "a67922689af27c986fbeceeac205efd3b07c479a"
 
 [[knowledge]]
 kind = "finding"
