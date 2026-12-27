@@ -14,6 +14,11 @@ agent = "sonnet-u0011"
 commit = "7676023"
 filed_during = "S-0020"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0011 on 2026-12-27 in a clone of main at 231033f, which holds 7676023; the coordinator read the kept last lines of the run. make sync and make check exit 0 and print 3166 passed in 867.41s, tests passed and all checks passed, the count main had before the change. In the module of the outline the words A hidden task is left out stand twice, at lines 29 and 43, and the words stands at the top level twice, at lines 30 and 44, once in each of the two docstrings. No line of the README is longer than 100 columns: the awk that prints such lines prints nothing. Seen in the same lines and filed apart: one test of the task-list keys takes 64 seconds of the suite."
+on = 2026-12-27 12:38:43+00:00
+
 [criterion]
 given = "main after S-0020, where the docstring of the outline of a task list says that no task is dropped and two lines of an older section of the README are longer than 100 columns"
 when = "make check runs"
