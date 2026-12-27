@@ -1,0 +1,19 @@
+id = "U-0013"
+state = "backlog"
+title = "The README says that > leaves a task drawn at the top level under a hidden parent as it is, and the tests of the angle keys hold no name that nothing uses"
+description = "Filed during S-0028 by the coordinator on 2026-12-27, from reading the diff of the lane sonnet-s0028 before the landing. The function of the task module that makes a task a subtask gives the tasks back as they were for any task that has a parent, a task drawn at the top level under a hidden parent included, and its docstring and the Task T-0168 say so; one sentence of the new section Subtasks of the README reads as if > acted on such a task. The case is met only with tasks pulled from Google, since the view makes no hidden task, so nobody ran it with the real command. The second part is from the hand-back of the lane: the functional tests keep a constant named _TO_CHARLIE that no test uses, as the sample of the drafter did. No behavior changes. Left out: any change of what > or < does."
+about = [
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-27 04:35:51+00:00
+filed_during = "S-0028"
+
+[criterion]
+given = "the checkout with S-0028 landed"
+when = "make check runs"
+invariants = [
+    "the section Subtasks of the README says that > changes nothing on a task drawn at the top level only because its parent is hidden, as the task module does, and no longer that such a task takes > as any top-level task does",
+    "the functional tests of the angle keys hold no constant that no test uses, and the suite passes with the count of tests it had",
+]
