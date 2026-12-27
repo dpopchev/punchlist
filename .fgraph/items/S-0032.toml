@@ -37,13 +37,15 @@ commit = "6b483ea9549096a635266d2341e297aebfe3a4ce"
 
 [[tasks]]
 id = "T-0191"
-state = "started"
+state = "completed"
 title = "Add the step for x to the demo task list Full task"
 description = "Add a step to the task list Full task of the demo, as its fourth step, so that the step that said Next is the fifth. The step is titled Press x: mark done and its notes say, in this order: press l first to put the focus on the tasks; with the focus on the tasks x marks the selected task done, or open again; the task moves below the open ones at once and the selection stays on its row, so the task that takes its place is selected; press x on this step. The step is an open task, and the view draws it among the open ones. The tests of the step, new, read its title and its notes from the demo. The existing test of the demo that turns, one, that a step that says press names a key of the view, is re-aimed by adding x to the keys it knows. The criterion test loses its strict xfail mark, which this Task makes pass. No doc shows the text of a step: the README names the task lists of the tour and not their steps, so no README section changes.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_demo.py\ntests/demo/test_mark_done_step.py\ntests/functional/test_mark_done_tour.py\nOut of bounds: the view and its keys, the store format, the other task lists of the tour, the order of the other steps and their texts."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_mark_done_step.py tests/demo/test_demo.py tests/functional/test_mark_done_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Full task holding a step titled Press x: mark done whose notes say what x does"
 created = 2026-12-27 15:51:12+00:00
 started = 2026-12-27 15:52:33+00:00
+completed = 2026-12-27 16:08:45+00:00
+commit = "e303101fa639b93551831a0d5709a4af38a3717a"
 
 [[knowledge]]
 kind = "finding"
