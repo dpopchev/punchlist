@@ -199,7 +199,8 @@ def _full_task() -> StoredList:
                 6,
                 "Next: list Empty",
                 "Press h, then j until Empty is selected.\n"
-                "A task list can hold no task: its columns stay empty and l does nothing there.",
+                "A task list can hold no task. Press l there: it steps into the empty tasks, "
+                "and o adds its first task.",
             ),
         ),
     )
