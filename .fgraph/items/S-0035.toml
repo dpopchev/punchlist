@@ -41,3 +41,15 @@ description = "Add a step to the task list Full task of the demo, as its sixth s
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_i_edit_step.py tests/demo/test_demo.py tests/demo/test_o_add_step.py tests/functional/test_edit_title_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Full task holding the step titled Press i: edit title as its sixth step"
 created = 2026-12-27 22:19:14+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0200 and T-0201 of S-0035 were filed from the draft of the drafter haiku-s0035, made in a clone of main at ee0cc0a on 2026-12-27, and agreed by the coordinator; the developer reviews the choices below. Its runs, not repeated by the coordinator: make check exit 0 at the first sample commit with 3312 passed and 1 xfailed, and at the second with 3322 passed; make landing exit 0 there; the check of the second Task exit 4 before, its new file missing, and 58 passed after, the seven new tests failing by their asserts when put alone on the parent. Read by the coordinator: the patch of the second Task and the kept frame of the new step with i pressed. Choices: the step is titled Press i: edit title, 19 columns, and i joins the keys the tests of the demo know, so the general tests guard it, unlike the step for o and O; it stands in the task list Full task as its sixth step, after the step o and O and before the step that leads to Empty, which becomes the seventh with a new id; its four lines of notes were written from frames of the real punch: i on a task shows the title on the last line of the screen under the line of the sync, a letter typed is appended at its end, Esc changes nothing, Enter saves and the new title shows in the column, the detail and the bottom edge, and i on the task lists shows the title of the task list. One existing test turns and is re-aimed in the second Task: the test of the step o and O that pinned it just before the step that leads to Empty. Invariant 2 has no new test: it rests on the existing tests of the first run. Limit said by the drafter: a plain capture shows no cursor, so the words on the cursor rest on the appended letter and on the README. Not taken: a title with no Press, guarded by its own tests alone; two steps; the task list Empty. The word row, proposed by the drafter for the row of the title at the bottom, is no term of the record and is not added."
+noted = 2026-12-27 22:19:23+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task",
+]
