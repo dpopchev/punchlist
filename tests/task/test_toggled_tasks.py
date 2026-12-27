@@ -35,8 +35,8 @@ class TestToggledTask:
     def test_a_completed_task_becomes_open(self) -> None:
         assert toggled_task(_task("a", "1", done=True)).status is TaskStatus.NEEDS_ACTION
 
-    def test_a_completed_task_made_open_holds_no_completed_time(self) -> None:
-        assert toggled_task(_task("a", "1", done=True)).completed is None
+    def test_a_completed_task_made_open_keeps_its_completed_time(self) -> None:
+        assert toggled_task(_task("a", "1", done=True)).completed == _DONE_AT
 
     def test_nothing_else_of_an_open_task_changes(self) -> None:
         task = _task("a", "1")
@@ -62,7 +62,7 @@ class TestToggledTask:
             task.notes,
             TaskStatus.NEEDS_ACTION,
             task.due,
-            None,
+            task.completed,
             task.updated,
             task.parent,
             task.position,
@@ -78,6 +78,13 @@ class TestToggledTask:
     def test_twice_gives_an_open_task_as_it_was(self) -> None:
         task = _task("a", "1")
         assert toggled_task(toggled_task(task)) == task
+
+    def test_twice_gives_a_completed_task_as_it_was(self) -> None:
+        task = _task("a", "1", done=True)
+        assert toggled_task(toggled_task(task)) == task
+
+    def test_twice_gives_a_completed_task_its_completed_time(self) -> None:
+        assert toggled_task(toggled_task(_task("a", "1", done=True))).completed == _DONE_AT
 
 
 # Drawn: a, a1, c, b -- a holds a subtask, b is completed; h is hidden and is never a row.

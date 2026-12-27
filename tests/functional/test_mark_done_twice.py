@@ -42,9 +42,6 @@ _STORE = Store(
     )
 )
 
-# Strict: the fault of B-0014 holds until its fix; the Task that makes the fix removes this mark.
-_NOT_YET = pytest.mark.xfail(strict=True, reason="B-0014: a second x gives no completed time back")
-
 
 def _last_saved(keys: Sequence[str]) -> Store:
     """The last store the keys saved, the empty store when they saved none."""
@@ -61,6 +58,5 @@ def _last_saved(keys: Sequence[str]) -> Store:
     return saved[-1] if saved else Store()
 
 
-@_NOT_YET
 def test_the_task_saved_twice_marked_holds_the_completed_time_it_had() -> None:
     assert _last_saved(["l", "x", "x"]).lists[0].tasks[0].completed == _DONE_AT

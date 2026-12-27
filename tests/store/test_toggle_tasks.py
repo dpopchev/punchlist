@@ -61,9 +61,9 @@ class TestAToggle:
     def test_a_completed_task_becomes_open(self) -> None:
         assert _status(with_toggled_task(_STORE, 0, 3), 0, "c") is TaskStatus.NEEDS_ACTION
 
-    def test_a_completed_task_made_open_holds_no_completed_time(self) -> None:
+    def test_a_completed_task_made_open_keeps_its_completed_time(self) -> None:
         toggled = with_toggled_task(_STORE, 0, 3)
-        assert [t.completed for t in toggled.lists[0].tasks if t.id == "c"] == [None]
+        assert [t.completed for t in toggled.lists[0].tasks if t.id == "c"] == [_DONE_AT]
 
     def test_the_task_list_at_the_index_alone_changes(self) -> None:
         assert with_toggled_task(_STORE, 1, 0).lists[0] == _STORE.lists[0]
