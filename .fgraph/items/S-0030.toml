@@ -1,5 +1,5 @@
 id = "S-0030"
-state = "backlog"
+state = "started"
 title = "The keys of the view are shown by ?"
 description = "It changes the rule that no screen stands in front of another (U-0005#1) for this one panel. Left out: a row of key hints always on the screen."
 parent = "F-0004"
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-25 08:26:46+00:00
+started = 2026-12-27 09:44:27+00:00
+agent = "sonnet-s0030"
 
 [criterion]
 given = "the view of punch open"
