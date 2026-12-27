@@ -40,12 +40,13 @@ commit = "079d13497cbe52ef8e90861f779d4124656fc12a"
 
 [[tasks]]
 id = "T-0201"
-state = "backlog"
+state = "started"
 title = "Add the step for i to the demo task list Full task"
 description = "Add a step to the task list Full task of the demo, as its sixth step, titled Press i: edit title, 19 columns of the 20 a title may take. It stands after the step o and O: add a task and before the step that leads to the task list Empty, which moves from the sixth place to the seventh, its id changing with its number. Its notes are exactly these four lines: Press l first, to put the focus on the tasks: i edits the title of the selected task. Then: With the focus on the task lists, i edits the title of the selected task list. Then: i opens a row at the bottom, under the line of the sync, holding the title with the cursor at its end. Then: Enter saves the new title, Esc leaves the row and changes nothing. The key i joins the keys the tests of the demo know, so the general tests of the demo guard this step too. The new tests of the step, seven, marked model, in one new file, read its title, its place just after the step o and O and just before the step that leads to Empty, and each sentence of its notes. The one test that pinned the step o and O just before the step that leads to Empty is re-aimed to pin it just before the step that presses i, and renamed for it. The functional test of the criterion loses its strict xfail mark and the object of the mark, which this step makes pass; the landing gate refuses a mark left on. No doc shows the text of a step: the README names the task lists of the tour and not their steps, and its section on editing a title already says what i does.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_demo.py\ntests/demo/test_i_edit_step.py\ntests/demo/test_o_add_step.py\ntests/functional/test_edit_title_tour.py\nOut of bounds: the view, the README, the other steps and the other stories of the tour, and the order of the steps of Full task, which is the work of S-0043."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_i_edit_step.py tests/demo/test_demo.py tests/demo/test_o_add_step.py tests/functional/test_edit_title_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Full task holding the step titled Press i: edit title as its sixth step"
 created = 2026-12-27 22:19:14+00:00
+started = 2026-12-27 22:20:42+00:00
 
 [[knowledge]]
 kind = "finding"
