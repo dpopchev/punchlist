@@ -30,11 +30,11 @@ class TestATaskAddedHere:
         assert changed_task_count(tasks, based_tasks(_TASKS)) == 2
 
     def test_a_task_with_no_entry_marked_done_counts_one(self) -> None:
-        tasks = toggled_tasks((*_TASKS, _task("z", "99")), 4)
+        tasks = toggled_tasks((*_TASKS, _task("z", "99")), 3)
         assert changed_task_count(tasks, based_tasks(_TASKS)) == 1
 
     def test_a_task_with_no_entry_marked_and_unmarked_again_counts_one(self) -> None:
-        tasks = toggled_tasks(toggled_tasks((*_TASKS, _task("z", "99")), 4), 4)
+        tasks = toggled_tasks(toggled_tasks((*_TASKS, _task("z", "99")), 3), 4)
         assert changed_task_count(tasks, based_tasks(_TASKS)) == 1
 
     def test_a_task_with_no_entry_and_a_task_marked_count_two(self) -> None:

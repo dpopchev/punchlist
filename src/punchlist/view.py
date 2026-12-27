@@ -129,12 +129,13 @@ def _changed_task(
 def move_selected_down(view: View, store: Store, save: SaveStore) -> Arrangement:
     """Move the selected entry of the focused column one place down: change, save whole, follow.
 
-    With the focus on the tasks it is the selected task, one place down among the tasks under its
-    parent, its subtasks with it; with the focus on the task lists it is the selected task list;
-    with the focus on the detail nothing moves. On the last place and with nothing selected
-    nothing changes and nothing is saved. The moved entry stays selected, and the other
-    selections and the field of the detail are kept. Raises what `save` raises, StoreError or
-    OSError; the caller then goes on with the view and the store it had.
+    With the focus on the tasks it is the selected task, one place down among the tasks of its own
+    group, open or completed, under its parent, its subtasks with it; with the focus on the task
+    lists it is the selected task list; with the focus on the detail nothing moves. On the last
+    place of its group and with nothing selected nothing changes and nothing is saved. The moved
+    entry stays selected, and the other selections and the field of the detail are kept. Raises
+    what `save` raises, StoreError or OSError; the caller then goes on with the view and the store
+    it had.
     """
     match view.focus:
         case Column.LISTS:

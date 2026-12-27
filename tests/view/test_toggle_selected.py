@@ -18,7 +18,7 @@ def _task(id: str, position: str, *, done: bool = False, hidden: bool = False) -
     return Task(id, id, "", status, None, completed, "", None, position, hidden, ())
 
 
-# The rows of the first task list are a, c (completed) and d, a hidden b between a and c; the
+# The rows of the first task list are a, d and c (completed), a hidden b between a and c; the
 # second holds a hidden task alone, the third none.
 _STORE = Store(
     (
@@ -70,7 +70,7 @@ class TestXOnATask:
         assert _status(_last(saved), "a") is TaskStatus.COMPLETED
 
     def test_a_completed_task_is_saved_open(self) -> None:
-        _, saved = _toggled(View(Column.TASKS, 0, 1))
+        _, saved = _toggled(View(Column.TASKS, 0, 2))
         assert _status(_last(saved), "c") is TaskStatus.NEEDS_ACTION
 
     def test_the_change_is_saved_once(self) -> None:
@@ -82,11 +82,11 @@ class TestXOnATask:
         assert arranged.store == _last(saved)
 
     def test_the_hidden_task_between_is_as_it_was(self) -> None:
-        arranged, _ = _toggled(View(Column.TASKS, 0, 1))
+        arranged, _ = _toggled(View(Column.TASKS, 0, 2))
         assert _status(arranged.store, "b") is TaskStatus.NEEDS_ACTION
 
-    def test_the_selected_row_stays(self) -> None:
-        arranged, _ = _toggled(View(Column.TASKS, 0, 1))
+    def test_the_selection_follows_the_task_to_the_row_where_it_stands(self) -> None:
+        arranged, _ = _toggled(View(Column.TASKS, 0, 0))
         assert arranged.view.task_selected == 1
 
     def test_the_selected_task_list_stays(self) -> None:

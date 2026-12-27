@@ -80,7 +80,7 @@ class TestToggledTask:
         assert toggled_task(toggled_task(task)) == task
 
 
-# Drawn: a, a1, b, c -- a holds a subtask; h is hidden and is never a row.
+# Drawn: a, a1, c, b -- a holds a subtask, b is completed; h is hidden and is never a row.
 _TASKS = (
     _task("c", "4"),
     _task("h", "2", hidden=True),
@@ -103,7 +103,7 @@ class TestToggledTasks:
         assert _statuses(toggled_tasks(_TASKS, 1))["a1"] is TaskStatus.COMPLETED
 
     def test_a_completed_task_in_its_row_becomes_open(self) -> None:
-        assert _statuses(toggled_tasks(_TASKS, 2))["b"] is TaskStatus.NEEDS_ACTION
+        assert _statuses(toggled_tasks(_TASKS, 3))["b"] is TaskStatus.NEEDS_ACTION
 
     def test_the_parent_keeps_its_status(self) -> None:
         assert _statuses(toggled_tasks(_TASKS, 1))["a"] is TaskStatus.NEEDS_ACTION
@@ -112,7 +112,7 @@ class TestToggledTasks:
         assert _statuses(toggled_tasks(_TASKS, 0))["a1"] is TaskStatus.NEEDS_ACTION
 
     def test_the_other_tasks_are_as_they_were(self) -> None:
-        assert [task for task in toggled_tasks(_TASKS, 3) if task.id != "c"] == [
+        assert [task for task in toggled_tasks(_TASKS, 2) if task.id != "c"] == [
             task for task in _TASKS if task.id != "c"
         ]
 
@@ -120,7 +120,7 @@ class TestToggledTasks:
         assert [task.id for task in toggled_tasks(_TASKS, 0)] == ["c", "h", "a1", "b", "a"]
 
     def test_a_hidden_task_is_no_row(self) -> None:
-        assert _statuses(toggled_tasks(_TASKS, 3))["c"] is TaskStatus.COMPLETED
+        assert _statuses(toggled_tasks(_TASKS, 2))["c"] is TaskStatus.COMPLETED
 
     def test_a_row_past_the_last_gives_the_tasks_as_they_were(self) -> None:
         assert toggled_tasks(_TASKS, 4) == _TASKS

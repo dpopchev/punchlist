@@ -321,15 +321,15 @@ class TestTheSelectionGoesBackToTheViewBeforeTheChange:
 
 class TestSeveralChangesAreUndoneOneByOne:
     def test_three_changes_and_three_us_bring_the_store_back_to_the_first(self) -> None:
-        keys = [*_TO_BRAVO, "x", "k", "k", "k", "J", *_DD, *_U, *_U, *_U]
+        keys = [*_TO_BRAVO, "x", "k", "k", "k", "x", *_DD, *_U, *_U, *_U]
         assert _last_saved(_scenario(keys)) == _STORE
 
     def test_two_us_of_three_changes_leave_the_first_change(self) -> None:
-        keys = [*_TO_BRAVO, "x", "k", "k", "k", "J", *_DD, *_U, *_U]
+        keys = [*_TO_BRAVO, "x", "k", "k", "k", "x", *_DD, *_U, *_U]
         assert _scenario(keys).saved[-1].lists[0].tasks[4].status is TaskStatus.COMPLETED
 
     def test_a_u_more_than_the_changes_made_saves_nothing_more(self) -> None:
-        keys = [*_TO_BRAVO, "x", "k", "k", "k", "J", *_DD, *_U, *_U, *_U, *_U, *_U]
+        keys = [*_TO_BRAVO, "x", "k", "k", "k", "x", *_DD, *_U, *_U, *_U, *_U, *_U]
         assert len(_scenario(keys).saved) == 6
 
     def test_a_change_after_a_u_is_undone_by_the_next_u(self) -> None:
