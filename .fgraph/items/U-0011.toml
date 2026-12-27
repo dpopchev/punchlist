@@ -14,3 +14,14 @@ filed_during = "S-0020"
 given = "main after S-0020, where the docstring of the outline of a task list says that no task is dropped and two lines of an older section of the README are longer than 100 columns"
 when = "make check runs"
 then = "it passes with as many tests as before; the docstrings of the two functions of the column of the tasks that give the outline and its tasks say that the hidden tasks are left out and that a task whose parent is not among the shown ones stands at the top level, and no line of the README is longer than 100 columns"
+
+[[knowledge]]
+kind = "finding"
+text = "The change of S-0029 leaves two more lines of the README for this cleanup: in the section on adding a task, the line that begins \"the focus on the task lists they add a task list.\" passes 100 columns, and in the section on the pull the line \"the demo. A store pulled before the\" is cut short in the middle of its paragraph. Read by the coordinator in the change of the branch of S-0029 at 5b0eba5 on 2026-12-27, before its landing; no gate reads the width of the README. Not fixed in S-0029, whose Tasks were completed."
+noted = 2026-12-27 08:31:29+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task-list",
+]
