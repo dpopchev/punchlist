@@ -289,15 +289,16 @@ def moved_up_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
 def toggled_task(task: Task) -> Task:
     """The task with the other status: open becomes completed, completed becomes open.
 
-    A completed task made open holds no completed time, since Google never gives an open task
-    one; an open task made completed gets none here, the clock is not read on this machine. Every
-    other field stays as it was.
+    The completed time is kept as it is: a completed task made open keeps the time it had, so
+    marked done again it gets that time back, and an open task made completed keeps the time it
+    holds, none when it never had one, since the clock is not read on this machine. Every other
+    field stays as it was.
     """
     match task.status:
         case TaskStatus.NEEDS_ACTION:
             return replace(task, status=TaskStatus.COMPLETED)
         case TaskStatus.COMPLETED:
-            return replace(task, status=TaskStatus.NEEDS_ACTION, completed=None)
+            return replace(task, status=TaskStatus.NEEDS_ACTION)
         case _:
             assert_never(task.status)
 

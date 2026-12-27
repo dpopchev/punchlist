@@ -10,7 +10,7 @@ about = [
 complexity = "low"
 created = 2026-12-26 09:10:06+00:00
 started = 2026-12-27 17:08:12+00:00
-agent = "haiku-b0014"
+agent = "sonnet-b0014"
 filed_during = "S-0022"
 amends = "S-0021"
 
@@ -22,22 +22,40 @@ seen_on = "fa40d59"
 
 [[tasks]]
 id = "T-0192"
-state = "backlog"
+state = "completed"
 title = "Add the functional test of x pressed twice on a completed task"
 description = "Add the functional test of the criterion of B-0014 for the view. Through the app of the view, driven by the keys l, x and x with the test driver of Textual over an invented store whose one task list holds one completed task with a completed time, the last store saved must hold that task with the completed time it had. The test is one assert, marked functional, with a fake save that keeps what it is given, and carries one strict xfail mark, one object named _NOT_YET, since the fault holds until the next Task, which makes the fix and removes the mark; the landing gate refuses it left on. This Task is a guard: its check passes on its first run with one test expected to fail.\nFiles it changes:\ntests/functional/test_mark_done_twice.py\nOut of bounds: every file under src, the README, every other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_mark_done_twice.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_mark_done_twice.py, the functional test of the criterion of B-0014 under one strict xfail mark named _NOT_YET"
 created = 2026-12-27 17:07:44+00:00
+started = 2026-12-27 17:08:39+00:00
+completed = 2026-12-27 17:09:22+00:00
+commit = "fd38fcc1acde1c637d20873726618d55dfc23516"
 
 [[tasks]]
 id = "T-0193"
-state = "backlog"
+state = "completed"
 title = "Keep the completed time of a task marked open again"
 description = "Keep the completed time of a task through a change of its status, in both directions, so that a second change gives back the time the task had. A completed task made open keeps the time it had, and an open task made completed keeps the time it holds: none when it never had one, since the clock is not read on this machine. The docstring of the change of status says so. The section Done and open of the README, which says that a task made open again holds no completed time, is changed here to say that the time is kept and comes back when the task is marked done again; every README line stays at 100 columns or under. The existing tests that turn, four, each re-aimed and renamed here: two of the unit tests of the change of status, one of the store tests of the change of status, one of the functional tests of x. Two unit tests are added for a completed task changed twice. The functional test of the criterion loses its strict xfail mark _NOT_YET, so the landing gate passes. One assert each; no clock is read in a test.\nFiles it changes:\nsrc/punchlist/task.py\n./README.md\ntests/task/test_toggled_tasks.py\ntests/store/test_toggle_tasks.py\ntests/functional/test_mark_done.py\ntests/functional/test_mark_done_twice.py\nOut of bounds: the store module, the view, the detail, the pull, the format of the store file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_toggled_tasks.py::TestToggledTask::test_a_completed_task_made_open_keeps_its_completed_time tests/task/test_toggled_tasks.py::TestToggledTask::test_twice_gives_a_completed_task_as_it_was tests/task/test_toggled_tasks.py::TestToggledTask::test_twice_gives_a_completed_task_its_completed_time tests/store/test_toggle_tasks.py::TestAToggle::test_a_completed_task_made_open_keeps_its_completed_time tests/functional/test_mark_done.py::TestTheChangeIsSavedAtOnce::test_a_task_reopened_keeps_its_completed_time tests/functional/test_mark_done_twice.py::test_the_task_saved_twice_marked_holds_the_completed_time_it_had -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the change of status that keeps the completed time in both directions"
 created = 2026-12-27 17:07:55+00:00
+started = 2026-12-27 17:09:24+00:00
+completed = 2026-12-27 17:27:01+00:00
+commit = "6d12f97ffc6d3a3a96df460fc413df493c18599b"
+
+[[tasks]]
+id = "T-0194"
+state = "completed"
+title = "Restore the word dropped from the README section Done and open"
+description = "The rewrap of the paragraph of the README section Done and open, made by the earlier Task of this item, dropped the word machine: the sentence now reads that the time is not read on this and no sync pushes it yet, and one line of the paragraph was left short. Put the word back, so the sentence reads: one marked done here holds none, since the time is not read on this machine and no sync pushes it yet. Rewrap the paragraph from the sentence that begins A task made open again to its end, so that every line is filled to 100 columns or under and no line is left short in the middle; change no other word of the README. Found by the coordinator on 2026-12-27 in the diff of the hand-back of the lane haiku-b0014.\nFiles it changes:\n./README.md\nOut of bounds: every file under src and under tests, every other section of the README."
+check = "bash -c 'tr \"\\n\" \" \" < README.md | grep -q \"one marked done here holds none, since the time is not read on this machine and no sync pushes it yet\" && test -z \"$(awk \"length > 100\" README.md)\"'"
+expected_output = "./README.md, the sentence of the section Done and open on the completed time whole again, every line at 100 columns or under"
+created = 2026-12-27 17:29:02+00:00
+started = 2026-12-27 17:29:22+00:00
+completed = 2026-12-27 17:44:52+00:00
+commit = "aacf572eafee34b8a5bd56ae87b660d201323db4"
 
 [[knowledge]]
 kind = "finding"

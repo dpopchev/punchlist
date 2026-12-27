@@ -183,8 +183,9 @@ class TestTheChangeIsSavedAtOnce:
     def test_the_saved_task_is_open_again(self) -> None:
         assert _statuses(_last_saved([*_TO_BRAVO, "x"])).get("b") is TaskStatus.NEEDS_ACTION
 
-    def test_a_task_reopened_holds_no_completed_time(self) -> None:
-        assert getattr(_task_of(_last_saved([*_TO_BRAVO, "x"]), "b"), "completed", "") is None
+    def test_a_task_reopened_keeps_its_completed_time(self) -> None:
+        saved = _task_of(_last_saved([*_TO_BRAVO, "x"]), "b")
+        assert getattr(saved, "completed", "") == "2026-01-02T10:00:00.000Z"
 
     def test_the_other_tasks_are_saved_as_they_were(self) -> None:
         saved = _tasks(_last_saved([*_TO_ALPHA, "x"]))
