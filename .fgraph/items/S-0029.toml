@@ -1,5 +1,5 @@
 id = "S-0029"
-state = "backlog"
+state = "started"
 title = "o and O add a task list and dd deletes one"
 description = "Left out: moving a task to another task list."
 parent = "F-0004"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-25 08:26:44+00:00
+started = 2026-12-27 06:34:46+00:00
+agent = "sonnet-s0029"
 
 [criterion]
 given = "a store with two task lists, one of them holding tasks"
