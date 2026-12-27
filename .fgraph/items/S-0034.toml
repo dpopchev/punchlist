@@ -51,3 +51,15 @@ description = "Rewrite the second line of the notes of the step of the task list
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_empty_step.py tests/demo/test_demo.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the note of the step Next: list Empty saying that l steps into the empty tasks and o adds the first task"
 created = 2026-12-27 18:57:45+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0195 to T-0197 of S-0034 were filed from the draft of the drafter haiku-s0034, made in a clone of main at 81789f7 on 2026-12-27, and agreed by the coordinator; the developer reviews the choices below. Its runs, not repeated by the coordinator: make check exit 0 at the first two sample commits with 3299 passed and 1 xfailed, then 3305 passed, and make check landing exit 0 at the third with 3308 passed; the check of the second Task 4 failed before and 5 passed after, that of the third 3 failed before and 3 passed after. Read by the coordinator: the whole patch, the existing tests of the demo, and the kept frame of the step selected. Differing from the draft, by the coordinator and not run: the sentence on O reads that O does the same and adds the task above the selected one, since the draft said that O opens the row above the selected one while the row for the title opens at the bottom for both keys, as the docstring of the app of the view says; the checks of the second and third Tasks also run the existing tests of the demo. Choices: the step stands in the task list Full task as its fifth step, titled o and O: add a task, before the step that leads to Empty, which becomes the sixth with a new id; one step names both keys; o and O are not added to the keys the tests of the demo know, since each known key must have a step whose title begins with Press and that key, so the general tests of the demo do not guard this step and its own tests do. Invariant 3, that a store holding the demo of an older punch opens as it is, has no new test: it rests on the existing tests that a store file that exists is never given the demo, and on the run of the criterion. Not taken: two steps, one per key; the task list Empty, which must hold no task. Overlap with S-0043 and the later stories of the tour: the same function of the demo module."
+noted = 2026-12-27 18:57:54+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task",
+]
