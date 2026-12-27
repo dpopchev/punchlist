@@ -26,7 +26,8 @@ class Outline:
 def outline_of(tasks: Iterable[Task]) -> Outline:
     """The outline of the tasks of one task list, the first row selected.
 
-    A task whose parent is not among the tasks stands at the top level, so none is dropped.
+    A hidden task is left out. A task whose parent is not among the shown tasks
+    stands at the top level, so no shown task is dropped.
     """
     return Outline(
         tuple(
@@ -37,7 +38,11 @@ def outline_of(tasks: Iterable[Task]) -> Outline:
 
 
 def outline_tasks(tasks: Iterable[Task]) -> tuple[Task, ...]:
-    """The tasks in the order of the rows, so the row at an index stands for the task there."""
+    """The shown tasks in the order of the rows, so the row at an index stands for the task there.
+
+    A hidden task is left out. A task whose parent is not among the shown tasks
+    stands at the top level, as in the rows.
+    """
     return tuple(task for task, _ in arranged_tasks(tasks))
 
 
