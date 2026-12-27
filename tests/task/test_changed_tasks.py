@@ -28,9 +28,9 @@ _TASKS = (_task("a", "10"), _task("b", "20", done=True), _task("c", "30"), _task
 
 
 class TestBasedTasks:
-    def test_each_task_gives_its_id_status_parent_position_and_title(self) -> None:
+    def test_each_task_gives_its_id_status_parent_position_title_notes_and_due_date(self) -> None:
         assert based_tasks((_task("d", "5", "c", done=True),)) == (
-            BaseTask("d", TaskStatus.COMPLETED, "c", "5", "d"),
+            BaseTask("d", TaskStatus.COMPLETED, "c", "5", "d", "notes", None),
         )
 
     def test_the_entries_keep_the_order_of_the_tasks(self) -> None:

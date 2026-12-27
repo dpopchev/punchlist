@@ -141,7 +141,8 @@ class TestOAddsATaskBelow:
         assert _below(_TO_ALPHA).detail.startswith("Title: New")
 
     def test_the_detail_gives_its_status_as_open(self) -> None:
-        assert _below(_TO_ALPHA).detail.splitlines()[:2] == ["Title: New", "Status: open"]
+        lines = _below(_TO_ALPHA).detail.splitlines()[:4]
+        assert lines == ["Title: New", "Notes:", "Due:", "Status: open"]
 
     def test_the_other_rows_are_as_they_were(self) -> None:
         assert _below(_TO_ALPHA).tasks.splitlines()[2:] == ["  [ ] Bravo", "    [ ] Bravo sub"]

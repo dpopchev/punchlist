@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.outline import outline_tasks
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
@@ -42,9 +43,9 @@ _STORE = Store(
 )
 
 
-def _tasks(row: int, list_selected: int = 0, scrolled: int = 0) -> View:
+def _tasks(row: int, list_selected: int = 0, field: DetailField = DetailField.TITLE) -> View:
     """The view with the focus on the tasks, the task list and the row selected."""
-    return View(Column.TASKS, list_selected, row, scrolled)
+    return View(Column.TASKS, list_selected, row, field)
 
 
 def _drawn(store: Store, list_index: int = 0) -> list[str]:
@@ -89,18 +90,18 @@ class TestJOnTheTasks:
             2,
         )
 
-    def test_the_focus_the_task_list_and_the_scroll_of_the_detail_are_kept(
+    def test_the_focus_the_task_list_and_the_field_of_the_detail_are_kept(
         self, saved: list[Store]
     ) -> None:
-        arranged = move_selected_down(_tasks(0, 0, 2), _STORE, saved.append)
+        arranged = move_selected_down(_tasks(0, 0, DetailField.DUE), _STORE, saved.append)
         assert (
             arranged.view.focus,
             arranged.view.list_selected,
-            arranged.view.detail_scrolled,
+            arranged.view.field_selected,
         ) == (
             Column.TASKS,
             0,
-            2,
+            DetailField.DUE,
         )
 
     def test_the_whole_store_is_saved_once(self, saved: list[Store]) -> None:

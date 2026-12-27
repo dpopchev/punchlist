@@ -22,18 +22,25 @@ title.
 A title longer than its column is one row cut with `…`, its mark, indent and done mark counted in
 the width, and is never wrapped; the detail shows the title of the task whole, wrapped. The
 selected row of the column with the focus is drawn in reverse; in the other columns the selected
-row keeps its `>` mark. With the focus on the detail its first line is drawn in reverse. A column
+row keeps its `>` mark. The detail shows the title, the notes, the due date as a day, the status
+and the links of the task; `Notes:` and `Due:` stand there with nothing after them for a task that
+has none, so that each can be given. With the focus on the detail, `j` and `k` move between its
+three fields, the title, the notes and the due date, and stop at the first and the last; the first
+row of the selected field is drawn in reverse, and the title is selected again when the detail
+shows another task. The status and the links are not selected: `x` marks a task done. A column
 with more rows than the terminal leaves it shows a window over them, which moves only when the
 selected row would leave it, as in vim, so the selected row of each column stays in sight with
 `j`, `k`, `J` and `K`; another task list shows its tasks from the top, and a terminal made smaller
 brings the selected row back into the window. No mark shows the rows above or below the window.
-The detail scrolls by line with `j` and `k`. A task that Google marks hidden is not shown in the
-column of the tasks, nor in the detail or on the bottom edge, and no key shows it; a completed task
-is shown, marked `[x]`. A subtask whose parent is hidden stands at the top level, and a task list
-whose tasks are all hidden reads as one with no task: its column is empty, and `l` and `Enter` put
-the focus on it, where `o` adds the first task. The store keeps every hidden task as it was,
-`punch pull` included. The line that says which sync is set up stays under the frame. `h`, `j`,
-`k`, `l`, `Enter`, `J`, `K` and `q` act as before.
+The detail breaks a line longer than its column into rows at the spaces, a row of the notes kept
+under its field, and its window counts those rows, so the selected field stays in sight too; notes
+longer than the terminal show the part the window holds. A task that Google marks hidden is not
+shown in the column of the tasks, nor in the detail or on the bottom edge, and no key shows it; a
+completed task is shown, marked `[x]`. A subtask whose parent is hidden stands at the top level,
+and a task list whose tasks are all hidden reads as one with no task: its column is empty, and `l`
+and `Enter` put the focus on it, where `o` adds the first task. The store keeps every hidden task
+as it was, `punch pull` included. The line that says which sync is set up stays under the frame.
+`h`, `l`, `Enter`, `J`, `K` and `q` act as before, and so do `j` and `k` in the other two columns.
 
 ## The order of the task lists
 
@@ -97,12 +104,35 @@ task lists it holds the title of the selected task list. While it is open the ke
 the detail and the edges of the frame included, and holds after `q` and a new run. `Esc` closes the
 row and changes nothing, and so do `Enter` on a title that is empty or only spaces and `Enter` on
 the title as it was, which save nothing. The spaces around the title are dropped, and the row takes
-no more than the 1024 characters of a title at Google. With the focus on the detail, on a task list
-that shows no task and in a store with no task list `i` does nothing; the notes and the due date
-are not edited yet. No sync pushes the change yet, so `punch pull` refuses first, while the store
-holds a title changed since the last pull; asked to go on, it puts the title back as Google has it.
-If the store cannot be saved, the line under the columns says that the change could not be saved
-and the title stays as it was.
+no more than the 1024 characters of a title at Google. With the focus on the detail and its title
+selected, `i` and `Enter` open the same row for the title of the task the detail shows. On a task
+list that shows no task and in a store with no task list `i` does nothing. No sync pushes the change
+yet, so `punch pull` refuses first, while the store holds a title changed since the last pull; asked
+to go on, it puts the title back as Google has it. If the store cannot be saved, the line under the
+columns says that the change could not be saved and the title stays as it was.
+
+## Editing the detail
+
+With the focus on the detail, `j` and `k` move between its fields, the title, the notes and the due
+date, and `i` or `Enter` edits the selected one; `l` there does nothing, and elsewhere `Enter` moves
+the focus right as before. The title is edited on the row at the bottom, as with `i` on the tasks.
+The due date is edited on the same row, which holds the day as `2027-01-15`: `Enter` saves the day
+typed, kept as Google keeps a due date, at midnight UTC, and the row emptied takes the date away.
+The spaces around the day are dropped. A text that is no day of the calendar, `2027-02-30` or
+`tomorrow`, is refused in one line under the columns, the row closes and nothing is saved; `Esc`
+closes the row and changes nothing, and so does the day as it was. A due date has no time of day.
+
+The notes open in the editor that the variable `EDITOR` names, a program with its arguments as the
+shell splits them, such as `EDITOR="code --wait"`; the view gives the terminal to the editor and is
+drawn again when it ends. What the editor saves becomes the notes, saved at once, with the one
+newline that ends the file dropped; notes saved as they were save nothing, and the notes take no
+more than the 8192 characters of the notes at Google. The notes go through a file only the user can
+read, removed once the editor ends, and are never written to the log. With `EDITOR` not set or
+empty, an editor that cannot be started, or one that ends with an error, the notes stay as they
+were and one line under the columns says why; `VISUAL` is not read. A task with no notes or no due
+date shows `Notes:` and `Due:` with nothing after them, so both can be given. Each change holds
+after `q` and a new run, and `u` takes it back. With the focus on the detail of a task list that
+shows no task, `j`, `k`, `i` and `Enter` do nothing. Links and a time of day are not edited.
 
 ## Deleting a task
 
@@ -124,36 +154,38 @@ says that the change could not be saved and the tasks stay as they were.
 ## Undoing a change
 
 `u` takes back the last change made in this run of the view, with the focus on any column: a task
-list or a task moved, a task marked done or open again, a task added, a title edited and a task
-deleted with its subtasks. Each press takes back one change, so a second `u` takes back the change
-before it, as far back as the store the view opened with and no further. The store as it was before
-the change is saved whole and at once, so it holds after `q` and a new run, and the view comes back
-as it was then, with the same focus, the same task list and the same task selected. Nothing is kept
-after `q`, so a change made in an earlier run is not undone, and `u` with no change left does
-nothing and saves nothing. While the row of the title is open, `u` types its letter; a `u` after a
-first `d` is the key that ends it and undoes nothing. There is no redo yet. If the store cannot be
-saved, the line under the columns says that the change could not be saved, and the change stays,
-so that the next `u` tries it again.
+list or a task moved, a task marked done or open again, a task added, a title, the notes or the due
+date edited and a task deleted with its subtasks. Each press takes back one change, so a second `u`
+takes back the change before it, as far back as the store the view opened with and no further. The
+store as it was before the change is saved whole and at once, so it holds after `q` and a new run,
+and the view comes back as it was then, with the same focus, the same task list and the same task
+selected. Nothing is kept after `q`, so a change made in an earlier run is not undone, and `u` with
+no change left does nothing and saves nothing. While the row at the bottom is open, `u` types its
+letter; a `u` after a first `d` is the key that ends it and undoes nothing. There is no redo yet. If
+the store cannot be saved, the line under the columns says that the change could not be saved, and
+the change stays, so that the next `u` tries it again.
 
 ## The pull and the changes made here
 
 `punch pull` refuses to replace a change made on this machine since the last pull. While the store
 holds one it prints one line, `Nothing pulled: 1 change made on this machine since the last pull
 would be replaced. Run punch pull --force to pull anyway.`, with the count of the changes and
-`changes` for more than one, sends no request, changes no file and exits with the status 1.
-A change is a task marked done or open again, a task moved, a task added, a task given another
-title, a task deleted and a task list given another title; a moved task counts as two since it
-exchanges its position with another, and a task deleted counts one, each of its subtasks, the hidden
-ones too, one more. A task marked and marked back, moved and moved back, or given its title back, is
-none, a task added counts one however it is changed after, and none once it is deleted, and a task
-list moved is not one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces
-the changes by the account, a task added included, which is gone after it, as no sync pushes it, a
-title changed, which is Google's again, and a task deleted, which is back; the next `punch pull`
-then runs with no refusal. A change taken back with `u` counts none, as the store comes back whole,
-so a task deleted and brought back leaves the next `punch pull` free to run. A store that was never
-pulled, the demo and a store written before this one count no change, so the first `punch pull`
-replaces it with no question, as it replaces the demo. A store pulled before the titles were kept
-reads each title as it stands, so a title changed from then on is counted.
+`changes` for more than one, sends no request, changes no file and exits with the status 1. A change
+is a task marked done or open again, a task moved, a task added, a task given another title, other
+notes or another due date, a task deleted and a task list given another title; a task counts one
+however many of its title, its notes and its due date changed, and none once each is given back; a
+moved task counts as two since it exchanges its position with another, and a task deleted counts
+one, each of its subtasks, the hidden ones too, one more. A task marked and marked back, moved and
+moved back, or given its title back, is none, a task added counts one however it is changed after,
+and none once it is deleted, and a task list moved is not one, since a pull keeps its place. `punch
+pull --force` pulls anyway and replaces the changes by the account, a task added included, which is
+gone after it, as no sync pushes it, a title, notes or due date changed, which is Google's again,
+and a task deleted, which is back; the next `punch pull` then runs with no refusal. A change taken
+back with `u` counts none, as the store comes back whole, so a task deleted and brought back leaves
+the next `punch pull` free to run. A store that was never pulled, the demo and a store written
+before this one count no change, so the first `punch pull` replaces it with no question, as it
+replaces the demo. A store pulled before the titles, the notes or the due dates were kept reads each
+of them as it stands, so a change made from then on is counted.
 
 ## Install
 

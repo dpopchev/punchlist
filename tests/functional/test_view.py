@@ -129,7 +129,7 @@ class TestJAndKMoveTheSelectionInTheFocusedColumnAndTheColumnsToItsRightFollow:
         assert _scenario(["j"]).tasks == "> [ ] Post letter"
 
     def test_another_task_list_shows_the_detail_of_its_first_task(self) -> None:
-        assert _scenario(["j"]).detail == "Title: Post letter\nStatus: open"
+        assert _scenario(["j"]).detail == "Title: Post letter\nNotes:\nDue:\nStatus: open"
 
     def test_k_selects_the_previous_task_list(self) -> None:
         assert _scenario(["j", "k"]).lists == "> Trips\n  Errands\n  Nothing"
@@ -140,7 +140,7 @@ class TestJAndKMoveTheSelectionInTheFocusedColumnAndTheColumnsToItsRightFollow:
         )
 
     def test_another_task_shows_its_detail(self) -> None:
-        assert _scenario(["l", "j"]).detail == "Title: Book hotel\nStatus: open"
+        assert _scenario(["l", "j"]).detail == "Title: Book hotel\nNotes:\nDue:\nStatus: open"
 
     def test_k_on_the_tasks_selects_the_previous_task(self) -> None:
         assert _scenario(["l", "j", "k"]).tasks == (
@@ -172,13 +172,10 @@ class TestLAndEnterMoveTheFocusRightAndHLeft:
             "  [ ] Plan trip\n>   [ ] Book hotel\n  [ ] Buy milk\n  [x] Pay rent"
         )
 
-    def test_j_on_the_detail_scrolls_it_one_line(self) -> None:
-        assert _scenario(["l", "l", "j"]).detail == (
-            "Notes:\n  Book the hotel\n  Check the visa\nDue: 2026-12-31\nStatus: open\n"
-            "Links:\n  Map: http://x.test/map"
-        )
+    def test_j_on_the_detail_moves_no_line_of_it(self) -> None:
+        assert _scenario(["l", "l", "j"]).detail == _scenario([]).detail
 
-    def test_k_on_the_detail_scrolls_it_one_line_back(self) -> None:
+    def test_k_on_the_detail_moves_no_line_of_it(self) -> None:
         assert _scenario(["l", "l", "j", "k"]).detail == _scenario([]).detail
 
     def test_j_on_the_detail_leaves_the_selected_task_alone(self) -> None:

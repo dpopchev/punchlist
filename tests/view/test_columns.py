@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -67,6 +68,7 @@ def test_the_detail_is_that_of_the_selected_task() -> None:
         "Notes:",
         "  n1",
         "  n2",
+        "Due:",
         "Status: open",
     ]
 
@@ -74,15 +76,15 @@ def test_the_detail_is_that_of_the_selected_task() -> None:
 def test_the_detail_follows_the_selected_task() -> None:
     assert column_lines(View(task_selected=2), _STORE, Column.DETAIL) == [
         "Title: b",
+        "Notes:",
+        "Due:",
         "Status: open",
     ]
 
 
-def test_the_detail_starts_at_the_line_it_is_scrolled_to() -> None:
-    assert column_lines(View(detail_scrolled=3), _STORE, Column.DETAIL) == [
-        "  n2",
-        "Status: open",
-    ]
+def test_the_detail_gives_every_line_whatever_field_is_selected() -> None:
+    view = View(Column.DETAIL, field_selected=DetailField.DUE)
+    assert column_lines(view, _STORE, Column.DETAIL) == column_lines(View(), _STORE, Column.DETAIL)
 
 
 def test_a_task_list_with_no_task_gives_no_line_of_detail() -> None:

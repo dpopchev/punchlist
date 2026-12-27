@@ -50,4 +50,5 @@ def test_a_done_mark_and_a_style_pair_in_the_title_of_a_task_are_shown_whole() -
 
 
 def test_a_link_in_the_notes_of_a_task_is_shown_whole() -> None:
-    assert "  [link=https://example.invalid]note[/link]" in _shown("detail")
+    rows = "".join(row.strip() for row in _shown("detail").splitlines())
+    assert "[link=https://example.invalid]note[/link]" in rows

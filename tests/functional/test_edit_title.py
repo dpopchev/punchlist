@@ -383,11 +383,11 @@ class TestWhileTheTitleIsTyped:
 
 
 class TestIWithTheFocusNotOnATitle:
-    def test_on_the_detail_the_row_does_not_open(self) -> None:
-        assert _scenario(["l", "l", "i"]).title is None
+    def test_on_the_title_of_the_detail_the_row_opens_holding_it(self) -> None:
+        assert _scenario(["l", "l", "i"]).title == "Alpha"
 
-    def test_on_the_detail_nothing_is_saved(self) -> None:
-        assert _scenario(["l", "l", "i", "!", "enter"]).saved == ()
+    def test_on_the_notes_of_the_detail_with_no_editor_nothing_is_saved(self) -> None:
+        assert _scenario(["l", "l", "j", "i", "!", "enter"]).saved == ()
 
     def test_on_a_task_list_with_no_task_the_row_does_not_open(self) -> None:
         assert _scenario([*_TO_CLEARED, "i"]).title is None

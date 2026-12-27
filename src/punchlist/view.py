@@ -1,15 +1,19 @@
-"""The view of punchlist -- the focused column, what each column has selected, the moves, the
-change of the status of the selected task, the adding of a task by the title typed, the edit of
-the title of the selected task or task list, the deletion of the selected task and the undoing of
-the last change of the run."""
+"""The view of punchlist -- the focused column, what each column has selected, the field of the
+detail selected, the moves, the change of the status of the selected task, the adding of a task by
+the title typed, the edit of the title of the selected task or task list and of the field of the
+detail selected, the deletion of the selected task and the undoing of the last change of the
+run."""
 
+import re
+import textwrap
 import unicodedata
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
+from datetime import date
 from enum import Enum
 from typing import assert_never
 
-from punchlist.detail import detail_lines
+from punchlist.detail import DetailField, detail_lines, due_day, field_line
 from punchlist.outline import (
     Outline,
     moved_down_outline,
@@ -33,14 +37,16 @@ from punchlist.store import (
     moved_down_store,
     moved_up_store,
     with_added_task,
+    with_dated_task,
     with_moved_down_task,
     with_moved_up_task,
+    with_noted_task,
     with_removed_task,
     with_retitled_list,
     with_retitled_task,
     with_toggled_task,
 )
-from punchlist.task import Task
+from punchlist.task import Task, due_of_day
 
 
 class Column(Enum):
@@ -53,8 +59,8 @@ class Column(Enum):
 
 @dataclass(frozen=True)
 class View:
-    """The focused column and, by index, the selected task list, the selected task and the
-    number of lines the detail is scrolled up.
+    """The focused column, by index the selected task list and the selected task, and the field
+    of the detail selected.
 
     The indices are read against the store, so the view holds no title, no task and no line.
     """
@@ -62,7 +68,7 @@ class View:
     focus: Column = Column.LISTS
     list_selected: int = 0
     task_selected: int = 0
-    detail_scrolled: int = 0
+    field_selected: DetailField = DetailField.TITLE
 
 
 @dataclass(frozen=True)
@@ -122,7 +128,7 @@ def move_selected_down(view: View, store: Store, save: SaveStore) -> Arrangement
     parent, its subtasks with it; with the focus on the task lists it is the selected task list;
     with the focus on the detail nothing moves. On the last place and with nothing selected
     nothing changes and nothing is saved. The moved entry stays selected, and the other
-    selections and the scroll of the detail are kept. Raises what `save` raises, StoreError or
+    selections and the field of the detail are kept. Raises what `save` raises, StoreError or
     OSError; the caller then goes on with the view and the store it had.
     """
     match view.focus:
@@ -158,7 +164,7 @@ def toggle_selected_task(view: View, store: Store, save: SaveStore) -> Arrangeme
     Only with the focus on the tasks and a task selected; with the focus on the task lists or on
     the detail, on a task list that shows no task, on a row that is not there and on a store with
     no task list nothing changes and nothing is saved. The task stays selected, and the other
-    selections and the scroll of the detail are kept. Raises what `save` raises, StoreError or
+    selections and the field of the detail are kept. Raises what `save` raises, StoreError or
     OSError; the caller then goes on with the view and the store it had.
     """
     match view.focus:
@@ -212,9 +218,9 @@ def added_task(
     selected task list takes its first task when it shows none. A title that is empty or holds
     spaces alone and a row that does not open (`opens_title_row`) leave the view and the store as
     they were, nothing is saved and `new_id` is not asked; a place that is none leaves them so
-    too, after the id was asked. The new task is selected, its detail from the top, and the other
-    selections are kept. Raises what `save` raises, StoreError or OSError; the caller then goes on
-    with the view and the store it had.
+    too, after the id was asked. The new task is selected, the title of its detail selected, and
+    the other selections are kept. Raises what `save` raises, StoreError or OSError; the caller
+    then goes on with the view and the store it had.
     """
     title = new_task_title(typed)
     if title is None or not opens_title_row(view, store):
@@ -227,7 +233,9 @@ def added_task(
         return Arrangement(view, store)
     save(arranged)
     selected = _row_of(arranged, view.list_selected, task_id)
-    return Arrangement(replace(view, task_selected=selected, detail_scrolled=0), arranged)
+    return Arrangement(
+        replace(view, task_selected=selected, field_selected=DetailField.TITLE), arranged
+    )
 
 
 def title_to_edit(view: View, store: Store) -> str | None:
@@ -251,21 +259,30 @@ def title_to_edit(view: View, store: Store) -> str | None:
             assert_never(view.focus)
 
 
+def _held_title(view: View, store: Store) -> str | None:
+    """The title the row of an edit opened with: as `title_to_edit`, or in the detail that of the
+    selected task while its title is the field selected."""
+    edit = field_to_edit(view, store)
+    return None if edit is None or edit.field is not DetailField.TITLE else edit.text
+
+
 def edited_title(view: View, store: Store, save: SaveStore, typed: str) -> Arrangement:
     """Give the selected task or task list the title typed: change, save whole, follow.
 
-    The title is that of `new_task_title`. A text that is the title it was opened with, as it
-    stands, a title that is empty or only spaces, a title the store holds already after its spaces
-    are dropped, and a view that opens no row (`title_to_edit`) leave the view and the store as
-    they were and save nothing. The selections and the scroll of the detail are kept, and the
-    task stays selected. Raises what `save` raises, StoreError or OSError; the caller then goes
-    on with the view and the store it had.
+    The title is that of `new_task_title`. With the focus on the detail it is the selected task
+    that takes it, while its title is the field selected. A text that is the title it was opened
+    with, as it stands, a title that is empty or only spaces, a title the store holds already
+    after its spaces are dropped, and a view that opens no row for a title leave the view and the
+    store as they were and save nothing. The selections and the field of the detail are kept, and
+    the task stays selected. Raises what `save` raises, StoreError or OSError; the caller then
+    goes on with the view and the store it had.
     """
     title = new_task_title(typed)
-    if title is None or typed == title_to_edit(view, store):
+    held = _held_title(view, store)
+    if title is None or held is None or typed == held:
         return Arrangement(view, store)
     match view.focus:
-        case Column.TASKS:
+        case Column.TASKS | Column.DETAIL:
             return _changed_task(
                 view,
                 store,
@@ -278,10 +295,146 @@ def edited_title(view: View, store: Store, save: SaveStore, typed: str) -> Arran
                 return Arrangement(view, store)
             save(arranged)
             return Arrangement(view, arranged)
-        case Column.DETAIL:
-            return Arrangement(view, store)
         case _:
             assert_never(view.focus)
+
+
+@dataclass(frozen=True)
+class FieldEdit:
+    """What i, or Enter in the detail, edits: the field and the text it opens with.
+
+    The title and the due date are typed on the bottom row, opened holding the text; the notes
+    open in the editor, given the text.
+    """
+
+    field: DetailField
+    text: str
+
+
+def field_to_edit(view: View, store: Store) -> FieldEdit | None:
+    """What i edits: the title of the selected task or task list, or the field of the detail.
+
+    With the focus on the tasks or on the task lists it is the title `title_to_edit` gives. With
+    the focus on the detail it is the selected field of the selected task: its title, its notes
+    whole, or its due date as a day, empty for none. Where there is no task or task list to edit,
+    as with the focus on the detail of a task list that shows no task, there is none.
+    """
+    match view.focus:
+        case Column.TASKS | Column.LISTS:
+            title = title_to_edit(view, store)
+            return None if title is None else FieldEdit(DetailField.TITLE, title)
+        case Column.DETAIL:
+            task = _selected_task(view, store)
+            if task is None:
+                return None
+            match view.field_selected:
+                case DetailField.TITLE:
+                    return FieldEdit(DetailField.TITLE, task.title)
+                case DetailField.NOTES:
+                    return FieldEdit(DetailField.NOTES, task.notes)
+                case DetailField.DUE:
+                    return FieldEdit(DetailField.DUE, due_day(task))
+                case _:
+                    assert_never(view.field_selected)
+        case _:
+            assert_never(view.focus)
+
+
+def enter_edits(view: View) -> bool:
+    """Whether Enter edits the selected field, as i does: with the focus on the detail.
+
+    Elsewhere Enter moves the focus one column to the right, as l does.
+    """
+    return view.focus is Column.DETAIL
+
+
+class DueError(ValueError):
+    """The text typed for a due date is no day; its text is the one line that says so."""
+
+
+# A day as it is typed: four digits of the year, two of the month and two of the day.
+_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+# The most characters of a text typed that the line of its refusal shows whole: those of a day.
+_SHOWN_TYPED = 10
+
+
+def no_day_line(typed: str) -> str:
+    """The line that refuses a due date typed that is no day, and says how one is typed.
+
+    A text longer than a day is cut to its start and the mark of a cut, so the line stays in the
+    one row under the columns of a terminal 80 wide.
+    """
+    shown = typed if len(typed) <= _SHOWN_TYPED else f"{typed[: _SHOWN_TYPED - 1]}{ELLIPSIS}"
+    return f"{shown} is no day, nothing saved: type YYYY-MM-DD, or nothing for no date."
+
+
+def due_from_typed(typed: str) -> str | None:
+    """The due date in the form of Google of the day typed, None for a text empty or only spaces.
+
+    The spaces around the text are dropped. A day is typed as YYYY-MM-DD and is a day of the
+    calendar, so 2027-02-30 is none; the time is midnight UTC, as Google keeps the day alone.
+    Raises DueError, its text the line of `no_day_line`, for any other text.
+    """
+    text = typed.strip()
+    if not text:
+        return None
+    if _DAY.fullmatch(text) is None:
+        raise DueError(no_day_line(text))
+    try:
+        day = date.fromisoformat(text)
+    except ValueError:
+        raise DueError(no_day_line(text)) from None
+    return due_of_day(day)
+
+
+def _edits_field(view: View, store: Store, field: DetailField) -> Task | None:
+    """The selected task, where the focus is on the detail and that field is selected."""
+    if view.focus is not Column.DETAIL or view.field_selected is not field:
+        return None
+    return _selected_task(view, store)
+
+
+def edited_due(view: View, store: Store, save: SaveStore, due: str | None) -> Arrangement:
+    """Give the selected task that due date, None taking it away: change, save whole, follow.
+
+    Only with the focus on the detail and its due date selected; elsewhere, and where the task
+    holds that day already or holds none and none is given, nothing changes and nothing is saved.
+    The day is compared, not the text, so a due date of Google of the same day is kept as it
+    was. The selections and the field of the detail are kept. Raises what `save` raises,
+    StoreError or OSError; the caller then goes on with the view and the store it had.
+    """
+    task = _edits_field(view, store, DetailField.DUE)
+    if task is None or due_day(task) == (due or "")[:_SHOWN_TYPED]:
+        return Arrangement(view, store)
+    return _changed_task(
+        view, store, save, lambda held, list_index, row: with_dated_task(held, list_index, row, due)
+    )
+
+
+# The most characters notes hold: the limit of the notes at Google.
+NOTES_LIMIT = 8192
+
+
+def edited_notes(view: View, store: Store, save: SaveStore, saved: str) -> Arrangement:
+    """Give the selected task the notes the editor saved: change, save whole, follow.
+
+    Only with the focus on the detail and its notes selected; elsewhere nothing changes and
+    nothing is saved. Notes longer than the limit of Google are cut to it; notes equal to those
+    the task holds save nothing. The selections and the field of the detail are kept. Raises what
+    `save` raises, StoreError or OSError; the caller then goes on with the view and the store it
+    had.
+    """
+    task = _edits_field(view, store, DetailField.NOTES)
+    notes = saved[:NOTES_LIMIT]
+    if task is None or task.notes == notes:
+        return Arrangement(view, store)
+    return _changed_task(
+        view,
+        store,
+        save,
+        lambda held, list_index, row: with_noted_task(held, list_index, row, notes),
+    )
 
 
 def deletes_task(view: View, store: Store) -> bool:
@@ -306,7 +459,8 @@ def deleted_task(view: View, store: Store, save: SaveStore) -> Arrangement:
     Only where `deletes_task`; elsewhere nothing changes and nothing is saved. The task goes with
     its subtasks, the hidden ones too. The selection stays at the row, where the task that took it
     stands, and goes to the last one when the last task was deleted, or to the first row when none
-    is left; the detail starts from the top, and the focus and the selected task list are kept.
+    is left; the title of the detail is selected, and the focus and the selected task list are
+    kept.
     Raises what `save` raises, StoreError or OSError; the caller then goes on with the view and the
     store it had.
     """
@@ -318,7 +472,9 @@ def deleted_task(view: View, store: Store, save: SaveStore) -> Arrangement:
     save(arranged)
     left = len(outline_tasks(arranged.lists[view.list_selected].tasks))
     selected = min(view.task_selected, max(left - 1, 0))
-    return Arrangement(replace(view, task_selected=selected, detail_scrolled=0), arranged)
+    return Arrangement(
+        replace(view, task_selected=selected, field_selected=DetailField.TITLE), arranged
+    )
 
 
 # The view and the store as they were before each change this run saved, the oldest first.
@@ -384,36 +540,41 @@ def _selected_task(view: View, store: Store) -> Task | None:
     return shown[view.task_selected]
 
 
-def _last_detail_line(view: View, store: Store) -> int:
-    """The index of the last line of the detail of the selected task, 0 when there is none."""
-    task = _selected_task(view, store)
-    return 0 if task is None else len(detail_lines(task)) - 1
-
-
 def _with_list_selected(view: View, selected: int) -> View:
-    """The view with another task list selected: its first task, its detail from the top."""
+    """The view with another task list selected: its first task, the title of its detail."""
     if selected == view.list_selected:
         return view
-    return replace(view, list_selected=selected, task_selected=0, detail_scrolled=0)
+    return replace(view, list_selected=selected, task_selected=0, field_selected=DetailField.TITLE)
 
 
 def _with_task_selected(view: View, selected: int) -> View:
-    """The view with another task selected, its detail from the top."""
+    """The view with another task selected, the title of its detail selected."""
     if selected == view.task_selected:
         return view
-    return replace(view, task_selected=selected, detail_scrolled=0)
+    return replace(view, task_selected=selected, field_selected=DetailField.TITLE)
 
 
-def _with_detail_scrolled(view: View, scrolled: int, store: Store) -> View:
-    """The view with the detail scrolled to that line, kept between the first and the last."""
-    return replace(view, detail_scrolled=min(max(scrolled, 0), _last_detail_line(view, store)))
+# The fields of the detail in the order j moves through them.
+_FIELDS = tuple(DetailField)
+
+
+def _with_field_moved(view: View, store: Store, step: int) -> View:
+    """The view with the field `step` places on selected, kept on the first and on the last.
+
+    With no task selected there is no field to move to, and the view stays.
+    """
+    if _selected_task(view, store) is None:
+        return view
+    place = min(max(_FIELDS.index(view.field_selected) + step, 0), len(_FIELDS) - 1)
+    return replace(view, field_selected=_FIELDS[place])
 
 
 def moved_down_view(view: View, store: Store) -> View:
-    """The view after j: the selection of the focused column one down, the detail one line up.
+    """The view after j: the selection of the focused column one down, or the next field.
 
-    A selection stays on its last entry. Another task list brings its first task and its detail
-    from the top; another task brings its detail from the top.
+    A selection stays on its last entry, and the detail on its last field. Another task list
+    brings its first task and the title of its detail; another task brings the title of its
+    detail.
     """
     match view.focus:
         case Column.LISTS:
@@ -421,15 +582,15 @@ def moved_down_view(view: View, store: Store) -> View:
         case Column.TASKS:
             return _with_task_selected(view, moved_down_outline(_outline(view, store)).selected)
         case Column.DETAIL:
-            return _with_detail_scrolled(view, view.detail_scrolled + 1, store)
+            return _with_field_moved(view, store, 1)
         case _:
             assert_never(view.focus)
 
 
 def moved_up_view(view: View, store: Store) -> View:
-    """The view after k: the selection of the focused column one up, the detail one line down.
+    """The view after k: the selection of the focused column one up, or the field before.
 
-    A selection stays on its first entry, and the detail on its first line.
+    A selection stays on its first entry, and the detail on its title.
     """
     match view.focus:
         case Column.LISTS:
@@ -437,7 +598,7 @@ def moved_up_view(view: View, store: Store) -> View:
         case Column.TASKS:
             return _with_task_selected(view, moved_up_outline(_outline(view, store)).selected)
         case Column.DETAIL:
-            return _with_detail_scrolled(view, view.detail_scrolled - 1, store)
+            return _with_field_moved(view, store, -1)
         case _:
             assert_never(view.focus)
 
@@ -486,8 +647,8 @@ def moved_left_view(view: View, store: Store) -> View:
 def column_lines(view: View, store: Store, column: Column) -> list[str]:
     """The lines of one column: the task lists, the tasks of the selected one, or the detail.
 
-    The detail starts at the line the view has scrolled to. A task list that shows no task, as
-    one with none or with hidden tasks alone, gives no line of tasks and none of detail.
+    The detail gives every line, from its title. A task list that shows no task, as one with
+    none or with hidden tasks alone, gives no line of tasks and none of detail.
     """
     match column:
         case Column.LISTS:
@@ -496,7 +657,7 @@ def column_lines(view: View, store: Store, column: Column) -> list[str]:
             return outline_lines(_outline(view, store))
         case Column.DETAIL:
             task = _selected_task(view, store)
-            return [] if task is None else detail_lines(task)[view.detail_scrolled :]
+            return [] if task is None else detail_lines(task)
         case _:
             assert_never(column)
 
@@ -527,20 +688,52 @@ def cut_row(row: str, width: int) -> str:
     return kept + ELLIPSIS if width > 0 else ""
 
 
-def column_rows(view: View, store: Store, column: Column, width: int) -> list[str]:
-    """The rows one column draws at `width` cells: its lines, each of the lists and the tasks cut.
+def wrapped_rows(line: str, width: int) -> list[str]:
+    """The rows one line of the detail takes at `width`: the line itself when it fits.
 
-    A row counts whole against the width, its selection mark, its indentation and its done mark
-    with it. The detail is not cut: its lines are wrapped whole where they are drawn.
+    A longer line breaks at its spaces, and a word longer than the width is broken where the row
+    ends; a row after the first keeps the indentation of the line, so a line of the notes stays
+    under the name of its field. A width of 0 or less, before the first layout, keeps the line
+    whole. Characters are counted, not cells, so a wide character may still be wrapped where it
+    is drawn.
+    """
+    if width <= 0 or len(line) <= width:
+        return [line]
+    indent = line[: len(line) - len(line.lstrip(" "))]
+    rows = textwrap.wrap(
+        line, width, subsequent_indent=indent if len(indent) < width else "", break_on_hyphens=False
+    )
+    return rows or [line]
+
+
+def column_rows(view: View, store: Store, column: Column, width: int) -> list[str]:
+    """The rows one column draws at `width` cells: the lists and the tasks cut, the detail wrapped.
+
+    A row of the lists and of the tasks counts whole against the width, its selection mark, its
+    indentation and its done mark with it. A line of the detail is never cut: it is wrapped into
+    rows of the width (`wrapped_rows`), so the window of the column counts the rows it draws.
     """
     lines = column_lines(view, store, column)
     match column:
         case Column.LISTS | Column.TASKS:
             return [cut_row(line, width) for line in lines]
         case Column.DETAIL:
-            return lines
+            return [row for line in lines for row in wrapped_rows(line, width)]
         case _:
             assert_never(column)
+
+
+def detail_row(view: View, store: Store, width: int) -> int:
+    """The index of the row of the detail at `width` where the selected field starts.
+
+    It is the first row of the name of the field, after the rows every line above it wraps into;
+    0 where no task is selected.
+    """
+    task = _selected_task(view, store)
+    if task is None:
+        return 0
+    above = detail_lines(task)[: field_line(task, view.field_selected)]
+    return sum(len(wrapped_rows(line, width)) for line in above)
 
 
 @dataclass(frozen=True)
@@ -566,19 +759,15 @@ def frame_titles(view: View, store: Store) -> Edges:
 
 
 def focused_row(view: View) -> int:
-    """The index of the row drawn highlighted in the focused column.
-
-    The selected task list, the selected task, or the first line of the detail, which has no
-    selection of its own.
-    """
+    """The index of the row drawn highlighted in the focused column, as `selected_row` gives it."""
     return selected_row(view, view.focus)
 
 
 def selected_row(view: View, column: Column) -> int:
     """The index of the row a column has selected, whether it has the focus or not.
 
-    The selected task list, the selected task, or the first line of the detail, which has no
-    selection of its own.
+    The selected task list, the selected task, or 0 for the detail, whose selected row depends on
+    the width it wraps at and is given by `selected_row_at`.
     """
     match column:
         case Column.LISTS:
@@ -587,6 +776,21 @@ def selected_row(view: View, column: Column) -> int:
             return view.task_selected
         case Column.DETAIL:
             return 0
+        case _:
+            assert_never(column)
+
+
+def selected_row_at(view: View, store: Store, column: Column, width: int) -> int:
+    """The index of the row a column has selected among the rows it draws at `width`.
+
+    The selected task list and the selected task, as `selected_row` gives them; in the detail the
+    row where the selected field starts (`detail_row`).
+    """
+    match column:
+        case Column.LISTS | Column.TASKS:
+            return selected_row(view, column)
+        case Column.DETAIL:
+            return detail_row(view, store, width)
         case _:
             assert_never(column)
 

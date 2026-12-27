@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -133,8 +134,9 @@ class TestTheTitleOfATask:
         assert saved == [arranged.store]
 
     def test_the_view_is_as_it_was(self) -> None:
-        arranged, _ = _edited(View(focus=Column.TASKS, task_selected=1, detail_scrolled=2), "Zed")
-        assert arranged.view == View(focus=Column.TASKS, task_selected=1, detail_scrolled=2)
+        view = View(focus=Column.TASKS, task_selected=1, field_selected=DetailField.DUE)
+        arranged, _ = _edited(view, "Zed")
+        assert arranged.view == view
 
     def test_the_task_list_and_the_other_task_lists_are_as_they_were(self) -> None:
         arranged, _ = _edited(_ON_TASKS, "Zed")
@@ -168,7 +170,9 @@ class TestTheTitleOfATaskList:
         assert saved == [arranged.store]
 
     def test_the_view_is_as_it_was(self) -> None:
-        view = View(focus=Column.LISTS, list_selected=1, task_selected=0, detail_scrolled=0)
+        view = View(
+            focus=Column.LISTS, list_selected=1, task_selected=0, field_selected=DetailField.TITLE
+        )
         arranged, _ = _edited(view, "Zed")
         assert arranged.view == view
 
@@ -197,8 +201,8 @@ class TestNothingChangesNothingIsSaved:
         arranged = edited_title(_ON_TASKS, _STORE, _refused, " Ta ")
         assert arranged == Arrangement(_ON_TASKS, _STORE)
 
-    def test_the_detail(self) -> None:
-        view = View(focus=Column.DETAIL)
+    def test_the_detail_with_its_notes_selected(self) -> None:
+        view = View(focus=Column.DETAIL, field_selected=DetailField.NOTES)
         assert edited_title(view, _STORE, _refused, "Zed") == Arrangement(view, _STORE)
 
     def test_a_task_list_that_shows_no_task(self) -> None:

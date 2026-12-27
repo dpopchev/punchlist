@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -59,9 +60,9 @@ class TestJOnTheTaskLists:
     def test_the_selected_task_and_the_scroll_of_the_detail_are_kept(
         self, saved: list[Store]
     ) -> None:
-        view = View(Column.LISTS, 0, 1, 1)
+        view = View(Column.LISTS, 0, 1, DetailField.DUE)
         arranged = move_selected_down(view, _store("a", "b"), saved.append)
-        assert arranged.view == View(Column.LISTS, 1, 1, 1)
+        assert arranged.view == View(Column.LISTS, 1, 1, DetailField.DUE)
 
     def test_the_whole_store_is_saved_once(self, saved: list[Store]) -> None:
         arranged = move_selected_down(View(), _store("a", "b", "c"), saved.append)

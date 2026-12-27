@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -68,5 +69,8 @@ class TestFocusedRow:
     def test_with_the_focus_on_the_tasks_it_is_the_selected_task(self) -> None:
         assert focused_row(View(focus=Column.TASKS, task_selected=1)) == 1
 
-    def test_with_the_focus_on_the_detail_it_is_the_first_line(self) -> None:
-        assert focused_row(View(focus=Column.DETAIL, task_selected=1, detail_scrolled=2)) == 0
+    def test_with_the_focus_on_the_detail_it_is_0_its_row_given_at_a_width(self) -> None:
+        assert (
+            focused_row(View(focus=Column.DETAIL, task_selected=1, field_selected=DetailField.DUE))
+            == 0
+        )

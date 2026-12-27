@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList, StoreError
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -92,9 +93,9 @@ class TestXOnATask:
         arranged, _ = _toggled(View(Column.TASKS, 0, 2))
         assert arranged.view.list_selected == 0
 
-    def test_the_scroll_of_the_detail_stays(self) -> None:
-        arranged, _ = _toggled(View(Column.TASKS, 0, 0, 3))
-        assert arranged.view.detail_scrolled == 3
+    def test_the_field_of_the_detail_stays(self) -> None:
+        arranged, _ = _toggled(View(Column.TASKS, 0, 0, DetailField.DUE))
+        assert arranged.view.field_selected is DetailField.DUE
 
     def test_the_focus_stays_on_the_tasks(self) -> None:
         arranged, _ = _toggled(View(Column.TASKS, 0, 0))

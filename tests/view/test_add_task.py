@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.outline import outline_tasks
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
@@ -168,9 +169,9 @@ class TestATitleTypedBelow:
         arranged, saved, _ = _added(_ON_TASKS)
         assert saved[-1:] == [arranged.store]
 
-    def test_the_detail_is_scrolled_back_to_the_top(self) -> None:
-        view = View(focus=Column.TASKS, detail_scrolled=3)
-        assert _added(view)[0].view.detail_scrolled == 0
+    def test_the_title_of_the_detail_is_selected(self) -> None:
+        view = View(focus=Column.TASKS, field_selected=DetailField.DUE)
+        assert _added(view)[0].view.field_selected is DetailField.TITLE
 
     def test_the_focus_and_the_task_list_are_kept(self) -> None:
         view = View(focus=Column.TASKS, list_selected=0)

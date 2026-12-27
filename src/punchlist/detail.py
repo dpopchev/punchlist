@@ -1,8 +1,24 @@
-"""The detail of one task -- the lines its column shows, a part the task lacks left out."""
+"""The detail of one task -- its fields, the lines its column shows, a link the task lacks left
+out, and the line where each field that is selected and edited starts."""
+
+from enum import Enum
+from typing import assert_never
 
 from punchlist.task import Link, Task, TaskStatus
 
 _DATE_LENGTH = 10
+
+
+class DetailField(Enum):
+    """The fields of the detail that are selected and edited, in the order the detail shows them.
+
+    The status and the links are shown and never selected: x changes the status, and Google sets
+    the links.
+    """
+
+    TITLE = "title"
+    NOTES = "notes"
+    DUE = "due"
 
 
 def _link_line(link: Link) -> str:
@@ -20,19 +36,42 @@ def _status_line(task: Task) -> str:
     return "Status: done"
 
 
+def _notes_lines(task: Task) -> list[str]:
+    """Each line of the notes, indented; none for a task with no notes."""
+    return ["  " + line for line in task.notes.split("\n")] if task.notes else []
+
+
+def due_day(task: Task) -> str:
+    """The due date of the task as a day, its first ten characters, since Google discards the
+    time; empty for a task with none."""
+    return task.due[:_DATE_LENGTH] if task.due else ""
+
+
 def detail_lines(task: Task) -> list[str]:
     """The lines of the detail: title, notes, due date, status, links; no value is cut.
 
-    The due date is its first ten characters, the date alone, since Google discards the time.
+    The notes and the due date are shown for every task, with no value where it has none, so
+    each can be selected and given; links the task lacks are left out. The due date is the day
+    alone (`due_day`).
     """
-    lines = [f"Title: {task.title}"]
-    if task.notes:
-        lines.append("Notes:")
-        lines.extend("  " + line for line in task.notes.split("\n"))
-    if task.due:
-        lines.append(f"Due: {task.due[:_DATE_LENGTH]}")
+    due = due_day(task)
+    lines = [f"Title: {task.title}", "Notes:", *_notes_lines(task)]
+    lines.append(f"Due: {due}" if due else "Due:")
     lines.append(_status_line(task))
     if task.links:
         lines.append("Links:")
         lines.extend(_link_line(link) for link in task.links)
     return lines
+
+
+def field_line(task: Task, field: DetailField) -> int:
+    """The index of the line of the detail where the field starts: its name and its value."""
+    match field:
+        case DetailField.TITLE:
+            return 0
+        case DetailField.NOTES:
+            return 1
+        case DetailField.DUE:
+            return 2 + len(_notes_lines(task))
+        case _:
+            assert_never(field)

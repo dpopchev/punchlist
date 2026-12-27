@@ -12,8 +12,9 @@ from functools import partial
 from importlib import metadata
 
 from punchlist.account import disconnect_account
-from punchlist.config import ConfigError, Settings, get_settings
+from punchlist.config import ConfigError, Settings, editor_command, get_settings
 from punchlist.console import Out
+from punchlist.editor import edit_in_editor
 from punchlist.http_json import get_json, post_form
 from punchlist.login import run
 from punchlist.loopback import open_loopback
@@ -87,8 +88,9 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     `punch` opens the view of the store and saves it when the user moves a task list or a task,
     marks a task done or open again, adds a task, naming it by `new_task_id`, gives a task or a
-    task list another title, or deletes a task with its subtasks, and takes the last change of the
-    run back with u; with no store
+    task list another title, gives a task its notes, in the editor the variable EDITOR names, or a
+    due date, or deletes a task with its subtasks, and takes the last change of the run back with
+    u; with no store
     file it first writes the demo, a tour of the view, and opens the view on it. `punch login`
     runs the login; `punch logout` disconnects the account; `punch pull` stores the task lists
     and tasks of the account, the task lists in the order the store holds, and replaces the demo
@@ -139,7 +141,12 @@ def main(argv: Sequence[str] | None = None) -> None:
                 store_exists=partial(store_file_exists, settings.store_path),
                 save=save,
                 token_is_stored=partial(token_is_stored, settings.token_path),
-                show=partial(show_view, save=save, new_id=new_task_id),
+                show=partial(
+                    show_view,
+                    save=save,
+                    new_id=new_task_id,
+                    edit_notes=partial(edit_in_editor, editor_command()),
+                ),
                 out=out,
             )
         )

@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -30,7 +31,7 @@ _STORE = Store(
 
 
 def test_j_on_the_task_lists_selects_the_next_task_list() -> None:
-    assert moved_down_view(View(), _STORE) == View(Column.LISTS, 1, 0, 0)
+    assert moved_down_view(View(), _STORE) == View(Column.LISTS, 1, 0, DetailField.TITLE)
 
 
 def test_j_on_the_last_task_list_stays_on_it() -> None:
@@ -49,8 +50,9 @@ def test_another_task_list_selects_its_first_task() -> None:
     assert moved_down_view(View(task_selected=2), _STORE).task_selected == 0
 
 
-def test_another_task_list_shows_its_detail_from_the_top() -> None:
-    assert moved_down_view(View(detail_scrolled=3), _STORE).detail_scrolled == 0
+def test_another_task_list_shows_its_detail_with_the_title_selected() -> None:
+    view = View(field_selected=DetailField.DUE)
+    assert moved_down_view(view, _STORE).field_selected is DetailField.TITLE
 
 
 def test_j_kept_on_the_last_task_list_keeps_its_selected_task() -> None:
@@ -59,26 +61,29 @@ def test_j_kept_on_the_last_task_list_keeps_its_selected_task() -> None:
 
 
 def test_j_on_the_tasks_selects_the_next_task() -> None:
-    assert moved_down_view(View(Column.TASKS), _STORE) == View(Column.TASKS, 0, 1, 0)
+    assert moved_down_view(View(Column.TASKS), _STORE) == View(
+        Column.TASKS, 0, 1, DetailField.TITLE
+    )
 
 
 def test_j_on_the_last_task_stays_on_it() -> None:
-    view = View(Column.TASKS, 0, 2, 0)
+    view = View(Column.TASKS, 0, 2, DetailField.TITLE)
     assert moved_down_view(view, _STORE) == view
 
 
 def test_k_on_the_tasks_selects_the_previous_task() -> None:
-    assert moved_up_view(View(Column.TASKS, 0, 1, 0), _STORE) == View(Column.TASKS)
+    assert moved_up_view(View(Column.TASKS, 0, 1, DetailField.TITLE), _STORE) == View(Column.TASKS)
 
 
-def test_another_task_shows_its_detail_from_the_top() -> None:
-    assert moved_down_view(View(Column.TASKS, 0, 0, 2), _STORE).detail_scrolled == 0
+def test_another_task_shows_its_detail_with_the_title_selected() -> None:
+    view = View(Column.TASKS, 0, 0, DetailField.DUE)
+    assert moved_down_view(view, _STORE).field_selected is DetailField.TITLE
 
 
 def test_the_task_lists_stay_selected_while_the_tasks_move() -> None:
-    assert moved_down_view(View(Column.TASKS, 1, 0, 0), _STORE).list_selected == 1
+    assert moved_down_view(View(Column.TASKS, 1, 0, DetailField.TITLE), _STORE).list_selected == 1
 
 
 def test_j_on_a_task_list_with_no_task_keeps_the_focus_and_the_selection() -> None:
-    view = View(Column.TASKS, 2, 0, 0)
+    view = View(Column.TASKS, 2, 0, DetailField.TITLE)
     assert moved_down_view(view, _STORE) == view

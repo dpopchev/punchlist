@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -115,9 +116,9 @@ class TestTheSelectionFollows:
         view = View(focus=Column.TASKS, list_selected=2)
         assert deleted_task(view, _STORE, lambda _: None).view.task_selected == 0
 
-    def test_the_detail_starts_from_the_top(self) -> None:
-        view = View(focus=Column.TASKS, task_selected=1, detail_scrolled=2)
-        assert deleted_task(view, _STORE, lambda _: None).view.detail_scrolled == 0
+    def test_the_title_of_the_detail_is_selected(self) -> None:
+        view = View(focus=Column.TASKS, task_selected=1, field_selected=DetailField.DUE)
+        assert deleted_task(view, _STORE, lambda _: None).view.field_selected is DetailField.TITLE
 
     def test_the_focus_and_the_selected_task_list_are_kept(self) -> None:
         view = View(focus=Column.TASKS, list_selected=2)
