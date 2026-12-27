@@ -42,6 +42,15 @@ check = "bash -c 'awk \"/^## The pull and the changes made here/{s=1;next} /^## 
 expected_output = "./README.md, the paragraph of the section on the pull and the changes made here with no line that stops in the middle of its sentence, its words unchanged"
 created = 2026-12-27 11:49:26+00:00
 
+[[tasks]]
+id = "T-0184"
+state = "backlog"
+title = "Rewrap the paragraph of the settings in the README"
+description = "The paragraph of the section on the settings that begins with the words The order, highest first, has two lines over 100 columns. It is rewrapped at 100 columns; its words stay the same and only its line breaks change. This is the last Task of the work item: once it is committed no line of the README is longer than 100 columns, which its check reads over the whole file, so it comes after the two Tasks that rewrap the other paragraphs. The gate of the landing runs at the commit of this Task.\nFiles it changes:\n./README.md\nFiles of the earlier Tasks, changed only where the gate asks for it:\nsrc/punchlist/outline.py\nOut of bounds: the code of the functions, the tests and the record."
+check = "bash -c 'awk \"length > 100 {exit 1}\" README.md'"
+expected_output = "./README.md, the paragraph of the section on the settings rewrapped at 100 columns, its words unchanged, so that no line of the README is longer than 100 columns"
+created = 2026-12-27 11:49:31+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The change of S-0029 leaves two more lines of the README for this cleanup: in the section on adding a task, the line that begins \"the focus on the task lists they add a task list.\" passes 100 columns, and in the section on the pull the line \"the demo. A store pulled before the\" is cut short in the middle of its paragraph. Read by the coordinator in the change of the branch of S-0029 at 5b0eba5 on 2026-12-27, before its landing; no gate reads the width of the README. Not fixed in S-0029, whose Tasks were completed."
