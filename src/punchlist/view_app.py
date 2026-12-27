@@ -7,13 +7,15 @@ from typing import ClassVar, assert_never
 from textual import events
 from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
-from textual.containers import Horizontal
+from textual.containers import Horizontal, VerticalScroll
 from textual.content import Content
 from textual.message import Message
+from textual.screen import ModalScreen
 from textual.widgets import Input, Static
 
 from punchlist.detail import DetailField
 from punchlist.editor import EditorError, EditText, no_editor
+from punchlist.keys import key_help_lines
 from punchlist.store import SaveStore, Store, StoreError
 from punchlist.sync import Sync, sync_line
 from punchlist.view import (
@@ -222,6 +224,41 @@ class TitleRow(Input):
         self.close()
         if event.key == "enter":
             self.post_message(self.Typed(typed))
+
+
+class KeysScreen(ModalScreen[None]):
+    """The panel of the keys of the view: one screen over the view, closed by ?, Esc or q.
+
+    It is the one place where a screen stands in front of another. It is modal, so the keys of the
+    view, whose bindings are those of the app, are not looked up while it is on top: only the keys
+    of the panel act, and the view behind it is not touched. The list is drawn whole in a box that
+    scrolls, never taking the focus, so no other key moves it.
+    """
+
+    CSS = """
+    KeysScreen { align: center middle; background: $background; }
+    #keys-scroll {
+        width: 76; max-width: 100%; height: auto; max-height: 100%;
+        border: round $panel; padding: 0 1; background: $surface;
+    }
+    """
+
+    BINDINGS: ClassVar[list[BindingType]] = [
+        Binding("question_mark", "close", "Close", show=False),
+        Binding("escape", "close", "Close", show=False),
+        Binding("q", "close", "Close", show=False),
+    ]
+
+    def compose(self) -> ComposeResult:
+        """Yield the box that scrolls, holding the lines of the list of keys."""
+        scroll = VerticalScroll(id="keys-scroll", can_focus=False)
+        scroll.border_title = "Keys"
+        with scroll:
+            yield Static("\n".join(key_help_lines()), id="keys", markup=False)
+
+    def action_close(self) -> None:
+        """Close the panel and give the view back as it was."""
+        self.dismiss()
 
 
 # The actions of the keys of the view, which act only while the row of the title is closed.
