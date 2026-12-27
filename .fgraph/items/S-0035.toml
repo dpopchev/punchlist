@@ -19,6 +19,11 @@ depends_on = [
 filed_during = "S-0024"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0035 on 2026-12-28 with the real punch of a clone of main at f966e26, which holds the landing c8222ae, in tmux at 80 by 24, one key per send, a capture after each key; both runs ended with exit status 0 after q and no frame holds a Traceback. Invariant 1 CONFIRMS, on a home with no store file: the task list Full task of the demo holds the step Press i: edit title, whose notes say that i edits the title of the selected task, and of the selected task list with the focus on the task lists, in a row at the bottom under the line of the sync, where Enter saves and Esc changes nothing; each sentence holds with the keys: with the focus on the task lists i puts Full task on the last line under the line of the sync; on the step i puts its title there, a typed Z stands at its end, read by the coordinator in the kept frame, Escape brings the line of the sync back as the last line with the title unchanged, and i, Z, Enter show the title ending in Z in the column of the tasks, the detail and the bottom edge, read by the coordinator in the kept frame. Invariant 2 CONFIRMS, on a home with an invented store of the task list Errands and the task Task0: the view shows Errands and Task0 alone, read by the coordinator in the kept frame, and the sha256 of the store file is 3119b3df before and after l and q. No run was repeated. Limits said by the runner: the frame after the first Escape, on the task lists, was not read; no frame was taken after q of the second run; a plain capture shows no cursor."
+on = 2026-12-27 22:57:04+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
