@@ -63,13 +63,15 @@ commit = "7289085ad29cf87f97404a340794975075112ab9"
 
 [[tasks]]
 id = "T-0174"
-state = "started"
+state = "completed"
 title = "Add the task-list keys to the arranging of the view"
 description = "The module of the arranging of the view gains five functions, each acting only with the focus on the task lists. opens_list_title_row says whether o and O open the title row there, true in a store with no task list as well. added_list adds a task list by the same rule of the title as a task (trimmed, cut at 1024, an empty one adds nothing), asks the maker of ids only once the title and the row pass, saves the whole store, and selects the new task list with its task 0 and the title field. deletes_list says whether dd deletes a task list there. list_deletion_question gives None for a task list with no task, else the line \"Delete this task list with its N tasks? y deletes, any other key keeps\", with \"1 task\" in the singular, hidden tasks counted. deleted_list removes the selected task list, saves the whole store, and moves the selection to the task list that took the row, else to the last, else to 0 when none is left. The functions of the task keys (opens_title_row, added_task, deletes_task) stay as they are. The docstring of the module names the new keys. Tests first, seen failing under a stub that returns the arrangement unchanged: 23 failed and 24 passed in the draft. The line of the question is new printed text; the README shows it in the last Task.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_edit_task_lists.py\ntests/view/test_list_questions.py\nRead only: src/punchlist/store.py src/punchlist/outline.py\nOut of bounds: the app of the view, the README, the store module."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_edit_task_lists.py tests/view/test_list_questions.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the functions that add a task list, word the question of a deletion and delete a task list"
 created = 2026-12-27 06:33:55+00:00
 started = 2026-12-27 07:31:40+00:00
+completed = 2026-12-27 07:48:53+00:00
+commit = "d441ce75baa72088d2f6983371df953d1b382a4a"
 
 [[tasks]]
 id = "T-0175"
