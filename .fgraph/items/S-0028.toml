@@ -38,13 +38,15 @@ commit = "d2abda81d1e25617236f4f84c1060bbba9c80922"
 
 [[tasks]]
 id = "T-0168"
-state = "started"
+state = "completed"
 title = "Add the change of the parent of a stored task"
 description = "The task module gains two pure functions, named like the others that return tasks. One returns the tasks with the one in a row of the shown tasks made the last subtask of the shown top-level sibling just before it: the task takes the id of that sibling as its parent and a position made by the existing function that gives a position between two others (the one the adding of a task uses), asked for a position after the greatest position among every task that names that sibling as its parent, the hidden ones too; no other task changes. The tasks come back as they were for a row that is not there, for a task that has a parent (one drawn top-level only because its parent is hidden included), for a task that has a subtask (a hidden one included), for the first shown sibling, and where the function of the position gives none. A subtask drawn between the task and the top-level sibling before it is passed over, so one level of subtasks alone is ever made, and a hidden task is never taken as the parent. The other function returns the tasks with the subtask in the row made top-level: no parent, and a position between its former parent and the next shown top-level sibling, or after the parent when there is none, by the same function; the tasks come back as they were for a row that is not there, for a task drawn top-level (an orphan under a hidden parent included) and where the function of the position gives none.\nThe store module gains two changes that go through its one change of a task, the base kept, each giving the very same store for a task list or a row that is not there and for a task that cannot change.\nTests, written first and seen failing on their asserts under a stub that returns the tasks as they were: an edge file on the task module and one on the store module, one assert each; the store tests include that the changed task counts one change against the base.\nFiles it changes:\nsrc/punchlist/task.py\nsrc/punchlist/store.py\ntests/task/test_indented_tasks.py\ntests/store/test_indent_tasks.py\nRead only: src/punchlist/view.py src/punchlist/pull.py\nOut of bounds: the view, the app, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_indented_tasks.py tests/store/test_indent_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, with the tasks of a task list holding the task made the last subtask of the top-level task above it, or a top-level task again"
 created = 2026-12-27 03:19:46+00:00
 started = 2026-12-27 03:35:01+00:00
+completed = 2026-12-27 03:48:42+00:00
+commit = "f28f20f6b750f044678f9902cf0eb56905a8b8fe"
 
 [[tasks]]
 id = "T-0169"
