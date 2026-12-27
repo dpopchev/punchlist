@@ -122,21 +122,21 @@ not be saved and the task stays as it was.
 
 ## Adding a task
 
-With the focus on the tasks, `o` adds a task below the selected one and `O` above it, under the
-same parent: below a task with subtasks it stands after the last of them, and beside a subtask it
-is another subtask of the same task. A row opens at the bottom of the screen, under the line that
-says which sync is set up, and takes the title. While it is open the keys of the view, `j`, `k`,
-`h`, `l`, `x`, `q`, `J`, `K`, `o` and `O`, type their letters and move nothing. `Enter` saves the
-task at once and closes the row; the task is open, selected, and holds after `q` and a new run.
-`Esc` closes the row and adds nothing, and so does `Enter` on a title that is empty or only
-spaces, which saves nothing. The spaces around the title are dropped, and the row takes no more
-than the 1024 characters of a title at Google: a letter typed past them, or a paste that does not
-fit, is not taken. A task list that shows no task takes its first task the same way, after `l`
-puts the focus on its empty column. With the focus on the detail `o` and `O` do nothing, and with
-the focus on the task lists they add a task list. The position of the new task sorts it just next to the selected one, and no other task
-changes its position. A task added has no notes and no due date, and no sync pushes it yet. If the
-store cannot be saved, the line under the columns says that the change could not be saved and no
-task is added.
+With the focus on the tasks, `o` adds a task below the selected one and `O` above it, under the same
+parent: below a task with subtasks it stands after the last of them, and beside a subtask it is
+another subtask of the same task. A row opens at the bottom of the screen, under the line that says
+which sync is set up, and takes the title. While it is open the keys of the view, `j`, `k`, `h`,
+`l`, `x`, `q`, `J`, `K`, `o` and `O`, type their letters and move nothing. `Enter` saves the task at
+once and closes the row; the task is open, selected, and holds after `q` and a new run. `Esc` closes
+the row and adds nothing, and so does `Enter` on a title that is empty or only spaces, which saves
+nothing. The spaces around the title are dropped, and the row takes no more than the 1024 characters
+of a title at Google: a letter typed past them, or a paste that does not fit, is not taken. A task
+list that shows no task takes its first task the same way, after `l` puts the focus on its empty
+column. With the focus on the detail `o` and `O` do nothing, and with the focus on the task lists
+they add a task list. The position of the new task sorts it just next to the selected one, and no
+other task changes its position. A task added has no notes and no due date, and no sync pushes it
+yet. If the store cannot be saved, the line under the columns says that the change could not be
+saved and no task is added.
 
 ## Editing a title
 
@@ -252,9 +252,8 @@ among those the store holds; the next `punch pull` then runs with no refusal. A 
 with `u` counts none, as the store comes back whole, so a task deleted and brought back leaves the
 next `punch pull` free to run. A store that was never pulled, the demo and a store written before
 this one count no change, so the first `punch pull` replaces it with no question, as it replaces
-the demo. A store pulled before the
-titles, the notes or the due dates were kept reads each of them as it stands, so a change made from
-then on is counted.
+the demo. A store pulled before the titles, the notes or the due dates were kept reads each of them
+as it stands, so a change made from then on is counted.
 
 ## Install
 
@@ -283,9 +282,10 @@ open_browser = false
 login_wait_seconds = 300.0
 ```
 
-The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`, `PUNCHLIST_OPEN_BROWSER`,
-`PUNCHLIST_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file `local/config.toml` of the working
-folder, your config file, the file `PUNCHLIST_CONFIG_FILE` names or the shipped one, and the defaults.
+The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`,
+`PUNCHLIST_OPEN_BROWSER`, `PUNCHLIST_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file
+`local/config.toml` of the working folder, your config file, the file `PUNCHLIST_CONFIG_FILE` names
+or the shipped one, and the defaults.
 
 `log_level` takes one of the names of the Python logging module in capitals: `NOTSET`, `DEBUG`,
 `INFO`, `WARNING`, `WARN`, `ERROR`, `FATAL` or `CRITICAL`.
