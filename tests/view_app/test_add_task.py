@@ -184,14 +184,11 @@ class TestOOpensTheRow:
     def test_it_asks_for_no_id_yet(self) -> None:
         assert _seen([*_TO_A, "o"]).asked == 0
 
-    def test_o_with_the_focus_on_the_task_lists_does_not_show_it(self) -> None:
-        assert _seen(["o"]).row_shown is False
-
     def test_o_with_the_focus_on_the_detail_does_not_show_it(self) -> None:
         assert _seen(["l", "l", "o"]).row_shown is False
 
-    def test_o_in_a_store_with_no_task_list_does_not_show_it(self) -> None:
-        assert _seen(["l", "o"], Store()).row_shown is False
+    def test_o_in_a_store_with_no_task_list_shows_the_row_of_a_task_list(self) -> None:
+        assert _seen(["l", "o"], Store()).row_shown is True
 
     def test_o_on_a_task_list_with_no_task_shows_it(self) -> None:
         store = Store((StoredList(TaskList("l1", "Empty", ""), ()),))

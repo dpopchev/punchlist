@@ -1,8 +1,9 @@
 """The view of punchlist -- the focused column, what each column has selected, the field of the
 detail selected, the moves, the change of the status of the selected task, the adding of a task by
-the title typed, the edit of the title of the selected task or task list and of the field of the
-detail selected, the making of the selected task a subtask or a top-level task again, the deletion
-of the selected task and the undoing of the last change of the run."""
+the title typed, the adding of a task list by the title typed, the edit of the title of the
+selected task or task list and of the field of the detail selected, the making of the selected task
+a subtask or a top-level task again, the deletion of the selected task or task list and the undoing
+of the last change of the run."""
 
 import re
 import textwrap
@@ -36,6 +37,7 @@ from punchlist.store import (
     StoreError,
     moved_down_store,
     moved_up_store,
+    with_added_list,
     with_added_task,
     with_dated_task,
     with_indented_task,
@@ -43,6 +45,7 @@ from punchlist.store import (
     with_moved_up_task,
     with_noted_task,
     with_outdented_task,
+    with_removed_list,
     with_removed_task,
     with_retitled_list,
     with_retitled_task,
@@ -510,6 +513,102 @@ def deleted_task(view: View, store: Store, save: SaveStore) -> Arrangement:
     selected = min(view.task_selected, max(left - 1, 0))
     return Arrangement(
         replace(view, task_selected=selected, field_selected=DetailField.TITLE), arranged
+    )
+
+
+def opens_list_title_row(view: View, store: Store) -> bool:
+    """Whether o and O open the row for the title of a task list: the focus is on the task lists.
+
+    A store with no task list takes its first one there too. With the focus on the tasks or on the
+    detail the keys add a task, or nothing, and no such row opens.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return True
+        case Column.TASKS | Column.DETAIL:
+            return False
+        case _:
+            assert_never(view.focus)
+
+
+def added_list(
+    view: View, store: Store, save: SaveStore, new_id: NewId, typed: str, *, below: bool
+) -> Arrangement:
+    """Add a task list of the title typed below or above the selected one: change, save, follow.
+
+    The title is that of `new_task_title`. The new task list holds no task and has the id `new_id`
+    gives; a store with no task list gets its first. A title that is empty or holds spaces alone
+    and a row that does not open (`opens_list_title_row`) leave the view and the store as they
+    were, nothing is saved and `new_id` is not asked; an id the store holds leaves them so too,
+    after the id was asked. The new task list is selected, with its first task and the title of
+    its detail, and the focus is kept. Raises what `save` raises, StoreError or OSError; the caller
+    then goes on with the view and the store it had.
+    """
+    title = new_task_title(typed)
+    if title is None or not opens_list_title_row(view, store):
+        return Arrangement(view, store)
+    list_id = new_id()
+    arranged = with_added_list(store, view.list_selected, title=title, list_id=list_id, below=below)
+    if arranged == store:
+        return Arrangement(view, store)
+    save(arranged)
+    selected = [stored.task_list.id for stored in arranged.lists].index(list_id)
+    return Arrangement(
+        replace(view, list_selected=selected, task_selected=0, field_selected=DetailField.TITLE),
+        arranged,
+    )
+
+
+def deletes_list(view: View, store: Store) -> bool:
+    """Whether dd deletes a task list: the focus is on the task lists and one is selected.
+
+    With the focus on the tasks or on the detail, on a row that is not there and in a store with no
+    task list there is no task list to delete.
+    """
+    match view.focus:
+        case Column.LISTS:
+            return _stored_list(view, store) is not None
+        case Column.TASKS | Column.DETAIL:
+            return False
+        case _:
+            assert_never(view.focus)
+
+
+def list_deletion_question(view: View, store: Store) -> str | None:
+    """The line the bottom row asks before dd deletes a task list that holds tasks, else None.
+
+    A task list holds tasks when its tuple does, the hidden ones too, since they go with it; the
+    line gives their number. A task list with no task, and a view where dd deletes none, ask
+    nothing.
+    """
+    stored = _stored_list(view, store)
+    if not deletes_list(view, store) or stored is None or not stored.tasks:
+        return None
+    count = len(stored.tasks)
+    tasks = "1 task" if count == 1 else f"{count} tasks"
+    return f"Delete this task list with its {tasks}? y deletes, any other key keeps"
+
+
+def deleted_list(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Delete the selected task list with its tasks: change, save whole, follow the row.
+
+    Only where `deletes_list`; elsewhere nothing changes and nothing is saved. It asks nothing:
+    the caller asks first where `list_deletion_question` gives a line. The selection stays at the
+    row, where the task list that took it stands, and goes to the last one when the last task list
+    was deleted, or to the first row when none is left; the first task and the title of the detail
+    are selected, and the focus is kept. Raises what `save` raises, StoreError or OSError; the
+    caller then goes on with the view and the store it had.
+    """
+    if not deletes_list(view, store):
+        return Arrangement(view, store)
+    arranged = with_removed_list(store, view.list_selected)
+    if arranged == store:
+        return Arrangement(view, store)
+    save(arranged)
+    selected = min(view.list_selected, max(arranged.list_count - 1, 0))
+    return Arrangement(
+        replace(view, list_selected=selected, task_selected=0, field_selected=DetailField.TITLE),
+        arranged,
     )
 
 

@@ -155,7 +155,7 @@ class TestNothingToDelete:
         assert _seen(["j", "l", "d", "d"]).saved == ()
 
     def test_a_d_where_nothing_is_deleted_arms_nothing_so_the_next_key_acts(self) -> None:
-        assert _seen(["d", "l"]).focus == "tasks"
+        assert _seen(["l", "l", "d", "h"]).focus == "tasks"
 
 
 class TestWhileTheTitleIsTyped:

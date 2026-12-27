@@ -26,49 +26,64 @@ invariants = [
 
 [[tasks]]
 id = "T-0171"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the task-list keys"
 description = "Adds the functional tests of the Story before any source changes. The app of the view is driven at 80 columns by 24 rows with a fake save, and a new run is started from the text of the store. The 64 tests that need the new behavior carry one strict xfail mark, one object named _NOT_YET with the reason \"S-0029: o, O and dd change no task list yet\", which the last Task removes; the 26 that hold today (Esc and an empty title add nothing, the keys keep working on the tasks, a single d, the detail) carry none. The stores are invented: Errands with Alpha and Bravo beside Cleared with no task; Cleared alone; a store with no task list. The tests cover: o and O place the new task list and select it with no task, its id n1 from the fake maker of ids, its title trimmed and cut at 1024; dd on a task list with no task removes it at once with no question; dd on one with tasks asks once, y removes it, and n, Esc, Y, d, j and l keep it; a task list that holds only hidden tasks asks; the last task list is removed, and o and O add a first one; every change holds in a new run; u gives a store equal to the one before; the count of the pull guard. Expected on its own commit: 26 passed and 64 xfailed. No line the program prints changes.\nFiles it changes:\ntests/functional/test_edit_task_lists.py\nRead only: tests/functional/test_delete_task.py tests/functional/test_nest_task.py src/punchlist/view_app.py src/punchlist/store.py src/punchlist/pull.py\nOut of bounds: every source file, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_edit_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_edit_task_lists.py, the functional tests of o, O and dd on the task lists, those of the new behavior under one strict xfail mark"
 created = 2026-12-27 06:33:28+00:00
+started = 2026-12-27 06:35:24+00:00
+completed = 2026-12-27 06:57:52+00:00
+commit = "82acc5b86645b6d3286073a4828f7130183e8a48"
 
 [[tasks]]
 id = "T-0172"
-state = "backlog"
+state = "completed"
 title = "Add the memory of task lists made and removed here to the store"
 description = "The store module gains a frozen record of a removed task list, named RemovedList, with an id and a count of tasks, and the store gains a field named removed that holds them, empty by default. The count of the local changes adds 1 for each task list made here (its base is empty and its base title is None) and 1 plus the count of its base tasks for each removed task list. In the text of the store a task list made here is written with a null base title, and a top-level key named removed, a list of objects with id and tasks, is written only when it is not empty; the reader takes a null base title and refuses a malformed removed key as a damaged store; the number of the format stays 1. The moves, the retitling and the changes of a task keep the removed task lists: each replaces fields of the store it was given and builds no bare store. The store a pull builds holds none. Tests first, seen failing under a stub that returns the store unchanged: 20 failed and 11 passed in the draft. No line the program prints changes.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_removed_lists.py\nRead only: src/punchlist/pull.py src/punchlist/task.py tests/store/test_retitle_lists.py\nOut of bounds: the view, the app of the view, the README, the pull module."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_removed_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the removed task lists kept by the store and counted by the pull guard"
 created = 2026-12-27 06:33:36+00:00
+started = 2026-12-27 06:57:52+00:00
+completed = 2026-12-27 07:15:08+00:00
+commit = "08dee8676e9391ab9135c79f5069c251af607a9a"
 
 [[tasks]]
 id = "T-0173"
-state = "backlog"
+state = "completed"
 title = "Add the adding and the removing of a task list to the store"
 description = "The store module gains two functions that return a new store. with_added_list takes the store, the index of a task list and, by keyword, a title, the id of the new task list and whether it goes below: it puts the new task list below or above that index, and first in a store with none; the new task list has no task, an empty base, no base title and an empty updated time; an index out of range, an id a task list already holds and an id of a removed task list each give the very same store back. with_removed_list takes the store and an index: it removes that task list with its tasks; a task list a pull brought is remembered as a removed task list with its id and the count of its base tasks; a task list made here, or one with no base, leaves no trace; an index out of range gives the very same store back. Tests first, seen failing under a stub that returns the store unchanged: 20 failed and 17 passed in the draft. No line the program prints changes.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_edit_lists.py\nRead only: src/punchlist/task_list.py src/punchlist/task.py\nOut of bounds: the view, the app of the view, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_edit_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the functions with_added_list and with_removed_list"
 created = 2026-12-27 06:33:45+00:00
+started = 2026-12-27 07:15:08+00:00
+completed = 2026-12-27 07:31:40+00:00
+commit = "7289085ad29cf87f97404a340794975075112ab9"
 
 [[tasks]]
 id = "T-0174"
-state = "backlog"
+state = "completed"
 title = "Add the task-list keys to the arranging of the view"
 description = "The module of the arranging of the view gains five functions, each acting only with the focus on the task lists. opens_list_title_row says whether o and O open the title row there, true in a store with no task list as well. added_list adds a task list by the same rule of the title as a task (trimmed, cut at 1024, an empty one adds nothing), asks the maker of ids only once the title and the row pass, saves the whole store, and selects the new task list with its task 0 and the title field. deletes_list says whether dd deletes a task list there. list_deletion_question gives None for a task list with no task, else the line \"Delete this task list with its N tasks? y deletes, any other key keeps\", with \"1 task\" in the singular, hidden tasks counted. deleted_list removes the selected task list, saves the whole store, and moves the selection to the task list that took the row, else to the last, else to 0 when none is left. The functions of the task keys (opens_title_row, added_task, deletes_task) stay as they are. The docstring of the module names the new keys. Tests first, seen failing under a stub that returns the arrangement unchanged: 23 failed and 24 passed in the draft. The line of the question is new printed text; the README shows it in the last Task.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_edit_task_lists.py\ntests/view/test_list_questions.py\nRead only: src/punchlist/store.py src/punchlist/outline.py\nOut of bounds: the app of the view, the README, the store module."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_edit_task_lists.py tests/view/test_list_questions.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the functions that add a task list, word the question of a deletion and delete a task list"
 created = 2026-12-27 06:33:55+00:00
+started = 2026-12-27 07:31:40+00:00
+completed = 2026-12-27 07:48:53+00:00
+commit = "d441ce75baa72088d2f6983371df953d1b382a4a"
 
 [[tasks]]
 id = "T-0175"
-state = "backlog"
+state = "completed"
 title = "Bind the task-list keys in the view app and remove the mark"
 description = "The app of the view binds the keys of the Story and the functional tests lose their mark. The app gains a static row with the id ask, docked at the bottom and hidden until a question is asked, and a state that says a question is open. The handler of every event uses up the key that follows a question first: y deletes the task list, and every other key, Esc and d among them, only closes the question; the hook of the first d stays below it. The action of the delete arms on a task that can be deleted or on a task list that can; the second d deletes a task list with no task at once, asks for one that holds tasks, else deletes the task as before. With the focus on the task lists o and O open the title row with the hint \"Title of the new task list: Enter saves, Esc cancels\", and on the tasks with the hint of a task as before; the typed title is routed by the focus the view had when the row opened. The set of the actions of the view stays as it is. The mark _NOT_YET and every use of it are removed from the functional tests. The docstrings of the class of the app, of the function that shows the view, of the maker of ids and of the entry function name the new keys. The README gains a section \"Adding and deleting a task list\" after the order of the task lists, which shows the line of the question, and its sections on adding a task, deleting a task, undoing a change and the pull are brought up to date; no document shows the hint line. Five tests that exist change with the behavior: in the functional and the app tests of adding a task, the four that say o on the task lists, or in a store with no task list, opens no row and saves nothing; in the app tests of deleting a task, the one that says a d where nothing is deleted arms nothing, which moves to the detail since a d on the task lists now arms. Tests first: with the app as the Task before left it and the five test files final, 121 failed and 162 passed in the draft. The gate of the landing runs at the commit of this Task.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/cli.py\n./README.md\ntests/view_app/test_edit_task_lists.py\ntests/functional/test_edit_task_lists.py\ntests/functional/test_add_task.py\ntests/view_app/test_add_task.py\ntests/view_app/test_delete_task.py\nFiles of the earlier Tasks, changed only where the gate asks for it:\nsrc/punchlist/store.py\nsrc/punchlist/view.py\ntests/store/test_removed_lists.py\ntests/store/test_edit_lists.py\ntests/view/test_edit_task_lists.py\ntests/view/test_list_questions.py\nRead only: src/punchlist/pull.py src/punchlist/demo.py tests/functional/test_undo.py\nOut of bounds: the demo, the pull module, the record."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_edit_task_lists.py tests/view_app/test_edit_task_lists.py tests/functional/test_add_task.py tests/view_app/test_add_task.py tests/view_app/test_delete_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the bindings of o, O and dd on the task lists with the row of the question"
 created = 2026-12-27 06:34:08+00:00
+started = 2026-12-27 07:48:54+00:00
+completed = 2026-12-27 08:28:56+00:00
+commit = "5b0eba5b9d4d897f07947e16e3759a86ced081ab"
 
 [[knowledge]]
 kind = "finding"

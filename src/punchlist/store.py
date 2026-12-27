@@ -2,7 +2,7 @@
 
 Its changes are the toggling, the moving, the retitling, the change of the notes and of the due
 date, the making of a task a subtask or a top-level task again, the adding and the removing of a
-task.
+task, and the adding and the removing of a task list.
 """
 
 import json
@@ -75,7 +75,8 @@ class StoredList:
     orders the shown ones by their positions, so the move of a task changes the positions of two
     tasks and nothing more. The base is the tasks as the last pull brought them, None for a task
     list that holds none; only a pull writes it, so a change made here is what differs from it.
-    The base title is the title of the task list as that pull brought it, None where the base is.
+    The base title is the title of the task list as that pull brought it, None where the base is
+    and for a task list made on this machine, which holds an empty base and no base title.
     """
 
     task_list: TaskList
@@ -85,14 +86,30 @@ class StoredList:
 
 
 @dataclass(frozen=True)
+class RemovedList:
+    """A task list the last pull brought and this machine removed since: its id and the number of
+    tasks its base held.
+
+    Nothing else of it is kept, since the pull that goes on brings it back whole; the count is what
+    the removal replaces, so it is told to the user before that pull.
+    """
+
+    id: str
+    task_count: int
+
+
+@dataclass(frozen=True)
 class Store:
     """The stored lists of the account, in the order of this machine.
 
     Google gives a task list no position, so the order of the tuple is the one place the order
-    of the task lists lives; it is the order of the file, and the user moves it.
+    of the task lists lives; it is the order of the file, and the user moves it. The task lists
+    removed on this machine since the last pull are kept apart, so the count of the changes holds
+    them; only a pull empties them.
     """
 
     lists: tuple[StoredList, ...] = ()
+    removed: tuple[RemovedList, ...] = ()
 
     @property
     def list_count(self) -> int:
@@ -110,12 +127,24 @@ def local_change_count(store: Store) -> int:
 
     The sum, over its task lists, of the tasks that differ from the base of their list or have no
     entry in it, as one added here, and of the task lists whose title differs from the base title,
-    one each; a task list with no base holds none, a rename edited back is none, and moving a task
-    list changes no count.
+    one each; a task list made here, which holds an empty base and no base title, counts one and
+    one for each task added to it; a task list removed here counts one and one for each task its
+    base held, as a task removed with its subtasks counts one for each. A task list with no base
+    holds none, a rename edited back is none, and moving a task list changes no count.
     """
     return sum(
-        changed_task_count(stored.tasks, stored.base) + _renamed(stored) for stored in store.lists
-    )
+        changed_task_count(stored.tasks, stored.base) + _renamed(stored) + _made_here(stored)
+        for stored in store.lists
+    ) + sum(1 + gone.task_count for gone in store.removed)
+
+
+def _made_here(stored: StoredList) -> int:
+    """1 when the task list was made on this machine: its base is empty and it has no base title.
+
+    A task list a pull wrote holds the base title, and one with a base of tasks and no base title is
+    one a version before the titles were kept wrote; neither is made here.
+    """
+    return int(stored.base == () and stored.base_title is None)
 
 
 def _renamed(stored: StoredList) -> int:
@@ -135,7 +164,7 @@ def moved_down_store(store: Store, index: int) -> Store:
     """
     if not 0 <= index < store.list_count - 1:
         return store
-    return Store(_swapped(store.lists, index))
+    return replace(store, lists=_swapped(store.lists, index))
 
 
 def moved_up_store(store: Store, index: int) -> Store:
@@ -145,7 +174,7 @@ def moved_up_store(store: Store, index: int) -> Store:
     """
     if not 1 <= index < store.list_count:
         return store
-    return Store(_swapped(store.lists, index - 1))
+    return replace(store, lists=_swapped(store.lists, index - 1))
 
 
 def _with_changed_task(
@@ -165,8 +194,13 @@ def _with_changed_task(
     tasks = changed(stored.tasks, task_index)
     if tasks == stored.tasks:
         return store
-    return Store(
-        (*store.lists[:list_index], replace(stored, tasks=tasks), *store.lists[list_index + 1 :])
+    return replace(
+        store,
+        lists=(
+            *store.lists[:list_index],
+            replace(stored, tasks=tasks),
+            *store.lists[list_index + 1 :],
+        ),
     )
 
 
@@ -282,7 +316,9 @@ def with_retitled_list(store: Store, list_index: int, title: str) -> Store:
     if stored.task_list.title == title:
         return store
     retitled = replace(stored, task_list=replace(stored.task_list, title=title))
-    return Store((*store.lists[:list_index], retitled, *store.lists[list_index + 1 :]))
+    return replace(
+        store, lists=(*store.lists[:list_index], retitled, *store.lists[list_index + 1 :])
+    )
 
 
 def with_added_task(
@@ -303,6 +339,51 @@ def with_added_task(
         list_index,
         task_index,
         partial(added_tasks, title=title, task_id=task_id, below=below),
+    )
+
+
+def with_added_list(
+    store: Store, list_index: int, *, title: str, list_id: str, below: bool
+) -> Store:
+    """The store with a new task list of that title and id beside the one at `list_index`.
+
+    The new task list is right below that one, or right above it (`below` false), in the order of
+    the store; a store with no task list gets its first, whatever the index. It holds no task, an
+    empty base and no base title, which is what tells it from a task list a pull wrote, so it
+    counts one change and each task added to it counts one more; its updated time is empty, since
+    the clock is not read on this machine. Every other task list and the task lists removed stay
+    as they were. An index that is not there in a store that holds a task list, and an id a task
+    list or a removed one holds, give the store as it is, the very same object.
+    """
+    if any(stored.task_list.id == list_id for stored in store.lists) or any(
+        gone.id == list_id for gone in store.removed
+    ):
+        return store
+    if store.lists and not 0 <= list_index < store.list_count:
+        return store
+    at = 0 if not store.lists else list_index + int(below)
+    added = StoredList(TaskList(list_id, title, ""), (), (), None)
+    return replace(store, lists=(*store.lists[:at], added, *store.lists[at:]))
+
+
+def with_removed_list(store: Store, list_index: int) -> Store:
+    """The store with the task list at `list_index` removed, with its tasks.
+
+    A task list a pull wrote is remembered as removed, with the number of tasks its base held, so
+    the guard of the pull counts it and each task of it; one made on this machine and one a pull
+    never wrote leave no trace. The order of the other task lists is kept. An index that is not
+    there gives the store as it is, the very same object.
+    """
+    if not 0 <= list_index < store.list_count:
+        return store
+    stored = store.lists[list_index]
+    gone = (
+        ()
+        if stored.base is None or _made_here(stored)
+        else (RemovedList(stored.task_list.id, len(stored.base)),)
+    )
+    return Store(
+        (*store.lists[:list_index], *store.lists[list_index + 1 :]), (*store.removed, *gone)
     )
 
 
@@ -332,7 +413,8 @@ def store_to_text(store: Store) -> str:
     """The indented JSON of the store, format 1, ending in a newline; one store, one text.
 
     A task list that holds a base writes it as the key base after its tasks, and a base title as
-    the key base_title after it; one with none writes no such key.
+    the key base_title after it, null for one made on this machine; one with none writes no such
+    key. The task lists removed here are the key removed, written only when there are some.
     """
     document: dict[str, object] = {
         "format": _FORMAT,
@@ -345,10 +427,19 @@ def store_to_text(store: Store) -> str:
                     if stored.base is None
                     else {"base": [base_task_to_json(entry) for entry in stored.base]}
                 ),
-                **({} if stored.base_title is None else {"base_title": stored.base_title}),
+                **(
+                    {}
+                    if stored.base is None and stored.base_title is None
+                    else {"base_title": stored.base_title}
+                ),
             }
             for stored in store.lists
         ],
+        **(
+            {}
+            if not store.removed
+            else {"removed": [{"id": gone.id, "tasks": gone.task_count} for gone in store.removed]}
+        ),
     }
     return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
@@ -373,10 +464,13 @@ def _base_title_from_json(raw: dict[str, object], title: str) -> str | None:
 
     A list that has a base and no key base_title, as a store wrote it before the title was kept,
     takes its title as it stands, since none could be changed on this machine then; a list with
-    neither has none. Raises StoreError for a base title that is no text.
+    neither has none, and so has one that holds the key as null, a task list made on this machine.
+    Raises StoreError for a base title that is no text and no null.
     """
     if "base_title" in raw:
         base_title = raw["base_title"]
+        if base_title is None:
+            return None
         if not isinstance(base_title, str):
             raise StoreError("a list of the store has a base title that is no text")
         return base_title
@@ -400,6 +494,29 @@ def _stored_list_from_json(raw: object) -> StoredList:
     )
 
 
+def _removed_from_json(raw: object) -> tuple[RemovedList, ...]:
+    """The task lists removed here of a store's JSON; none for no key removed.
+
+    Raises StoreError for a key that is no list, an entry that is no object, has no id or holds
+    a number of tasks that is no whole number from 0 up.
+    """
+    if raw is None:
+        return ()
+    if not isinstance(raw, list):
+        raise StoreError("the store holds removed task lists that are no list")
+    removed: list[RemovedList] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            raise StoreError("a removed task list of the store is no object")
+        identity, tasks = item.get("id"), item.get("tasks")
+        if not isinstance(identity, str) or not identity:
+            raise StoreError("a removed task list of the store has no id")
+        if not isinstance(tasks, int) or isinstance(tasks, bool) or tasks < 0:
+            raise StoreError("a removed task list of the store has tasks that are no count")
+        removed.append(RemovedList(identity, tasks))
+    return tuple(removed)
+
+
 def store_from_text(text: str) -> Store:
     """Read a store from its text.
 
@@ -416,7 +533,10 @@ def store_from_text(text: str) -> Store:
     if not isinstance(lists, list):
         raise StoreError("the store holds no lists")
     try:
-        return Store(tuple(_stored_list_from_json(item) for item in lists))
+        return Store(
+            tuple(_stored_list_from_json(item) for item in lists),
+            _removed_from_json(raw.get("removed")),
+        )
     except (TaskListError, TaskError) as error:
         raise StoreError(f"the store holds a list or a task that is refused: {error}") from error
 
