@@ -187,9 +187,20 @@ def _full_task() -> StoredList:
             _step(
                 key,
                 5,
+                "o and O: add a task",
+                "Press l first, to put the focus on the tasks: o and O add a task.\n"
+                "o opens a row at the bottom for its title, and the task typed is added "
+                "below the selected one.\n"
+                "O does the same and adds the task above the selected one. Enter saves the "
+                "task, Esc leaves the row.",
+            ),
+            _step(
+                key,
+                6,
                 "Next: list Empty",
                 "Press h, then j until Empty is selected.\n"
-                "A task list can hold no task: its columns stay empty and l does nothing there.",
+                "A task list can hold no task. Press l there: it steps into the empty tasks, "
+                "and o adds its first task.",
             ),
         ),
     )

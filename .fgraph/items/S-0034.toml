@@ -28,31 +28,40 @@ invariants = [
 
 [[tasks]]
 id = "T-0195"
-state = "backlog"
+state = "completed"
 title = "Add the functional test of the tour step for o and O"
 description = "Add the functional test of the criterion of S-0034: the first run of punch with no store file, run through the overview with a fake per effect and the app of the view driven by the test driver of Textual in a terminal of 80 by 24, never the command; the keys are pressed that put the focus on the tasks of the task list Full task and select the step that names o and O, the fourth row, and the tasks the view draws are read, where that step reads as the selected row. The test is one assert, marked functional, with a fake save that keeps what it is given, and carries one strict xfail mark, one object named _NOT_YET, until the next Task adds the step and removes the mark. This Task is a guard: its check passes on its first run with one test expected to fail. No line of the file is longer than 100 columns.\nFiles it changes:\ntests/functional/test_add_task_tour.py\nRead only: tests/functional/test_mark_done_tour.py\nOut of bounds: the demo module, the view, the README, the other functional tests, the other stories of the tour."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_add_task_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_add_task_tour.py, the functional test of the criterion of S-0034 under one strict xfail mark named _NOT_YET"
 created = 2026-12-27 18:57:26+00:00
+started = 2026-12-27 18:58:30+00:00
+completed = 2026-12-27 18:59:26+00:00
+commit = "1af1f3c3cc20c0a9f31a1d97690637bd74e4293a"
 
 [[tasks]]
 id = "T-0196"
-state = "backlog"
+state = "completed"
 title = "Add the step for o and O to the demo task list Full task"
 description = "Add a step to the task list Full task of the demo, as its fifth step, titled o and O: add a task. It stands after the step that names x and before the step that leads to the task list Empty, which moves from the fifth place to the sixth, its id changing with its number. Its notes say, in three lines: press l first to put the focus on the tasks, o and O add a task; o opens a row at the bottom for its title, and the task typed is added below the selected one; O does the same and adds the task above the selected one, Enter saves the task and Esc leaves the row. The row for the title opens at the bottom for both keys, so no sentence says that it opens above. The new tests of the step, marked model, read its title, the sentence on o, the sentence on O and its place just before the step that leads to Empty. The functional test of the criterion loses its strict xfail mark, which this step makes pass. No existing test turns, and the keys the tests of the demo know stay as they are, since each of them asks for a step whose title begins with Press and that key. No doc shows the text of a step: the README names the task lists of the tour and not their steps.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_o_add_step.py\ntests/functional/test_add_task_tour.py\nRead only: tests/demo/test_demo.py, tests/demo/test_mark_done_step.py\nOut of bounds: the note of the step that leads to the task list Empty, which is the next Task, the view, the README, the other steps and the other stories of the tour."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_o_add_step.py tests/demo/test_demo.py tests/functional/test_add_task_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Full task holding the step titled o and O: add a task as its fifth step"
 created = 2026-12-27 18:57:36+00:00
+started = 2026-12-27 18:59:29+00:00
+completed = 2026-12-27 19:00:35+00:00
+commit = "d5ee74be24e1790d7701088d35bd251092515e68"
 
 [[tasks]]
 id = "T-0197"
-state = "backlog"
+state = "completed"
 title = "Rewrite the note of the demo step that leads to the task list Empty"
 description = "Rewrite the second line of the notes of the step of the task list Full task that leads to the task list Empty. It said that a task list can hold no task, its columns stay empty and l does nothing there, which is no longer true. It now says: a task list can hold no task; press l there, it steps into the empty tasks, and o adds its first task. The first line of the notes, on how to reach the task list Empty, stays word for word. The new tests of the note, three, marked model: the note says that l steps into the empty tasks, it says that o adds the first task, and no note of the whole demo says that l does nothing. This is the last Task of the item; the criterion test has lost its mark in the Task before. No existing test turns and no doc shows the text of a step.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_empty_step.py\nFiles of the earlier Tasks, changed only where the gate asks for it:\ntests/demo/test_o_add_step.py\ntests/functional/test_add_task_tour.py\nRead only: tests/demo/test_demo.py\nOut of bounds: the step that names o and O, the view, the README, the other steps and the other stories of the tour."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_empty_step.py tests/demo/test_demo.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the note of the step Next: list Empty saying that l steps into the empty tasks and o adds the first task"
 created = 2026-12-27 18:57:45+00:00
+started = 2026-12-27 19:00:38+00:00
+completed = 2026-12-27 19:16:45+00:00
+commit = "91c4625a9e67724dd6f6d8e2c6de0b0868b4bc85"
 
 [[knowledge]]
 kind = "finding"
