@@ -72,12 +72,13 @@ commit = "57cc1780bb2e3198ff135fb497390a63522aa337"
 
 [[tasks]]
 id = "T-0180"
-state = "backlog"
+state = "started"
 title = "Bind ? to the panel of the keys and remove the mark"
 description = "The app of the view binds ? and the functional tests lose their mark. The key question_mark gets a binding to an action named action_help, which pushes the panel of the keys, and the word help joins the set of the actions of the view, so that while the title row is open ? types its letter and opens no panel. After a first d the ? is used up as any other key and opens nothing, and while the question of dd on a task list is open it closes the question, keeps the task list and opens no panel; the hook of every event is not changed. Each press of ? makes a new screen, so the panel opens at its top. The docstring of the class of the app gains the paragraph of ? and says that the panel is the one screen in front of the view. The mark _NOT_YET and every use of it are removed from the functional tests. A new test file of the app, with the marker view, holds 16 tests: 8 on what ? opens, seen failing on their asserts before the binding, and 8 on the cases where it opens nothing, which hold before it and stay as guards. The README gains a section \"The keys of the view\" after \"Undoing a change\": ? opens the panel, what closes it, that j and k scroll it, that no other key acts while it is open, and that its list has one source. The binding is in this last Task because the marks of the first Task are strict. Expected for the check: 71 passed, none xfailed. The gate of the landing runs at the commit of this Task.\nFiles it changes:\nsrc/punchlist/view_app.py\n./README.md\ntests/functional/test_keys_panel.py\ntests/view_app/test_key_panel_opens.py\nFiles of the earlier Tasks, changed only where the gate asks for it:\nsrc/punchlist/keys.py\ntests/keys/test_key_help.py\ntests/view_app/test_key_panel.py\ntests/view_app/test_key_panel_scroll.py\nRead only: src/punchlist/demo.py src/punchlist/view.py\nOut of bounds: the demo and its tests, the hook of every event, the record."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_panel.py tests/view_app/test_key_panel_opens.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the binding of ? that opens the panel of the keys, with its action in the set of the actions of the view"
 created = 2026-12-27 09:44:03+00:00
+started = 2026-12-27 10:50:41+00:00
 
 [[knowledge]]
 kind = "finding"
