@@ -45,6 +45,15 @@ started = 2026-12-27 17:09:24+00:00
 completed = 2026-12-27 17:27:01+00:00
 commit = "6d12f97ffc6d3a3a96df460fc413df493c18599b"
 
+[[tasks]]
+id = "T-0194"
+state = "backlog"
+title = "Restore the word dropped from the README section Done and open"
+description = "The rewrap of the paragraph of the README section Done and open, made by the earlier Task of this item, dropped the word machine: the sentence now reads that the time is not read on this and no sync pushes it yet, and one line of the paragraph was left short. Put the word back, so the sentence reads: one marked done here holds none, since the time is not read on this machine and no sync pushes it yet. Rewrap the paragraph from the sentence that begins A task made open again to its end, so that every line is filled to 100 columns or under and no line is left short in the middle; change no other word of the README. Found by the coordinator on 2026-12-27 in the diff of the hand-back of the lane haiku-b0014.\nFiles it changes:\n./README.md\nOut of bounds: every file under src and under tests, every other section of the README."
+check = "bash -c 'tr \"\\n\" \" \" < README.md | grep -q \"one marked done here holds none, since the time is not read on this machine and no sync pushes it yet\" && test -z \"$(awk \"length > 100\" README.md)\"'"
+expected_output = "./README.md, the sentence of the section Done and open on the completed time whole again, every line at 100 columns or under"
+created = 2026-12-27 17:29:02+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks T-0192 and T-0193 of B-0014 were filed from the draft of the drafter haiku-b0014, made in a clone of main at 0d9ce5d on 2026-12-27, and agreed by the coordinator; the developer reviews the choice below. The Bug still shows on main after S-0033: the drafter ran the real punch on an invented store with the keys l, x, x, q, exit status 0, and the task read status completed with no completed time. Its runs, not repeated by the coordinator: make check exit 0 at the first sample commit with 3296 passed and 1 xfailed, make check landing exit 0 at the second with 3299 passed; the check of the second Task 6 failed before the fix and 6 passed after; with the fix on the real punch the store after l, x, x, q is the same as the one written. Read by the coordinator: the patch of the second Task. The choice: the completed time is kept in the field of the task itself when the task is opened again, so the store file can hold an open task with a completed time, which Google never gives, and a task opened again and marked done later shows the old time in the detail until a sync; this replaces what S-0021 landed, that a task opened again holds no completed time. Not taken: a new key of the store file for the kept time, the base of the pull, a time read from the clock, a copy kept in the view alone and lost at q. The count of the changes for a pull is unchanged: a task changed twice counts none. Seen by the coordinator in the patch and given to the lane: one README line of the sample is 101 columns wide. Filed during the item: the Risk R-0003 on a push of such a task."
