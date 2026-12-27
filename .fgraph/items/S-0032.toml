@@ -1,5 +1,5 @@
 id = "S-0032"
-state = "started"
+state = "completed"
 title = "The tour of the demo has a step for marking a task done with x"
 description = "Found by the drafter sonnet-s0021 on 2026-12-25: S-0021 leaves the demo unchanged by its bounds, so the tour teaches no key that changes a task but the moves. Left out: a step for each later key of F-0004, which follows as those keys land, and any rewrite of a demo store that exists."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-25 14:29:28+00:00
 started = 2026-12-27 15:51:23+00:00
+completed = 2026-12-27 16:24:46+00:00
 agent = "haiku-s0032"
+commit = "a207ac1"
 depends_on = [
     "S-0021",
 ]
