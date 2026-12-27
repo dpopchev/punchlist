@@ -25,3 +25,14 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/test_keys_after_i.py, six tests of the keys i, X and Enter sent in one burst on the task lists and on the tasks"
 created = 2026-12-27 23:28:35+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "B-0016 no longer shows on main since B-0015 landed at 0d3a193, so its one Task T-0202 is a guard that adds its functional test and changes no behavior. Seen by the drafter sonnet-b0016 on 2026-12-28 in a clone of main at f966e26 with the real punch in tmux: one send of i, X and Enter with the focus on the task lists leaves the top edge and the column reading ErrandsX, the row closed and the store file holding the title ErrandsX, the frame kept; the runner of B-0015 saw the same. The Task was filed from its draft and agreed by the coordinator; the developer reviews the choice. Its runs, not repeated by the coordinator: the six tests pass on main; with the app of the view of the commit before 0d3a193 put back in the clone all six fail, each for the reason in its name, with the four tests of the key o, 10 failed and 0 passed, and pass again once restored; make check exit 0 with 3328 passed and make check landing exit 0 with 3328 passed at its one sample commit. Read by the coordinator: the patch. Choice: a guard test over a removal of the item, since the description of B-0016 says the item worked second is closed by a run of its steps, and a test keeps the fix for i from being lost unseen. Not taken: a test of i followed by Esc, which the item leaves out. Said by the drafter of itself: its sample commit took its identity from two options of the git command in its clone, not from the four variables of the environment; no config was written. Its first hand-back held only the word placeholder, sent while its suite ran; the report was asked for again and came whole."
+noted = 2026-12-27 23:28:42+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task-list",
+]
