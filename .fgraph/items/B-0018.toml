@@ -1,0 +1,18 @@
+id = "B-0018"
+state = "backlog"
+title = "The line that says an editor could not be started fits the terminal whatever the name of the editor"
+description = "Seen by the runner opus-s0027 on 2026-12-27 in its run of invariant 3 of S-0027, in the kept frame the coordinator read. The Task of the editor module asked for every line of the editor within 78 characters; the line of an editor that cannot be started holds its name whole and the text of the system, so a name of 27 characters passes the width. The same may hold for the line of an EDITOR that cannot be split, which holds the text of the error; not run. Left out: a line that wraps onto a second row, and any change to the other lines of the editor."
+about = [
+    "view",
+    "detail",
+]
+complexity = "low"
+created = 2026-12-27 02:22:36+00:00
+filed_during = "S-0027"
+amends = "S-0027"
+
+[criterion]
+observed = "in a terminal 80 columns wide the line under the columns reads \"The editor nonexistent-editor-s0027 could not be started: No such file or\" and ends at the last column, its last word \"directory.\" not shown; the store is unchanged and q ends with the status 0"
+expected = "the whole line is shown in the one row under the columns of a terminal 80 wide, the name of the editor cut with the mark of a cut where it is long, and it still says that the editor could not be started; the store is unchanged and q ends with the status 0"
+steps = "In a clone of the repository after make sync, with HOME, XDG_CONFIG_HOME, XDG_STATE_HOME and XDG_DATA_HOME set to empty temporary folders: write a store file with one task list holding one task and point PUNCHLIST_STORE_PATH at it; set EDITOR to the path of a file that does not exist whose name is nonexistent-editor-with-a-long-name and unset VISUAL; in a terminal 80 columns wide run uv run --locked punch; press l, l, j, Enter; read the line under the frame."
+seen_on = "9827147"
