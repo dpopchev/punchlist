@@ -1,5 +1,5 @@
 id = "S-0033"
-state = "started"
+state = "completed"
 title = "Completed tasks stand below the open ones in the column of the tasks"
 description = "Asked by the developer on 2026-12-26 after trying x: he likes the tasks marked done moved to the bottom as a list of the completed ones to see, as a feature request apart from F-0004; the tree was shown and agreed the same day, with both behaviors of the selection after x kept as a setting on his word. The setting is after_done, with the values stay and follow, stay shipped, read from the config file of the user and from the variable PUNCHLIST_AFTER_DONE as the other settings are. It changes two landed behaviors: the order of the column by position alone, which S-0020#2 gives and this replaces for the completed tasks, and the selection that stays on the task after x, which S-0021 landed and which becomes the value follow. It is a rule of what the view shows: no position is written, so the order of Google is not changed by it. Left out: a heading row above the completed tasks with their count, a key that folds them away, any change of what a pull or a push does with a completed task, and the tour of the demo."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-26 08:40:45+00:00
 started = 2026-12-27 13:51:54+00:00
+completed = 2026-12-27 14:59:29+00:00
 agent = "sonnet-s0033"
+commit = "484e098"
 depends_on = [
     "S-0021",
 ]
