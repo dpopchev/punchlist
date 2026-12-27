@@ -16,6 +16,11 @@ commit = "b03cbc9"
 filed_during = "S-0022"
 amends = "S-0021"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0014 on 2026-12-27 with the real punch built from a clone of main at 81789f7, which holds the landing b03cbc9, installed by its report into its own folder, in tmux at 80 by 24, one key per send, on an invented store of one task list with one task, Water the ferns, status completed, completed time 2025-03-02T08:15:30.000Z. The steps CONFIRM: after l, x, x, q the exit status is 0 and the store file is the same as the one written, sha256 fb47cb7c before and after, read by the coordinator in the kept sums; the frame after the second x shows [x] and Status: done, completed 2025-03-02T08:15:30.000Z, read by the coordinator. Edge a CONFIRMS: after l, x, q the diff of the store is one line, the status from completed to needsAction, read by the coordinator, and the completed time is still in the file. Edge b CONFIRMS: an open task with no completed time is the same after l, x, x, q. Edge c CONFIRMS: after l, x, u, q the store is the same as the one written. Each run ended with exit status 0 and no Traceback. A first attempt of the steps was a fault of the harness, the invented task being hidden, so no task was shown; it was rerun once with the task shown. Limit: after one x the store holds an open task with a completed time, which is the choice noted in B-0014#1 and the event of the Risk R-0003."
+on = 2026-12-27 18:03:21+00:00
+
 [criterion]
 observed = "exit status 0; the store file differs from the one written: the task reads status completed and no completed time"
 expected = "exit status 0; the store file is the same as the one written: the task reads status completed and the completed time it had"
