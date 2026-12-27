@@ -7,13 +7,15 @@ from typing import ClassVar, assert_never
 from textual import events
 from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
-from textual.containers import Horizontal
+from textual.containers import Horizontal, VerticalScroll
 from textual.content import Content
 from textual.message import Message
+from textual.screen import ModalScreen
 from textual.widgets import Input, Static
 
 from punchlist.detail import DetailField
 from punchlist.editor import EditorError, EditText, no_editor
+from punchlist.keys import key_help_lines
 from punchlist.store import SaveStore, Store, StoreError
 from punchlist.sync import Sync, sync_line
 from punchlist.view import (
@@ -224,9 +226,50 @@ class TitleRow(Input):
             self.post_message(self.Typed(typed))
 
 
+class KeysScreen(ModalScreen[None]):
+    """The panel of the keys of the view: one screen over the view, closed by ?, Esc or q.
+
+    It is the one place where a screen stands in front of another. It is modal, so the keys of the
+    view, whose bindings are those of the app, are not looked up while it is on top: only the keys
+    of the panel act, j and k scrolling it, and the view behind it is not touched. The list is drawn
+    whole in a box that scrolls, never taking the focus, so no other key moves it.
+    """
+
+    CSS = """
+    KeysScreen { align: center middle; background: $background; }
+    #keys-scroll {
+        width: 76; max-width: 100%; height: auto; max-height: 100%;
+        border: round $panel; padding: 0 1; background: $surface;
+    }
+    """
+
+    BINDINGS: ClassVar[list[BindingType]] = [
+        Binding("question_mark", "close", "Close", show=False),
+        Binding("escape", "close", "Close", show=False),
+        Binding("q", "close", "Close", show=False),
+        Binding("j", "scroll_list(1)", "Down", show=False),
+        Binding("k", "scroll_list(-1)", "Up", show=False),
+    ]
+
+    def compose(self) -> ComposeResult:
+        """Yield the box that scrolls, holding the lines of the list of keys."""
+        scroll = VerticalScroll(id="keys-scroll", can_focus=False)
+        scroll.border_title = "Keys"
+        with scroll:
+            yield Static("\n".join(key_help_lines()), id="keys", markup=False)
+
+    def action_close(self) -> None:
+        """Close the panel and give the view back as it was."""
+        self.dismiss()
+
+    def action_scroll_list(self, rows: int) -> None:
+        """Scroll the list by that many rows, down for a positive number, stopping at its ends."""
+        self.query_one("#keys-scroll", VerticalScroll).scroll_relative(y=rows, animate=False)
+
+
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
-    {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above"}
+    {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above", "help"}
     | {"edit", "enter", "delete", "undo", "left", "right", "quit", "indent", "outdent"}
 )
 
@@ -298,6 +341,11 @@ class ViewApp(App[None]):
     saved whole, and the view comes back as it was then; with no change left it does nothing and
     saves nothing, and while the row at the bottom is open it types its letter. A save that fails
     leaves the order, the status, the tasks, the fields or the change not taken back as they were.
+    ? opens, with the focus anywhere, a panel over the view that lists every key with what it does,
+    the one screen that stands in front of the view: ?, Esc and q close it, and the view comes back
+    as it was, with its selections and its focus; no other key acts on the view behind it. The
+    keys of the panel are in `punchlist.keys`. ? types its letter while the row at the bottom is
+    open, and, as any other key, is used up after a first d and by the question of dd.
     Under the columns one line
     says which sync is set up, that the change could not be saved, or why a field was not edited;
     the row at the bottom stands under it while it is typed.
@@ -332,6 +380,7 @@ class ViewApp(App[None]):
         Binding("l", "right", "Right"),
         Binding("enter", "enter", "Edit or right", show=False),
         Binding("q", "quit", "Quit"),
+        Binding("question_mark", "help", "Keys"),
     ]
 
     def __init__(
@@ -438,6 +487,10 @@ class ViewApp(App[None]):
                 self._armed = False
                 return
         await super().on_event(event)
+
+    def action_help(self) -> None:
+        """Open the panel of the keys over the view."""
+        self.push_screen(KeysScreen())
 
     def action_down(self) -> None:
         """Move the selection of the focused column down, or select the next field of the detail."""

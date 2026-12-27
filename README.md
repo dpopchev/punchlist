@@ -211,6 +211,21 @@ ends it and undoes nothing. There is no redo yet. If the store cannot be saved, 
 columns says that the change could not be saved, and the change stays, so that the next `u` tries it
 again.
 
+## The keys of the view
+
+`?`, with the focus on any column, opens a panel over the view that lists every key of the view with
+what it does, in groups: moving, the task lists, the tasks, the detail, undoing, quitting and the
+keys of the panel itself. It is the one screen that stands in front of the view, and the columns
+stay as they were behind it. `?`, `Esc` and `q` close it; `q` there closes the panel and does not
+leave the view. `j` and `k` scroll it one row, as far as its first and its last row, for a terminal
+too small to show the whole list. No other key does anything while it is open: an arrow key, `x`,
+`d`, `u`, `o`, `J` and the rest move nothing, change nothing and save nothing. Once it is closed the
+view is as it was, with the same task list, task and field selected and the same focus. While the
+row at the bottom is open, `?` types its letter and opens nothing; a `?` after a first `d` is the
+key that ends it, and a `?` while the question of `dd` is open closes the question and keeps the
+task list, so neither opens the panel. No row of hints stays on the screen: the list shows only
+when asked. The same list is the one source of the panel, so a key added to the view has its row.
+
 ## The pull and the changes made here
 
 `punch pull` refuses to replace a change made on this machine since the last pull. While the store

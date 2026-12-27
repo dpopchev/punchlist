@@ -23,49 +23,64 @@ invariants = [
 
 [[tasks]]
 id = "T-0176"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the panel of the keys"
 description = "Adds the functional tests of the Story before any source changes, in the form of the functional tests of the task-list keys: the app of the view is driven with a fake save on an invented store, Errands with Alpha and Bravo beside Cleared with no task. The 46 tests of the new behavior carry one strict xfail mark, one object named _NOT_YET, which the last Task removes; each of them needs the panel open or a recorded history of it, so none passes by accident today. The 9 that hold today carry none: the q that leaves once the panel is closed, the keys that act again once it is closed, and ? in the title row, after a first d and over the question of dd, each opening nothing. The tests cover: ? opens a panel that lists every key the app binds, each binding found in the column of the keys of its rows; ?, Esc and q close it and q does not leave the app; j and k scroll it; x, o, O, i, d, J, K, u, h, l, Enter and the angle keys change neither the view behind it nor the saved store; after it closes the view is as it was, its selections and its focus kept. Expected on its own commit: 9 passed and 46 xfailed. No line the program prints changes.\nFiles it changes:\ntests/functional/test_keys_panel.py\nRead only: src/punchlist/view_app.py tests/functional/test_edit_task_lists.py\nOut of bounds: every source file, every other test, the README, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_panel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_keys_panel.py, the functional tests of the panel that ? opens, those of the new behavior under one strict xfail mark"
 created = 2026-12-27 09:43:24+00:00
+started = 2026-12-27 09:44:59+00:00
+completed = 2026-12-27 10:01:12+00:00
+commit = "eecddb2402db672cd2015896cfbcf7512f4213b9"
 
 [[tasks]]
 id = "T-0177"
-state = "backlog"
+state = "completed"
 title = "Add the list of the keys of the view"
 description = "A new module of the functional core holds the one list of the keys of the view: a closed set of groups named KeyGroup, in the order Moving, Task lists, Tasks, Detail, Undoing, Quitting, This list; a frozen record named KeyHelp of a group, the keys and one short line of what they do; a pure function key_help that gives the rows, 20 of them, the three of the panel itself among them (?, then ? Esc q, then j k); and a pure function key_help_lines that gives the lines to draw, each two spaces, the keys in 10 cells, then the text, every line under 72 cells, each group under its heading. dd is one row and stands for d. The module does no I/O and imports nothing of the app. The tests, with the marker model, prove among others that every binding of the app of the view has a row and that no row names a key the app lacks, the bindings read from the app module. Nothing runs the list yet. Tests first, seen failing on their asserts under stubs that give no row and no line: 9 of 13 failed in the draft. No line the program prints changes.\nFiles it changes:\nsrc/punchlist/keys.py\ntests/keys/test_key_help.py\nRead only: src/punchlist/view_app.py src/punchlist/view.py\nOut of bounds: the app of the view, the README, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/keys/test_key_help.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/keys.py, the list of the keys of the view with what each does, as plain data and as lines"
 created = 2026-12-27 09:43:33+00:00
+started = 2026-12-27 10:01:12+00:00
+completed = 2026-12-27 10:16:40+00:00
+commit = "233d83e01961e8d8550ca4a2d049fc9d5dca5f31"
 
 [[tasks]]
 id = "T-0178"
-state = "backlog"
+state = "completed"
 title = "Add the panel of the keys as a screen over the view"
 description = "The app module gains the panel of the keys as a modal screen of Textual, a class named KeysScreen, which draws the lines the module of the keys gives in a box that takes no focus, on an opaque background so the frame of the view does not show through. It is modal so that Textual looks up no binding of the app while it is open and no key reaches the view behind it; its own bindings close it on ?, Esc and q, and its q closes the panel and does not leave the app. Its docstring says that it is the one place where a screen stands in front of another. The app does not open it yet: the tests, with the marker view, push the screen themselves, and no binding of ? is added here. Tests first, seen failing on their asserts: under a stub screen with no text and no binding 6 failed in the draft, and under a plain screen that is not modal 10 failed, the keys then reaching the app. The functional tests of the first Task keep their mark and are not touched. No line the program prints outside the panel changes.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_key_panel.py\nRead only: src/punchlist/keys.py tests/view_app/test_edit_task_lists.py\nOut of bounds: a binding of ? in the app, the README, the functional tests, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_key_panel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the class KeysScreen, a modal screen that draws the list of the keys and closes on ?, Esc and q"
 created = 2026-12-27 09:43:43+00:00
+started = 2026-12-27 10:16:40+00:00
+completed = 2026-12-27 10:33:31+00:00
+commit = "f55348b9b148846611eece779a82c996d9523b6a"
 
 [[tasks]]
 id = "T-0179"
-state = "backlog"
+state = "completed"
 title = "Scroll the panel of the keys with j and k"
 description = "The panel of the keys gains two bindings and one action named action_scroll_list: j scrolls the list one row down and k one row up, each stopping at the first and at the last row. The arrow keys and every other key do nothing in the panel, since its box takes no focus and the scroll bindings of Textual stay inactive. The tests, with the marker view, push the screen themselves at 80 columns by 12 rows, where the list does not fit. Tests first, seen failing on their asserts without the two bindings: 5 of 10 failed in the draft; the test of the arrow keys and those that say j moves nothing behind the panel hold already. No binding of ? is added here.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_key_panel_scroll.py\nRead only: tests/view_app/test_key_panel.py src/punchlist/keys.py\nOut of bounds: a binding of ? in the app, the README, the functional tests, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_key_panel_scroll.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the bindings of j and k of the panel and its action that scrolls the list"
 created = 2026-12-27 09:43:52+00:00
+started = 2026-12-27 10:33:31+00:00
+completed = 2026-12-27 10:50:41+00:00
+commit = "57cc1780bb2e3198ff135fb497390a63522aa337"
 
 [[tasks]]
 id = "T-0180"
-state = "backlog"
+state = "completed"
 title = "Bind ? to the panel of the keys and remove the mark"
 description = "The app of the view binds ? and the functional tests lose their mark. The key question_mark gets a binding to an action named action_help, which pushes the panel of the keys, and the word help joins the set of the actions of the view, so that while the title row is open ? types its letter and opens no panel. After a first d the ? is used up as any other key and opens nothing, and while the question of dd on a task list is open it closes the question, keeps the task list and opens no panel; the hook of every event is not changed. Each press of ? makes a new screen, so the panel opens at its top. The docstring of the class of the app gains the paragraph of ? and says that the panel is the one screen in front of the view. The mark _NOT_YET and every use of it are removed from the functional tests. A new test file of the app, with the marker view, holds 16 tests: 8 on what ? opens, seen failing on their asserts before the binding, and 8 on the cases where it opens nothing, which hold before it and stay as guards. The README gains a section \"The keys of the view\" after \"Undoing a change\": ? opens the panel, what closes it, that j and k scroll it, that no other key acts while it is open, and that its list has one source. The binding is in this last Task because the marks of the first Task are strict. Expected for the check: 71 passed, none xfailed. The gate of the landing runs at the commit of this Task.\nFiles it changes:\nsrc/punchlist/view_app.py\n./README.md\ntests/functional/test_keys_panel.py\ntests/view_app/test_key_panel_opens.py\nFiles of the earlier Tasks, changed only where the gate asks for it:\nsrc/punchlist/keys.py\ntests/keys/test_key_help.py\ntests/view_app/test_key_panel.py\ntests/view_app/test_key_panel_scroll.py\nRead only: src/punchlist/demo.py src/punchlist/view.py\nOut of bounds: the demo and its tests, the hook of every event, the record."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_panel.py tests/view_app/test_key_panel_opens.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the binding of ? that opens the panel of the keys, with its action in the set of the actions of the view"
 created = 2026-12-27 09:44:03+00:00
+started = 2026-12-27 10:50:41+00:00
+completed = 2026-12-27 11:08:29+00:00
+commit = "f9fee1dad71605263c9e964649d012e4e8fbc9d7"
 
 [[knowledge]]
 kind = "finding"
