@@ -1,0 +1,19 @@
+id = "U-0015"
+state = "backlog"
+title = "The view app tests of x on the first row and of one change taken back per press of u fail when what their names say breaks"
+description = "Reported by the drafter sonnet-s0033 on 2026-12-27 and not checked by the coordinator: after the order change of S-0033 a few existing tests still pass but no longer test what their names say, so its Tasks leave them as they are. Named by the drafter: the test that u takes back one change per press in the view app tests of undo, and the tests of the selection on the first row in the view app tests of x, which now pass for another reason. The first step of this item is to show for each that it passes with its behavior taken away. Left out: any change of what punch does."
+about = [
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-27 13:51:51+00:00
+depends_on = [
+    "S-0033",
+]
+filed_during = "S-0033"
+
+[criterion]
+given = "main with the completed tasks drawn below the open ones"
+when = "make check runs"
+then = "it passes with the same behavior of punch, and each of those tests fails when the behavior its name says is taken away"
