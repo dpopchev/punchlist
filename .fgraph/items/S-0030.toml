@@ -36,13 +36,15 @@ commit = "eecddb2402db672cd2015896cfbcf7512f4213b9"
 
 [[tasks]]
 id = "T-0177"
-state = "started"
+state = "completed"
 title = "Add the list of the keys of the view"
 description = "A new module of the functional core holds the one list of the keys of the view: a closed set of groups named KeyGroup, in the order Moving, Task lists, Tasks, Detail, Undoing, Quitting, This list; a frozen record named KeyHelp of a group, the keys and one short line of what they do; a pure function key_help that gives the rows, 20 of them, the three of the panel itself among them (?, then ? Esc q, then j k); and a pure function key_help_lines that gives the lines to draw, each two spaces, the keys in 10 cells, then the text, every line under 72 cells, each group under its heading. dd is one row and stands for d. The module does no I/O and imports nothing of the app. The tests, with the marker model, prove among others that every binding of the app of the view has a row and that no row names a key the app lacks, the bindings read from the app module. Nothing runs the list yet. Tests first, seen failing on their asserts under stubs that give no row and no line: 9 of 13 failed in the draft. No line the program prints changes.\nFiles it changes:\nsrc/punchlist/keys.py\ntests/keys/test_key_help.py\nRead only: src/punchlist/view_app.py src/punchlist/view.py\nOut of bounds: the app of the view, the README, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/keys/test_key_help.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/keys.py, the list of the keys of the view with what each does, as plain data and as lines"
 created = 2026-12-27 09:43:33+00:00
 started = 2026-12-27 10:01:12+00:00
+completed = 2026-12-27 10:16:40+00:00
+commit = "233d83e01961e8d8550ca4a2d049fc9d5dca5f31"
 
 [[tasks]]
 id = "T-0178"
