@@ -1,5 +1,5 @@
 id = "S-0028"
-state = "backlog"
+state = "started"
 title = "The angle keys make a task a subtask or a top-level task again"
 description = "One level of subtasks alone, as Google keeps them. Left out: deeper levels."
 parent = "F-0004"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-25 08:26:43+00:00
+started = 2026-12-27 03:20:25+00:00
+agent = "sonnet-s0028"
 
 [criterion]
 given = "a store with a task list holding three top-level tasks"
