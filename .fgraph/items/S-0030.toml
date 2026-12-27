@@ -48,13 +48,15 @@ commit = "233d83e01961e8d8550ca4a2d049fc9d5dca5f31"
 
 [[tasks]]
 id = "T-0178"
-state = "started"
+state = "completed"
 title = "Add the panel of the keys as a screen over the view"
 description = "The app module gains the panel of the keys as a modal screen of Textual, a class named KeysScreen, which draws the lines the module of the keys gives in a box that takes no focus, on an opaque background so the frame of the view does not show through. It is modal so that Textual looks up no binding of the app while it is open and no key reaches the view behind it; its own bindings close it on ?, Esc and q, and its q closes the panel and does not leave the app. Its docstring says that it is the one place where a screen stands in front of another. The app does not open it yet: the tests, with the marker view, push the screen themselves, and no binding of ? is added here. Tests first, seen failing on their asserts: under a stub screen with no text and no binding 6 failed in the draft, and under a plain screen that is not modal 10 failed, the keys then reaching the app. The functional tests of the first Task keep their mark and are not touched. No line the program prints outside the panel changes.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_key_panel.py\nRead only: src/punchlist/keys.py tests/view_app/test_edit_task_lists.py\nOut of bounds: a binding of ? in the app, the README, the functional tests, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_key_panel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the class KeysScreen, a modal screen that draws the list of the keys and closes on ?, Esc and q"
 created = 2026-12-27 09:43:43+00:00
 started = 2026-12-27 10:16:40+00:00
+completed = 2026-12-27 10:33:31+00:00
+commit = "f55348b9b148846611eece779a82c996d9523b6a"
 
 [[tasks]]
 id = "T-0179"
