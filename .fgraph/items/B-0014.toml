@@ -36,3 +36,15 @@ description = "Keep the completed time of a task through a change of its status,
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_toggled_tasks.py::TestToggledTask::test_a_completed_task_made_open_keeps_its_completed_time tests/task/test_toggled_tasks.py::TestToggledTask::test_twice_gives_a_completed_task_as_it_was tests/task/test_toggled_tasks.py::TestToggledTask::test_twice_gives_a_completed_task_its_completed_time tests/store/test_toggle_tasks.py::TestAToggle::test_a_completed_task_made_open_keeps_its_completed_time tests/functional/test_mark_done.py::TestTheChangeIsSavedAtOnce::test_a_task_reopened_keeps_its_completed_time tests/functional/test_mark_done_twice.py::test_the_task_saved_twice_marked_holds_the_completed_time_it_had -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the change of status that keeps the completed time in both directions"
 created = 2026-12-27 17:07:55+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0192 and T-0193 of B-0014 were filed from the draft of the drafter haiku-b0014, made in a clone of main at 0d9ce5d on 2026-12-27, and agreed by the coordinator; the developer reviews the choice below. The Bug still shows on main after S-0033: the drafter ran the real punch on an invented store with the keys l, x, x, q, exit status 0, and the task read status completed with no completed time. Its runs, not repeated by the coordinator: make check exit 0 at the first sample commit with 3296 passed and 1 xfailed, make check landing exit 0 at the second with 3299 passed; the check of the second Task 6 failed before the fix and 6 passed after; with the fix on the real punch the store after l, x, x, q is the same as the one written. Read by the coordinator: the patch of the second Task. The choice: the completed time is kept in the field of the task itself when the task is opened again, so the store file can hold an open task with a completed time, which Google never gives, and a task opened again and marked done later shows the old time in the detail until a sync; this replaces what S-0021 landed, that a task opened again holds no completed time. Not taken: a new key of the store file for the kept time, the base of the pull, a time read from the clock, a copy kept in the view alone and lost at q. The count of the changes for a pull is unchanged: a task changed twice counts none. Seen by the coordinator in the patch and given to the lane: one README line of the sample is 101 columns wide. Filed during the item: the Risk R-0003 on a push of such a task."
+noted = 2026-12-27 17:08:10+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "store",
+    "view",
+]
