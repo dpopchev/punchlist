@@ -25,8 +25,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-_NOT_YET = pytest.mark.xfail(strict=True, reason="S-0030: ? shows no panel of the keys yet")
-
 
 def _task(id: str, title: str, position: str) -> Task:
     """An invented open task."""
@@ -178,7 +176,6 @@ def _behind(keys: Sequence[str]) -> _View:
 _BEFORE_THE_PANEL = _scenario([]).view
 
 
-@_NOT_YET
 class TestQuestionMarkShowsThePanel:
     def test_a_panel_is_shown(self) -> None:
         assert _scenario([_QUESTION_MARK]).panel is not None
@@ -202,7 +199,6 @@ class TestQuestionMarkShowsThePanel:
         assert _behind([_QUESTION_MARK]) == _BEFORE_THE_PANEL
 
 
-@_NOT_YET
 class TestTheKeysThatClose:
     def test_question_mark_closes_it(self) -> None:
         assert _scenario([_QUESTION_MARK, _QUESTION_MARK]).opened == (True, False)
@@ -221,7 +217,6 @@ class TestTheKeysThatClose:
         assert _scenario(keys).panel is not None
 
 
-@_NOT_YET
 class TestJAndKScroll:
     def test_j_scrolls_down(self) -> None:
         assert (_scenario([_QUESTION_MARK, "j"], _SMALL).scrolled or 0) > 0
@@ -239,7 +234,6 @@ class TestJAndKScroll:
         assert _behind_small([_QUESTION_MARK, "j"]) == _BEFORE_THE_PANEL
 
 
-@_NOT_YET
 @pytest.mark.parametrize("key", ["x", "o", "O", "i", "J", "K", "u", "h", "l", "enter", "d", ">"])
 class TestNoOtherKeyActsOnTheViewBehind:
     def test_the_view_is_as_it_was(self, key: str) -> None:
@@ -249,7 +243,6 @@ class TestNoOtherKeyActsOnTheViewBehind:
         assert _scenario([_QUESTION_MARK, key]).panel is not None
 
 
-@_NOT_YET
 class TestDDDeletesNothingBehindThePanel:
     def test_two_d_save_nothing(self) -> None:
         assert _behind([_QUESTION_MARK, "d", "d"]).saved == ()
@@ -258,7 +251,6 @@ class TestDDDeletesNothingBehindThePanel:
         assert _scenario([_QUESTION_MARK, "d", "d"]).panel is not None
 
 
-@_NOT_YET
 class TestTheViewAfterTheClose:
     def test_the_selection_of_the_tasks_and_the_focus_are_kept(self) -> None:
         keys = ["l", "j", _QUESTION_MARK, "h", "x", "escape"]

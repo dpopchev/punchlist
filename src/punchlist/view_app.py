@@ -269,7 +269,7 @@ class KeysScreen(ModalScreen[None]):
 
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
-    {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above"}
+    {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above", "help"}
     | {"edit", "enter", "delete", "undo", "left", "right", "quit", "indent", "outdent"}
 )
 
@@ -341,6 +341,11 @@ class ViewApp(App[None]):
     saved whole, and the view comes back as it was then; with no change left it does nothing and
     saves nothing, and while the row at the bottom is open it types its letter. A save that fails
     leaves the order, the status, the tasks, the fields or the change not taken back as they were.
+    ? opens, with the focus anywhere, a panel over the view that lists every key with what it does,
+    the one screen that stands in front of the view: ?, Esc and q close it, and the view comes back
+    as it was, with its selections and its focus; no other key acts on the view behind it. The
+    keys of the panel are in `punchlist.keys`. ? types its letter while the row at the bottom is
+    open, and, as any other key, is used up after a first d and by the question of dd.
     Under the columns one line
     says which sync is set up, that the change could not be saved, or why a field was not edited;
     the row at the bottom stands under it while it is typed.
@@ -375,6 +380,7 @@ class ViewApp(App[None]):
         Binding("l", "right", "Right"),
         Binding("enter", "enter", "Edit or right", show=False),
         Binding("q", "quit", "Quit"),
+        Binding("question_mark", "help", "Keys"),
     ]
 
     def __init__(
@@ -481,6 +487,10 @@ class ViewApp(App[None]):
                 self._armed = False
                 return
         await super().on_event(event)
+
+    def action_help(self) -> None:
+        """Open the panel of the keys over the view."""
+        self.push_screen(KeysScreen())
 
     def action_down(self) -> None:
         """Move the selection of the focused column down, or select the next field of the detail."""
