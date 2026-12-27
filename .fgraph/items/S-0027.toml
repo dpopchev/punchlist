@@ -77,12 +77,13 @@ commit = "d678147b5aa73bdfd95121198289bc3022e52b51"
 
 [[tasks]]
 id = "T-0164"
-state = "backlog"
+state = "started"
 title = "Add the decision of the view on an edited field of the detail"
 description = "The view module says what i edits: a field to edit with its text. On the task lists it is the title of the task list; on the tasks the title of the task; on the detail the selected field, being the title, the notes whole, or the day of the due date, the empty text for none. Nothing on a task list that shows no task, and nothing in a store with no task list. Enter edits only with the focus on the detail.\nA typed day is read with the spaces around it dropped. Empty means none. Four digits, a hyphen, two digits, a hyphen and two digits that make a day of the calendar give the due date in the form of Google; anything else raises an error of the due date. That error carries the one line saying the value is no day, that nothing is saved, and how to type one; a value longer than a day is cut with the mark of a cut, so the line fits a terminal 80 wide.\nGiving a due date, or notes, against the view saves the whole store once. The same day, in any form of Google, saves nothing, and so do notes as they were. Notes longer than the limit of Google of 8192 characters are cut to it. A view off that field saves nothing.\nEditing a title works on the title field of the detail as on the tasks.\nTests: marked command, one assert each, seen failing first. One test of the edited title that said nothing changes from the detail is turned to the notes being selected.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_edit_field.py\ntests/view/test_edit_title.py\nRead only: src/punchlist/detail.py, src/punchlist/store.py, src/punchlist/task.py\nOut of bounds: the app, the entry, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_edit_field.py tests/view/test_edit_title.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, with what i edits at the view, whether Enter edits, the day typed read as a due date or refused, and the due date and the notes given to the task and saved"
 created = 2026-12-26 23:23:03+00:00
+started = 2026-12-27 00:37:22+00:00
 
 [[tasks]]
 id = "T-0165"
