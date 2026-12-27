@@ -55,13 +55,15 @@ commit = "5cbe683ec8d8dd0aae4db97a97dd545db9b56691"
 
 [[tasks]]
 id = "T-0184"
-state = "started"
+state = "completed"
 title = "Rewrap the paragraph of the settings in the README"
 description = "The paragraph of the section on the settings that begins with the words The order, highest first, has two lines over 100 columns. It is rewrapped at 100 columns; its words stay the same and only its line breaks change. This is the last Task of the work item: once it is committed no line of the README is longer than 100 columns, which its check reads over the whole file, so it comes after the two Tasks that rewrap the other paragraphs. The gate of the landing runs at the commit of this Task.\nFiles it changes:\n./README.md\nFiles of the earlier Tasks, changed only where the gate asks for it:\nsrc/punchlist/outline.py\nOut of bounds: the code of the functions, the tests and the record."
 check = "bash -c 'awk \"length > 100 {exit 1}\" README.md'"
 expected_output = "./README.md, the paragraph of the section on the settings rewrapped at 100 columns, its words unchanged, so that no line of the README is longer than 100 columns"
 created = 2026-12-27 11:49:31+00:00
 started = 2026-12-27 11:52:37+00:00
+completed = 2026-12-27 12:07:23+00:00
+commit = "0d61f7b1bc70fd0bccb769ae45220729e3b545b6"
 
 [[knowledge]]
 kind = "finding"
