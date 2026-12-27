@@ -282,9 +282,10 @@ open_browser = false
 login_wait_seconds = 300.0
 ```
 
-The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`, `PUNCHLIST_OPEN_BROWSER`,
-`PUNCHLIST_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file `local/config.toml` of the working
-folder, your config file, the file `PUNCHLIST_CONFIG_FILE` names or the shipped one, and the defaults.
+The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`,
+`PUNCHLIST_OPEN_BROWSER`, `PUNCHLIST_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file
+`local/config.toml` of the working folder, your config file, the file `PUNCHLIST_CONFIG_FILE` names
+or the shipped one, and the defaults.
 
 `log_level` takes one of the names of the Python logging module in capitals: `NOTSET`, `DEBUG`,
 `INFO`, `WARNING`, `WARN`, `ERROR`, `FATAL` or `CRITICAL`.
