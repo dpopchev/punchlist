@@ -1,5 +1,5 @@
 id = "B-0014"
-state = "started"
+state = "completed"
 title = "x pressed twice on a completed task leaves it with the completed time it had"
 description = "Found by the drafter sonnet-s0022 on 2026-12-26 while drafting the base of a pull: the change of a task to open clears its completed time, so a second change gives it back the status and not the time Google gave. The drafter saw it by the function of the store applied twice, not by the keys in the view; the steps above are the same through the view. S-0022 works around it by leaving the completed time out of what a change is compared on. Left out: a completed time read from a clock for a task marked done on this machine."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-26 09:10:06+00:00
 started = 2026-12-27 17:08:12+00:00
+completed = 2026-12-27 18:00:32+00:00
 agent = "sonnet-b0014"
+commit = "b03cbc9"
 filed_during = "S-0022"
 amends = "S-0021"
 
