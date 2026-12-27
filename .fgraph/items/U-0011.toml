@@ -43,13 +43,16 @@ commit = "00402b10eb106cbf3976cef9ca5a2c5c0727ffee"
 
 [[tasks]]
 id = "T-0183"
-state = "started"
+state = "blocked"
 title = "Rewrap the paragraph of the pull in the README"
 description = "The paragraph of the section on the pull and the changes made here has a line that stops short, after the words A store pulled before the, and goes on in the next line. The end of the paragraph is rewrapped at 100 columns so that the sentence runs on; its words stay the same and only its last lines move. No other section is touched.\nFiles it changes:\n./README.md\nOut of bounds: the other sections of the README, the code, the tests and the record."
 check = "bash -c 'awk \"/^## The pull and the changes made here/{s=1;next} /^## /{s=0} s && /before the[ ]*\\$/{b=1} END{exit b}\" README.md'"
 expected_output = "./README.md, the paragraph of the section on the pull and the changes made here with no line that stops in the middle of its sentence, its words unchanged"
 created = 2026-12-27 11:49:26+00:00
 started = 2026-12-27 11:50:45+00:00
+since = 2026-12-27 11:51:06+00:00
+reason = "The check of T-0183 already exits 0 on the HEAD of the worktree, before any edit, so it is no red. Its awk pattern /before the[ ]*\\$/ matches only a line that ends in a literal dollar sign after \"before the\", which no README line does: the probe printf 'x before the' piped through the same awk pattern exits 0. The paragraph \"A store pulled before the\" (README line 255) is cut short but the check reads it as passing. The check is frozen and the lane does not edit it; the coordinator must correct the check or add a guard, then the Task can be red and done. Nothing of T-0183 is edited or committed; T-0184 waits behind it, its order being fixed."
+waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-0184"
