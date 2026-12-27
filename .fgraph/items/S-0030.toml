@@ -23,7 +23,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0176"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the panel of the keys"
 description = "Adds the functional tests of the Story before any source changes, in the form of the functional tests of the task-list keys: the app of the view is driven with a fake save on an invented store, Errands with Alpha and Bravo beside Cleared with no task. The 46 tests of the new behavior carry one strict xfail mark, one object named _NOT_YET, which the last Task removes; each of them needs the panel open or a recorded history of it, so none passes by accident today. The 9 that hold today carry none: the q that leaves once the panel is closed, the keys that act again once it is closed, and ? in the title row, after a first d and over the question of dd, each opening nothing. The tests cover: ? opens a panel that lists every key the app binds, each binding found in the column of the keys of its rows; ?, Esc and q close it and q does not leave the app; j and k scroll it; x, o, O, i, d, J, K, u, h, l, Enter and the angle keys change neither the view behind it nor the saved store; after it closes the view is as it was, its selections and its focus kept. Expected on its own commit: 9 passed and 46 xfailed. No line the program prints changes.\nFiles it changes:\ntests/functional/test_keys_panel.py\nRead only: src/punchlist/view_app.py tests/functional/test_edit_task_lists.py\nOut of bounds: every source file, every other test, the README, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_panel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -31,6 +31,8 @@ guard = true
 expected_output = "tests/functional/test_keys_panel.py, the functional tests of the panel that ? opens, those of the new behavior under one strict xfail mark"
 created = 2026-12-27 09:43:24+00:00
 started = 2026-12-27 09:44:59+00:00
+completed = 2026-12-27 10:01:12+00:00
+commit = "eecddb2402db672cd2015896cfbcf7512f4213b9"
 
 [[tasks]]
 id = "T-0177"
