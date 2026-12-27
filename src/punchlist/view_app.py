@@ -231,8 +231,8 @@ class KeysScreen(ModalScreen[None]):
 
     It is the one place where a screen stands in front of another. It is modal, so the keys of the
     view, whose bindings are those of the app, are not looked up while it is on top: only the keys
-    of the panel act, and the view behind it is not touched. The list is drawn whole in a box that
-    scrolls, never taking the focus, so no other key moves it.
+    of the panel act, j and k scrolling it, and the view behind it is not touched. The list is drawn
+    whole in a box that scrolls, never taking the focus, so no other key moves it.
     """
 
     CSS = """
@@ -247,6 +247,8 @@ class KeysScreen(ModalScreen[None]):
         Binding("question_mark", "close", "Close", show=False),
         Binding("escape", "close", "Close", show=False),
         Binding("q", "close", "Close", show=False),
+        Binding("j", "scroll_list(1)", "Down", show=False),
+        Binding("k", "scroll_list(-1)", "Up", show=False),
     ]
 
     def compose(self) -> ComposeResult:
@@ -259,6 +261,10 @@ class KeysScreen(ModalScreen[None]):
     def action_close(self) -> None:
         """Close the panel and give the view back as it was."""
         self.dismiss()
+
+    def action_scroll_list(self, rows: int) -> None:
+        """Scroll the list by that many rows, down for a positive number, stopping at its ends."""
+        self.query_one("#keys-scroll", VerticalScroll).scroll_relative(y=rows, animate=False)
 
 
 # The actions of the keys of the view, which act only while the row of the title is closed.
