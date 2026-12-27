@@ -87,7 +87,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     """Console entry point: configure logging, wire the real effects, exit with the status.
 
     `punch` opens the view of the store and saves it when the user moves a task list or a task,
-    marks a task done or open again, adds a task, naming it by `new_task_id`, gives a task or a task
+    marks a task done or open again, the selection staying on its row or going with the task as
+    the setting after_done says, adds a task, naming it by `new_task_id`, gives a task or a task
     list another title, gives a task its notes, in the editor the variable EDITOR names, or a due
     date, makes a task a subtask or a top-level task again with > and <, deletes a task with its
     subtasks, adds a task list, naming it by `new_task_id` too, or deletes one with its tasks, and
@@ -147,6 +148,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                     save=save,
                     new_id=new_task_id,
                     edit_notes=partial(edit_in_editor, editor_command()),
+                    after_done=settings.after_done,
                 ),
                 out=out,
             )
