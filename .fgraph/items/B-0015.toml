@@ -55,3 +55,14 @@ about = [
     "view",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0015 handed B-0015 back on 2026-12-27 with its two Tasks completed at two commits, none with an attribution line, and it landed at 0d3a193. Its runs, not repeated by the coordinator: T-0198 a guard, 4 xfailed, and 4 failed with the option runxfail; T-0199 red 4 failed, green 4 passed; the tests of the view app, of the command and of the functional folder 1587 passed with the refusal as landed; the commit of the last Task printed no line of the gate, so the gate seen run is that of the landing, which passed. The refusal as landed: a function of the module gives the actions bound with priority in the bindings of the app, and the check of the actions refuses those while a screen stands over the view; the set of the view actions of the module was not used, since it holds quit. Its runs of the real punch at 80 by 24 on an invented store of three tasks: o, a, b, q and Enter in one send add the task abq below the selected task, selected, the row closed, once in the store file; the steps of B-0016 leave the task list titled ErrandsX; the steps of B-0017 keep the three tasks; l, j, j, x and q in one send exit with status 0 and the third task completed; with the panel of the keys open j scrolls the panel alone and q closes the panel and does not quit, the same on a clone of main before the change. Checked by the coordinator: the two commits and their author, the diff of the app of the view, both Tasks completed at their commits; the test file was read in the draft, not on the branch. Filed from the hand-back: U-0017, the docstring of the panel of the keys. Said by the lane of itself: one wait on a process by its name, against the rule of the session, with no harm; and its two throwaway scripts written to the scratch folder of the worktree, after the write guard refused them elsewhere."
+noted = 2026-12-27 21:40:17+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+]
