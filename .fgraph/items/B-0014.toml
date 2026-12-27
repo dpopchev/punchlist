@@ -47,13 +47,15 @@ commit = "6d12f97ffc6d3a3a96df460fc413df493c18599b"
 
 [[tasks]]
 id = "T-0194"
-state = "started"
+state = "completed"
 title = "Restore the word dropped from the README section Done and open"
 description = "The rewrap of the paragraph of the README section Done and open, made by the earlier Task of this item, dropped the word machine: the sentence now reads that the time is not read on this and no sync pushes it yet, and one line of the paragraph was left short. Put the word back, so the sentence reads: one marked done here holds none, since the time is not read on this machine and no sync pushes it yet. Rewrap the paragraph from the sentence that begins A task made open again to its end, so that every line is filled to 100 columns or under and no line is left short in the middle; change no other word of the README. Found by the coordinator on 2026-12-27 in the diff of the hand-back of the lane haiku-b0014.\nFiles it changes:\n./README.md\nOut of bounds: every file under src and under tests, every other section of the README."
 check = "bash -c 'tr \"\\n\" \" \" < README.md | grep -q \"one marked done here holds none, since the time is not read on this machine and no sync pushes it yet\" && test -z \"$(awk \"length > 100\" README.md)\"'"
 expected_output = "./README.md, the sentence of the section Done and open on the completed time whole again, every line at 100 columns or under"
 created = 2026-12-27 17:29:02+00:00
 started = 2026-12-27 17:29:22+00:00
+completed = 2026-12-27 17:44:52+00:00
+commit = "aacf572eafee34b8a5bd56ae87b660d201323db4"
 
 [[knowledge]]
 kind = "finding"
