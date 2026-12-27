@@ -1,9 +1,9 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
 them are shown, and the order of the shown ones under a parent with the moves among the siblings
-and the change of a task to the other status, the change of its title, a task added among its
-siblings, the position of a task between two others, with the base of a pull -- the tasks as the
-last pull brought them -- and the count of the tasks changed since, and the removal of a task with
-the tasks below it.
+and the change of a task to the other status, the change of its title, of its notes and of its due
+date, a task added among its siblings, the position of a task between two others, with the base of
+a pull -- the tasks as the last pull brought them -- and the count of the tasks changed since, and
+the removal of a task with the tasks below it.
 
 An entry of the base holds the title, the notes and the due date of its task, so a change of any
 of them made on this machine counts, and a store written before an entry held one reads it as
@@ -11,6 +11,7 @@ the task holds it."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
+from datetime import date
 from enum import StrEnum
 from typing import assert_never
 
@@ -295,6 +296,45 @@ def retitled_tasks(tasks: Sequence[Task], index: int, title: str) -> tuple[Task,
         return tuple(tasks)
     chosen = arranged[index]
     return tuple(replace(task, title=title) if task.id == chosen.id else task for task in tasks)
+
+
+def noted_tasks(tasks: Sequence[Task], index: int, notes: str) -> tuple[Task, ...]:
+    """The tasks with the one in the row at `index` given those notes, and no other field changed.
+
+    As `retitled_tasks`: a hidden task is never reached, the order, the position and the updated
+    time stay, and a row that is not there and notes the task holds already leave the tasks as
+    they were. The notes are taken as given: their limit is the work of the view.
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    chosen = arranged[index]
+    return tuple(replace(task, notes=notes) if task.id == chosen.id else task for task in tasks)
+
+
+def dated_tasks(tasks: Sequence[Task], index: int, due: str | None) -> tuple[Task, ...]:
+    """The tasks with the one in the row at `index` given that due date, None for none.
+
+    As `retitled_tasks`: a hidden task is never reached, the order, the position and the updated
+    time stay, and a row that is not there and a due date the task holds already leave the tasks
+    as they were. The due date is taken as given, in the form of Google (`due_of_day`).
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    chosen = arranged[index]
+    return tuple(replace(task, due=due) if task.id == chosen.id else task for task in tasks)
+
+
+def due_of_day(day: date) -> str:
+    """The due date of Google for that day: midnight UTC, as Google gives it.
+
+    Google keeps the day alone and discards the time, so the time is always midnight.
+
+    >>> due_of_day(date(2027, 1, 15))
+    '2027-01-15T00:00:00.000Z'
+    """
+    return f"{day.isoformat()}T00:00:00.000Z"
 
 
 def _subtree_ids(tasks: Iterable[Task], root: str) -> set[str]:

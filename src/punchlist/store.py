@@ -1,6 +1,7 @@
 """The store of punchlist -- the copy of the task lists and tasks kept on this machine.
 
-Its changes are the toggling, the moving, the retitling, the adding and the removing of a task.
+Its changes are the toggling, the moving, the retitling, the change of the notes and of the due
+date, the adding and the removing of a task.
 """
 
 import json
@@ -20,8 +21,10 @@ from punchlist.task import (
     base_task_to_json,
     based_tasks,
     changed_task_count,
+    dated_tasks,
     moved_down_tasks,
     moved_up_tasks,
+    noted_tasks,
     removed_tasks,
     retitled_tasks,
     task_from_json,
@@ -205,6 +208,26 @@ def with_retitled_task(store: Store, list_index: int, task_index: int, title: st
     and a title the task holds already leave the store as it is, the very same object.
     """
     return _with_changed_task(store, list_index, task_index, partial(retitled_tasks, title=title))
+
+
+def with_noted_task(store: Store, list_index: int, task_index: int, notes: str) -> Store:
+    """The store with the task in the row `task_index` of the task list `list_index` given notes.
+
+    As `with_retitled_task`, the notes in place of the title: no other field changes, the base is
+    kept, so the task differs from its entry in the base. A task list or a row that is not there
+    and notes the task holds already leave the store as it is, the very same object.
+    """
+    return _with_changed_task(store, list_index, task_index, partial(noted_tasks, notes=notes))
+
+
+def with_dated_task(store: Store, list_index: int, task_index: int, due: str | None) -> Store:
+    """The store with the task in the row `task_index` of the task list `list_index` given a due.
+
+    As `with_retitled_task`, the due date in place of the title, None taking it away. A task list
+    or a row that is not there and a due date the task holds already leave the store as it is,
+    the very same object.
+    """
+    return _with_changed_task(store, list_index, task_index, partial(dated_tasks, due=due))
 
 
 def with_removed_task(store: Store, list_index: int, task_index: int) -> Store:
