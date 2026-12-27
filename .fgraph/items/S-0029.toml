@@ -26,7 +26,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0171"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the task-list keys"
 description = "Adds the functional tests of the Story before any source changes. The app of the view is driven at 80 columns by 24 rows with a fake save, and a new run is started from the text of the store. The 64 tests that need the new behavior carry one strict xfail mark, one object named _NOT_YET with the reason \"S-0029: o, O and dd change no task list yet\", which the last Task removes; the 26 that hold today (Esc and an empty title add nothing, the keys keep working on the tasks, a single d, the detail) carry none. The stores are invented: Errands with Alpha and Bravo beside Cleared with no task; Cleared alone; a store with no task list. The tests cover: o and O place the new task list and select it with no task, its id n1 from the fake maker of ids, its title trimmed and cut at 1024; dd on a task list with no task removes it at once with no question; dd on one with tasks asks once, y removes it, and n, Esc, Y, d, j and l keep it; a task list that holds only hidden tasks asks; the last task list is removed, and o and O add a first one; every change holds in a new run; u gives a store equal to the one before; the count of the pull guard. Expected on its own commit: 26 passed and 64 xfailed. No line the program prints changes.\nFiles it changes:\ntests/functional/test_edit_task_lists.py\nRead only: tests/functional/test_delete_task.py tests/functional/test_nest_task.py src/punchlist/view_app.py src/punchlist/store.py src/punchlist/pull.py\nOut of bounds: every source file, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_edit_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -34,6 +34,8 @@ guard = true
 expected_output = "tests/functional/test_edit_task_lists.py, the functional tests of o, O and dd on the task lists, those of the new behavior under one strict xfail mark"
 created = 2026-12-27 06:33:28+00:00
 started = 2026-12-27 06:35:24+00:00
+completed = 2026-12-27 06:57:52+00:00
+commit = "82acc5b86645b6d3286073a4828f7130183e8a48"
 
 [[tasks]]
 id = "T-0172"
