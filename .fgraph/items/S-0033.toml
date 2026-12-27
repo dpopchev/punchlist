@@ -19,6 +19,11 @@ depends_on = [
 ]
 amends = "S-0021"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0033 on 2026-12-27 with the real punch of a clone of main at 484e098, in tmux at 80 by 24, one key per send, on an invented store of one task list: A open, B done, C open with subtasks C1 open, C2 done, C3 open, D done with subtask D1 open, E and F open; eight runs, each view run ending with exit status 0 after q, no Traceback in any kept file. Invariant 1 CONFIRMS: after l the rows read A, C, C1, C3, C2 done, E, F, B done, D done, D1, the store checksum unchanged. Invariant 2 CONFIRMS: x on A puts it at once among the completed (C, C1, C3, C2, E, F, A, B, D, D1), and x on it again puts it back at the top, the checksum as at the start. Invariant 3 CONFIRMS: the diff of the store before and after x is one line, the status of A; no position and no parent changed. Invariant 4 CONFIRMS: J on C moves it with its subtasks below E and K back, and at the edge J on the last open subtask C3, J on the last open task F and K on the first completed task B change no frame and not the checksum. Invariant 5 CONFIRMS: with no variable the selection stays on the row after x, read by the coordinator in the kept frame, where the row holds C and the detail shows C; with PUNCHLIST_AFTER_DONE=follow it goes with A to its row among the completed; with the value nonsense one line is printed, PUNCHLIST_AFTER_DONE: the setting after_done cannot be read: Input should be 'stay' or 'follow', exit status 1, no view opened, the store unchanged, also read by the coordinator in its kept frame. Edge CONFIRMS: x then u gives the first frame back with A selected. Limits: the line of the refusal names the variable and the setting and not the refused word, which is the reading noted in S-0033#1; that the refusal comes before the view opens is seen by no view drawn, not by timing; the store of run 8 existed before the run, so no store file written is shown there by the unchanged checksum, and on an empty folder by the run of the lane alone."
+on = 2026-12-27 15:02:47+00:00
+
 [criterion]
 given = "a store with a task list that holds open and completed tasks mixed, some of them subtasks of one parent"
 when = "punch runs"
