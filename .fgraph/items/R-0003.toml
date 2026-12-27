@@ -1,0 +1,16 @@
+id = "R-0003"
+state = "backlog"
+title = "A push sends an open task with the completed time it kept from before it was opened again"
+description = "Seen in the draft of B-0014 on 2026-12-27: its fix keeps the completed time in the field of the task when the task is opened again, so the store file can hold an open task with a completed time, which Google never gives. Nothing pushes today, so nothing has gone wrong. Also open with it: a task opened again and marked done days later shows in the detail the completed time it had before, until a sync brings the time of Google."
+about = [
+    "task",
+    "sync",
+    "store",
+]
+created = 2026-12-27 17:08:01+00:00
+filed_during = "B-0014"
+
+[criterion]
+trigger = "a sync pushes a task whose status is open and whose completed time is set, as the store holds it once B-0014 lands"
+impact = "Google refuses the task or keeps a completed time on an open task, and the pushed data is not what the user sees"
+response = "the push leaves the completed time out for an open task; decided with the work on the sync, which is not planned yet"
