@@ -60,3 +60,15 @@ about = [
     "view",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0032 handed S-0032 back on 2026-12-27 with its two Tasks completed at two commits, none with an attribution line, and it landed at a207ac1. Its runs, not repeated by the coordinator: T-0190 a guard, 1 xfailed; T-0191 red 3 failed, 41 passed and 1 xfailed, green 47 passed; the commit of the last Task printed no line of the gate, so the gate seen run is that of the landing, which passed. Its run of the real punch at 80 by 24 on an empty home: after j j l j j the step Press x: mark done is selected with its notes in the detail, and after x it stands done below the done task with the selection on the step Next: list Empty. Checked by the coordinator: the two commits and their author, the diff of the demo module and of the existing test of the demo, the last Task completed at its commit; the new tests were not read. No difference from the draft. Notes of the lane on the tooling, no defect of punch: the recorded checks make their temporary folder with no parent given, so it lands on the memory-backed volume, a few empty folders the check removes itself; the brief of fgraph takes its option for the files not named with a work item id and refuses a Task id."
+noted = 2026-12-27 16:24:57+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task",
+]
