@@ -51,13 +51,15 @@ commit = "08dee8676e9391ab9135c79f5069c251af607a9a"
 
 [[tasks]]
 id = "T-0173"
-state = "started"
+state = "completed"
 title = "Add the adding and the removing of a task list to the store"
 description = "The store module gains two functions that return a new store. with_added_list takes the store, the index of a task list and, by keyword, a title, the id of the new task list and whether it goes below: it puts the new task list below or above that index, and first in a store with none; the new task list has no task, an empty base, no base title and an empty updated time; an index out of range, an id a task list already holds and an id of a removed task list each give the very same store back. with_removed_list takes the store and an index: it removes that task list with its tasks; a task list a pull brought is remembered as a removed task list with its id and the count of its base tasks; a task list made here, or one with no base, leaves no trace; an index out of range gives the very same store back. Tests first, seen failing under a stub that returns the store unchanged: 20 failed and 17 passed in the draft. No line the program prints changes.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_edit_lists.py\nRead only: src/punchlist/task_list.py src/punchlist/task.py\nOut of bounds: the view, the app of the view, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_edit_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the functions with_added_list and with_removed_list"
 created = 2026-12-27 06:33:45+00:00
 started = 2026-12-27 07:15:08+00:00
+completed = 2026-12-27 07:31:40+00:00
+commit = "7289085ad29cf87f97404a340794975075112ab9"
 
 [[tasks]]
 id = "T-0174"
