@@ -3,8 +3,7 @@
 The first run of punch is run with no store file, through the overview with a fake per effect, and
 ViewApp is driven by the test driver of Textual in a terminal of 80 by 24: the keys are pressed and
 the tasks the view draws are read; never main(). The data is the demo the run writes, and the fake
-save keeps what it is given. Until the demo holds the step the criterion does not hold, so the test
-carries the strict xfail mark _NOT_YET, which the Task that makes the step removes.
+save keeps what it is given.
 """
 
 import asyncio
@@ -20,9 +19,8 @@ from punchlist.sync import Sync
 from punchlist.view_app import ViewApp
 
 _STORE_PATH = Path("/fake/data/store.json")
-_NOT_YET = pytest.mark.xfail(strict=True, reason="the demo holds no step that names x yet")
 
-pytestmark = [pytest.mark.functional, _NOT_YET]
+pytestmark = pytest.mark.functional
 
 
 def _first_run_tasks(keys: Sequence[str]) -> str:
