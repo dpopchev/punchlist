@@ -93,3 +93,13 @@ side = "project"
 about = [
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0030 handed S-0030 back on 2026-12-27 with its five Tasks completed at five commits, none with an attribution line, and it landed at 03cb9fe, which completed F-0004. Checked by the coordinator: the log of the branch, every changed line of the source and of the README, and each Task completed at its commit; the tests were not read. Run by the lane, not by the coordinator: T-0176 gave 9 passed and 46 xfailed, make check 3017 passed and 46 xfailed; T-0177 red 7 of 13 failed, green 13, make check 3030 and 46; T-0178 red 5 of 64 failed, green 64, make check 3094 and 46; T-0179 red 5 of 10 failed, green 74 with the tests of the panel, make check 3104 and 46; T-0180 red 8 of 16 failed, green 71 with none xfailed, and no gate run of its own, the commit of that Task and the landing running it. With the real punch in tmux at 80 by 24 on an invented store: ? shows the panel titled Keys; x, o, d and J over it leave its frame byte-identical and the sha256 of the store unchanged; j, j then k scroll two rows down and one back; q closes the panel and the app keeps running; ? then Esc and ? then ? each close it to the same frame; a last q exits 0. Its own probe at 80 by 12: forty j reach the last row, the Down arrow changes nothing, k goes one row back. Differences from the draft: its reds came from its own stubs, so their counts differ; in the scroll tests the parameter named before of the helper was never used in the draft, and the lane made the helper press it before it pushes the panel, the assert unchanged; ruff reformatted the functional test file once. Limits: the commit of the last Task printed no gate line, so the gate seen run is that of the landing; the frames of the lane were not read by the coordinator. The terms line of the lane names no word."
+noted = 2026-12-27 11:25:23+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+]
