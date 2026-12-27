@@ -1,8 +1,8 @@
 """The view of punchlist -- the focused column, what each column has selected, the field of the
 detail selected, the moves, the change of the status of the selected task, the adding of a task by
 the title typed, the edit of the title of the selected task or task list and of the field of the
-detail selected, the deletion of the selected task and the undoing of the last change of the
-run."""
+detail selected, the making of the selected task a subtask or a top-level task again, the deletion
+of the selected task and the undoing of the last change of the run."""
 
 import re
 import textwrap
@@ -38,9 +38,11 @@ from punchlist.store import (
     moved_up_store,
     with_added_task,
     with_dated_task,
+    with_indented_task,
     with_moved_down_task,
     with_moved_up_task,
     with_noted_task,
+    with_outdented_task,
     with_removed_task,
     with_retitled_list,
     with_retitled_task,
@@ -170,6 +172,40 @@ def toggle_selected_task(view: View, store: Store, save: SaveStore) -> Arrangeme
     match view.focus:
         case Column.TASKS:
             return _changed_task(view, store, save, with_toggled_task)
+        case Column.LISTS | Column.DETAIL:
+            return Arrangement(view, store)
+        case _:
+            assert_never(view.focus)
+
+
+def indent_selected_task(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Make the selected task the last subtask of the top-level task above it: change, save, follow.
+
+    Only with the focus on the tasks and a task selected that can be one (`indented_tasks`): not the
+    first of its task list, not a task that has a subtask, not a subtask. With the focus on the task
+    lists or on the detail, and for those tasks, nothing changes and nothing is saved. The task
+    stays selected, the row it stands in after the change, and the other selections and the field
+    of the detail are kept. Raises what `save` raises, StoreError or OSError; the caller then goes
+    on with the view and the store it had.
+    """
+    match view.focus:
+        case Column.TASKS:
+            return _changed_task(view, store, save, with_indented_task)
+        case Column.LISTS | Column.DETAIL:
+            return Arrangement(view, store)
+        case _:
+            assert_never(view.focus)
+
+
+def outdent_selected_task(view: View, store: Store, save: SaveStore) -> Arrangement:
+    """Make the selected subtask a top-level task below its former parent: change, save, follow.
+
+    As `indent_selected_task`, for a subtask alone: a task drawn at the top level changes nothing
+    and saves nothing.
+    """
+    match view.focus:
+        case Column.TASKS:
+            return _changed_task(view, store, save, with_outdented_task)
         case Column.LISTS | Column.DETAIL:
             return Arrangement(view, store)
         case _:
