@@ -22,3 +22,13 @@ invariants = [
     "one task of the demo names the key i and says that it edits the title of the selected task or task list on the bottom row, where Enter saves and Esc cancels",
     "a store file that exists is opened as it is and gets no task of the demo",
 ]
+
+[[tasks]]
+id = "T-0200"
+state = "backlog"
+title = "Add the functional test of the tour step that presses i"
+description = "Add the functional test of the criterion of S-0035: the first run of punch with no store file, run through the overview with a fake per effect and the app of the view driven by the test driver of Textual in a terminal of 80 by 24, never the command; the keys are pressed that put the focus on the tasks of the task list Full task and select the step that presses i, the fifth row, and the tasks the view draws are read, where that step reads as the selected row. The test is one assert, marked functional, with a fake save that keeps what it is given, and carries one strict xfail mark, one object named _NOT_YET in the marks of the module, until the next Task adds the step and removes the mark. This Task is a guard: its check passes on its first run with one test expected to fail. No line of the file is longer than 100 columns.\nFiles it changes:\ntests/functional/test_edit_title_tour.py\nRead only: tests/functional/test_add_task_tour.py\nOut of bounds: the demo module, the view, the README, the other functional tests, the other stories of the tour."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_edit_title_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_edit_title_tour.py, the functional test of the criterion of S-0035 under one strict xfail mark named _NOT_YET"
+created = 2026-12-27 22:19:04+00:00
