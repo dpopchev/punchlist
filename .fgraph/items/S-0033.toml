@@ -102,3 +102,15 @@ about = [
     "column",
     "setting",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0033 handed S-0033 back on 2026-12-27 with its five Tasks completed at five commits, none with an attribution line, and it landed at 484e098. Its runs, not repeated by the coordinator: T-0185 a guard, 3 passed and 31 xfailed; T-0186 red 56 failed, green 303 passed; T-0187 red a collection error, green 22 passed; T-0188 red 53 failed, green 127 passed; T-0189 red 41 failed, green 161 passed; the commit of the last Task printed no line of the gate, so the gate seen run is that of the landing, which passed. Its run of the real punch at 80 by 24 on an invented store: open tasks first and completed below; x under the default leaves the selection on the row; u gives the frame back; with the variable at follow the selection goes with the task; J on the last open task changes neither the frame nor the checksum of the store; a value that is none prints one line naming the variable and the setting, exit status 1, no store written. Checked by the coordinator: the five commits and their author, the whole diff of the source and of the README, each Task completed at its commit; the tests were not read. Differing from the draft: the README hunks went into the Task that owns their section, and the paragraph of the section The view was rewrapped in its last lines alone. Word proposed in its terms line and not added: group -- the open tasks, or the completed tasks, among the tasks under one parent, as the column draws them; the list of the keys and the README now print that word. A slip of the lane, undone by it: its first run of a check kept the escaped quotes that the brief of fgraph prints, which made a folder named by a quote inside the worktree holding only cache files of uv; it removed the folder and reports the real home folder untouched. Filed during the item: S-0043, U-0015, U-0016."
+noted = 2026-12-27 14:59:43+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "column",
+    "setting",
+]
