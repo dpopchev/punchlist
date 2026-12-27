@@ -9,7 +9,7 @@ about = [
 complexity = "low"
 created = 2026-12-25 13:16:58+00:00
 started = 2026-12-27 11:49:42+00:00
-agent = "haiku-u0011"
+agent = "sonnet-u0011"
 filed_during = "S-0020"
 
 [criterion]
