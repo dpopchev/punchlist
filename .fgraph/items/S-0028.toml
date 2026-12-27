@@ -85,3 +85,15 @@ about = [
     "task",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0028 handed S-0028 back on 2026-12-27 with its four Tasks completed at four commits, none with an attribution line, and it landed at 9597401. Checked by the coordinator: the log of the branch, every changed line of the source and of the README, and each Task completed at its commit in the record; the tests were not read. Run by the lane, not by the coordinator: the guard 17 passed and 26 xfailed; reds 18, 8 and 35 failed on asserts, greens 47, 25 and 65 passed; make check 2628, 2675 and 2700 passed with 26 xfailed each; make check landing as one command before the last commit, 2748 passed, the landing gate passed. With the real punch in tmux at 80 by 24 on an invented store: l j > drew Bravo a subtask of Alpha, selected, the store holding the parent and the position 5; it held after q and a new run; < drew it top-level between Alpha and Charlie; u took the < back; > twice on the subtask changed nothing. Differences from the sample of the drafter: two reflowed lines of prose, no logic. Found: one sentence of the section Subtasks of the README reads as if > acted on a task drawn at the top level under a hidden parent, which the task module leaves as it is, and the functional tests keep an unused constant; both filed as U-0013. The lane ran the whole gate itself and the commit of its last Task ran it again, about twelve minutes each; from the next item the lane leaves that run to the commit. The word subtask of its terms line is the one S-0028#1 already proposes; it is not added."
+noted = 2026-12-27 04:48:11+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "store",
+]
