@@ -177,6 +177,16 @@ def _full_task() -> StoredList:
             _step(
                 key,
                 4,
+                "Press x: mark done",
+                "Press l first, to put the focus on the tasks. With the focus on the tasks, "
+                "x marks the selected task done, or open again.\n"
+                "The task moves below the open ones at once, and the selection stays on its row: "
+                "the task that takes its place is selected.\n"
+                "Press x on this step.",
+            ),
+            _step(
+                key,
+                5,
                 "Next: list Empty",
                 "Press h, then j until Empty is selected.\n"
                 "A task list can hold no task: its columns stay empty and l does nothing there.",
