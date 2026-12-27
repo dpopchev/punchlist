@@ -53,6 +53,17 @@ class LogLevel(StrEnum):
     CRITICAL = "CRITICAL"
 
 
+class AfterDone(StrEnum):
+    """Where the selection stands after x moves a task between the open and the completed ones.
+
+    `stay` keeps it on the row, so the task that takes that row is selected; `follow` takes it
+    with the task. Any other word is no value of the setting `after_done`.
+    """
+
+    STAY = "stay"
+    FOLLOW = "follow"
+
+
 class ConfigError(Exception):
     """A setting that cannot be read: where it is written and what is wrong with it.
 
@@ -149,6 +160,7 @@ class Settings(BaseSettings):
     log_level: LogLevel = LogLevel.INFO
     open_browser: bool = False
     login_wait_seconds: float = 300.0
+    after_done: AfterDone = AfterDone.STAY
 
     # -- ENVIRONMENT configuration (local/.env, process environment) -------------
     # Directories, relative to the repo root where `make` runs; a deployment sets

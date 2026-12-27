@@ -289,18 +289,24 @@ you leave out keeps its shipped default:
 log_level = "INFO"
 open_browser = false
 login_wait_seconds = 300.0
+after_done = "stay"
 ```
 
 The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`,
-`PUNCHLIST_OPEN_BROWSER`, `PUNCHLIST_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file
-`local/config.toml` of the working folder, your config file, the file `PUNCHLIST_CONFIG_FILE` names
-or the shipped one, and the defaults.
+`PUNCHLIST_OPEN_BROWSER`, `PUNCHLIST_LOGIN_WAIT_SECONDS`, `PUNCHLIST_AFTER_DONE`), the file
+`local/.env`, the file `local/config.toml` of the working folder, your config file, the file
+`PUNCHLIST_CONFIG_FILE` names or the shipped one, and the defaults.
 
 `log_level` takes one of the names of the Python logging module in capitals: `NOTSET`, `DEBUG`,
 `INFO`, `WARNING`, `WARN`, `ERROR`, `FATAL` or `CRITICAL`.
 
-A config file that is no TOML, or a value of the wrong type or no log level in a file or a variable,
-ends punch with one line that names the file or the variable and the setting, and exit status 1.
+`after_done` takes `stay` or `follow`, in lowercase, and says where the selection goes after `x`
+moves a task between the open and the completed ones: with `stay`, the shipped value, it stays on
+the row, so the next task is selected; with `follow` it goes with the task.
+
+A config file that is no TOML, or a value of the wrong type, no log level or no value of
+`after_done` in a file or a variable, ends punch with one line that names the file or the variable
+and the setting, and exit status 1, before the view opens.
 
 ## Files
 

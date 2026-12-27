@@ -14,3 +14,6 @@
 log_level = "INFO"
 open_browser = false
 login_wait_seconds = 300.0
+# after_done is stay or follow: after x moves a task between the open and the completed ones,
+# the selection stays on the row (the next task is selected) or goes with the task.
+after_done = "stay"
