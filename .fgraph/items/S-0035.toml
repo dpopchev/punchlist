@@ -1,5 +1,5 @@
 id = "S-0035"
-state = "started"
+state = "completed"
 title = "The tour of the demo has a step for editing a title with i"
 description = "Found by the drafter sonnet-s0024 on 2026-12-26: the tour of the demo has no step for i, and the demo is out of bounds for S-0024. It follows the steps for x and for o, each an item of its own. Left out: the steps for the keys that later stories of F-0004 add, and any change of the tasks the demo holds today."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-26 14:54:37+00:00
 started = 2026-12-27 22:19:25+00:00
+completed = 2026-12-27 22:54:30+00:00
 agent = "haiku-s0035"
+commit = "c8222ae"
 depends_on = [
     "S-0024",
 ]
