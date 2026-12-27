@@ -61,13 +61,13 @@ def _seen(keys: Sequence[str], *, failing_saves: int = 0) -> _Seen:
 
 class TestX:
     def test_it_marks_the_selected_task_done(self) -> None:
-        assert _seen(["l", "x"]).tasks == "> [x] a\n  [ ] b"
+        assert _seen(["l", "x"]).tasks == "> [ ] b\n  [x] a"
 
     def test_it_gives_the_detail_the_status_done(self) -> None:
-        assert "Status: done" in _seen(["l", "x"]).detail.splitlines()
+        assert "Status: done" in _seen(["l", "x", "j"]).detail.splitlines()
 
     def test_it_opens_the_task_again_at_the_second_press(self) -> None:
-        assert _seen(["l", "x", "x"]).tasks == "> [ ] a\n  [ ] b"
+        assert _seen(["l", "x", "j", "x"]).tasks == "  [ ] a\n> [ ] b"
 
     def test_it_marks_the_task_it_is_on(self) -> None:
         assert _seen(["l", "j", "x"]).tasks == "  [ ] a\n> [x] b"
@@ -92,7 +92,7 @@ class TestASaveThatFails:
 
 class TestXAfterASaveThatFailed:
     def test_an_x_that_is_saved_marks_the_task_done(self) -> None:
-        assert _seen(["l", "x", "x"], failing_saves=1).tasks == "> [x] a\n  [ ] b"
+        assert _seen(["l", "x", "x"], failing_saves=1).tasks == "> [ ] b\n  [x] a"
 
     def test_an_x_that_is_saved_gives_the_line_of_the_sync_back(self) -> None:
         assert _seen(["l", "x", "x"], failing_saves=1).line == _SYNC_LINE

@@ -63,4 +63,6 @@ class TestAfterThePull:
         assert local_change_count(with_toggled_task(pulled_store(Store(), _READ), 0, 0)) == 1
 
     def test_a_task_moved_is_counted_as_two(self) -> None:
-        assert local_change_count(with_moved_down_task(pulled_store(Store(), _READ), 0, 0)) == 2
+        open_pair = (_task("a", "1"), _task("b", "2"))
+        read = Store((StoredList(TaskList("l1", "One", ""), open_pair),))
+        assert local_change_count(with_moved_down_task(pulled_store(Store(), read), 0, 0)) == 2

@@ -1,5 +1,6 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
-them are shown, and the order of the shown ones under a parent with the moves among the siblings
+them are shown, and the order of the shown ones under a parent, the open ones first and the
+completed ones below them, with the moves among the siblings
 and the change of a task to the other status, the change of its title, of its notes and of its due
 date, a task made the last subtask of the top-level task above it or a top-level task again below
 its parent, a task added among its siblings, the position of a task between two others, with the
@@ -150,12 +151,23 @@ def _ordered(tasks: Iterable[Task]) -> list[Task]:
     return sorted(tasks, key=lambda task: (task.position, task.id))
 
 
+def _grouped(tasks: Iterable[Task]) -> list[Task]:
+    """The open tasks by position, then the completed tasks by position; the order of the column.
+
+    Position is compared as text and a tie is settled by id, within each of the two groups. The
+    one order the column draws under one parent, the top level included; it writes nothing.
+    """
+    return sorted(
+        tasks, key=lambda task: (task.status is TaskStatus.COMPLETED, task.position, task.id)
+    )
+
+
 def _placed_under(
     parent: Task, depth: int, children: dict[str, list[Task]]
 ) -> list[tuple[Task, int]]:
-    """The task with its depth, then its subtasks one level deeper."""
+    """The task with its depth, then its subtasks one level deeper, open ones first."""
     placed = [(parent, depth)]
-    for child in _ordered(children.get(parent.id, [])):
+    for child in _grouped(children.get(parent.id, [])):
         placed.extend(_placed_under(child, depth + 1, children))
     return placed
 
@@ -177,8 +189,10 @@ def _is_top(task: Task, ids: Collection[str]) -> bool:
 def arranged_tasks(tasks: Iterable[Task]) -> list[tuple[Task, int]]:
     """Each shown task with its depth, in the order of the rows; the one arrangement of both views.
 
-    A hidden task is left out. A task whose parent is not among the shown tasks, a hidden parent
-    included, stands at the top level, so no shown task is dropped.
+    Under each parent, the top level included, the open tasks come first by position and the
+    completed ones below them by position, a completed parent standing below with all its
+    subtasks. A hidden task is left out. A task whose parent is not among the shown tasks, a
+    hidden parent included, stands at the top level, so no shown task is dropped.
     """
     given = shown_tasks(tasks)
     ids = {task.id for task in given}
@@ -187,7 +201,7 @@ def arranged_tasks(tasks: Iterable[Task]) -> list[tuple[Task, int]]:
         if not _is_top(task, ids) and task.parent is not None:
             children.setdefault(task.parent, []).append(task)
     placed: list[tuple[Task, int]] = []
-    for top in _ordered(task for task in given if _is_top(task, ids)):
+    for top in _grouped(task for task in given if _is_top(task, ids)):
         placed.extend(_placed_under(top, 0, children))
     return placed
 
@@ -200,8 +214,8 @@ def _swapped_positions(tasks: Sequence[Task], first: Task, second: Task) -> tupl
     )
 
 
-def _siblings(tasks: Sequence[Task], task: Task) -> list[Task]:
-    """The shown tasks under the parent of `task`, `task` among them, in the order of the rows.
+def _under_parent_of(tasks: Sequence[Task], task: Task) -> list[Task]:
+    """The shown tasks under the parent of `task`, `task` among them, in no order.
 
     A hidden task is never one, and a task whose parent is not among the shown tasks is a
     top-level one.
@@ -209,9 +223,23 @@ def _siblings(tasks: Sequence[Task], task: Task) -> list[Task]:
     shown = shown_tasks(tasks)
     ids = {each.id for each in shown}
     parent = None if _is_top(task, ids) else task.parent
-    return _ordered(
-        each for each in shown if (None if _is_top(each, ids) else each.parent) == parent
-    )
+    return [each for each in shown if (None if _is_top(each, ids) else each.parent) == parent]
+
+
+def _siblings(tasks: Sequence[Task], task: Task) -> list[Task]:
+    """The shown tasks under the parent of `task`, `task` among them, by position alone.
+
+    The two groups are not told apart, so the neighbors of a position are those the store gives.
+    """
+    return _ordered(_under_parent_of(tasks, task))
+
+
+def _column_siblings(tasks: Sequence[Task], task: Task) -> list[Task]:
+    """The shown tasks under the parent of `task`, `task` among them, in the order of the rows.
+
+    The open ones come first and the completed ones below them, each group by position.
+    """
+    return _grouped(_under_parent_of(tasks, task))
 
 
 def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ...]:
@@ -219,17 +247,21 @@ def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ..
 
     The row is a row of the shown tasks. The siblings are the shown tasks under one parent, in the
     order of the rows, so a hidden task is never one; a task whose parent is not among the shown
-    tasks is a top-level one. With no sibling there, or one of the same position, nothing is
-    exchanged and the tasks are given back as they were. A hidden task keeps its position, and
-    only the two exchanged change.
+    tasks is a top-level one. The sibling must be of the same status: the last open task has none
+    below it and the first completed task none above it, so a task never passes the other group.
+    With no sibling there, or one of the same position, nothing is exchanged and the tasks are
+    given back as they were. A hidden task, and a task of the other group between the two by
+    position, keeps its position, and only the two exchanged change.
     """
     arranged = [task for task, _ in arranged_tasks(tasks)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    siblings = _siblings(tasks, task)
+    siblings = _column_siblings(tasks, task)
     place = siblings.index(task) + step
     if not 0 <= place < len(siblings) or siblings[place].position == task.position:
+        return tuple(tasks)
+    if siblings[place].status is not task.status:
         return tuple(tasks)
     return _swapped_positions(tasks, task, siblings[place])
 
@@ -237,10 +269,11 @@ def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ..
 def moved_down_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` one place down among its siblings.
 
-    It and the next shown sibling exchange their positions, a hidden one between them standing
-    still, so it goes below that sibling and the subtasks of that sibling, and its own subtasks,
-    which stand under it, go with it. The tuple keeps its order, and the last shown sibling, a row
-    past the last and a negative one leave the tasks as they were.
+    It and the next shown sibling of its own group, open or completed, exchange their positions, a
+    hidden one or one of the other group between them standing still, so it goes below that
+    sibling and the subtasks of that sibling, and its own subtasks, which stand under it, go with
+    it. The tuple keeps its order, and the last shown sibling of its group, a row past the last
+    and a negative one leave the tasks as they were.
     """
     return _moved_tasks(tasks, index, 1)
 
@@ -248,7 +281,7 @@ def moved_down_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
 def moved_up_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` one place up among its siblings.
 
-    As `moved_down_tasks`, the first sibling being the one it leaves alone.
+    As `moved_down_tasks`, the first sibling of its group being the one it leaves alone.
     """
     return _moved_tasks(tasks, index, -1)
 
@@ -443,9 +476,10 @@ def indented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` made the last subtask of the task above it.
 
     The row is a row of the shown tasks. The task above is the shown top-level sibling just before
-    the task, whatever row it stands in, so a subtask of that task drawn between them is passed and
-    a hidden task is never it. The task takes the id of that task as its parent and a position after
-    every subtask it holds, the hidden ones too, made by `position_between`; no other task changes.
+    the task in the order of the rows, open ones first, whatever row it stands in, so a subtask of
+    that task drawn between them is passed and a hidden task is never it. The task takes the id of
+    that task as its parent and a position after every subtask it holds, the hidden ones too, made
+    by `position_between`; no other task changes.
     Google keeps one level, so the tasks come back as they were for a row that is not there, a task
     that has a parent, a task that has a subtask, hidden ones too, the first shown sibling, which
     has no task above it, a task above that has a parent itself, and a place that is none.
@@ -454,7 +488,7 @@ def indented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    siblings = _siblings(tasks, task)
+    siblings = _column_siblings(tasks, task)
     place = siblings.index(task)
     if task.parent is not None or place == 0 or any(each.parent == task.id for each in tasks):
         return tuple(tasks)
@@ -470,9 +504,10 @@ def outdented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
 
     The row is a row of the shown tasks. The task loses its parent and takes a position, made by
     `position_between`, that sorts just after its former parent and before the next shown top-level
-    task, so it is drawn right after the former parent and what is left of its subtasks; no other
-    task changes. The tasks come back as they were for a row that is not there, a task drawn at the
-    top level, a subtask whose parent is hidden among them, and a place that is none.
+    task by position, so it is drawn right after the former parent and what is left of its
+    subtasks when both hold the same status, and else at its place by position in its own group;
+    no other task changes. The tasks come back as they were for a row that is not there, a task
+    drawn at the top level, a subtask whose parent is hidden among them, and a place that is none.
     """
     arranged = [task for task, _ in arranged_tasks(tasks)]
     if not 0 <= index < len(arranged):
@@ -501,8 +536,10 @@ def added_tasks(
     """The tasks with a new open task of that title and id beside the one in the row at `index`.
 
     The row is a row of the shown tasks. The new task has the parent of that task and a position
-    that sorts, among its shown siblings, just below it (`below`) or just above it, so the column
-    draws it right after the task and its subtasks, or right before it. It is the last of the
+    that sorts, among its shown siblings by position, just below it (`below`) or just above it, so
+    the column draws it, being open, right after the task and its subtasks, or right before it,
+    when that task is open too, and among the open tasks at that place by position when it is
+    completed. It is the last of the
     tuple, and no other task changes, not even in its position. It holds no notes, no time and no
     link: the clock is not read on this machine. A task list that shows no task, as one with none
     or with hidden tasks alone, gets its first task at the top level at row 0. A row that is not

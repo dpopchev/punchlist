@@ -62,7 +62,7 @@ _STORE = Store(
 )
 _TO_ALPHA = ["l"]
 _TO_CHARLIE = ["l", "j"]
-_TO_HOTEL_CHILD = ["l", "j", "j", "j", "j"]
+_TO_HOTEL_CHILD = ["l", "j", "j", "j"]
 _TO_CLEARED = ["j"]
 
 
@@ -125,16 +125,16 @@ def _list_ids(store: Store) -> list[str]:
 
 
 class TestTheColumnOfTheTasksDoesNotShowAHiddenTask:
-    def test_the_column_holds_the_tasks_that_are_shown_by_position(self) -> None:
+    def test_the_column_holds_the_tasks_that_are_shown_open_first_by_position(self) -> None:
         assert _scenario(_TO_ALPHA).tasks == (
-            "> [ ] Alpha\n  [ ] Charlie\n    [ ] Charlie sub\n  [x] Delta done\n  [ ] Hotel child"
+            "> [ ] Alpha\n  [ ] Charlie\n    [ ] Charlie sub\n  [ ] Hotel child\n  [x] Delta done"
         )
 
     def test_no_hidden_title_is_in_the_column(self) -> None:
         assert "hidden" not in _scenario(_TO_ALPHA).tasks
 
     def test_a_visible_subtask_of_a_hidden_task_stands_at_the_top_level(self) -> None:
-        assert _scenario(_TO_ALPHA).tasks.splitlines()[-1] == "  [ ] Hotel child"
+        assert _scenario(_TO_ALPHA).tasks.splitlines()[3] == "  [ ] Hotel child"
 
 
 class TestTheDetailAndTheBottomEdgeAreOfAShownTask:
@@ -151,7 +151,7 @@ class TestTheDetailAndTheBottomEdgeAreOfAShownTask:
 class TestJAndKPassAHiddenTask:
     def test_one_j_exchanges_the_task_with_the_next_shown_one(self) -> None:
         assert _scenario([*_TO_ALPHA, "J"]).tasks == (
-            "  [ ] Charlie\n    [ ] Charlie sub\n> [ ] Alpha\n  [x] Delta done\n  [ ] Hotel child"
+            "  [ ] Charlie\n    [ ] Charlie sub\n> [ ] Alpha\n  [ ] Hotel child\n  [x] Delta done"
         )
 
     def test_one_k_exchanges_the_task_with_the_previous_shown_one(self) -> None:

@@ -36,11 +36,12 @@ The detail breaks a line longer than its column into rows at the spaces, a row o
 under its field, and its window counts those rows, so the selected field stays in sight too; notes
 longer than the terminal show the part the window holds. A task that Google marks hidden is not
 shown in the column of the tasks, nor in the detail or on the bottom edge, and no key shows it; a
-completed task is shown, marked `[x]`. A subtask whose parent is hidden stands at the top level,
-and a task list whose tasks are all hidden reads as one with no task: its column is empty, and `l`
-and `Enter` put the focus on it, where `o` adds the first task. The store keeps every hidden task
-as it was, `punch pull` included. The line that says which sync is set up stays under the frame.
-`h`, `l`, `Enter`, `J`, `K` and `q` act as before, and so do `j` and `k` in the other two columns.
+completed task is shown, marked `[x]`, below the open tasks. A subtask whose parent is hidden
+stands at the top level, and a task list whose tasks are all hidden reads as one with no task: its
+column is empty, and `l` and `Enter` put the focus on it, where `o` adds the first task. The store
+keeps every hidden task as it was, `punch pull` included. The line that says which sync is set up
+stays under the frame. `h`, `l`, `Enter`, `J`, `K` and `q` act as before, and so do `j` and `k` in
+the other two columns.
 
 ## The order of the task lists
 
@@ -76,17 +77,23 @@ its deletion yet; see the pull below.
 
 ## The order of the tasks
 
+The column draws the open tasks first, in the order of their positions, and the completed ones
+below them, in theirs; so it does among the subtasks of one task, and a completed task stands below
+with all its subtasks, the open ones among them first. This is only what the view shows: no
+position is written for it, so the order at Google is not changed by it.
+
 With the focus on the tasks, `J` moves the selected task one place down and `K` one place up among
-the tasks under the same parent that are shown: the top-level tasks of the task list, or the
-subtasks of one task. A hidden task in the way is passed in the same press: the moved task
-exchanges its position with the next task shown, and the hidden one keeps its own. Its subtasks
-move with it, it stays selected, and the order is saved to the store at once, so it holds after `q`
-and a new run. On the first shown task under a parent `K` changes nothing, nor `J` on the last, and
-a task never leaves its parent or its task list by them; `>` and `<` change the parent. A move
-exchanges the positions of the two tasks, which is how the column orders them. `punch pull` refuses
-first, while the store holds a moved task since the last pull; asked to go on, it takes the tasks as
-Google gives them and so puts them back in the order of Google. With the focus on the detail `J` and
-`K` do nothing.
+the tasks of its own group, open or completed, under the same parent that are shown: the top-level
+tasks of the task list, or the subtasks of one task. A hidden task, or a task of the other group, in
+the way is passed in the same press: the moved task exchanges its position with the next task of its
+group, and the others keep their own. Its subtasks move with it, it stays selected, and the order is
+saved to the store at once, so it holds after `q` and a new run. On the last open task `J` changes
+nothing, nor `K` on the first completed task, and nothing is saved then; the same holds for the
+first and the last task of a group under a parent. A task never leaves its group, its parent or its
+task list by them; `>` and `<` change the parent. A move exchanges the positions of the two tasks,
+which is how the column orders each group. `punch pull` refuses first, while the store holds a moved
+task since the last pull; asked to go on, it takes the tasks as Google gives them and so puts them
+back in the order of Google. With the focus on the detail `J` and `K` do nothing.
 
 ## Subtasks
 
@@ -95,30 +102,35 @@ above it, and `<` makes a subtask a top-level task again, placed right below its
 task stays selected, the detail shows it, and the change is saved to the store at once, so it holds
 after `q` and a new run. One level of subtasks is kept, as Google keeps it, so `>` changes nothing
 on the first task of a task list, which has none above it, on a task that has subtasks, the hidden
-ones too, and on a subtask, and `<` changes nothing on a top-level task; nothing is saved then.
-The task above is the top-level task just before it, so a subtask drawn between them is passed, and
-a hidden task is never it: the task goes under the task shown before it. A task drawn at the top
-level only because its parent is hidden takes `>` as any top-level task does, never goes under
-another such task, and `<` leaves it as it is. `J` and `K` keep a subtask under its parent as
-before. With the focus on the task lists or on the detail, and while the row at the bottom is open,
-where `>` and `<` type their characters, the keys do nothing; a `>` or `<` after a first `d` is the
-key that ends it. No sync pushes the change yet, so `punch pull` refuses first, while the store
-holds a task made a subtask or top-level again since the last pull; asked to go on with `punch pull
---force`, it takes the tasks as Google gives them. If the store cannot be saved, the line under
-the columns says that the change could not be saved and the tasks stay as they were.
+ones too, and on a subtask, and `<` changes nothing on a top-level task; nothing is saved then. The
+task above is the top-level task drawn just before it, so a subtask drawn between them is passed,
+and a hidden task is never it, and for the first completed task it is the last open one: the task
+goes under the task shown before it. A task drawn at the top level only because its parent is hidden
+takes `>` as any top-level task does, never goes under another such task, and `<` leaves it as it
+is. `J` and `K` keep a subtask under its parent as before. With the focus on the task lists or on
+the detail, and while the row at the bottom is open, where `>` and `<` type their characters, the
+keys do nothing; a `>` or `<` after a first `d` is the key that ends it. No sync pushes the change
+yet, so `punch pull` refuses first, while the store holds a task made a subtask or top-level again
+since the last pull; asked to go on with `punch pull --force`, it takes the tasks as Google gives
+them. If the store cannot be saved, the line under the columns says that the change could not be
+saved and the tasks stay as they were.
 
 ## Done and open
 
 With the focus on the tasks, `x` marks the selected task done when it is open, and open again when
-it is done. The row reads `[x]` or `[ ]` at once, the detail gives the status, the task stays
-selected, and the change is saved to the store at once, so it holds after `q` and a new run. A task
-made open again holds no completed time; one marked done holds none either, since the time is not
-read on this machine and no sync pushes it yet. The subtasks and the parent of the task keep their
-status. With the focus on the task lists or on the detail, and on a task list that shows no task,
-`x` does nothing and saves nothing. No sync pushes the change yet, so `punch pull` refuses first,
-while the store holds a task marked since the last pull; asked to go on, it puts the status back as
-Google has it. If the store cannot be saved, the line under the columns says that the change could
-not be saved and the task stays as it was.
+it is done. The row reads `[x]` or `[ ]` at once and the task moves at once: one marked done goes
+down among the completed ones, by its position, and one opened again goes back among the open ones
+at the place its position gives. Only the status is saved, so no position and no parent in the store
+changes, and the change is saved to the store at once, so it holds after `q` and a new run. After
+`x` the selection stays on the row, so the task that takes the row is selected and the detail shows
+it; with the setting `after_done` at `follow` the selection goes with the task instead, and the
+detail keeps showing it. A task made open again holds no completed time; one marked done holds none
+either, since the time is not read on this machine and no sync pushes it yet. The subtasks and the
+parent of the task keep their status. With the focus on the task lists or on the detail, and on a
+task list that shows no task, `x` does nothing and saves nothing. No sync pushes the change yet, so
+`punch pull` refuses first, while the store holds a task marked since the last pull; asked to go on,
+it puts the status back as Google has it. If the store cannot be saved, the line under the columns
+says that the change could not be saved and the task stays as it was.
 
 ## Adding a task
 
@@ -134,9 +146,10 @@ of a title at Google: a letter typed past them, or a paste that does not fit, is
 list that shows no task takes its first task the same way, after `l` puts the focus on its empty
 column. With the focus on the detail `o` and `O` do nothing, and with the focus on the task lists
 they add a task list. The position of the new task sorts it just next to the selected one, and no
-other task changes its position. A task added has no notes and no due date, and no sync pushes it
-yet. If the store cannot be saved, the line under the columns says that the change could not be
-saved and no task is added.
+other task changes its position; the new task is open, so beside a completed task it stands among
+the open ones, at the place its position gives, and is selected there. A task added has no notes and
+no due date, and no sync pushes it yet. If the store cannot be saved, the line under the columns
+says that the change could not be saved and no task is added.
 
 ## Editing a title
 
@@ -280,18 +293,24 @@ you leave out keeps its shipped default:
 log_level = "INFO"
 open_browser = false
 login_wait_seconds = 300.0
+after_done = "stay"
 ```
 
 The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`,
-`PUNCHLIST_OPEN_BROWSER`, `PUNCHLIST_LOGIN_WAIT_SECONDS`), the file `local/.env`, the file
-`local/config.toml` of the working folder, your config file, the file `PUNCHLIST_CONFIG_FILE` names
-or the shipped one, and the defaults.
+`PUNCHLIST_OPEN_BROWSER`, `PUNCHLIST_LOGIN_WAIT_SECONDS`, `PUNCHLIST_AFTER_DONE`), the file
+`local/.env`, the file `local/config.toml` of the working folder, your config file, the file
+`PUNCHLIST_CONFIG_FILE` names or the shipped one, and the defaults.
 
 `log_level` takes one of the names of the Python logging module in capitals: `NOTSET`, `DEBUG`,
 `INFO`, `WARNING`, `WARN`, `ERROR`, `FATAL` or `CRITICAL`.
 
-A config file that is no TOML, or a value of the wrong type or no log level in a file or a variable,
-ends punch with one line that names the file or the variable and the setting, and exit status 1.
+`after_done` takes `stay` or `follow`, in lowercase, and says where the selection goes after `x`
+moves a task between the open and the completed ones: with `stay`, the shipped value, it stays on
+the row, so the next task is selected; with `follow` it goes with the task.
+
+A config file that is no TOML, or a value of the wrong type, no log level or no value of
+`after_done` in a file or a variable, ends punch with one line that names the file or the variable
+and the setting, and exit status 1, before the view opens.
 
 ## Files
 

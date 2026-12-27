@@ -56,8 +56,10 @@ _TWO = (
     "Run punch pull --force to pull anyway."
 )
 _STORED = "Stored 2 task lists and 5 tasks."
-# The rows of the first task list: Alpha, Bravo done, Charlie, Charlie sub.
-_ALPHA, _BRAVO, _CHARLIE = 0, 1, 2
+# The rows of the first task list: Alpha, Charlie, Charlie sub, Bravo done. Once Alpha is marked
+# done it stands below Charlie, so Charlie is the first row and Alpha the third.
+_ALPHA, _BRAVO = 0, 3
+_FIRST, _THIRD = 0, 2
 _PAGES: dict[str, dict[str, object]] = {
     _LISTS: {"items": [{"id": "l1", "title": "Errands"}, {"id": "l2", "title": "Later"}]},
     _TASKS.format("l1"): {
@@ -206,7 +208,7 @@ class TestAPullAfterTwoMarkedTasksIsRefused:
     def test_the_line_counts_two_changes(self) -> None:
         machine = _pulled()
         machine.toggle(_ALPHA)
-        machine.toggle(_CHARLIE)
+        machine.toggle(_FIRST)
         machine.pull()
         assert machine.lines == [_TWO]
 
@@ -263,7 +265,7 @@ class TestAPullAfterXTwiceOnATask:
     def test_it_pulls(self) -> None:
         machine = _pulled()
         machine.toggle(_ALPHA)
-        machine.toggle(_ALPHA)
+        machine.toggle(_THIRD)
         machine.pull()
         assert machine.statuses == [0, 0]
 

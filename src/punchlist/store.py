@@ -208,10 +208,11 @@ def with_moved_down_task(store: Store, list_index: int, task_index: int) -> Stor
     """The store with the task in the row `task_index` of the task list `list_index` one place down.
 
     The row is the row of the column of the tasks of that task list, which shows no hidden task.
-    The task goes one place down among its shown siblings, its subtasks with it, by the positions
-    the two exchange; every hidden task, the order of the tasks in the tuple and every other task
-    list stay as they were. A task list or a row that is not there, and a task with no shown
-    sibling below it, leave the store as it is.
+    The task goes one place down among its shown siblings of its own group, open or completed, its
+    subtasks with it, by the positions the two exchange; every hidden task, every task of the other
+    group, the order of the tasks in the tuple and every other task list stay as they were. A task
+    list or a row that is not there, and a task with no shown sibling of its group below it, leave
+    the store as it is.
     """
     return _with_changed_task(store, list_index, task_index, moved_down_tasks)
 
@@ -219,7 +220,7 @@ def with_moved_down_task(store: Store, list_index: int, task_index: int) -> Stor
 def with_moved_up_task(store: Store, list_index: int, task_index: int) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` one place up.
 
-    As `with_moved_down_task`, the first sibling being the one it leaves alone.
+    As `with_moved_down_task`, the first sibling of its group being the one it leaves alone.
     """
     return _with_changed_task(store, list_index, task_index, moved_up_tasks)
 
@@ -228,8 +229,9 @@ def with_toggled_task(store: Store, list_index: int, task_index: int) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` toggled.
 
     The row is the row of the column of the tasks of that task list, which shows no hidden task.
-    The task is given the other status, open or completed; every hidden task, the order of the
-    tasks in the tuple, the positions and every other task list stay as they were. A task list or
+    The task is given the other status, open or completed, so the column draws it in the other
+    group; every hidden task, the order of the tasks in the tuple, the positions and every other
+    task list stay as they were. A task list or
     a row that is not there leaves the store as it is, the very same object.
     """
     return _with_changed_task(store, list_index, task_index, toggled_tasks)

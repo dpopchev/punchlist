@@ -88,7 +88,7 @@ class TestAToggle:
         assert [s.task_list for s in toggled.lists] == [s.task_list for s in _STORE.lists]
 
     def test_twice_gives_the_task_as_it_was(self) -> None:
-        assert with_toggled_task(with_toggled_task(_STORE, 0, 0), 0, 0) == _STORE
+        assert with_toggled_task(with_toggled_task(_STORE, 0, 0), 0, 1) == _STORE
 
 
 class TestTheChangeHoldsInTheTextOfTheStore:

@@ -143,7 +143,7 @@ class TestASaveThatFails:
         assert _seen([*_TO_A, "x", "u"], fails_from=2).line == _UNSAVED_LINE
 
     def test_the_change_stays(self) -> None:
-        assert _seen([*_TO_A, "x", "u"], fails_from=2).tasks == "> [x] a\n  [ ] b"
+        assert _seen([*_TO_A, "x", "u"], fails_from=2).tasks == "> [ ] b\n  [x] a"
 
     def test_the_next_press_tries_the_same_change_again(self) -> None:
         assert len(_seen([*_TO_A, "x", "u", "u"], fails_from=2).saved) == 1

@@ -14,6 +14,7 @@ from datetime import date
 from enum import Enum
 from typing import assert_never
 
+from punchlist.config import AfterDone
 from punchlist.detail import DetailField, detail_lines, due_day, field_line
 from punchlist.outline import (
     Outline,
@@ -129,12 +130,13 @@ def _changed_task(
 def move_selected_down(view: View, store: Store, save: SaveStore) -> Arrangement:
     """Move the selected entry of the focused column one place down: change, save whole, follow.
 
-    With the focus on the tasks it is the selected task, one place down among the tasks under its
-    parent, its subtasks with it; with the focus on the task lists it is the selected task list;
-    with the focus on the detail nothing moves. On the last place and with nothing selected
-    nothing changes and nothing is saved. The moved entry stays selected, and the other
-    selections and the field of the detail are kept. Raises what `save` raises, StoreError or
-    OSError; the caller then goes on with the view and the store it had.
+    With the focus on the tasks it is the selected task, one place down among the tasks of its own
+    group, open or completed, under its parent, its subtasks with it; with the focus on the task
+    lists it is the selected task list; with the focus on the detail nothing moves. On the last
+    place of its group and with nothing selected nothing changes and nothing is saved. The moved
+    entry stays selected, and the other selections and the field of the detail are kept. Raises
+    what `save` raises, StoreError or OSError; the caller then goes on with the view and the store
+    it had.
     """
     match view.focus:
         case Column.LISTS:
@@ -163,22 +165,52 @@ def move_selected_up(view: View, store: Store, save: SaveStore) -> Arrangement:
             assert_never(view.focus)
 
 
-def toggle_selected_task(view: View, store: Store, save: SaveStore) -> Arrangement:
-    """Give the selected task the other status, open or completed: change, save whole, follow.
+def _staying_on_row(before: Arrangement, after: Arrangement) -> Arrangement:
+    """The arrangement after a change with the selection kept on the row it was on.
+
+    The row count is as it was, so the row is still there; the title of the detail is selected
+    when another task stands on it now.
+    """
+    if after.store == before.store:
+        return after
+    held = _selected_task(before.view, before.store)
+    now = _selected_task(before.view, after.store)
+    kept = (
+        before.view
+        if held == now or now is None
+        else replace(before.view, field_selected=DetailField.TITLE)
+    )
+    return Arrangement(kept, after.store)
+
+
+def toggle_selected_task(
+    view: View, store: Store, save: SaveStore, after_done: AfterDone
+) -> Arrangement:
+    """Give the selected task the other status, open or completed: change, save whole, select.
 
     Only with the focus on the tasks and a task selected; with the focus on the task lists or on
     the detail, on a task list that shows no task, on a row that is not there and on a store with
-    no task list nothing changes and nothing is saved. The task stays selected, and the other
-    selections and the field of the detail are kept. Raises what `save` raises, StoreError or
-    OSError; the caller then goes on with the view and the store it had.
+    no task list nothing changes and nothing is saved. The task goes below the open ones when it
+    was marked done and back among them at the place its position gives when it was opened again,
+    the positions untouched. With `after_done` follow the selection goes with the task, to the row
+    where it stands; with stay it stays on the row, so the task that takes that row is selected.
+    The other selections and the field of the detail are kept. Raises what `save` raises,
+    StoreError or OSError; the caller then goes on with the view and the store it had.
     """
     match view.focus:
         case Column.TASKS:
-            return _changed_task(view, store, save, with_toggled_task)
+            followed = _changed_task(view, store, save, with_toggled_task)
         case Column.LISTS | Column.DETAIL:
             return Arrangement(view, store)
         case _:
             assert_never(view.focus)
+    match after_done:
+        case AfterDone.FOLLOW:
+            return followed
+        case AfterDone.STAY:
+            return _staying_on_row(Arrangement(view, store), followed)
+        case _:
+            assert_never(after_done)
 
 
 def indent_selected_task(view: View, store: Store, save: SaveStore) -> Arrangement:

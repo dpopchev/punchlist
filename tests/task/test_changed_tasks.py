@@ -51,14 +51,14 @@ class TestChangedTaskCount:
         assert changed_task_count(toggled_tasks(_TASKS, 0), based_tasks(_TASKS)) == 1
 
     def test_a_task_made_open_counts_one(self) -> None:
-        assert changed_task_count(toggled_tasks(_TASKS, 1), based_tasks(_TASKS)) == 1
+        assert changed_task_count(toggled_tasks(_TASKS, 3), based_tasks(_TASKS)) == 1
 
     def test_a_task_marked_and_unmarked_again_counts_none(self) -> None:
-        tasks = toggled_tasks(toggled_tasks(_TASKS, 0), 0)
+        tasks = toggled_tasks(toggled_tasks(_TASKS, 0), 2)
         assert changed_task_count(tasks, based_tasks(_TASKS)) == 0
 
     def test_a_completed_task_made_open_and_done_again_counts_none(self) -> None:
-        tasks = toggled_tasks(toggled_tasks(_TASKS, 1), 1)
+        tasks = toggled_tasks(toggled_tasks(_TASKS, 3), 1)
         assert changed_task_count(tasks, based_tasks(_TASKS)) == 0
 
     def test_a_moved_pair_counts_two(self) -> None:
@@ -69,7 +69,7 @@ class TestChangedTaskCount:
         assert changed_task_count(tasks, based_tasks(_TASKS)) == 0
 
     def test_two_marked_tasks_count_two(self) -> None:
-        tasks = toggled_tasks(toggled_tasks(_TASKS, 0), 2)
+        tasks = toggled_tasks(toggled_tasks(_TASKS, 0), 0)
         assert changed_task_count(tasks, based_tasks(_TASKS)) == 2
 
     def test_a_task_with_no_entry_counts_one(self) -> None:

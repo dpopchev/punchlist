@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from contextlib import nullcontext
+from functools import partial
 from typing import ClassVar, assert_never
 
 from textual import events
@@ -13,6 +14,7 @@ from textual.message import Message
 from textual.screen import ModalScreen
 from textual.widgets import Input, Static
 
+from punchlist.config import AfterDone
 from punchlist.detail import DetailField
 from punchlist.editor import EditorError, EditText, no_editor
 from punchlist.keys import key_help_lines
@@ -308,9 +310,13 @@ class ViewApp(App[None]):
     focused column, from field to field in the detail; l moves the focus to the right and h to the
     left, and Enter moves it to the right but in the detail, where it edits as i does; q leaves. J
     and K move the selected task list, with the focus on the task lists, or the selected task, with
-    the focus on the tasks, one place down or up and save the order at once. x, with the focus on
-    the tasks, marks the selected task done, or open again, and saves the change at once; with the
-    focus elsewhere it does nothing. o and O, with the focus on the tasks, open a row at the bottom
+    the focus on the tasks, one place down or up among the tasks of its own group, the open ones or
+    the completed ones, which the column draws below the open ones, and save the order at once. x,
+    with the focus on the tasks, marks the selected task done, or open again, and saves the change
+    at once: a task marked done goes down among the completed ones and one opened again back among
+    the open ones, at the place its position gives, and the selection stays on the row, or goes
+    with the task, as `after_done` says; with the focus elsewhere x does nothing.
+    o and O, with the focus on the tasks, open a row at the bottom
     for the title of a new task below or above the selected one: the keys type their letters there
     and move nothing, Enter saves the task at once and selects it, and Esc, or Enter on a title that
     is empty or only spaces, closes the row and adds nothing. With the focus on the task lists o and
@@ -390,6 +396,7 @@ class ViewApp(App[None]):
         save: SaveStore,
         new_id: NewId,
         edit_notes: EditText = no_editor,
+        after_done: AfterDone = AfterDone.STAY,
     ) -> None:
         super().__init__()
         self._store = store
@@ -397,6 +404,7 @@ class ViewApp(App[None]):
         self._save = save
         self._new_id = new_id
         self._edit_notes = edit_notes
+        self._after_done = after_done
         self._view = View()
         self._below = True
         self._editing: DetailField | None = None
@@ -518,7 +526,7 @@ class ViewApp(App[None]):
 
     def action_mark_done(self) -> None:
         """Mark the selected task done, or open again, saved at once; a no-op off the tasks."""
-        self._arrange(toggle_selected_task)
+        self._arrange(partial(toggle_selected_task, after_done=self._after_done))
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
         """Whether a key of the view acts: while the row of the title is open none does.
@@ -690,7 +698,12 @@ class ViewApp(App[None]):
 
 
 def show_view(
-    store: Store, sync: Sync, save: SaveStore, new_id: NewId, edit_notes: EditText = no_editor
+    store: Store,
+    sync: Sync,
+    save: SaveStore,
+    new_id: NewId,
+    edit_notes: EditText = no_editor,
+    after_done: AfterDone = AfterDone.STAY,
 ) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
@@ -699,6 +712,7 @@ def show_view(
     parent of a task, or the tasks of a task list, changes, a task deleted included, a task list
     added or deleted, and the store as it was before each change taken back with u; `new_id` names
     each task and each task list added, and `edit_notes` is given the notes to edit and gives back
-    what the editor saved.
+    what the editor saved; `after_done` says whether the selection stays on its row after x or goes
+    with the task.
     """
-    ViewApp(store, sync, save, new_id, edit_notes).run()
+    ViewApp(store, sync, save, new_id, edit_notes, after_done).run()

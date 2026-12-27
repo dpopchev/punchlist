@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.config import AfterDone
 from punchlist.store import Store, StoredList, local_change_count, pulled_store
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -110,7 +111,7 @@ class TestTheStoreComesBackWhole:
         assert local_change_count(undone.store) == 0
 
     def test_a_task_marked_done_counts_none_after_the_undo(self) -> None:
-        marked = toggle_selected_task(_ON_TASKS, _STORE, lambda store: None)
+        marked = toggle_selected_task(_ON_TASKS, _STORE, lambda store: None, AfterDone.FOLLOW)
         past = recorded_change((), Arrangement(_ON_TASKS, _STORE), marked)
         undone = undone_change(marked.view, marked.store, lambda store: None, past)
         assert local_change_count(undone.store) == 0

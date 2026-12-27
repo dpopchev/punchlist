@@ -17,7 +17,7 @@ import pytest
 from textual.geometry import Region
 from textual.widgets import Input, Static
 
-from punchlist.editor import EditorError
+from punchlist.editor import EditorError, no_editor
 from punchlist.pull import pull_refusal
 from punchlist.store import (
     Store,
@@ -159,8 +159,8 @@ def _scenario(
     numbers = count(1)
 
     async def drive() -> _Seen:
-        extra = {} if editor is None else {"edit_notes": editor}
-        app = ViewApp(store, Sync.LOCAL_ONLY, saved.append, lambda: f"n{next(numbers)}", **extra)
+        notes = no_editor if editor is None else editor
+        app = ViewApp(store, Sync.LOCAL_ONLY, saved.append, lambda: f"n{next(numbers)}", notes)
         async with app.run_test(size=size) as pilot:
             await pilot.pause()
             await pilot.press(*keys)

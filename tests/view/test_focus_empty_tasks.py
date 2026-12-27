@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.config import AfterDone
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -93,4 +94,6 @@ class TestTheOtherKeysOnTheEmptyTasks:
         assert move_selected_up(_EMPTY, _STORE, _refused) == Arrangement(_EMPTY, _STORE)
 
     def test_x_marks_and_saves_nothing(self) -> None:
-        assert toggle_selected_task(_EMPTY, _STORE, _refused) == Arrangement(_EMPTY, _STORE)
+        assert toggle_selected_task(_EMPTY, _STORE, _refused, AfterDone.FOLLOW) == Arrangement(
+            _EMPTY, _STORE
+        )

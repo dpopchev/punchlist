@@ -53,11 +53,12 @@ _STORE = Store(
         StoredList(TaskList("l3", "Cleared", ""), ()),
     )
 )
-_FIRST_FRAME = "> [ ] Alpha\n  [x] Bravo done\n  [ ] Charlie\n    [ ] Charlie sub"
+_FIRST_FRAME = "> [ ] Alpha\n  [ ] Charlie\n    [ ] Charlie sub\n  [x] Bravo done"
 _TO_ALPHA = ["l"]
-_TO_BRAVO = ["l", "j"]
-_TO_CHARLIE = ["l", "j", "j"]
-_TO_CHARLIE_SUB = ["l", "j", "j", "j"]
+_TO_CHARLIE = ["l", "j"]
+_TO_CHARLIE_SUB = ["l", "j", "j"]
+_TO_BRAVO = ["l", "j", "j", "j"]
+_TO_ALPHA_BELOW = ["l", "j", "j"]
 _TO_CLEARED = ["j", "j"]
 
 
@@ -133,17 +134,17 @@ def _statuses(store: Store) -> dict[str, TaskStatus]:
 
 class TestXOnAnOpenTaskMarksItDone:
     def test_its_row_reads_as_done(self) -> None:
-        assert _scenario([*_TO_ALPHA, "x"]).tasks.splitlines()[0] == "> [x] Alpha"
+        assert "  [x] Alpha" in _scenario([*_TO_ALPHA, "x"]).tasks.splitlines()
 
-    def test_it_stays_the_selected_task(self) -> None:
+    def test_the_selection_stays_on_the_row(self) -> None:
         marked = [row for row in _scenario([*_TO_CHARLIE, "x"]).tasks.splitlines() if row[0] == ">"]
-        assert marked == ["> [x] Charlie"]
+        assert marked == ["> [x] Bravo done"]
 
     def test_the_detail_gives_its_status_as_done(self) -> None:
-        assert "Status: done" in _scenario([*_TO_ALPHA, "x"]).detail.splitlines()
+        assert "Status: done" in _scenario([*_TO_ALPHA, "x", "j", "j"]).detail.splitlines()
 
-    def test_the_detail_is_still_its_own(self) -> None:
-        assert _after_a_change([*_TO_CHARLIE, "x"]).detail.startswith("Title: Charlie")
+    def test_the_detail_is_the_one_of_the_task_that_took_the_row(self) -> None:
+        assert _after_a_change([*_TO_CHARLIE, "x"]).detail.startswith("Title: Bravo done")
 
     def test_its_subtask_is_still_open(self) -> None:
         assert _after_a_change([*_TO_CHARLIE, "x"]).tasks.splitlines()[-1:] == [
@@ -151,7 +152,7 @@ class TestXOnAnOpenTaskMarksItDone:
         ]
 
     def test_a_subtask_is_marked_done_alone(self) -> None:
-        assert _scenario([*_TO_CHARLIE_SUB, "x"]).tasks.splitlines()[2:] == [
+        assert _scenario([*_TO_CHARLIE_SUB, "x"]).tasks.splitlines()[1:3] == [
             "  [ ] Charlie",
             ">   [x] Charlie sub",
         ]
@@ -159,16 +160,17 @@ class TestXOnAnOpenTaskMarksItDone:
 
 class TestXOnACompletedTaskMakesItOpenAgain:
     def test_its_row_reads_as_open(self) -> None:
-        assert _scenario([*_TO_BRAVO, "x"]).tasks.splitlines()[1] == "> [ ] Bravo done"
+        assert _scenario([*_TO_BRAVO, "x"]).tasks.splitlines()[1] == "  [ ] Bravo done"
 
     def test_the_detail_gives_its_status_as_open(self) -> None:
-        assert "Status: open" in _scenario([*_TO_BRAVO, "x"]).detail.splitlines()
+        assert "Status: open" in _scenario([*_TO_BRAVO, "x", "k", "k"]).detail.splitlines()
 
     def test_the_detail_no_longer_gives_a_completed_time(self) -> None:
-        assert "completed" not in _scenario([*_TO_BRAVO, "x"]).detail
+        assert "completed" not in _scenario([*_TO_BRAVO, "x", "k", "k"]).detail
 
-    def test_x_twice_draws_the_tasks_as_they_were(self) -> None:
-        assert _after_a_change([*_TO_ALPHA, "x", "x"]).tasks == _FIRST_FRAME
+    def test_x_on_a_task_and_on_it_again_draws_the_tasks_as_they_were(self) -> None:
+        tasks = _after_a_change([*_TO_ALPHA, "x", "j", "j", "x"]).tasks
+        assert tasks.replace("> ", "  ", 1) == _FIRST_FRAME.replace("> ", "  ", 1)
 
 
 class TestTheChangeIsSavedAtOnce:
@@ -203,10 +205,14 @@ class TestTheChangeIsSavedAtOnce:
 
 class TestTheChangeHoldsAfterQAndANewRun:
     def test_a_new_run_shows_the_task_done(self) -> None:
-        assert _next_run([*_TO_ALPHA, "x", "q"], _TO_ALPHA).tasks.splitlines()[0] == "> [x] Alpha"
+        assert _next_run([*_TO_ALPHA, "x", "q"], _TO_ALPHA_BELOW).tasks.splitlines()[2] == (
+            "> [x] Alpha"
+        )
 
     def test_a_new_run_gives_the_status_done_in_the_detail(self) -> None:
-        assert "Status: done" in _next_run([*_TO_ALPHA, "x", "q"], _TO_ALPHA).detail.splitlines()
+        assert (
+            "Status: done" in _next_run([*_TO_ALPHA, "x", "q"], _TO_ALPHA_BELOW).detail.splitlines()
+        )
 
     def test_a_new_run_shows_the_task_open_again(self) -> None:
         assert _next_run([*_TO_BRAVO, "x", "q"], _TO_ALPHA).tasks.splitlines()[1] == (
@@ -215,7 +221,10 @@ class TestTheChangeHoldsAfterQAndANewRun:
 
     def test_x_in_a_new_run_saves_the_task_open_again(self) -> None:
         kept = _kept([*_TO_ALPHA, "x", "q"])
-        assert _statuses(_last_saved([*_TO_ALPHA, "x"], kept)).get("a") is TaskStatus.NEEDS_ACTION
+        assert (
+            _statuses(_last_saved([*_TO_ALPHA_BELOW, "x"], kept)).get("a")
+            is TaskStatus.NEEDS_ACTION
+        )
 
     def test_leaving_the_view_saves_nothing_more(self) -> None:
         assert len(_scenario([*_TO_ALPHA, "x", "q"]).saved) == 1
