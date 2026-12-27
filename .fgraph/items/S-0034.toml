@@ -19,6 +19,11 @@ depends_on = [
 filed_during = "S-0023"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0034 on 2026-12-27 with the real punch of a clone of main at e49b793, which holds the landing 88faa4f, in tmux at 80 by 24, one key per send, a capture after each key; every run ended with exit status 0 after q and no kept file holds a Traceback. Invariant 1 CONFIRMS, on an empty home: the store file the first run wrote holds no note that says l does nothing, and the note of the step Next: list Empty reads A task list can hold no task. Press l there: it steps into the empty tasks, and o adds its first task; the runner read it in the store file, and the coordinator read it in the frame kept by the lane. On the task list Empty the keys l, o, H, i and Enter add the task Hi as its first task. Invariant 2 CONFIRMS: the task list Full task holds the step o and O: add a task with its three lines of notes; with that step selected, o, N and Enter put N directly below it, and O, U and Enter put U directly above it, read by the coordinator in the kept frame; o, X and Escape add nothing; every task of the written demo names a key in its title or notes, the step Get your own tasks by q. Edge CONFIRMS: o then Enter on an empty title adds nothing. Invariant 3 CONFIRMS: a demo written by the punch of b03cbc9 on its own first run opens with the new punch as it is, sha256 dd49b7e1 before and after, its task list Full task showing five steps and no step for o and O. A first attempt of the run of invariant 2 was a fault of the harness, the task list Full task not being selected; it was rerun once and the attempt is kept apart. Facts of the frames, with no verdict: the title is typed on the last row of the screen, under the frame and under the line of the sync, which reads Title of the new task: Enter saves, Esc cancels until a character is typed, and no row inside the column of the tasks changes while typing; and on the task list Empty the key l changes nothing a plain capture shows. Limit: a plain capture does not show the highlight of a row."
+on = 2026-12-27 19:38:15+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
