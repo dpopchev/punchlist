@@ -1,16 +1,19 @@
 """The view of punchlist -- the focused column, what each column has selected, the field of the
 detail selected, the moves, the change of the status of the selected task, the adding of a task by
-the title typed, the edit of the title of the selected task or task list, the deletion of the
-selected task and the undoing of the last change of the run."""
+the title typed, the edit of the title of the selected task or task list and of the field of the
+detail selected, the deletion of the selected task and the undoing of the last change of the
+run."""
 
+import re
 import textwrap
 import unicodedata
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
+from datetime import date
 from enum import Enum
 from typing import assert_never
 
-from punchlist.detail import DetailField, detail_lines, field_line
+from punchlist.detail import DetailField, detail_lines, due_day, field_line
 from punchlist.outline import (
     Outline,
     moved_down_outline,
@@ -34,14 +37,16 @@ from punchlist.store import (
     moved_down_store,
     moved_up_store,
     with_added_task,
+    with_dated_task,
     with_moved_down_task,
     with_moved_up_task,
+    with_noted_task,
     with_removed_task,
     with_retitled_list,
     with_retitled_task,
     with_toggled_task,
 )
-from punchlist.task import Task
+from punchlist.task import Task, due_of_day
 
 
 class Column(Enum):
@@ -254,21 +259,30 @@ def title_to_edit(view: View, store: Store) -> str | None:
             assert_never(view.focus)
 
 
+def _held_title(view: View, store: Store) -> str | None:
+    """The title the row of an edit opened with: as `title_to_edit`, or in the detail that of the
+    selected task while its title is the field selected."""
+    edit = field_to_edit(view, store)
+    return None if edit is None or edit.field is not DetailField.TITLE else edit.text
+
+
 def edited_title(view: View, store: Store, save: SaveStore, typed: str) -> Arrangement:
     """Give the selected task or task list the title typed: change, save whole, follow.
 
-    The title is that of `new_task_title`. A text that is the title it was opened with, as it
-    stands, a title that is empty or only spaces, a title the store holds already after its spaces
-    are dropped, and a view that opens no row (`title_to_edit`) leave the view and the store as
-    they were and save nothing. The selections and the field of the detail are kept, and the
-    task stays selected. Raises what `save` raises, StoreError or OSError; the caller then goes
-    on with the view and the store it had.
+    The title is that of `new_task_title`. With the focus on the detail it is the selected task
+    that takes it, while its title is the field selected. A text that is the title it was opened
+    with, as it stands, a title that is empty or only spaces, a title the store holds already
+    after its spaces are dropped, and a view that opens no row for a title leave the view and the
+    store as they were and save nothing. The selections and the field of the detail are kept, and
+    the task stays selected. Raises what `save` raises, StoreError or OSError; the caller then
+    goes on with the view and the store it had.
     """
     title = new_task_title(typed)
-    if title is None or typed == title_to_edit(view, store):
+    held = _held_title(view, store)
+    if title is None or held is None or typed == held:
         return Arrangement(view, store)
     match view.focus:
-        case Column.TASKS:
+        case Column.TASKS | Column.DETAIL:
             return _changed_task(
                 view,
                 store,
@@ -281,10 +295,146 @@ def edited_title(view: View, store: Store, save: SaveStore, typed: str) -> Arran
                 return Arrangement(view, store)
             save(arranged)
             return Arrangement(view, arranged)
-        case Column.DETAIL:
-            return Arrangement(view, store)
         case _:
             assert_never(view.focus)
+
+
+@dataclass(frozen=True)
+class FieldEdit:
+    """What i, or Enter in the detail, edits: the field and the text it opens with.
+
+    The title and the due date are typed on the bottom row, opened holding the text; the notes
+    open in the editor, given the text.
+    """
+
+    field: DetailField
+    text: str
+
+
+def field_to_edit(view: View, store: Store) -> FieldEdit | None:
+    """What i edits: the title of the selected task or task list, or the field of the detail.
+
+    With the focus on the tasks or on the task lists it is the title `title_to_edit` gives. With
+    the focus on the detail it is the selected field of the selected task: its title, its notes
+    whole, or its due date as a day, empty for none. Where there is no task or task list to edit,
+    as with the focus on the detail of a task list that shows no task, there is none.
+    """
+    match view.focus:
+        case Column.TASKS | Column.LISTS:
+            title = title_to_edit(view, store)
+            return None if title is None else FieldEdit(DetailField.TITLE, title)
+        case Column.DETAIL:
+            task = _selected_task(view, store)
+            if task is None:
+                return None
+            match view.field_selected:
+                case DetailField.TITLE:
+                    return FieldEdit(DetailField.TITLE, task.title)
+                case DetailField.NOTES:
+                    return FieldEdit(DetailField.NOTES, task.notes)
+                case DetailField.DUE:
+                    return FieldEdit(DetailField.DUE, due_day(task))
+                case _:
+                    assert_never(view.field_selected)
+        case _:
+            assert_never(view.focus)
+
+
+def enter_edits(view: View) -> bool:
+    """Whether Enter edits the selected field, as i does: with the focus on the detail.
+
+    Elsewhere Enter moves the focus one column to the right, as l does.
+    """
+    return view.focus is Column.DETAIL
+
+
+class DueError(ValueError):
+    """The text typed for a due date is no day; its text is the one line that says so."""
+
+
+# A day as it is typed: four digits of the year, two of the month and two of the day.
+_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+# The most characters of a text typed that the line of its refusal shows whole: those of a day.
+_SHOWN_TYPED = 10
+
+
+def no_day_line(typed: str) -> str:
+    """The line that refuses a due date typed that is no day, and says how one is typed.
+
+    A text longer than a day is cut to its start and the mark of a cut, so the line stays in the
+    one row under the columns of a terminal 80 wide.
+    """
+    shown = typed if len(typed) <= _SHOWN_TYPED else f"{typed[: _SHOWN_TYPED - 1]}{ELLIPSIS}"
+    return f"{shown} is no day, nothing saved: type YYYY-MM-DD, or nothing for no date."
+
+
+def due_from_typed(typed: str) -> str | None:
+    """The due date in the form of Google of the day typed, None for a text empty or only spaces.
+
+    The spaces around the text are dropped. A day is typed as YYYY-MM-DD and is a day of the
+    calendar, so 2027-02-30 is none; the time is midnight UTC, as Google keeps the day alone.
+    Raises DueError, its text the line of `no_day_line`, for any other text.
+    """
+    text = typed.strip()
+    if not text:
+        return None
+    if _DAY.fullmatch(text) is None:
+        raise DueError(no_day_line(text))
+    try:
+        day = date.fromisoformat(text)
+    except ValueError:
+        raise DueError(no_day_line(text)) from None
+    return due_of_day(day)
+
+
+def _edits_field(view: View, store: Store, field: DetailField) -> Task | None:
+    """The selected task, where the focus is on the detail and that field is selected."""
+    if view.focus is not Column.DETAIL or view.field_selected is not field:
+        return None
+    return _selected_task(view, store)
+
+
+def edited_due(view: View, store: Store, save: SaveStore, due: str | None) -> Arrangement:
+    """Give the selected task that due date, None taking it away: change, save whole, follow.
+
+    Only with the focus on the detail and its due date selected; elsewhere, and where the task
+    holds that day already or holds none and none is given, nothing changes and nothing is saved.
+    The day is compared, not the text, so a due date of Google of the same day is kept as it
+    was. The selections and the field of the detail are kept. Raises what `save` raises,
+    StoreError or OSError; the caller then goes on with the view and the store it had.
+    """
+    task = _edits_field(view, store, DetailField.DUE)
+    if task is None or due_day(task) == (due or "")[:_SHOWN_TYPED]:
+        return Arrangement(view, store)
+    return _changed_task(
+        view, store, save, lambda held, list_index, row: with_dated_task(held, list_index, row, due)
+    )
+
+
+# The most characters notes hold: the limit of the notes at Google.
+NOTES_LIMIT = 8192
+
+
+def edited_notes(view: View, store: Store, save: SaveStore, saved: str) -> Arrangement:
+    """Give the selected task the notes the editor saved: change, save whole, follow.
+
+    Only with the focus on the detail and its notes selected; elsewhere nothing changes and
+    nothing is saved. Notes longer than the limit of Google are cut to it; notes equal to those
+    the task holds save nothing. The selections and the field of the detail are kept. Raises what
+    `save` raises, StoreError or OSError; the caller then goes on with the view and the store it
+    had.
+    """
+    task = _edits_field(view, store, DetailField.NOTES)
+    notes = saved[:NOTES_LIMIT]
+    if task is None or task.notes == notes:
+        return Arrangement(view, store)
+    return _changed_task(
+        view,
+        store,
+        save,
+        lambda held, list_index, row: with_noted_task(held, list_index, row, notes),
+    )
 
 
 def deletes_task(view: View, store: Store) -> bool:

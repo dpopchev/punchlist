@@ -201,8 +201,8 @@ class TestNothingChangesNothingIsSaved:
         arranged = edited_title(_ON_TASKS, _STORE, _refused, " Ta ")
         assert arranged == Arrangement(_ON_TASKS, _STORE)
 
-    def test_the_detail(self) -> None:
-        view = View(focus=Column.DETAIL)
+    def test_the_detail_with_its_notes_selected(self) -> None:
+        view = View(focus=Column.DETAIL, field_selected=DetailField.NOTES)
         assert edited_title(view, _STORE, _refused, "Zed") == Arrangement(view, _STORE)
 
     def test_a_task_list_that_shows_no_task(self) -> None:
