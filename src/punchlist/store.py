@@ -342,6 +342,51 @@ def with_added_task(
     )
 
 
+def with_added_list(
+    store: Store, list_index: int, *, title: str, list_id: str, below: bool
+) -> Store:
+    """The store with a new task list of that title and id beside the one at `list_index`.
+
+    The new task list is right below that one, or right above it (`below` false), in the order of
+    the store; a store with no task list gets its first, whatever the index. It holds no task, an
+    empty base and no base title, which is what tells it from a task list a pull wrote, so it
+    counts one change and each task added to it counts one more; its updated time is empty, since
+    the clock is not read on this machine. Every other task list and the task lists removed stay
+    as they were. An index that is not there in a store that holds a task list, and an id a task
+    list or a removed one holds, give the store as it is, the very same object.
+    """
+    if any(stored.task_list.id == list_id for stored in store.lists) or any(
+        gone.id == list_id for gone in store.removed
+    ):
+        return store
+    if store.lists and not 0 <= list_index < store.list_count:
+        return store
+    at = 0 if not store.lists else list_index + int(below)
+    added = StoredList(TaskList(list_id, title, ""), (), (), None)
+    return replace(store, lists=(*store.lists[:at], added, *store.lists[at:]))
+
+
+def with_removed_list(store: Store, list_index: int) -> Store:
+    """The store with the task list at `list_index` removed, with its tasks.
+
+    A task list a pull wrote is remembered as removed, with the number of tasks its base held, so
+    the guard of the pull counts it and each task of it; one made on this machine and one a pull
+    never wrote leave no trace. The order of the other task lists is kept. An index that is not
+    there gives the store as it is, the very same object.
+    """
+    if not 0 <= list_index < store.list_count:
+        return store
+    stored = store.lists[list_index]
+    gone = (
+        ()
+        if stored.base is None or _made_here(stored)
+        else (RemovedList(stored.task_list.id, len(stored.base)),)
+    )
+    return Store(
+        (*store.lists[:list_index], *store.lists[list_index + 1 :]), (*store.removed, *gone)
+    )
+
+
 def pulled_store(held: Store, read: Store) -> Store:
     """The store a pull leaves: the task lists `read` from Google, in the places `held` has them.
 
