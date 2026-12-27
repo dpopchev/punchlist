@@ -197,6 +197,17 @@ def _full_task() -> StoredList:
             _step(
                 key,
                 6,
+                "Press i: edit title",
+                "Press l first, to put the focus on the tasks: i edits the title of the selected "
+                "task.\n"
+                "With the focus on the task lists, i edits the title of the selected task list.\n"
+                "i opens a row at the bottom, under the line of the sync, holding the title with "
+                "the cursor at its end.\n"
+                "Enter saves the new title, Esc leaves the row and changes nothing.",
+            ),
+            _step(
+                key,
+                7,
                 "Next: list Empty",
                 "Press h, then j until Empty is selected.\n"
                 "A task list can hold no task. Press l there: it steps into the empty tasks, "

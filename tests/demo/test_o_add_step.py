@@ -32,6 +32,6 @@ class TestTheOStep:
     def test_its_notes_say_the_capital_o_adds_the_task_above(self) -> None:
         assert "O does the same and adds the task above the selected one." in _o_notes()
 
-    def test_it_stands_just_before_the_step_that_says_list_empty(self) -> None:
+    def test_it_stands_just_before_the_step_that_presses_i(self) -> None:
         titles = [t.title for t in _full_task().tasks]
-        assert titles[titles.index("Next: list Empty") - 1] == _O_TITLE
+        assert titles[titles.index(_O_TITLE) + 1] == "Press i: edit title"
