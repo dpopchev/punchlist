@@ -232,7 +232,6 @@ def _marked_whole(seen: _Seen) -> tuple[str, str]:
     return seen.marked, seen.detail
 
 
-@_NOT_EDITED
 class TestJAndKMoveBetweenTheFields:
     def test_j_selects_the_notes_and_moves_no_line(self) -> None:
         assert _marked_whole(_scenario(_TO_NOTES)) == ("Notes:", _ALPHA_DETAIL)
@@ -282,7 +281,6 @@ def _long_notes(lines: int, width: int) -> Store:
     return Store((StoredList(TaskList("l1", "Errands", ""), tasks),))
 
 
-@_NOT_EDITED
 class TestTheSelectedFieldStaysInSight:
     def test_the_due_date_below_notes_longer_than_the_terminal_is_painted(self) -> None:
         assert "Due: 2027-01-15" in _painted_detail(_TO_DUE, _long_notes(30, 10), (80, 12))
@@ -406,7 +404,6 @@ class TestAValueThatIsNoDay:
         line = _scenario(_due_typed(_TO_DUE, "2027-02-30")).line
         assert [said for said in line.splitlines() if "YYYY-MM-DD" in said] == [line]
 
-    @_NOT_EDITED
     def test_the_detail_keeps_the_day(self) -> None:
         assert _scenario(_due_typed(_TO_DUE, "2027-02-30")).detail == _ALPHA_DETAIL
 

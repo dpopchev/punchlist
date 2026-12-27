@@ -181,8 +181,8 @@ class TestTheFocusedColumnIsToldApartByItsSelectedRow:
     def test_the_selected_task_list_keeps_its_mark_with_the_focus_on_the_tasks(self) -> None:
         assert _scenario(["l"]).lists.split("\n")[0] == "> Weekend gr…"
 
-    def test_the_first_line_of_the_detail_is_drawn_in_reverse_with_the_focus_on_it(self) -> None:
-        assert _scenario(["l", "l"]).detail_reversed == f"Title: {_TASK}"
+    def test_the_first_row_of_the_detail_is_drawn_in_reverse_with_the_focus_on_it(self) -> None:
+        assert _scenario(["l", "l"]).detail_reversed == "Title: Plan the weekend trip"
 
     def test_the_line_of_the_sync_stays_under_the_frame(self) -> None:
         seen = _scenario([])
@@ -196,7 +196,7 @@ class TestWhatThePlainColumnsAlreadyKeep:
         assert _scenario([]).headings == ()
 
     def test_the_detail_still_shows_the_title_of_the_task_whole(self) -> None:
-        assert _scenario([]).detail.split("\n")[0] == f"Title: {_TASK}"
+        assert " ".join(_scenario([]).detail.split("\n")[:2]) == f"Title: {_TASK}"
 
     def test_no_task_is_drawn_in_reverse_with_the_focus_on_the_task_lists(self) -> None:
         assert _scenario([]).tasks_reversed == ""
@@ -205,4 +205,7 @@ class TestWhatThePlainColumnsAlreadyKeep:
         assert _scenario(["l"]).lists_reversed == ""
 
     def test_the_detail_wraps_the_title_on_a_second_row(self) -> None:
-        assert _scenario([]).detail_height == 3
+        assert _scenario([]).detail.split("\n")[1] == "to the lake house"
+
+    def test_the_detail_is_as_high_as_its_rows_the_notes_and_the_due_date_included(self) -> None:
+        assert _scenario([]).detail_height == 5

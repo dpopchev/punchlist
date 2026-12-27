@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.view import Column, View, Window, selected_row, shown_window, window_top
 
 pytestmark = pytest.mark.view
@@ -87,4 +88,4 @@ class TestSelectedRow:
         assert selected_row(View(Column.LISTS, 4, 2), Column.TASKS) == 2
 
     def test_the_selected_row_of_the_detail_is_its_first_line(self) -> None:
-        assert selected_row(View(Column.DETAIL, 4, 2, 1), Column.DETAIL) == 0
+        assert selected_row(View(Column.DETAIL, 4, 2, DetailField.NOTES), Column.DETAIL) == 0

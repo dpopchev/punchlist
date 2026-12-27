@@ -2,6 +2,7 @@
 
 import pytest
 
+from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
@@ -44,16 +45,19 @@ def test_h_on_the_task_lists_does_nothing() -> None:
 
 
 def test_l_keeps_the_selection_of_the_task_lists() -> None:
-    view = View(Column.LISTS, 0, 0, 0)
+    view = View(Column.LISTS, 0, 0, DetailField.TITLE)
     assert moved_right_view(view, _STORE).list_selected == view.list_selected
 
 
 def test_h_keeps_the_selected_task() -> None:
-    assert moved_left_view(View(Column.DETAIL, 0, 3, 0), _STORE).task_selected == 3
+    assert moved_left_view(View(Column.DETAIL, 0, 3, DetailField.TITLE), _STORE).task_selected == 3
 
 
-def test_h_keeps_the_scroll_of_the_detail() -> None:
-    assert moved_left_view(View(Column.DETAIL, 0, 0, 2), _STORE).detail_scrolled == 2
+def test_h_keeps_the_field_of_the_detail() -> None:
+    assert (
+        moved_left_view(View(Column.DETAIL, 0, 0, DetailField.DUE), _STORE).field_selected
+        is DetailField.DUE
+    )
 
 
 def test_l_on_a_task_list_with_no_task_focuses_its_empty_tasks() -> None:

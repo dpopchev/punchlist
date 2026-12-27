@@ -5,7 +5,7 @@ import pytest
 from punchlist.store import Store, StoredList
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
-from punchlist.view import Column, View, column_lines, column_rows, cut_row
+from punchlist.view import ELLIPSIS, Column, View, column_lines, column_rows, cut_row
 
 pytestmark = pytest.mark.view
 
@@ -72,8 +72,11 @@ class TestColumnRows:
             View(), _STORE, Column.TASKS
         )
 
-    def test_the_detail_is_never_cut(self) -> None:
-        assert column_rows(View(), _STORE, Column.DETAIL, 3) == column_lines(
+    def test_the_detail_is_wrapped_never_cut(self) -> None:
+        assert ELLIPSIS not in "".join(column_rows(View(), _STORE, Column.DETAIL, 3))
+
+    def test_the_detail_lines_that_fit_are_its_rows(self) -> None:
+        assert column_rows(View(), _STORE, Column.DETAIL, 80) == column_lines(
             View(), _STORE, Column.DETAIL
         )
 

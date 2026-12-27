@@ -38,12 +38,12 @@ def test_every_part_stands_in_its_order() -> None:
     ]
 
 
-def test_no_notes_leaves_the_notes_out() -> None:
-    assert detail_lines(_task()) == ["Title: Plan trip", "Status: open"]
+def test_no_notes_shows_the_notes_with_no_line_under_them() -> None:
+    assert detail_lines(_task())[:3] == ["Title: Plan trip", "Notes:", "Due:"]
 
 
-def test_no_due_date_leaves_the_due_line_out() -> None:
-    assert not any(line.startswith("Due") for line in detail_lines(_task(notes="n")))
+def test_no_due_date_shows_the_due_date_with_no_day() -> None:
+    assert [line for line in detail_lines(_task(notes="n")) if line.startswith("Due")] == ["Due:"]
 
 
 def test_no_link_leaves_the_links_out() -> None:

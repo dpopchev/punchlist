@@ -22,18 +22,25 @@ title.
 A title longer than its column is one row cut with `…`, its mark, indent and done mark counted in
 the width, and is never wrapped; the detail shows the title of the task whole, wrapped. The
 selected row of the column with the focus is drawn in reverse; in the other columns the selected
-row keeps its `>` mark. With the focus on the detail its first line is drawn in reverse. A column
+row keeps its `>` mark. The detail shows the title, the notes, the due date as a day, the status
+and the links of the task; `Notes:` and `Due:` stand there with nothing after them for a task that
+has none, so that each can be given. With the focus on the detail, `j` and `k` move between its
+three fields, the title, the notes and the due date, and stop at the first and the last; the first
+row of the selected field is drawn in reverse, and the title is selected again when the detail
+shows another task. The status and the links are not selected: `x` marks a task done. A column
 with more rows than the terminal leaves it shows a window over them, which moves only when the
 selected row would leave it, as in vim, so the selected row of each column stays in sight with
 `j`, `k`, `J` and `K`; another task list shows its tasks from the top, and a terminal made smaller
 brings the selected row back into the window. No mark shows the rows above or below the window.
-The detail scrolls by line with `j` and `k`. A task that Google marks hidden is not shown in the
-column of the tasks, nor in the detail or on the bottom edge, and no key shows it; a completed task
-is shown, marked `[x]`. A subtask whose parent is hidden stands at the top level, and a task list
-whose tasks are all hidden reads as one with no task: its column is empty, and `l` and `Enter` put
-the focus on it, where `o` adds the first task. The store keeps every hidden task as it was,
-`punch pull` included. The line that says which sync is set up stays under the frame. `h`, `j`,
-`k`, `l`, `Enter`, `J`, `K` and `q` act as before.
+The detail breaks a line longer than its column into rows at the spaces, a row of the notes kept
+under its field, and its window counts those rows, so the selected field stays in sight too; notes
+longer than the terminal show the part the window holds. A task that Google marks hidden is not
+shown in the column of the tasks, nor in the detail or on the bottom edge, and no key shows it; a
+completed task is shown, marked `[x]`. A subtask whose parent is hidden stands at the top level,
+and a task list whose tasks are all hidden reads as one with no task: its column is empty, and `l`
+and `Enter` put the focus on it, where `o` adds the first task. The store keeps every hidden task
+as it was, `punch pull` included. The line that says which sync is set up stays under the frame.
+`h`, `l`, `Enter`, `J`, `K` and `q` act as before, and so do `j` and `k` in the other two columns.
 
 ## The order of the task lists
 

@@ -36,6 +36,7 @@ from punchlist.view import (
     opens_title_row,
     recorded_change,
     selected_row,
+    selected_row_at,
     shown_window,
     title_to_edit,
     toggle_selected_task,
@@ -47,6 +48,9 @@ from punchlist.view import (
 # The rows a column draws at a width in cells.
 RowsAt = Callable[[int], list[str]]
 
+# The index of the row a column has selected among the rows it draws at a width in cells.
+RowAt = Callable[[int], int]
+
 
 class ColumnText(Static):
     """One column: a window over its rows at the size it has, one row highlighted or none.
@@ -54,6 +58,9 @@ class ColumnText(Static):
     The rows are asked for at the width the column has at each paint; markup is off, so square
     brackets stay whole. Given a selected row, the column shows as many rows as its height holds,
     moved only when the selected row would leave them; given none, it shows every row from the top.
+    Given `selected_at`, the selected row is asked for at the width of each paint in place of
+    `selected`, and a highlighted row, when there is one, is that row: the rows of the detail
+    wrap, so the row of its selected field depends on the width.
     """
 
     def __init__(
@@ -62,6 +69,7 @@ class ColumnText(Static):
         row: int | None,
         *,
         selected: int | None = None,
+        selected_at: RowAt | None = None,
         id: str | None = None,
         classes: str | None = None,
     ) -> None:
@@ -69,9 +77,17 @@ class ColumnText(Static):
         self._rows_at = rows_at
         self._row = row
         self._selected = selected
+        self._selected_at = selected_at
         self._top = 0
 
-    def show(self, rows_at: RowsAt, row: int | None, *, selected: int | None = None) -> None:
+    def show(
+        self,
+        rows_at: RowsAt,
+        row: int | None,
+        *,
+        selected: int | None = None,
+        selected_at: RowAt | None = None,
+    ) -> None:
         """Draw the rows of `rows_at`, the row at that index highlighted, at the next paint.
 
         The window moves at once to the selected row, so a key pressed after another is read
@@ -80,22 +96,26 @@ class ColumnText(Static):
         self._rows_at = rows_at
         self._row = row
         self._selected = selected
+        self._selected_at = selected_at
         self._shown()
         self.refresh()
 
-    def _shown(self) -> tuple[int, list[str]]:
-        """The first row shown and the rows shown, the top kept for the next call.
+    def _shown(self) -> tuple[int, list[str], int | None]:
+        """The first row shown, the rows shown and the row highlighted; the top is kept.
 
         The width and the height are known only once the column is laid out, so they are read
         here; before then no height is known and the top stays. With no selected row every row is
         shown from the top.
         """
-        rows = self._rows_at(self.content_size.width)
-        if self._selected is None:
-            return 0, rows
-        window = shown_window(rows, self._selected, self.content_size.height, self._top)
+        width = self.content_size.width
+        rows = self._rows_at(width)
+        selected = self._selected if self._selected_at is None else self._selected_at(width)
+        row = self._row if self._selected_at is None or self._row is None else selected
+        if selected is None:
+            return 0, rows, row
+        window = shown_window(rows, selected, self.content_size.height, self._top)
         self._top = window.top
-        return window.top, list(window.rows)
+        return window.top, list(window.rows), row
 
     def render(self) -> Content:
         """The rows shown at the size the column has when it is painted, the highlighted reversed.
@@ -103,11 +123,11 @@ class ColumnText(Static):
         The size is asked at each paint, so a resize paints again and a smaller height brings the
         selected row back into the window.
         """
-        first, rows = self._shown()
+        first, rows, row = self._shown()
         content = Content("\n".join(rows))
-        if self._row is None or not 0 <= self._row - first < len(rows):
+        if row is None or not 0 <= row - first < len(rows):
             return content
-        index = self._row - first
+        index = row - first
         start = sum(len(shown) + 1 for shown in rows[:index])
         return content.stylize("reverse", start, start + len(rows[index]))
 
@@ -195,6 +215,11 @@ def _rows_at(view: View, store: Store, column: Column) -> RowsAt:
     return lambda width: column_rows(view, store, column, width)
 
 
+def _selected_at(view: View, store: Store, column: Column) -> RowAt:
+    """The row one column of the view has selected, by the width it draws at."""
+    return lambda width: selected_row_at(view, store, column, width)
+
+
 def _highlighted(view: View, column: Column) -> int | None:
     """The row of the column to highlight: that of the focused column, none for the others."""
     return focused_row(view) if column is view.focus else None
@@ -214,8 +239,10 @@ class ViewApp(App[None]):
     of the tasks too long for its column is one row cut with the same mark; the detail wraps. A
     column with more rows than its height shows a window over them, which moves only when the
     selected row would leave it, so the selected row of each column is always shown. The selected
-    row of the focused column is drawn in reverse. j and k move inside the focused column, l and
-    Enter move the focus to the right and h to the left, q leaves. J and K move the selected task
+    row of the focused column is drawn in reverse; in the detail it is the first row of the selected
+    field, the title, the notes or the due date, which the detail shows for every task. j and k
+    move inside the focused column, from field to field in the detail, l and Enter move the focus
+    to the right and h to the left, q leaves. J and K move the selected task
     list, with the focus on the task lists, or the selected task, with the focus on
     the tasks, one place down or up and save the order at once. x, with the focus on the tasks,
     marks the selected task done, or open again, and saves the change at once; with the focus
@@ -292,6 +319,7 @@ class ViewApp(App[None]):
                     _rows_at(self._view, self._store, column),
                     _highlighted(self._view, column),
                     selected=selected_row(self._view, column),
+                    selected_at=_selected_at(self._view, self._store, column),
                     id=column.value,
                     classes=_classes(self._view, column),
                 )
@@ -317,6 +345,7 @@ class ViewApp(App[None]):
                 _rows_at(view, self._store, column),
                 _highlighted(view, column),
                 selected=selected_row(view, column),
+                selected_at=_selected_at(view, self._store, column),
             )
             widget.set_class(column is view.focus, "focused")
 
@@ -358,11 +387,11 @@ class ViewApp(App[None]):
         await super().on_event(event)
 
     def action_down(self) -> None:
-        """Move the selection of the focused column down, or scroll the detail."""
+        """Move the selection of the focused column down, or select the next field of the detail."""
         self._move(moved_down_view(self._view, self._store))
 
     def action_up(self) -> None:
-        """Move the selection of the focused column up, or scroll the detail back."""
+        """Move the selection of the focused column up, or select the field of the detail before."""
         self._move(moved_up_view(self._view, self._store))
 
     def action_move_down(self) -> None:
