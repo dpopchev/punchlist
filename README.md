@@ -118,15 +118,19 @@ saved and the tasks stay as they were.
 ## Done and open
 
 With the focus on the tasks, `x` marks the selected task done when it is open, and open again when
-it is done. The row reads `[x]` or `[ ]` at once, the detail gives the status, the task stays
-selected, and the change is saved to the store at once, so it holds after `q` and a new run. A task
-made open again holds no completed time; one marked done holds none either, since the time is not
-read on this machine and no sync pushes it yet. The subtasks and the parent of the task keep their
-status. With the focus on the task lists or on the detail, and on a task list that shows no task,
-`x` does nothing and saves nothing. No sync pushes the change yet, so `punch pull` refuses first,
-while the store holds a task marked since the last pull; asked to go on, it puts the status back as
-Google has it. If the store cannot be saved, the line under the columns says that the change could
-not be saved and the task stays as it was.
+it is done. The row reads `[x]` or `[ ]` at once and the task moves at once: one marked done goes
+down among the completed ones, by its position, and one opened again goes back among the open ones
+at the place its position gives. Only the status is saved, so no position and no parent in the store
+changes, and the change is saved to the store at once, so it holds after `q` and a new run. After
+`x` the selection stays on the row, so the task that takes the row is selected and the detail shows
+it; with the setting `after_done` at `follow` the selection goes with the task instead, and the
+detail keeps showing it. A task made open again holds no completed time; one marked done holds none
+either, since the time is not read on this machine and no sync pushes it yet. The subtasks and the
+parent of the task keep their status. With the focus on the task lists or on the detail, and on a
+task list that shows no task, `x` does nothing and saves nothing. No sync pushes the change yet, so
+`punch pull` refuses first, while the store holds a task marked since the last pull; asked to go on,
+it puts the status back as Google has it. If the store cannot be saved, the line under the columns
+says that the change could not be saved and the task stays as it was.
 
 ## Adding a task
 

@@ -134,17 +134,17 @@ def _statuses(store: Store) -> dict[str, TaskStatus]:
 
 class TestXOnAnOpenTaskMarksItDone:
     def test_its_row_reads_as_done(self) -> None:
-        assert "> [x] Alpha" in _scenario([*_TO_ALPHA, "x"]).tasks.splitlines()
+        assert "  [x] Alpha" in _scenario([*_TO_ALPHA, "x"]).tasks.splitlines()
 
-    def test_it_stays_the_selected_task(self) -> None:
+    def test_the_selection_stays_on_the_row(self) -> None:
         marked = [row for row in _scenario([*_TO_CHARLIE, "x"]).tasks.splitlines() if row[0] == ">"]
-        assert marked == ["> [x] Charlie"]
+        assert marked == ["> [x] Bravo done"]
 
     def test_the_detail_gives_its_status_as_done(self) -> None:
-        assert "Status: done" in _scenario([*_TO_ALPHA, "x"]).detail.splitlines()
+        assert "Status: done" in _scenario([*_TO_ALPHA, "x", "j", "j"]).detail.splitlines()
 
-    def test_the_detail_is_still_its_own(self) -> None:
-        assert _after_a_change([*_TO_CHARLIE, "x"]).detail.startswith("Title: Charlie")
+    def test_the_detail_is_the_one_of_the_task_that_took_the_row(self) -> None:
+        assert _after_a_change([*_TO_CHARLIE, "x"]).detail.startswith("Title: Bravo done")
 
     def test_its_subtask_is_still_open(self) -> None:
         assert _after_a_change([*_TO_CHARLIE, "x"]).tasks.splitlines()[-1:] == [
@@ -160,16 +160,17 @@ class TestXOnAnOpenTaskMarksItDone:
 
 class TestXOnACompletedTaskMakesItOpenAgain:
     def test_its_row_reads_as_open(self) -> None:
-        assert _scenario([*_TO_BRAVO, "x"]).tasks.splitlines()[1] == "> [ ] Bravo done"
+        assert _scenario([*_TO_BRAVO, "x"]).tasks.splitlines()[1] == "  [ ] Bravo done"
 
     def test_the_detail_gives_its_status_as_open(self) -> None:
-        assert "Status: open" in _scenario([*_TO_BRAVO, "x"]).detail.splitlines()
+        assert "Status: open" in _scenario([*_TO_BRAVO, "x", "k", "k"]).detail.splitlines()
 
     def test_the_detail_no_longer_gives_a_completed_time(self) -> None:
-        assert "completed" not in _scenario([*_TO_BRAVO, "x"]).detail
+        assert "completed" not in _scenario([*_TO_BRAVO, "x", "k", "k"]).detail
 
-    def test_x_twice_draws_the_tasks_as_they_were(self) -> None:
-        assert _after_a_change([*_TO_ALPHA, "x", "x"]).tasks == _FIRST_FRAME
+    def test_x_on_a_task_and_on_it_again_draws_the_tasks_as_they_were(self) -> None:
+        tasks = _after_a_change([*_TO_ALPHA, "x", "j", "j", "x"]).tasks
+        assert tasks.replace("> ", "  ", 1) == _FIRST_FRAME.replace("> ", "  ", 1)
 
 
 class TestTheChangeIsSavedAtOnce:

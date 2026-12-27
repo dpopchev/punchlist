@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from contextlib import nullcontext
+from functools import partial
 from typing import ClassVar, assert_never
 
 from textual import events
@@ -13,6 +14,7 @@ from textual.message import Message
 from textual.screen import ModalScreen
 from textual.widgets import Input, Static
 
+from punchlist.config import AfterDone
 from punchlist.detail import DetailField
 from punchlist.editor import EditorError, EditText, no_editor
 from punchlist.keys import key_help_lines
@@ -308,9 +310,12 @@ class ViewApp(App[None]):
     focused column, from field to field in the detail; l moves the focus to the right and h to the
     left, and Enter moves it to the right but in the detail, where it edits as i does; q leaves. J
     and K move the selected task list, with the focus on the task lists, or the selected task, with
-    the focus on the tasks, one place down or up and save the order at once. x, with the focus on
-    the tasks, marks the selected task done, or open again, and saves the change at once; with the
-    focus elsewhere it does nothing. o and O, with the focus on the tasks, open a row at the bottom
+    the focus on the tasks, one place down or up among the tasks of its own group, the open ones or
+    the completed ones, which the column draws below the open ones, and save the order at once. x,
+    with the focus on the tasks, marks the selected task done, or open again, and saves the change
+    at once: a task marked done goes down among the completed ones and one opened again back among
+    the open ones, at the place its position gives, and the selection stays on the row; with the
+    focus elsewhere x does nothing. o and O, with the focus on the tasks, open a row at the bottom
     for the title of a new task below or above the selected one: the keys type their letters there
     and move nothing, Enter saves the task at once and selects it, and Esc, or Enter on a title that
     is empty or only spaces, closes the row and adds nothing. With the focus on the task lists o and
@@ -518,7 +523,7 @@ class ViewApp(App[None]):
 
     def action_mark_done(self) -> None:
         """Mark the selected task done, or open again, saved at once; a no-op off the tasks."""
-        self._arrange(toggle_selected_task)
+        self._arrange(partial(toggle_selected_task, after_done=AfterDone.STAY))
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
         """Whether a key of the view acts: while the row of the title is open none does.

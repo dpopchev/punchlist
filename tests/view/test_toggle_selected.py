@@ -1,7 +1,8 @@
-"""x of the view: the selected task is given the other status, saved once, and stays selected."""
+"""x of the view, with the selection following: the task is given the other status, saved once."""
 
 import pytest
 
+from punchlist.config import AfterDone
 from punchlist.detail import DetailField
 from punchlist.store import Store, StoredList, StoreError
 from punchlist.task import Task, TaskStatus
@@ -61,7 +62,7 @@ def _full(store: Store) -> None:
 def _toggled(view: View) -> tuple[Arrangement, list[Store]]:
     """The arrangement after x on the view, and each store the save was given."""
     saved: list[Store] = []
-    return toggle_selected_task(view, _STORE, saved.append), saved
+    return toggle_selected_task(view, _STORE, saved.append, AfterDone.FOLLOW), saved
 
 
 class TestXOnATask:
@@ -105,41 +106,55 @@ class TestXOnATask:
 class TestXWithNothingToChange:
     def test_with_the_focus_on_the_task_lists_the_view_is_as_it_was(self) -> None:
         view = View(Column.LISTS, 0, 0)
-        assert toggle_selected_task(view, _STORE, _refused) == Arrangement(view, _STORE)
+        assert toggle_selected_task(view, _STORE, _refused, AfterDone.FOLLOW) == Arrangement(
+            view, _STORE
+        )
 
     def test_with_the_focus_on_the_detail_the_view_is_as_it_was(self) -> None:
         view = View(Column.DETAIL, 0, 0)
-        assert toggle_selected_task(view, _STORE, _refused) == Arrangement(view, _STORE)
+        assert toggle_selected_task(view, _STORE, _refused, AfterDone.FOLLOW) == Arrangement(
+            view, _STORE
+        )
 
     def test_on_a_task_list_of_hidden_tasks_alone_nothing_changes(self) -> None:
         view = View(Column.TASKS, 1, 0)
-        assert toggle_selected_task(view, _STORE, _refused) == Arrangement(view, _STORE)
+        assert toggle_selected_task(view, _STORE, _refused, AfterDone.FOLLOW) == Arrangement(
+            view, _STORE
+        )
 
     def test_on_a_task_list_with_no_task_nothing_changes(self) -> None:
         view = View(Column.TASKS, 2, 0)
-        assert toggle_selected_task(view, _STORE, _refused) == Arrangement(view, _STORE)
+        assert toggle_selected_task(view, _STORE, _refused, AfterDone.FOLLOW) == Arrangement(
+            view, _STORE
+        )
 
     def test_on_a_row_that_is_not_there_nothing_changes(self) -> None:
         view = View(Column.TASKS, 0, 9)
-        assert toggle_selected_task(view, _STORE, _refused) == Arrangement(view, _STORE)
+        assert toggle_selected_task(view, _STORE, _refused, AfterDone.FOLLOW) == Arrangement(
+            view, _STORE
+        )
 
     def test_on_a_task_list_that_is_not_there_nothing_changes(self) -> None:
         view = View(Column.TASKS, 7, 0)
-        assert toggle_selected_task(view, _STORE, _refused) == Arrangement(view, _STORE)
+        assert toggle_selected_task(view, _STORE, _refused, AfterDone.FOLLOW) == Arrangement(
+            view, _STORE
+        )
 
     def test_a_store_with_no_task_list_changes_nothing(self) -> None:
         view = View(Column.TASKS, 0, 0)
-        assert toggle_selected_task(view, Store(), _refused) == Arrangement(view, Store())
+        assert toggle_selected_task(view, Store(), _refused, AfterDone.FOLLOW) == Arrangement(
+            view, Store()
+        )
 
 
 class TestASaveThatFails:
     def test_x_raises_what_the_save_raises(self) -> None:
         with pytest.raises(OSError, match="disk full"):
-            toggle_selected_task(View(Column.TASKS, 0, 0), _STORE, _full)
+            toggle_selected_task(View(Column.TASKS, 0, 0), _STORE, _full, AfterDone.FOLLOW)
 
     def test_x_raises_a_store_error_of_the_save(self) -> None:
         def refuse(store: Store) -> None:
             raise StoreError("no store")
 
         with pytest.raises(StoreError, match="no store"):
-            toggle_selected_task(View(Column.TASKS, 0, 0), _STORE, refuse)
+            toggle_selected_task(View(Column.TASKS, 0, 0), _STORE, refuse, AfterDone.FOLLOW)
