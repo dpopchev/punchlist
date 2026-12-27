@@ -126,3 +126,16 @@ about = [
     "store",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane opus-s0027 handed S-0027 back on 2026-12-27 with its seven Tasks completed at seven commits, none with an attribution, in two stretches: it stopped at its turn budget after T-0163 and was resumed at T-0164. Checked by the coordinator: the log of the branch, every changed line of the source, the README, the root conftest and the example of the environment, and each Task completed at its commit in the record; the tests were not read. Run by the lane, not by the coordinator: make check after each Task gave 2280 passed and 83 xfailed, 2320 and 83, 2354 and 83, 2406 and 73, 2473 and 73, 2505 and 73, then 2611 passed, and make check landing ended with the gate passed and no criterion xfail mark on; the reds were 27, 15, 38, 42, 29 and 83 failed, on asserts or on raises that did not raise, but for one failure each in T-0164 and T-0165 and eight in T-0166 that the lane did not classify. The real punch of the lane in tmux at 80 by 24 on an invented store, with script editors alone: l l then j j j k k reverses the title, the notes, the due date, the due date again, the notes and the title; i on the due date saves 2027-03-09 as the day at midnight UTC with the base kept, an emptied row saves no date, 2027-02-30 gives the one line with the sha256 of the store unchanged; i on the notes with a script editor saves its two lines and leaves no temporary file; with EDITOR and VISUAL unset i on the notes gives the line that no editor is set, the store unchanged, the frame drawn again and the keys working; q ends with the status 0 and a new run shows the changes; an editor with an argument takes the argument before the file and u puts the notes back; i on the title of the detail then Esc changes nothing. Where the lane left the patches: tests written so each red is an assert, the editor module in its own words to the design of the draft, and the handler of the bottom row as a match over the field being edited. The lane wrote that an action of the old name is left in the app; the diff shows it replaced, so nothing is filed for it. Filed from this hand-back: U-0012, the terminal given away before the view knows whether an editor is set. Seen and left: the due date compares days by a length constant named for the line of the refusal. Limits: no interactive editor was run by anyone; the session refused the lane a Write into its own folder outside the worktree and it wrote a small script of its environment there with a shell command, removed with the folder. Agreed by the coordinator, for the review of the developer."
+noted = 2026-12-27 02:14:47+00:00
+mark = "open"
+side = "project"
+about = [
+    "detail",
+    "view",
+    "task",
+    "store",
+]
