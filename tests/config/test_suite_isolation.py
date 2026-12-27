@@ -62,3 +62,11 @@ def test_settings_cache_is_full_after_a_get() -> None:
 
 def test_settings_cache_is_empty_in_the_test_after_a_get() -> None:
     assert get_settings.cache_info().currsize == 0
+
+
+def test_no_editor_of_the_shell_is_set_in_a_test() -> None:
+    assert os.environ.get("EDITOR") is None
+
+
+def test_no_visual_editor_of_the_shell_is_set_in_a_test() -> None:
+    assert os.environ.get("VISUAL") is None

@@ -110,6 +110,15 @@ def _user_config() -> Path:
     return _config_folder() / "punchlist" / "config.toml"
 
 
+def editor_command() -> str:
+    """The command of the editor of the notes: the variable EDITOR as it is set, read at each call.
+
+    It is empty when the variable is not set. The variable VISUAL is not read, and the editor is
+    no setting of punch: it is the one of the shell, as the criterion of the notes names it.
+    """
+    return os.environ.get("EDITOR", "")
+
+
 def _program_files() -> tuple[Path, Path, Path]:
     """The files of program configuration, the highest first: local, of the user, deployed."""
     deployed = Path(os.environ.get("PUNCHLIST_CONFIG_FILE", _SHIPPED_CONFIG))
