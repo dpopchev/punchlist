@@ -1,9 +1,10 @@
 """The tasks of a task list -- the Task type, its status and links, its form of Google, which of
 them are shown, and the order of the shown ones under a parent with the moves among the siblings
 and the change of a task to the other status, the change of its title, of its notes and of its due
-date, a task added among its siblings, the position of a task between two others, with the base of
-a pull -- the tasks as the last pull brought them -- and the count of the tasks changed since, and
-the removal of a task with the tasks below it.
+date, a task made the last subtask of the top-level task above it or a top-level task again below
+its parent, a task added among its siblings, the position of a task between two others, with the
+base of a pull -- the tasks as the last pull brought them -- and the count of the tasks changed
+since, and the removal of a task with the tasks below it.
 
 An entry of the base holds the title, the notes and the due date of its task, so a change of any
 of them made on this machine counts, and a store written before an entry held one reads it as
@@ -424,6 +425,67 @@ def position_between(lower: str | None, upper: str | None) -> str | None:
     if upper is None:
         return low + _MIDDLE
     return _between(low, upper) if low < upper else None
+
+
+def _with_parent_and_position(
+    tasks: Sequence[Task], chosen: Task, parent: str | None, position: str | None
+) -> tuple[Task, ...]:
+    """The tasks with `chosen` given that parent and position; as they were for a position none."""
+    if position is None:
+        return tuple(tasks)
+    return tuple(
+        replace(task, parent=parent, position=position) if task.id == chosen.id else task
+        for task in tasks
+    )
+
+
+def indented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+    """The tasks with the one in the row at `index` made the last subtask of the task above it.
+
+    The row is a row of the shown tasks. The task above is the shown top-level sibling just before
+    the task, whatever row it stands in, so a subtask of that task drawn between them is passed and
+    a hidden task is never it. The task takes the id of that task as its parent and a position after
+    every subtask it holds, the hidden ones too, made by `position_between`; no other task changes.
+    Google keeps one level, so the tasks come back as they were for a row that is not there, a task
+    that has a parent, a task that has a subtask, hidden ones too, the first shown sibling, which
+    has no task above it, a task above that has a parent itself, and a place that is none.
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    task = arranged[index]
+    siblings = _siblings(tasks, task)
+    place = siblings.index(task)
+    if task.parent is not None or place == 0 or any(each.parent == task.id for each in tasks):
+        return tuple(tasks)
+    above = siblings[place - 1]
+    if above.parent is not None:
+        return tuple(tasks)
+    last = max((each.position for each in tasks if each.parent == above.id), default=None)
+    return _with_parent_and_position(tasks, task, above.id, position_between(last, None))
+
+
+def outdented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+    """The tasks with the subtask in the row at `index` made a top-level task below its parent.
+
+    The row is a row of the shown tasks. The task loses its parent and takes a position, made by
+    `position_between`, that sorts just after its former parent and before the next shown top-level
+    task, so it is drawn right after the former parent and what is left of its subtasks; no other
+    task changes. The tasks come back as they were for a row that is not there, a task drawn at the
+    top level, a subtask whose parent is hidden among them, and a place that is none.
+    """
+    arranged = [task for task, _ in arranged_tasks(tasks)]
+    if not 0 <= index < len(arranged):
+        return tuple(tasks)
+    task = arranged[index]
+    shown = {each.id: each for each in shown_tasks(tasks)}
+    parent = shown.get(task.parent) if task.parent is not None else None
+    if parent is None:
+        return tuple(tasks)
+    siblings = _siblings(tasks, parent)
+    place = siblings.index(parent)
+    after = siblings[place + 1].position if place + 1 < len(siblings) else None
+    return _with_parent_and_position(tasks, task, None, position_between(parent.position, after))
 
 
 def _new_task(task_id: str, title: str, parent: str | None, position: str) -> Task:

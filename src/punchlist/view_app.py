@@ -36,6 +36,7 @@ from punchlist.view import (
     field_to_edit,
     focused_row,
     frame_titles,
+    indent_selected_task,
     move_selected_down,
     move_selected_up,
     moved_down_view,
@@ -43,6 +44,7 @@ from punchlist.view import (
     moved_right_view,
     moved_up_view,
     opens_title_row,
+    outdent_selected_task,
     recorded_change,
     selected_row,
     selected_row_at,
@@ -217,7 +219,7 @@ class TitleRow(Input):
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above"}
-    | {"edit", "enter", "delete", "undo", "left", "right", "quit"}
+    | {"edit", "enter", "delete", "undo", "left", "right", "quit", "indent", "outdent"}
 )
 
 
@@ -269,17 +271,21 @@ class ViewApp(App[None]):
     day, YYYY-MM-DD: Enter saves the day typed, the row emptied takes the date away, and a text that
     is no day is said in one line and saves nothing. On the notes i gives them to the editor while
     the app is suspended and saves what it saved; an editor that cannot edit is said in one line and
-    changes nothing. d pressed twice, with the focus on the tasks, deletes the selected task with
-    its subtasks and saves the change at once; the selection goes to the task that took its row, or
-    to the last one. The first d shows nothing and any other key, Esc included, ends it and does
-    nothing else; with the focus elsewhere, on a task list that shows no task, and while the row at
-    the bottom is open, d arms nothing. u, with the focus anywhere, takes back the last change made
-    in this run, one per press, back to the store the run opened with: the store as it was before
-    that change is saved whole, and the view comes back as it was then; with no change left it does
-    nothing and saves nothing, and while the row at the bottom is open it types its letter. A save
-    that fails leaves the order, the status, the tasks, the fields or the change not taken back as
-    they were. Under the columns one line says which sync is set up, that the change could not be
-    saved, or why a field was not edited; the row at the bottom stands under it while it is typed.
+    changes nothing. > and <, with the focus on the tasks, make the selected task the last subtask
+    of the top-level task above it, or a subtask a top-level task below its former parent, and save
+    the change at once; the task stays selected, and a first task, a task with subtasks, a subtask
+    for > and a top-level task for < change nothing and save nothing. d pressed twice, with the
+    focus on the tasks, deletes the selected task with its subtasks and saves the change at once;
+    the selection goes to the task that took its row, or to the last one. The first d shows nothing
+    and any other key, Esc included, ends it and does nothing else; with the focus elsewhere, on a
+    task list that shows no task, and while the row at the bottom is open, d arms nothing. u, with
+    the focus anywhere, takes back the last change made in this run, one per press, back to the
+    store the run opened with: the store as it was before that change is saved whole, and the view
+    comes back as it was then; with no change left it does nothing and saves nothing, and while the
+    row at the bottom is open it types its letter. A save that fails leaves the order, the status,
+    the tasks, the fields or the change not taken back as they were. Under the columns one line
+    says which sync is set up, that the change could not be saved, or why a field was not edited;
+    the row at the bottom stands under it while it is typed.
     """
 
     CSS = """
@@ -302,6 +308,8 @@ class ViewApp(App[None]):
         Binding("o", "add_below", "Add below"),
         Binding("O", "add_above", "Add above"),
         Binding("i", "edit", "Edit"),
+        Binding("greater_than_sign", "indent", "Make subtask"),
+        Binding("less_than_sign", "outdent", "Make top-level"),
         Binding("d", "delete", "Delete"),
         Binding("u", "undo", "Undo"),
         Binding("h", "left", "Left"),
@@ -423,6 +431,14 @@ class ViewApp(App[None]):
     def action_move_up(self) -> None:
         """Move the selected task list or task one place up, saved at once."""
         self._arrange(move_selected_up)
+
+    def action_indent(self) -> None:
+        """Make the selected task the last subtask of the top-level task above it, saved at once."""
+        self._arrange(indent_selected_task)
+
+    def action_outdent(self) -> None:
+        """Make the selected subtask a top-level task below its former parent, saved at once."""
+        self._arrange(outdent_selected_task)
 
     def action_mark_done(self) -> None:
         """Mark the selected task done, or open again, saved at once; a no-op off the tasks."""
@@ -578,9 +594,9 @@ def show_view(
     """Run the app over the store and the sync set up until the user leaves it.
 
     `save` is given the whole store each time the order of the task lists or of the tasks, the
-    status of a task, the title of a task or task list, the notes or the due date of a task, or
-    the tasks of a task list, changes, a task deleted included, and the store as it was before
-    each change taken back with u; `new_id` names each task added, and `edit_notes` is given the
-    notes to edit and gives back what the editor saved.
+    status of a task, the title of a task or task list, the notes or the due date of a task, the
+    parent of a task, or the tasks of a task list, changes, a task deleted included, and the store
+    as it was before each change taken back with u; `new_id` names each task added, and
+    `edit_notes` is given the notes to edit and gives back what the editor saved.
     """
     ViewApp(store, sync, save, new_id, edit_notes).run()

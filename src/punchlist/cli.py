@@ -89,9 +89,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     `punch` opens the view of the store and saves it when the user moves a task list or a task,
     marks a task done or open again, adds a task, naming it by `new_task_id`, gives a task or a
     task list another title, gives a task its notes, in the editor the variable EDITOR names, or a
-    due date, or deletes a task with its subtasks, and takes the last change of the run back with
-    u; with no store
-    file it first writes the demo, a tour of the view, and opens the view on it. `punch login`
+    due date, makes a task a subtask or a top-level task again with > and <, or deletes a task with
+    its subtasks, and takes the last change of the run back with u; with no store file it first
+    writes the demo, a tour of the view, and opens the view on it. `punch login`
     runs the login; `punch logout` disconnects the account; `punch pull` stores the task lists
     and tasks of the account, the task lists in the order the store holds, and replaces the demo
     by them; it refuses, with the status 1, to replace a change made on this machine since the

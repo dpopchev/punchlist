@@ -58,10 +58,30 @@ subtasks of one task. A hidden task in the way is passed in the same press: the 
 exchanges its position with the next task shown, and the hidden one keeps its own. Its subtasks
 move with it, it stays selected, and the order is saved to the store at once, so it holds after `q`
 and a new run. On the first shown task under a parent `K` changes nothing, nor `J` on the last, and
-a task never leaves its parent or its task list. A move exchanges the positions of
-the two tasks, which is how the column orders them. `punch pull` refuses first, while the store
-holds a moved task since the last pull; asked to go on, it takes the tasks as Google gives them and
-so puts them back in the order of Google. With the focus on the detail `J` and `K` do nothing.
+a task never leaves its parent or its task list by them; `>` and `<` change the parent. A move
+exchanges the positions of the two tasks, which is how the column orders them. `punch pull` refuses
+first, while the store holds a moved task since the last pull; asked to go on, it takes the tasks as
+Google gives them and so puts them back in the order of Google. With the focus on the detail `J` and
+`K` do nothing.
+
+## Subtasks
+
+With the focus on the tasks, `>` makes the selected task the last subtask of the top-level task
+above it, and `<` makes a subtask a top-level task again, placed right below its former parent. The
+task stays selected, the detail shows it, and the change is saved to the store at once, so it holds
+after `q` and a new run. One level of subtasks is kept, as Google keeps it, so `>` changes nothing
+on the first task of a task list, which has none above it, on a task that has subtasks, the hidden
+ones too, and on a subtask, and `<` changes nothing on a top-level task; nothing is saved then.
+The task above is the top-level task just before it, so a subtask drawn between them is passed, and
+a hidden task is never it: the task goes under the task shown before it. A task drawn at the top
+level only because its parent is hidden takes `>` as any top-level task does, never goes under
+another such task, and `<` leaves it as it is. `J` and `K` keep a subtask under its parent as
+before. With the focus on the task lists or on the detail, and while the row at the bottom is open,
+where `>` and `<` type their characters, the keys do nothing; a `>` or `<` after a first `d` is the
+key that ends it. No sync pushes the change yet, so `punch pull` refuses first, while the store
+holds a task made a subtask or top-level again since the last pull; asked to go on with `punch pull
+--force`, it takes the tasks as Google gives them. If the store cannot be saved, the line under
+the columns says that the change could not be saved and the tasks stay as they were.
 
 ## Done and open
 
@@ -154,16 +174,17 @@ says that the change could not be saved and the tasks stay as they were.
 ## Undoing a change
 
 `u` takes back the last change made in this run of the view, with the focus on any column: a task
-list or a task moved, a task marked done or open again, a task added, a title, the notes or the due
-date edited and a task deleted with its subtasks. Each press takes back one change, so a second `u`
-takes back the change before it, as far back as the store the view opened with and no further. The
-store as it was before the change is saved whole and at once, so it holds after `q` and a new run,
-and the view comes back as it was then, with the same focus, the same task list and the same task
-selected. Nothing is kept after `q`, so a change made in an earlier run is not undone, and `u` with
-no change left does nothing and saves nothing. While the row at the bottom is open, `u` types its
-letter; a `u` after a first `d` is the key that ends it and undoes nothing. There is no redo yet. If
-the store cannot be saved, the line under the columns says that the change could not be saved, and
-the change stays, so that the next `u` tries it again.
+list or a task moved, a task made a subtask or a top-level task again, a task marked done or open
+again, a task added, a title, the notes or the due date edited and a task deleted with its subtasks.
+Each press takes back one change, so a second `u` takes back the change before it, as far back as
+the store the view opened with and no further. The store as it was before the change is saved whole
+and at once, so it holds after `q` and a new run, and the view comes back as it was then, with the
+same focus, the same task list and the same task selected. Nothing is kept after `q`, so a change
+made in an earlier run is not undone, and `u` with no change left does nothing and saves nothing.
+While the row at the bottom is open, `u` types its letter; a `u` after a first `d` is the key that
+ends it and undoes nothing. There is no redo yet. If the store cannot be saved, the line under the
+columns says that the change could not be saved, and the change stays, so that the next `u` tries it
+again.
 
 ## The pull and the changes made here
 
@@ -171,21 +192,24 @@ the change stays, so that the next `u` tries it again.
 holds one it prints one line, `Nothing pulled: 1 change made on this machine since the last pull
 would be replaced. Run punch pull --force to pull anyway.`, with the count of the changes and
 `changes` for more than one, sends no request, changes no file and exits with the status 1. A change
-is a task marked done or open again, a task moved, a task added, a task given another title, other
-notes or another due date, a task deleted and a task list given another title; a task counts one
-however many of its title, its notes and its due date changed, and none once each is given back; a
-moved task counts as two since it exchanges its position with another, and a task deleted counts
-one, each of its subtasks, the hidden ones too, one more. A task marked and marked back, moved and
-moved back, or given its title back, is none, a task added counts one however it is changed after,
-and none once it is deleted, and a task list moved is not one, since a pull keeps its place. `punch
-pull --force` pulls anyway and replaces the changes by the account, a task added included, which is
-gone after it, as no sync pushes it, a title, notes or due date changed, which is Google's again,
-and a task deleted, which is back; the next `punch pull` then runs with no refusal. A change taken
-back with `u` counts none, as the store comes back whole, so a task deleted and brought back leaves
-the next `punch pull` free to run. A store that was never pulled, the demo and a store written
-before this one count no change, so the first `punch pull` replaces it with no question, as it
-replaces the demo. A store pulled before the titles, the notes or the due dates were kept reads each
-of them as it stands, so a change made from then on is counted.
+is a task marked done or open again, a task moved, a task made a subtask or a top-level task again,
+a task added, a task given another title, other notes or another due date, a task deleted and a task
+list given another title; a task counts one however many of its title, its notes and its due date
+changed, and none once each is given back; a moved task counts as two since it exchanges its
+position with another, a task made a subtask or a top-level task again counts one, its parent and
+its position changed together, and the two keys one after the other leave one, since the position it
+takes is not the one it had, and a task deleted counts one, each of its subtasks, the hidden ones
+too, one more. A task marked and marked back, moved and moved back, or given its title back, is
+none, a task added counts one however it is changed after, and none once it is deleted, and a task
+list moved is not one, since a pull keeps its place. `punch pull --force` pulls anyway and replaces
+the changes by the account, a task added included, which is gone after it, as no sync pushes it, a
+title, notes or due date changed, which is Google's again, and a task deleted, which is back; the
+next `punch pull` then runs with no refusal. A change taken back with `u` counts none, as the store
+comes back whole, so a task deleted and brought back leaves the next `punch pull` free to run. A
+store that was never pulled, the demo and a store written before this one count no change, so the
+first `punch pull` replaces it with no question, as it replaces the demo. A store pulled before the
+titles, the notes or the due dates were kept reads each of them as it stands, so a change made from
+then on is counted.
 
 ## Install
 

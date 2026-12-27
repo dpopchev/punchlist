@@ -1,7 +1,8 @@
 """The store of punchlist -- the copy of the task lists and tasks kept on this machine.
 
 Its changes are the toggling, the moving, the retitling, the change of the notes and of the due
-date, the adding and the removing of a task.
+date, the making of a task a subtask or a top-level task again, the adding and the removing of a
+task.
 """
 
 import json
@@ -22,9 +23,11 @@ from punchlist.task import (
     based_tasks,
     changed_task_count,
     dated_tasks,
+    indented_tasks,
     moved_down_tasks,
     moved_up_tasks,
     noted_tasks,
+    outdented_tasks,
     removed_tasks,
     retitled_tasks,
     task_from_json,
@@ -228,6 +231,28 @@ def with_dated_task(store: Store, list_index: int, task_index: int, due: str | N
     the very same object.
     """
     return _with_changed_task(store, list_index, task_index, partial(dated_tasks, due=due))
+
+
+def with_indented_task(store: Store, list_index: int, task_index: int) -> Store:
+    """The store with the task in the row `task_index` of the task list `list_index` a subtask.
+
+    The task becomes the last subtask of the top-level task above it and no other field changes;
+    every other task, the order of the tuple, the base and every other task list stay as they were,
+    so the task differs from its entry in the base by its parent and its position. A task list or
+    a row that is not there, a task that cannot be one (`indented_tasks`) leave the store as it
+    is, the very same object.
+    """
+    return _with_changed_task(store, list_index, task_index, indented_tasks)
+
+
+def with_outdented_task(store: Store, list_index: int, task_index: int) -> Store:
+    """The store with the subtask in the row `task_index` of the task list `list_index` top-level.
+
+    As `with_indented_task`: the task becomes a top-level task below its former parent
+    (`outdented_tasks`), and a task list or a row that is not there and a task that is drawn at
+    the top level leave the store as it is, the very same object.
+    """
+    return _with_changed_task(store, list_index, task_index, outdented_tasks)
 
 
 def with_removed_task(store: Store, list_index: int, task_index: int) -> Store:
