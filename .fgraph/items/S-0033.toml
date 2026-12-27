@@ -71,3 +71,15 @@ description = "Give the app of the view the value of the setting after_done by a
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_after_done.py tests/cli/test_after_done_view_command.py tests/functional/test_completed_below.py tests/functional/test_edit_detail.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the view app taking after_done and giving it to x, the command line wiring the setting to it"
 created = 2026-12-27 13:51:25+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The five Tasks T-0185 to T-0189 of S-0033 were filed from the draft of the drafter sonnet-s0033, made in a clone of main at 231033f on 2026-12-27, and agreed by the coordinator; the developer reviews the choices below. Its runs, not repeated by the coordinator: make check exit 0 at each of the five sample commits (3169, 3203, 3225, 3248 passed with 31 xfailed, then 3290 passed with the landing gate), read by the coordinator in the kept counts file, and one kept frame of x under the default read. Differing from the sample commits: the README edits are split over T-0186, T-0187 and T-0188 by section instead of all in the last Task, and make check was not run again after that split. Choices of the draft: the grouping lives in the one arrangement of the shown tasks, sorted by completed, then position, then id, under each parent, and writes no position; J and K change nothing at the edge of a group; x on a completed task returns it where its stored position gives; a task added with o beside a completed one is open and stands among the open ones; a task made a subtask goes under the top-level task drawn just before it; the grouping counts as no change for a pull; the change of status takes after_done as a required argument and the app defaults to stay. Reading of invariant 5 by the coordinator: the line of the refusal names the variable or the file and the setting and holds no value, as that of a bad log level, never the refused word. Word proposed and not added: group -- the open tasks, or the completed tasks, among the tasks under one parent, as the column draws them. Not taken: a second arrangement beside the first, a grouping in the outline alone, positions written to match the column, a new task taking the status of its neighbor."
+noted = 2026-12-27 13:51:35+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "column",
+    "setting",
+]
