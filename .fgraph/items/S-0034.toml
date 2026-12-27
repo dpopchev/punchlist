@@ -53,12 +53,13 @@ commit = "d5ee74be24e1790d7701088d35bd251092515e68"
 
 [[tasks]]
 id = "T-0197"
-state = "backlog"
+state = "started"
 title = "Rewrite the note of the demo step that leads to the task list Empty"
 description = "Rewrite the second line of the notes of the step of the task list Full task that leads to the task list Empty. It said that a task list can hold no task, its columns stay empty and l does nothing there, which is no longer true. It now says: a task list can hold no task; press l there, it steps into the empty tasks, and o adds its first task. The first line of the notes, on how to reach the task list Empty, stays word for word. The new tests of the note, three, marked model: the note says that l steps into the empty tasks, it says that o adds the first task, and no note of the whole demo says that l does nothing. This is the last Task of the item; the criterion test has lost its mark in the Task before. No existing test turns and no doc shows the text of a step.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_empty_step.py\nFiles of the earlier Tasks, changed only where the gate asks for it:\ntests/demo/test_o_add_step.py\ntests/functional/test_add_task_tour.py\nRead only: tests/demo/test_demo.py\nOut of bounds: the step that names o and O, the view, the README, the other steps and the other stories of the tour."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_empty_step.py tests/demo/test_demo.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the note of the step Next: list Empty saying that l steps into the empty tasks and o adds the first task"
 created = 2026-12-27 18:57:45+00:00
+started = 2026-12-27 19:00:38+00:00
 
 [[knowledge]]
 kind = "finding"
