@@ -39,13 +39,15 @@ commit = "82acc5b86645b6d3286073a4828f7130183e8a48"
 
 [[tasks]]
 id = "T-0172"
-state = "started"
+state = "completed"
 title = "Add the memory of task lists made and removed here to the store"
 description = "The store module gains a frozen record of a removed task list, named RemovedList, with an id and a count of tasks, and the store gains a field named removed that holds them, empty by default. The count of the local changes adds 1 for each task list made here (its base is empty and its base title is None) and 1 plus the count of its base tasks for each removed task list. In the text of the store a task list made here is written with a null base title, and a top-level key named removed, a list of objects with id and tasks, is written only when it is not empty; the reader takes a null base title and refuses a malformed removed key as a damaged store; the number of the format stays 1. The moves, the retitling and the changes of a task keep the removed task lists: each replaces fields of the store it was given and builds no bare store. The store a pull builds holds none. Tests first, seen failing under a stub that returns the store unchanged: 20 failed and 11 passed in the draft. No line the program prints changes.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_removed_lists.py\nRead only: src/punchlist/pull.py src/punchlist/task.py tests/store/test_retitle_lists.py\nOut of bounds: the view, the app of the view, the README, the pull module."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_removed_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the removed task lists kept by the store and counted by the pull guard"
 created = 2026-12-27 06:33:36+00:00
 started = 2026-12-27 06:57:52+00:00
+completed = 2026-12-27 07:15:08+00:00
+commit = "08dee8676e9391ab9135c79f5069c251af607a9a"
 
 [[tasks]]
 id = "T-0173"
