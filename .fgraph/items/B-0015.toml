@@ -1,5 +1,5 @@
 id = "B-0015"
-state = "started"
+state = "completed"
 title = "Keys that reach punch in the same write as o are typed into the title of the new task"
 description = "Seen by the lane sonnet-s0023 in its run of the real punch in tmux on the branch of S-0023, once on purpose and twice by accident: keys sent in the same tmux send-keys call as o, or as Esc, did not reach the title, and a later separate call typed into the row. The tests of the app post events to the app and cover no write of a real terminal. The cause is not known: the lane suspects the terminal or tmux, as Esc followed at once by a key reads as Alt and a burst may arrive as one chunk; a theory, not checked. Typing by hand, each key in its own write, adds the task as written. Left out: the keys sent in one write with Esc, which is a second case to look at once the cause is known."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-26 13:59:09+00:00
 started = 2026-12-27 20:49:19+00:00
+completed = 2026-12-27 21:40:04+00:00
 agent = "sonnet-b0015"
+commit = "0d3a193"
 filed_during = "S-0023"
 
 [criterion]
