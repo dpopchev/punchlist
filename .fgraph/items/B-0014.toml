@@ -22,13 +22,14 @@ seen_on = "fa40d59"
 
 [[tasks]]
 id = "T-0192"
-state = "backlog"
+state = "started"
 title = "Add the functional test of x pressed twice on a completed task"
 description = "Add the functional test of the criterion of B-0014 for the view. Through the app of the view, driven by the keys l, x and x with the test driver of Textual over an invented store whose one task list holds one completed task with a completed time, the last store saved must hold that task with the completed time it had. The test is one assert, marked functional, with a fake save that keeps what it is given, and carries one strict xfail mark, one object named _NOT_YET, since the fault holds until the next Task, which makes the fix and removes the mark; the landing gate refuses it left on. This Task is a guard: its check passes on its first run with one test expected to fail.\nFiles it changes:\ntests/functional/test_mark_done_twice.py\nOut of bounds: every file under src, the README, every other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_mark_done_twice.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_mark_done_twice.py, the functional test of the criterion of B-0014 under one strict xfail mark named _NOT_YET"
 created = 2026-12-27 17:07:44+00:00
+started = 2026-12-27 17:08:39+00:00
 
 [[tasks]]
 id = "T-0193"
