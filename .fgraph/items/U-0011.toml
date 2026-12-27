@@ -88,3 +88,16 @@ about = [
     "column",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The two README lines that U-0011#1 left for this cleanup are settled by the landing of U-0011 at 7676023: the paragraph of the section on adding a task is rewrapped at 100 columns and the sentence of the section on the pull that was cut short runs on, the words of both unchanged, read by the coordinator in the change of the branch on 2026-12-27. The item was worked by two lanes: haiku-u0011 completed T-0181 and T-0182 and blocked T-0183, saying its check already exits 0; the coordinator ran that check as recorded against the README of the worktree and it exits 1, so the block was refuted, the Task unblocked with its check unchanged, and the item handed to sonnet-u0011, which saw both remaining checks exit 1 before and 0 after its edits and completed T-0183 and T-0184. Checked by the coordinator: four commits, none with an attribution line, a change of two docstrings and of line breaks alone, each Task completed at its commit. Limit: the commit of the last Task printed no gate line, so the gate seen run is that of the landing. The terms lines of both lanes name no word."
+noted = 2026-12-27 12:22:17+00:00
+side = "project"
+about = [
+    "view",
+    "task-list",
+]
+supersedes = [
+    "U-0011#1",
+]
