@@ -1,0 +1,19 @@
+id = "U-0016"
+state = "backlog"
+title = "The view takes the two words of after_done from a home that is not the settings module"
+description = "Seen by the coordinator on 2026-12-27 in the diff of S-0033: the enum of the two words stay and follow lives in the settings module beside the log level, and the module of the view, a part of the functional core that does no input or output, now imports it from there, as the app of the view does. The core then depends on the module that reads files and the environment. The way out is for the enum to live with the view, or in a small module of its own, and for the settings to import it. Not checked: whether a rule of the repository names this import as a breach, and whether the import the other way round pulls anything the settings must not load. Left out: any change of the setting, its values, its variable or what punch prints."
+about = [
+    "view",
+    "setting",
+]
+complexity = "low"
+created = 2026-12-27 14:44:07+00:00
+depends_on = [
+    "S-0033",
+]
+filed_during = "S-0033"
+
+[criterion]
+given = "main with the setting after_done landed"
+when = "make check runs"
+then = "it passes with the same behavior of punch, and the module of the view imports nothing from the settings module"
