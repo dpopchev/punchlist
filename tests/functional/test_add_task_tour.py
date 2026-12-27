@@ -20,9 +20,7 @@ from punchlist.view_app import ViewApp
 
 _STORE_PATH = Path("/fake/data/store.json")
 
-_NOT_YET = pytest.mark.xfail(strict=True, reason="the demo holds no step that names o and O yet")
-
-pytestmark = [pytest.mark.functional, _NOT_YET]
+pytestmark = pytest.mark.functional
 
 
 def _first_run_tasks(keys: Sequence[str]) -> str:
