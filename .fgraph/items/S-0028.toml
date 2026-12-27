@@ -16,6 +16,11 @@ completed = 2026-12-27 04:47:58+00:00
 agent = "sonnet-s0028"
 commit = "9597401"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0028 on 2026-12-27 in a clone of main at 3d60631, which holds the landing 9597401, with uv run --locked punch in tmux at 80 by 24 on an invented store of one task list Errands with Alpha, Bravo and Charlie, never pulled, each key in its own call and the store file read after it. Invariant 1 holds: > on Bravo draws it under Alpha, selected, the detail showing it, the store at once holding the parent a and the position 5; > on Charlie then puts it under Alpha after Bravo; < on each puts it back at the top level below its former parent, selected, the parent none in the store. Invariant 2 holds: > on the first task, > and < on a task with a subtask, > on a subtask and < on a top-level task, six keys, leave the rows, the selection and the sha256 of the store. Invariant 3 holds: after > and q a new run draws Bravo under Alpha, and after < and q a third run draws all three at the top level. Edge: u after > gives the first store back, u after < gives the subtask back, and > on Charlie while Bravo is a subtask of Alpha takes Alpha as the parent, with the position 55. Each q ended with the status 0 and no Traceback. Seen apart: on this store > then < leaves the file equal to the one before, by its sha256, so the two keys do not always leave a change. Limits: the runner kept its two seed stores and no frame, so the frames stand on its report; the coordinator read one frame of the lane, of the same code before the landing, which shows Bravo drawn under Alpha and selected; one run of the runner was repeated after tmux ended its server at the start; the cases with a hidden task were not run."
+on = 2026-12-27 04:51:48+00:00
+
 [criterion]
 given = "a store with a task list holding three top-level tasks"
 when = "> or < is pressed in the view with the focus on the tasks"
