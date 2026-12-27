@@ -19,3 +19,15 @@ filed_during = "S-0029"
 given = "a store never pulled, the demo of a first run, to which a task list was added with o in the view, with a token and a client file in place"
 when = "punch pull runs"
 then = "it pulls with no refusal and replaces the store, as it does after a task is added to the demo and as the README says of a store never pulled"
+
+[[knowledge]]
+kind = "finding"
+text = "Which way a store never pulled is guarded is not decided: S-0041 as filed makes an added task list count nothing there, as an added task does, so the first pull replaces everything with no word; the other way is that every change made in a store never pulled counts, so the first pull refuses until the option force is given, which protects the task lists and tasks of someone who worked on this machine before the first login and fits a local-first app. The lean of the coordinator is the other way, the guard, once the sync is planned, and the Then of S-0041 is rewritten in Backlog if the developer picks it. Decided by the developer when the item is ordered. Noted by the coordinator on 2026-12-27."
+noted = 2026-12-27 06:34:46+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "store",
+    "demo",
+]
