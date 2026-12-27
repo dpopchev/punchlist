@@ -70,3 +70,15 @@ about = [
     "store",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "B-0014 landed at b03cbc9 on 2026-12-27 after two lanes and three Tasks at three commits, none with an attribution line. The lane haiku-b0014 completed T-0192, a guard with 1 xfailed, and T-0193, red 6 failed and green 6 passed, the four changed test files 69 passed; its run of the steps with the real punch, keys l, x, x, q: exit status 0 and an empty diff of the store with its copy. Its hand-back was refuted by the coordinator on one point, read in the diff: the rewrap of the README paragraph of the section Done and open dropped the word machine and left one line short. The coordinator added T-0194 in the worktree for it, with a check on the whole sentence and on the width of the lines, and handed the item to the lane sonnet-b0014, which completed it: check exit 1 before and 0 after, one word added by the word diff. Checked by the coordinator: the commits and their author, the one changed line of the function that gives a task the other status and its docstring, the README of the branch against main word by word, each Task completed at its commit; the tests were not read. Neither last commit printed a line of the gate, so the gate seen run is that of the landing, which passed. Of the first lane, said to the developer: it saw the check of T-0193 fail only after making the edits, by taking the fix out and putting it back; and it wrote its evidence files outside the repository through the shell after the write guard refused its Write there. Note on the tooling: the brief of fgraph refuses a Task id and is read through the work item."
+noted = 2026-12-27 18:00:45+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "store",
+    "view",
+]
