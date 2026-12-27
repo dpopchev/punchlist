@@ -276,6 +276,11 @@ _VIEW_ACTIONS = frozenset(
 )
 
 
+def _priority_actions(bindings: list[BindingType]) -> frozenset[str]:
+    """The actions bound with priority in the bindings given."""
+    return frozenset(b.action for b in bindings if isinstance(b, Binding) and b.priority)
+
+
 def _rows_at(view: View, store: Store, column: Column) -> RowsAt:
     """The rows of one column of the view, by the width asked for."""
     return lambda width: column_rows(view, store, column, width)
@@ -370,23 +375,23 @@ class ViewApp(App[None]):
     """
 
     BINDINGS: ClassVar[list[BindingType]] = [
-        Binding("j", "down", "Down"),
-        Binding("k", "up", "Up"),
-        Binding("J", "move_down", "Move down"),
-        Binding("K", "move_up", "Move up"),
-        Binding("x", "mark_done", "Done"),
-        Binding("o", "add_below", "Add below"),
-        Binding("O", "add_above", "Add above"),
-        Binding("i", "edit", "Edit"),
-        Binding("greater_than_sign", "indent", "Make subtask"),
-        Binding("less_than_sign", "outdent", "Make top-level"),
-        Binding("d", "delete", "Delete"),
-        Binding("u", "undo", "Undo"),
-        Binding("h", "left", "Left"),
-        Binding("l", "right", "Right"),
-        Binding("enter", "enter", "Edit or right", show=False),
+        Binding("j", "down", "Down", priority=True),
+        Binding("k", "up", "Up", priority=True),
+        Binding("J", "move_down", "Move down", priority=True),
+        Binding("K", "move_up", "Move up", priority=True),
+        Binding("x", "mark_done", "Done", priority=True),
+        Binding("o", "add_below", "Add below", priority=True),
+        Binding("O", "add_above", "Add above", priority=True),
+        Binding("i", "edit", "Edit", priority=True),
+        Binding("greater_than_sign", "indent", "Make subtask", priority=True),
+        Binding("less_than_sign", "outdent", "Make top-level", priority=True),
+        Binding("d", "delete", "Delete", priority=True),
+        Binding("u", "undo", "Undo", priority=True),
+        Binding("h", "left", "Left", priority=True),
+        Binding("l", "right", "Right", priority=True),
+        Binding("enter", "enter", "Edit or right", show=False, priority=True),
         Binding("q", "quit", "Quit"),
-        Binding("question_mark", "help", "Keys"),
+        Binding("question_mark", "help", "Keys", priority=True),
     ]
 
     def __init__(
@@ -529,12 +534,17 @@ class ViewApp(App[None]):
         self._arrange(partial(toggle_selected_task, after_done=self._after_done))
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
-        """Whether a key of the view acts: while the row of the title is open none does.
+        """Whether a key of the view acts: while the row of the title is open or a panel is over
+        the view, the keys bound with priority do not.
 
-        Every key of the view is a binding of the app that comes before the keys of a widget, so
-        each is acted on before the next one is read, as a burst of keys needs; while the row is
-        open they fall through to it and type their letters.
+        Every key of the view but q is a priority binding of the app: it is acted on as it is read,
+        before the next key of the same write is read, so a key sent with o meets the row that o
+        opened. q is not: it quits after the first frame is drawn. While the row is open the keys
+        fall through to it and type their letters; a panel over the view takes its own keys, and q
+        and the keys Textual binds act as before.
         """
+        if len(self.screen_stack) > 1 and action in _priority_actions(self.BINDINGS):
+            return False
         row = next(iter(self.query(TitleRow)), None)
         return not (row is not None and row.is_open and action in _VIEW_ACTIONS)
 

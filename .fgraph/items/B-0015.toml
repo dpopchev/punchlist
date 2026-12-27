@@ -20,22 +20,28 @@ seen_on = "cdf3a41"
 
 [[tasks]]
 id = "T-0198"
-state = "backlog"
+state = "completed"
 title = "Add the functional test of the keys of one write after o"
 description = "Add a functional test of the criterion of B-0015 through the app of the view with the test driver of Textual in a terminal of 80 by 24, a fake save that keeps what it is given and invented data, one task list with one open task; never the command. The test driver delivers a key and waits for the app to be idle before the next one, which no terminal does, so the keys of one write are delivered by the simulate_key of the app, called for each key with no wait between them: all of them are in the queue of the app before the first is read, as a burst read from a terminal leaves them. The module has one class, one category marker, functional, and one assert per test, and holds the whole module under one strict xfail mark, one object named _NOT_YET in the marks of the module, which the next Task removes. Four tests: the keys o, a, b, q and Enter in one burst, after l, leave a store with one task more; the new task has the title abq; the row of the title is closed at the end; with o, a and b and no Enter the row is open and holds ab. This Task is a guard: its check passes on its first run with four tests expected to fail. No printed text changes and no doc shows any.\nFiles it changes:\ntests/functional/test_keys_after_o.py\nRead only: src/punchlist/view_app.py\nOut of bounds: the app of the view, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_after_o.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_keys_after_o.py, four tests of the criterion of B-0015 under one strict xfail mark named _NOT_YET"
 created = 2026-12-27 20:48:56+00:00
+started = 2026-12-27 20:49:59+00:00
+completed = 2026-12-27 20:50:37+00:00
+commit = "d08a959af841a00d8cc7614802a87faa88f5ee85"
 
 [[tasks]]
 id = "T-0199"
-state = "backlog"
+state = "completed"
 title = "Make the keys of the view priority bindings of the app"
 description = "Make every key of the view but q a priority binding of the app, the key that shows the keys included, so that each is acted on as it is read, before the next key of the same write is read: a key sent with o then meets the row of the title that o opened. The key q stays a normal binding, since a q typed to the standard input before the first frame is drawn would otherwise quit before any frame, which twelve existing tests of the command of the view show. The check of the actions refuses each action bound with priority while a screen stands over the view, so the panel of the keys keeps its own keys now that the bindings of the app are looked up before those of the screen; it refuses no other action there, so q and the keys Textual itself binds act with the panel open as they did before. While the row of the title is open the keys of the view fall through to it and type their letters, as before. Rewrite the docstring of the check of the actions, which said that each key was acted on before the next one is read, which the normal bindings did not do. Remove the mark _NOT_YET and its object from the functional test of the Task before, so its four tests run and pass; the landing gate refuses a mark left on. The check runs the tests with the option that turns an expected failure into a failure, so that it fails before this change and passes after it. No printed text changes and no doc shows any: no README section states what the keys of one write do. The same change is expected to answer the faults of B-0016 and B-0017, with no test of theirs added here.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/functional/test_keys_after_o.py\nOut of bounds: every other file; the keys sent in one write with Esc; any test for the keys i and d."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_after_o.py -q --runxfail; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, every binding of a key of the view but q a priority binding, and the check of the actions refusing them while a screen stands over the view"
 created = 2026-12-27 20:49:07+00:00
+started = 2026-12-27 20:50:37+00:00
+completed = 2026-12-27 21:22:14+00:00
+commit = "f876b2d3e12348ea375bc3cb17c003ac108a87ff"
 
 [[knowledge]]
 kind = "finding"
