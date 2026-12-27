@@ -99,3 +99,15 @@ about = [
     "store",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0029 handed S-0029 back on 2026-12-27 with its five Tasks completed at five commits, none with an attribution line, and it landed at 9af3db9. Checked by the coordinator against the log of the branch, the whole change of the source and the README, and the record, the tests not read: the code is that of the draft, two docstrings and one paragraph reflowed. From the hand-back, run by the lane and not by the coordinator: the guard 26 passed and 64 xfailed; reds of 20, 21, 23 and 121 failed, each on its asserts; make check 2774, 2806, 2843 and 2890 passed with 64 xfailed; the lane ran no gate of its own before the last commit, as the routine now says, and the commit of the last Task printed no line of the gate, so the gate of the landing is the one run of it that is seen. With the real punch in tmux at 80 by 24 on a hand-written store: o with the title Fresh puts Fresh below Errands, selected, with no task, held after q and a new run; dd on Cleared, which holds no task, removes it at once; dd on Errands shows the question, n keeps it, dd and y delete it with its tasks, u brings it back; the store file then holds the removed task lists by id and count. Five tests that existed were turned, as the Task named them, one of them removed where the draft changed it. Limits: the lane built no stand-in server, so the refusal of the pull after these keys was not seen with the real command by the lane; its helper scripts stayed untracked in the scratch folder of the worktree. No word proposed beyond removed list, which S-0029#1 holds."
+noted = 2026-12-27 08:44:47+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task-list",
+    "store",
+]
