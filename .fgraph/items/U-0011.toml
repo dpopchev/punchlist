@@ -19,13 +19,15 @@ then = "it passes with as many tests as before; the docstrings of the two functi
 
 [[tasks]]
 id = "T-0181"
-state = "started"
+state = "completed"
 title = "Correct the docstrings of the outline of the tasks"
 description = "The module of the outline of a task list has two functions, the one that gives the outline of the tasks and the one that gives the tasks in the order of the rows. The docstring of the first says that a task whose parent is not among the tasks stands at the top level so none is dropped; that is stale since the hidden tasks are left out, so it is replaced by the sentence that a hidden task is left out and that a task whose parent is not among the shown tasks stands at the top level, so no shown task is dropped. The docstring of the second gains the same two statements, each with the words \"A hidden task is left out\" and \"stands at the top level\". Only docstrings change: no code, no printed text and no test.\nFiles it changes:\nsrc/punchlist/outline.py\nRead only: src/punchlist/task.py\nOut of bounds: the code of the functions, the tests, the README and the record."
 check = "bash -c 'test \"$(grep -c \"A hidden task is left out\" src/punchlist/outline.py)\" -eq 2 && test \"$(grep -c \"stands at the top level\" src/punchlist/outline.py)\" -eq 2 && ! grep -q \"none is dropped\" src/punchlist/outline.py'"
 expected_output = "src/punchlist/outline.py, the docstrings of the function that gives the outline and of the function that gives its tasks, saying that a hidden task is left out and that a task whose parent is not among the shown ones stands at the top level"
 created = 2026-12-27 11:49:16+00:00
 started = 2026-12-27 11:50:04+00:00
+completed = 2026-12-27 11:50:23+00:00
+commit = "a97dbb69fdaadd57607ca0db3ae2338d923c6b04"
 
 [[tasks]]
 id = "T-0182"
