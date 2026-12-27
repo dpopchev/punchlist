@@ -31,12 +31,13 @@ commit = "a97dbb69fdaadd57607ca0db3ae2338d923c6b04"
 
 [[tasks]]
 id = "T-0182"
-state = "backlog"
+state = "started"
 title = "Rewrap the paragraph of adding a task in the README"
 description = "The section on adding a task has one paragraph whose line that begins with the words the focus on the task lists runs over 100 columns. The paragraph is rewrapped at 100 columns; its words stay the same and only its line breaks change. No other section is touched.\nFiles it changes:\n./README.md\nOut of bounds: the other sections of the README, the code, the tests and the record."
 check = "bash -c 'awk \"/^## Adding a task/{s=1;next} /^## /{s=0} s && length > 100{b=1} END{exit b}\" README.md'"
 expected_output = "./README.md, the paragraph of the section on adding a task rewrapped at 100 columns, its words unchanged"
 created = 2026-12-27 11:49:21+00:00
+started = 2026-12-27 11:50:23+00:00
 
 [[tasks]]
 id = "T-0183"
