@@ -1,0 +1,21 @@
+id = "S-0041"
+state = "backlog"
+title = "punch pull treats a task list added to a store never pulled as it treats a task added there"
+description = "Filed during S-0029 by the coordinator on 2026-12-27 from the report of the drafter sonnet-s0029, who read it from the count of the local changes on the demo store in its clone and ran no pull for it: the demo holds no base, so a task added to it counts 0 and a task list deleted from it counts 0, but a task list added to it counts 1, so the first punch pull after it would refuse and ask for the option force, while the README says that a store never pulled is replaced with no question. The Then written here takes the side of the README. The other way is open and noted on this item. Left out: a guard of every change of a store never pulled, the push, and any change of what a pull does with a store that was pulled."
+about = [
+    "pull",
+    "store",
+    "task-list",
+    "demo",
+]
+complexity = "low"
+created = 2026-12-27 06:34:39+00:00
+depends_on = [
+    "S-0029",
+]
+filed_during = "S-0029"
+
+[criterion]
+given = "a store never pulled, the demo of a first run, to which a task list was added with o in the view, with a token and a client file in place"
+when = "punch pull runs"
+then = "it pulls with no refusal and replaces the store, as it does after a task is added to the demo and as the README says of a store never pulled"
