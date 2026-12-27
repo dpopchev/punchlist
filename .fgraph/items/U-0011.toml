@@ -15,6 +15,15 @@ given = "main after S-0020, where the docstring of the outline of a task list sa
 when = "make check runs"
 then = "it passes with as many tests as before; the docstrings of the two functions of the column of the tasks that give the outline and its tasks say that the hidden tasks are left out and that a task whose parent is not among the shown ones stands at the top level, and no line of the README is longer than 100 columns"
 
+[[tasks]]
+id = "T-0181"
+state = "backlog"
+title = "Correct the docstrings of the outline of the tasks"
+description = "The module of the outline of a task list has two functions, the one that gives the outline of the tasks and the one that gives the tasks in the order of the rows. The docstring of the first says that a task whose parent is not among the tasks stands at the top level so none is dropped; that is stale since the hidden tasks are left out, so it is replaced by the sentence that a hidden task is left out and that a task whose parent is not among the shown tasks stands at the top level, so no shown task is dropped. The docstring of the second gains the same two statements, each with the words \"A hidden task is left out\" and \"stands at the top level\". Only docstrings change: no code, no printed text and no test.\nFiles it changes:\nsrc/punchlist/outline.py\nRead only: src/punchlist/task.py\nOut of bounds: the code of the functions, the tests, the README and the record."
+check = "bash -c 'test \"$(grep -c \"A hidden task is left out\" src/punchlist/outline.py)\" -eq 2 && test \"$(grep -c \"stands at the top level\" src/punchlist/outline.py)\" -eq 2 && ! grep -q \"none is dropped\" src/punchlist/outline.py'"
+expected_output = "src/punchlist/outline.py, the docstrings of the function that gives the outline and of the function that gives its tasks, saying that a hidden task is left out and that a task whose parent is not among the shown ones stands at the top level"
+created = 2026-12-27 11:49:16+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The change of S-0029 leaves two more lines of the README for this cleanup: in the section on adding a task, the line that begins \"the focus on the task lists they add a task list.\" passes 100 columns, and in the section on the pull the line \"the demo. A store pulled before the\" is cut short in the middle of its paragraph. Read by the coordinator in the change of the branch of S-0029 at 5b0eba5 on 2026-12-27, before its landing; no gate reads the width of the README. Not fixed in S-0029, whose Tasks were completed."
