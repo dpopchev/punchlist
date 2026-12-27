@@ -19,8 +19,7 @@ from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
 
-_NOT_YET = pytest.mark.xfail(strict=True, reason="the keys of one write after o are lost")
-pytestmark = [pytest.mark.functional, _NOT_YET]
+pytestmark = pytest.mark.functional
 
 _TASK = Task("a", "Alpha", "", TaskStatus.NEEDS_ACTION, None, None, "", None, "10", False, ())
 _STORE = Store((StoredList(TaskList("l1", "Errands", ""), (_TASK,), None),))
