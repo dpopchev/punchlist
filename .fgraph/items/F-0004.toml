@@ -1,5 +1,5 @@
 id = "F-0004"
-state = "started"
+state = "completed"
 title = "The task lists and tasks are changed on this machine in the view with vim-like keys, and a pull never undoes a change unasked"
 description = "Asked by the developer on 2026-12-25: punch is still read-only apart from the moves, and he asked how to mark a task done and what the keys are for adding, reading, changing and removing each item; the key map the coordinator proposed was agreed the same day. The keys follow vim: x, o and O, i, dd, u, the angle keys, and a title typed on the bottom row with Enter to save and Esc to cancel. From the first change on, a pull must not silently replace what was changed on this machine; what the store remembers for that is also what a push and its diffs will read later. Left out: the push and the diffs of a sync, a client that punch ships, repeating tasks, and more than one level of subtasks, which Google does not keep."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 created = 2026-12-25 08:26:29+00:00
 started = 2026-12-26 07:46:52+00:00
+completed = 2026-12-27 11:25:08+00:00
+commit = "03cb9fe"
 criteria = [
     "a task is marked done, and open again, with x in the view, and it holds after quitting",
     "punch pull refuses to replace a change made on this machine unless it is asked to",
