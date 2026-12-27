@@ -116,7 +116,7 @@ def _focused_at_once(keys: Sequence[str]) -> bool:
         async with app.run_test(size=(80, 24)) as pilot:
             await pilot.pause()
             await pilot.press(*keys)
-            app.action_edit_title()
+            app.action_edit()
             return app.focused is app.query_one(TitleRow)
 
     return asyncio.run(drive())
@@ -167,8 +167,8 @@ class TestIOpensTheRow:
     def test_the_hint_of_the_row_of_o_is_the_one_of_a_new_task(self) -> None:
         assert "new task" in _seen([*_TO_A, "o"]).row_hint
 
-    def test_on_the_detail_it_does_not_show_the_row(self) -> None:
-        assert _seen(["l", "l", "i"]).row_shown is False
+    def test_on_the_title_of_the_detail_it_shows_the_row_holding_the_title(self) -> None:
+        assert _seen(["l", "l", "i"]).row_value == "a"
 
     def test_on_a_task_list_with_no_task_it_does_not_show_the_row(self) -> None:
         assert _seen(["j", "l", "i"]).row_shown is False

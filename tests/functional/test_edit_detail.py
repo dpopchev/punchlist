@@ -5,12 +5,10 @@ fake save that keeps what was saved and a fake editor of the notes, a callable t
 process; a new run starts from the last store kept, as its text reads back; never main(). The data
 is invented. The first task list holds Alpha, with two lines of notes and a due date, and Bravo,
 with neither, and has a base, as a store a pull left; the second holds none. The bottom row is the
-Input with the id `title`. The module of the editor comes with a later Task of this work item, so
-its error is read by name when a fake editor raises it, and this file imports today.
+Input with the id `title`.
 """
 
 import asyncio
-import importlib
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from itertools import count
@@ -19,6 +17,7 @@ import pytest
 from textual.geometry import Region
 from textual.widgets import Input, Static
 
+from punchlist.editor import EditorError
 from punchlist.pull import pull_refusal
 from punchlist.store import (
     Store,
@@ -34,8 +33,6 @@ from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
-
-_NOT_EDITED = pytest.mark.xfail(strict=True, reason="S-0027: the detail has no field to edit yet")
 
 _DUE = "2027-01-15T00:00:00.000Z"
 
@@ -110,8 +107,7 @@ def _failing_editor(line: str) -> EditNotes:
     """A fake editor that ends with an error whose line is `line`."""
 
     def edit(notes: str) -> str:
-        error = importlib.import_module("punchlist.editor").EditorError
-        raise error(line)
+        raise EditorError(line)
 
     return edit
 
@@ -296,26 +292,21 @@ class TestTheTitleStaysInSight:
 
 
 class TestTheTitleInTheDetail:
-    @_NOT_EDITED
     def test_i_opens_the_row_holding_the_title(self) -> None:
         assert _scenario([*_TO_DETAIL, "i"]).title == "Alpha"
 
-    @_NOT_EDITED
     def test_enter_opens_the_row_holding_the_title(self) -> None:
         assert _scenario([*_TO_DETAIL, "enter"]).title == "Alpha"
 
-    @_NOT_EDITED
     def test_enter_on_the_row_shows_the_new_title_in_the_tasks(self) -> None:
         assert _scenario(_retitled()).tasks == "> [ ] AlphaZ\n  [ ] Bravo"
 
-    @_NOT_EDITED
     def test_enter_on_the_row_saves_the_new_title(self) -> None:
         assert _saved_alpha(_scenario(_retitled())).title == "AlphaZ"
 
     def test_the_focus_stays_on_the_detail(self) -> None:
         assert _scenario(_retitled()).focused == "detail"
 
-    @_NOT_EDITED
     def test_the_title_stays_selected(self) -> None:
         assert _scenario(_retitled()).marked == "Title: AlphaZ"
 
@@ -327,38 +318,30 @@ class TestTheTitleInTheDetail:
 
 
 class TestTheDueDateTyped:
-    @_NOT_EDITED
     def test_i_opens_the_row_holding_the_day(self) -> None:
         assert _scenario([*_TO_DUE, "i"]).title == "2027-01-15"
 
-    @_NOT_EDITED
     def test_enter_opens_the_row_holding_the_day(self) -> None:
         assert _scenario([*_TO_DUE, "enter"]).title == "2027-01-15"
 
-    @_NOT_EDITED
     def test_a_day_typed_is_saved_in_the_form_of_google(self) -> None:
         seen = _scenario(_due_typed(_TO_DUE, "2027-02-01"))
         assert _saved_alpha(seen).due == "2027-02-01T00:00:00.000Z"
 
-    @_NOT_EDITED
     def test_a_day_typed_is_shown_in_the_detail(self) -> None:
         assert "Due: 2027-02-01" in _scenario(_due_typed(_TO_DUE, "2027-02-01")).detail
 
-    @_NOT_EDITED
     def test_a_day_typed_is_one_save(self) -> None:
         assert len(_scenario(_due_typed(_TO_DUE, "2027-02-01")).saved) == 1
 
-    @_NOT_EDITED
     def test_a_day_given_to_a_task_with_none_is_saved(self) -> None:
         seen = _scenario(_due_typed(_TO_BRAVO_DUE, "2027-03-01", erase=0))
         assert _bravo(_kept(seen)).due == "2027-03-01T00:00:00.000Z"
 
-    @_NOT_EDITED
     def test_the_row_closes_on_the_save(self) -> None:
         seen = _scenario(_due_typed(_TO_DUE, "2027-02-01"))
         assert (seen.title, len(seen.saved)) == (None, 1)
 
-    @_NOT_EDITED
     def test_the_due_date_stays_selected(self) -> None:
         assert _scenario(_due_typed(_TO_DUE, "2027-02-01")).marked == "Due: 2027-02-01"
 
@@ -367,16 +350,13 @@ class TestTheDueDateTyped:
 
 
 class TestAnEmptyDueDate:
-    @_NOT_EDITED
     def test_it_takes_the_date_away(self) -> None:
         assert _saved_alpha(_scenario(_due_typed(_TO_DUE, ""))).due is None
 
-    @_NOT_EDITED
     def test_the_detail_shows_no_day(self) -> None:
         detail = _scenario(_due_typed(_TO_DUE, "")).detail
         assert detail == "Title: Alpha\nNotes:\n  First line\n  Second line\nDue:\nStatus: open"
 
-    @_NOT_EDITED
     def test_it_is_one_save(self) -> None:
         assert len(_scenario(_due_typed(_TO_DUE, "")).saved) == 1
 
@@ -389,17 +369,14 @@ class TestAValueThatIsNoDay:
     def test_nothing_is_saved(self, typed: str) -> None:
         assert _scenario(_due_typed(_TO_DUE, typed)).saved == ()
 
-    @_NOT_EDITED
     @_NO_DAYS
     def test_one_line_names_the_value(self, typed: str) -> None:
         assert typed in _scenario(_due_typed(_TO_DUE, typed)).line
 
-    @_NOT_EDITED
     @_NO_DAYS
     def test_the_line_says_how_a_day_is_typed(self, typed: str) -> None:
         assert "YYYY-MM-DD" in _scenario(_due_typed(_TO_DUE, typed)).line
 
-    @_NOT_EDITED
     def test_the_line_is_one_line(self) -> None:
         line = _scenario(_due_typed(_TO_DUE, "2027-02-30")).line
         assert [said for said in line.splitlines() if "YYYY-MM-DD" in said] == [line]
@@ -407,7 +384,6 @@ class TestAValueThatIsNoDay:
     def test_the_detail_keeps_the_day(self) -> None:
         assert _scenario(_due_typed(_TO_DUE, "2027-02-30")).detail == _ALPHA_DETAIL
 
-    @_NOT_EDITED
     def test_i_opens_the_row_holding_the_day_kept(self) -> None:
         assert _scenario([*_due_typed(_TO_DUE, "2027-02-30"), "i"]).title == "2027-01-15"
 
@@ -427,52 +403,42 @@ class TestADueDateThatChangesNothing:
 
 
 class TestTheNotesInTheEditor:
-    @_NOT_EDITED
     def test_i_gives_the_editor_the_notes(self) -> None:
         editor = _editor()
         _scenario([*_TO_NOTES, "i"], editor=editor)
         assert editor.given == ["First line\nSecond line"]
 
-    @_NOT_EDITED
     def test_enter_gives_the_editor_the_notes(self) -> None:
         editor = _editor()
         _scenario([*_TO_NOTES, "enter"], editor=editor)
         assert editor.given == ["First line\nSecond line"]
 
-    @_NOT_EDITED
     def test_what_the_editor_saves_becomes_the_notes(self) -> None:
         assert _saved_alpha(_scenario([*_TO_NOTES, "i"], editor=_editor())).notes == "Other notes"
 
-    @_NOT_EDITED
     def test_the_detail_shows_the_new_notes(self) -> None:
         seen = _scenario([*_TO_NOTES, "i"], editor=_editor())
         assert seen.detail == "Title: Alpha\nNotes:\n  Other notes\nDue: 2027-01-15\nStatus: open"
 
-    @_NOT_EDITED
     def test_the_new_notes_are_one_save(self) -> None:
         assert len(_scenario([*_TO_NOTES, "i"], editor=_editor()).saved) == 1
 
-    @_NOT_EDITED
     def test_the_notes_stay_selected(self) -> None:
         assert _scenario([*_TO_NOTES, "i"], editor=_editor()).marked == "Notes:"
 
-    @_NOT_EDITED
     def test_a_task_with_no_notes_gives_the_editor_an_empty_text(self) -> None:
         editor = _editor()
         _scenario([*_TO_BRAVO, "j", "i"], editor=editor)
         assert editor.given == [""]
 
-    @_NOT_EDITED
     def test_a_task_with_no_notes_takes_the_notes_saved(self) -> None:
         seen = _scenario([*_TO_BRAVO, "j", "i"], editor=_editor())
         assert _bravo(_kept(seen)).notes == "Other notes"
 
-    @_NOT_EDITED
     def test_notes_saved_as_they_were_save_nothing(self) -> None:
         seen = _scenario([*_TO_NOTES, "i"], editor=_editor("First line\nSecond line"))
         assert seen.saved == ()
 
-    @_NOT_EDITED
     def test_the_editor_is_not_given_the_notes_on_the_title(self) -> None:
         editor = _editor()
         _scenario([*_TO_DETAIL, "i", "escape"], editor=editor)
@@ -484,49 +450,39 @@ _EDITOR_ERROR = "The editor ended with the status 1: the notes are as they were.
 
 
 class TestAnEditorThatChangesNothing:
-    @_NOT_EDITED
     def test_with_no_editor_set_one_line_says_so(self) -> None:
         assert _scenario([*_TO_NOTES, "i"], editor=_failing_editor(_NO_EDITOR)).line == _NO_EDITOR
 
-    @_NOT_EDITED
     def test_with_no_editor_set_nothing_is_saved(self) -> None:
         assert _scenario([*_TO_NOTES, "i"], editor=_failing_editor(_NO_EDITOR)).saved == ()
 
-    @_NOT_EDITED
     def test_an_editor_that_ends_with_an_error_is_said_in_one_line(self) -> None:
         seen = _scenario([*_TO_NOTES, "i"], editor=_failing_editor(_EDITOR_ERROR))
         assert seen.line == _EDITOR_ERROR
 
-    @_NOT_EDITED
     def test_an_editor_that_ends_with_an_error_saves_nothing(self) -> None:
         assert _scenario([*_TO_NOTES, "i"], editor=_failing_editor(_EDITOR_ERROR)).saved == ()
 
-    @_NOT_EDITED
     def test_the_notes_stay_as_they_were(self) -> None:
         seen = _scenario([*_TO_NOTES, "i"], editor=_failing_editor(_EDITOR_ERROR))
         assert seen.detail == _ALPHA_DETAIL
 
-    @_NOT_EDITED
     def test_the_next_change_brings_the_line_of_the_sync_back(self) -> None:
         keys = [*_TO_NOTES, "i", "k", *_retitled([])]
         assert _scenario(keys, editor=_failing_editor(_EDITOR_ERROR)).line == _SYNC_LINE
 
 
 class TestEachChangeHoldsAfterANewRun:
-    @_NOT_EDITED
     def test_the_title(self) -> None:
         assert _new_run(_scenario(_retitled())).tasks == "> [ ] AlphaZ\n  [ ] Bravo"
 
-    @_NOT_EDITED
     def test_the_due_date(self) -> None:
         seen = _scenario(_due_typed(_TO_DUE, "2027-02-01"))
         assert "Due: 2027-02-01" in _new_run(seen).detail
 
-    @_NOT_EDITED
     def test_the_due_date_taken_away(self) -> None:
         assert "Due:\n" in _new_run(_scenario(_due_typed(_TO_DUE, ""))).detail
 
-    @_NOT_EDITED
     def test_the_notes(self) -> None:
         seen = _scenario([*_TO_NOTES, "i"], editor=_editor())
         assert "  Other notes" in _new_run(seen).detail
@@ -552,7 +508,6 @@ def _made(keys: Sequence[str], editor: Callable[[], _Editor] | None, more: Seque
     return _scenario([*keys, *more], editor=None if editor is None else editor())
 
 
-@_NOT_EDITED
 class TestEachChangeIsUndoneWithU:
     @_DETAIL_KINDS
     def test_u_saves_the_store_of_the_start(
@@ -582,38 +537,31 @@ class TestEachChangeIsUndoneWithU:
 
 
 class TestThePullCountsTheChanges:
-    @_NOT_EDITED
     def test_new_notes_count_one(self) -> None:
         seen = _scenario([*_TO_NOTES, "i"], editor=_editor())
         assert local_change_count(_kept(seen)) == 1
 
-    @_NOT_EDITED
     def test_a_new_due_date_counts_one(self) -> None:
         assert local_change_count(_kept(_scenario(_due_typed(_TO_DUE, "2027-02-01")))) == 1
 
-    @_NOT_EDITED
     def test_a_due_date_taken_away_counts_one(self) -> None:
         assert local_change_count(_kept(_scenario(_due_typed(_TO_DUE, "")))) == 1
 
-    @_NOT_EDITED
     def test_a_due_date_given_back_counts_none(self) -> None:
         keys = [*_due_typed(_TO_DUE, "2027-02-01"), *_due_typed([], "2027-01-15")]
         seen = _scenario(keys)
         assert (len(seen.saved), local_change_count(_kept(seen))) == (2, 0)
 
-    @_NOT_EDITED
     def test_notes_given_back_count_none(self) -> None:
         first = _scenario([*_TO_NOTES, "i"], editor=_editor())
         back = _scenario([*_TO_NOTES, "i"], _kept(first), _editor("First line\nSecond line"))
         assert (len(back.saved), local_change_count(_kept(back, _kept(first)))) == (1, 0)
 
-    @_NOT_EDITED
     def test_the_line_of_the_refusal_says_1_change(self) -> None:
         seen = _scenario([*_TO_NOTES, "i"], editor=_editor())
         refusal = pull_refusal(_kept(seen), force=False) or ""
         assert refusal.startswith("Nothing pulled: 1 change ")
 
-    @_NOT_EDITED
     def test_new_notes_then_u_count_none(self) -> None:
         seen = _scenario([*_TO_NOTES, "i", *_U], editor=_editor())
         assert (len(seen.saved), local_change_count(_kept(seen))) == (2, 0)
@@ -648,7 +596,6 @@ class TestATaskListThatShowsNoTask:
     def test_a_key_saves_nothing(self, key: str) -> None:
         assert _scenario([*_TO_CLEARED, key]).saved == ()
 
-    @_NOT_EDITED
     @_CLEARED_KEYS
     def test_a_key_opens_no_editor(self, key: str) -> None:
         editor = _editor()

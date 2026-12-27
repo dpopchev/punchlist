@@ -1,7 +1,8 @@
 """The Textual shell of the view -- the thin app that draws the columns of the pure view."""
 
 from collections.abc import Callable
-from typing import ClassVar
+from contextlib import nullcontext
+from typing import ClassVar, assert_never
 
 from textual import events
 from textual.app import App, ComposeResult
@@ -11,12 +12,15 @@ from textual.content import Content
 from textual.message import Message
 from textual.widgets import Input, Static
 
+from punchlist.detail import DetailField
+from punchlist.editor import EditorError, EditText, no_editor
 from punchlist.store import SaveStore, Store, StoreError
 from punchlist.sync import Sync, sync_line
 from punchlist.view import (
     TITLE_LIMIT,
     Arrangement,
     Column,
+    DueError,
     NewId,
     Past,
     View,
@@ -24,7 +28,12 @@ from punchlist.view import (
     column_rows,
     deleted_task,
     deletes_task,
+    due_from_typed,
+    edited_due,
+    edited_notes,
     edited_title,
+    enter_edits,
+    field_to_edit,
     focused_row,
     frame_titles,
     move_selected_down,
@@ -38,7 +47,6 @@ from punchlist.view import (
     selected_row,
     selected_row_at,
     shown_window,
-    title_to_edit,
     toggle_selected_task,
     undone_change,
     unsaved_line,
@@ -138,6 +146,9 @@ _TITLE_HINT = "Title of the new task: Enter saves, Esc cancels"
 # What the row says while it is emptied on the way to another title.
 _EDIT_HINT = "Title: Enter saves, Esc cancels"
 
+# What the row of a due date says while it is empty.
+_DUE_HINT = "Due date as YYYY-MM-DD, empty for none: Enter saves, Esc cancels"
+
 
 class TitleRow(Input):
     """The row at the bottom that takes a title, shown only while it is typed.
@@ -206,7 +217,7 @@ class TitleRow(Input):
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above"}
-    | {"edit_title", "delete", "undo", "left", "right", "quit"}
+    | {"edit", "enter", "delete", "undo", "left", "right", "quit"}
 )
 
 
@@ -234,38 +245,41 @@ class ViewApp(App[None]):
     """The task lists, the tasks of the selected task list and the detail of the selected task.
 
     The three columns are always on the screen, side by side, in one frame: its top edge shows the
-    title of the selected task list and its bottom edge that of the selected task, each whole
-    where the edge is wide enough and cut with a mark where it is not. A row of the task lists or
-    of the tasks too long for its column is one row cut with the same mark; the detail wraps. A
-    column with more rows than its height shows a window over them, which moves only when the
-    selected row would leave it, so the selected row of each column is always shown. The selected
-    row of the focused column is drawn in reverse; in the detail it is the first row of the selected
-    field, the title, the notes or the due date, which the detail shows for every task. j and k
-    move inside the focused column, from field to field in the detail, l and Enter move the focus
-    to the right and h to the left, q leaves. J and K move the selected task
-    list, with the focus on the task lists, or the selected task, with the focus on
-    the tasks, one place down or up and save the order at once. x, with the focus on the tasks,
-    marks the selected task done, or open again, and saves the change at once; with the focus
-    elsewhere it does nothing. o and O, with the focus on the tasks, open a row at the bottom for
-    the title of a new task below or above the selected one: the keys type their letters there and
-    move nothing, Enter saves the task at once and selects it, and Esc, or Enter on a title that is
-    empty or only spaces, closes the row and adds nothing. i opens the same row holding the title
-    of the selected task, with the focus on the tasks, or of the selected task list, with the focus
-    on the task lists, the cursor at its end: Enter saves the new title at once, shown everywhere
-    the view shows it, and Esc, Enter on a title that is empty or only spaces, and Enter on the
-    title as it was, change nothing and save nothing; with the focus on the detail, or on a task
-    list that shows no task, i does nothing. d pressed twice, with the focus on the tasks, deletes
-    the selected task with its subtasks and saves the change at once; the selection goes to the
-    task that took its row, or to the last one. The first d shows nothing and any other key, Esc
-    included, ends it and does nothing else; with the focus elsewhere, on a task list that shows
-    no task, and while the row of the title is open, d arms nothing. u, with the focus anywhere,
-    takes back the last change made in this run, one per press, back to the store the run opened
-    with: the store as it was before that change is saved whole, and the view comes back as it was
-    then; with no change left it does nothing and saves nothing, and while the row of the title
-    is open it types its letter. A save that fails leaves the order, the status, the tasks or the
-    change not taken back as they were. Under the columns one line says which sync is set
-    up, or that the change could not be saved; the row of the title stands under it while it is
-    typed.
+    title of the selected task list and its bottom edge that of the selected task, each whole where
+    the edge is wide enough and cut with a mark where it is not. A row of the task lists or of the
+    tasks too long for its column is one row cut with the same mark; the detail wraps. A column with
+    more rows than its height shows a window over them, which moves only when the selected row would
+    leave it, so the selected row of each column is always shown. The selected row of the focused
+    column is drawn in reverse; in the detail it is the first row of the selected field, the title,
+    the notes or the due date, which the detail shows for every task. j and k move inside the
+    focused column, from field to field in the detail; l moves the focus to the right and h to the
+    left, and Enter moves it to the right but in the detail, where it edits as i does; q leaves. J
+    and K move the selected task list, with the focus on the task lists, or the selected task, with
+    the focus on the tasks, one place down or up and save the order at once. x, with the focus on
+    the tasks, marks the selected task done, or open again, and saves the change at once; with the
+    focus elsewhere it does nothing. o and O, with the focus on the tasks, open a row at the bottom
+    for the title of a new task below or above the selected one: the keys type their letters there
+    and move nothing, Enter saves the task at once and selects it, and Esc, or Enter on a title that
+    is empty or only spaces, closes the row and adds nothing. i opens the same row holding the title
+    of the selected task, with the focus on the tasks or on the title of the detail, or of the
+    selected task list, with the focus on the task lists, the cursor at its end: Enter saves the new
+    title at once, shown everywhere the view shows it, and Esc, Enter on a title that is empty or
+    only spaces, and Enter on the title as it was, change nothing and save nothing; on a task list
+    that shows no task, i does nothing. On the due date of the detail i opens the row holding the
+    day, YYYY-MM-DD: Enter saves the day typed, the row emptied takes the date away, and a text that
+    is no day is said in one line and saves nothing. On the notes i gives them to the editor while
+    the app is suspended and saves what it saved; an editor that cannot edit is said in one line and
+    changes nothing. d pressed twice, with the focus on the tasks, deletes the selected task with
+    its subtasks and saves the change at once; the selection goes to the task that took its row, or
+    to the last one. The first d shows nothing and any other key, Esc included, ends it and does
+    nothing else; with the focus elsewhere, on a task list that shows no task, and while the row at
+    the bottom is open, d arms nothing. u, with the focus anywhere, takes back the last change made
+    in this run, one per press, back to the store the run opened with: the store as it was before
+    that change is saved whole, and the view comes back as it was then; with no change left it does
+    nothing and saves nothing, and while the row at the bottom is open it types its letter. A save
+    that fails leaves the order, the status, the tasks, the fields or the change not taken back as
+    they were. Under the columns one line says which sync is set up, that the change could not be
+    saved, or why a field was not edited; the row at the bottom stands under it while it is typed.
     """
 
     CSS = """
@@ -287,24 +301,32 @@ class ViewApp(App[None]):
         Binding("x", "mark_done", "Done"),
         Binding("o", "add_below", "Add below"),
         Binding("O", "add_above", "Add above"),
-        Binding("i", "edit_title", "Edit title"),
+        Binding("i", "edit", "Edit"),
         Binding("d", "delete", "Delete"),
         Binding("u", "undo", "Undo"),
         Binding("h", "left", "Left"),
         Binding("l", "right", "Right"),
-        Binding("enter", "right", "Right", show=False),
+        Binding("enter", "enter", "Edit or right", show=False),
         Binding("q", "quit", "Quit"),
     ]
 
-    def __init__(self, store: Store, sync: Sync, save: SaveStore, new_id: NewId) -> None:
+    def __init__(
+        self,
+        store: Store,
+        sync: Sync,
+        save: SaveStore,
+        new_id: NewId,
+        edit_notes: EditText = no_editor,
+    ) -> None:
         super().__init__()
         self._store = store
         self._sync = sync
         self._save = save
         self._new_id = new_id
+        self._edit_notes = edit_notes
         self._view = View()
         self._below = True
-        self._editing = False
+        self._editing: DetailField | None = None
         self._opened = self._view
         self._armed = False
         self._past: Past = ()
@@ -437,7 +459,7 @@ class ViewApp(App[None]):
         if not opens_title_row(self._view, self._store):
             return
         self._below = below
-        self._editing = False
+        self._editing = None
         self._opened = self._view
         self.query_one(TitleRow).open()
 
@@ -449,30 +471,97 @@ class ViewApp(App[None]):
         """Open the row for the title of a task to add above the selected one."""
         self._open_title(below=False)
 
-    def action_edit_title(self) -> None:
-        """Open the row holding the title of the selected task or task list, to edit it."""
-        title = title_to_edit(self._view, self._store)
-        if title is None:
+    def action_edit(self) -> None:
+        """Edit what i edits: a title, or the field of the detail selected, on the row or in the
+        editor; where there is nothing to edit, do nothing."""
+        edit = field_to_edit(self._view, self._store)
+        if edit is None:
             return
-        self._editing = True
         self._opened = self._view
-        self.query_one(TitleRow).open(title, _EDIT_HINT)
+        match edit.field:
+            case DetailField.TITLE:
+                self._editing = DetailField.TITLE
+                self.query_one(TitleRow).open(edit.text, _EDIT_HINT)
+            case DetailField.DUE:
+                self._editing = DetailField.DUE
+                self.query_one(TitleRow).open(edit.text, _DUE_HINT)
+            case DetailField.NOTES:
+                self._edited_in_editor(edit.text)
+            case _:
+                assert_never(edit.field)
+
+    def action_enter(self) -> None:
+        """Edit the field selected with the focus on the detail; elsewhere move the focus right."""
+        if enter_edits(self._view):
+            self.action_edit()
+            return
+        self.action_right()
+
+    def _say(self, line: str) -> None:
+        """Show one line under the columns, until the next change."""
+        self.query_one("#sync", Static).update(line)
+
+    def _edited_in_editor(self, notes: str) -> None:
+        """Give the notes to the editor and save what it saved, against the view it opened on.
+
+        The app is suspended while the editor holds the terminal and drawn again after; under the
+        test driver, which has no terminal to give, the editor is called as it is. An editor that
+        cannot edit is said in one line and changes nothing.
+        """
+        opened = self._view
+        suspended = nullcontext() if self.is_headless else self.suspend()
+        with suspended:
+            edited = self._notes_of_editor(notes)
+        if isinstance(edited, EditorError):
+            self._say(str(edited))
+            return
+        self._arrange(lambda view, store, save: edited_notes(opened, store, save, edited))
+
+    def _notes_of_editor(self, notes: str) -> str | EditorError:
+        """The notes the editor saved, or the error that says why it could not edit them.
+
+        The error is given back, never raised, as the suspension of Textual gives the terminal
+        back only when its body ends without one.
+        """
+        try:
+            return self._edit_notes(notes)
+        except EditorError as error:
+            return error
 
     def on_title_row_typed(self, event: TitleRow.Typed) -> None:
-        """Save the title typed at once: a task added, or the title edited, against the opened view.
+        """Save what the row typed at once, against the view the row was opened on.
 
-        The view is the one the row was opened against, o or O adding below or above the task then
-        selected, and i giving the title to the task or task list then selected.
+        o or O add a task below or above the task then selected; i, or Enter in the detail, give
+        the title to the task or task list then selected, or the due date typed to the task. A due
+        date that is no day is said in one line and saves nothing.
         """
         opened = self._opened
-        if self._editing:
-            self._arrange(lambda view, store, save: edited_title(opened, store, save, event.text))
+        match self._editing:
+            case None:
+                self._arrange(
+                    lambda view, store, save: added_task(
+                        opened, store, save, self._new_id, event.text, below=self._below
+                    )
+                )
+            case DetailField.TITLE:
+                self._arrange(
+                    lambda view, store, save: edited_title(opened, store, save, event.text)
+                )
+            case DetailField.DUE:
+                self._typed_due(opened, event.text)
+            case DetailField.NOTES:
+                return
+            case _:
+                assert_never(self._editing)
+
+    def _typed_due(self, opened: View, typed: str) -> None:
+        """Save the due date typed against the view opened; one that is no day is said in a line."""
+        try:
+            due = due_from_typed(typed)
+        except DueError as error:
+            self._say(str(error))
             return
-        self._arrange(
-            lambda view, store, save: added_task(
-                opened, store, save, self._new_id, event.text, below=self._below
-            )
-        )
+        self._arrange(lambda view, store, save: edited_due(opened, store, save, due))
 
     def action_right(self) -> None:
         """Move the focus one column to the right."""
@@ -483,12 +572,15 @@ class ViewApp(App[None]):
         self._move(moved_left_view(self._view, self._store))
 
 
-def show_view(store: Store, sync: Sync, save: SaveStore, new_id: NewId) -> None:
+def show_view(
+    store: Store, sync: Sync, save: SaveStore, new_id: NewId, edit_notes: EditText = no_editor
+) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
     `save` is given the whole store each time the order of the task lists or of the tasks, the
-    status of a task, the title of a task or task list, or the tasks of a task list, changes, a
-    task deleted included, and the store as it was before each change taken back with u;
-    `new_id` names each task added.
+    status of a task, the title of a task or task list, the notes or the due date of a task, or
+    the tasks of a task list, changes, a task deleted included, and the store as it was before
+    each change taken back with u; `new_id` names each task added, and `edit_notes` is given the
+    notes to edit and gives back what the editor saved.
     """
-    ViewApp(store, sync, save, new_id).run()
+    ViewApp(store, sync, save, new_id, edit_notes).run()
