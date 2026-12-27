@@ -20,13 +20,14 @@ seen_on = "cdf3a41"
 
 [[tasks]]
 id = "T-0198"
-state = "backlog"
+state = "started"
 title = "Add the functional test of the keys of one write after o"
 description = "Add a functional test of the criterion of B-0015 through the app of the view with the test driver of Textual in a terminal of 80 by 24, a fake save that keeps what it is given and invented data, one task list with one open task; never the command. The test driver delivers a key and waits for the app to be idle before the next one, which no terminal does, so the keys of one write are delivered by the simulate_key of the app, called for each key with no wait between them: all of them are in the queue of the app before the first is read, as a burst read from a terminal leaves them. The module has one class, one category marker, functional, and one assert per test, and holds the whole module under one strict xfail mark, one object named _NOT_YET in the marks of the module, which the next Task removes. Four tests: the keys o, a, b, q and Enter in one burst, after l, leave a store with one task more; the new task has the title abq; the row of the title is closed at the end; with o, a and b and no Enter the row is open and holds ab. This Task is a guard: its check passes on its first run with four tests expected to fail. No printed text changes and no doc shows any.\nFiles it changes:\ntests/functional/test_keys_after_o.py\nRead only: src/punchlist/view_app.py\nOut of bounds: the app of the view, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_after_o.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_keys_after_o.py, four tests of the criterion of B-0015 under one strict xfail mark named _NOT_YET"
 created = 2026-12-27 20:48:56+00:00
+started = 2026-12-27 20:49:59+00:00
 
 [[tasks]]
 id = "T-0199"
