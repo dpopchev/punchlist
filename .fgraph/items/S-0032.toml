@@ -38,3 +38,15 @@ description = "Add a step to the task list Full task of the demo, as its fourth 
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_mark_done_step.py tests/demo/test_demo.py tests/functional/test_mark_done_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Full task holding a step titled Press x: mark done whose notes say what x does"
 created = 2026-12-27 15:51:12+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0190 and T-0191 of S-0032 were filed from the draft of the drafter haiku-s0032, made in a clone of main at b79cfd3 on 2026-12-27, and agreed by the coordinator; the developer reviews the choices below. Its runs, not repeated by the coordinator: make check exit 0 at the first sample commit with 3290 passed and 1 xfailed, make check landing exit 0 at the second with 3296 passed and the landing gate passed; the check of the second Task 3 failed on its parent and 4 passed after. Read by the coordinator: the patch of the second Task and the kept frame after x, where the step stands done at the bottom and the selection is on the step Next: list Empty. Differing from the draft: the check of T-0191 also runs the existing tests of the demo, whose one test turns. Choices: the step stands in the task list Full task as its fourth step, titled Press x: mark done, an open task, and the step Next becomes the fifth, its id changing with its number; its notes say that the selection stays on its row, which holds with the shipped value of after_done and not with follow. Not taken: the task list Start here, a step after the done task, the title Press x: done or open, which is one character too wide for the column. The drafter set uv offline in its own runs and took the folders of uv by their defaults without asking uv for them. Overlap seen with S-0043 and the later stories of the tour: the same function of the demo module and the same tuple of keys in the tests of the demo."
+noted = 2026-12-27 15:51:20+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task",
+]
