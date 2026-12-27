@@ -252,9 +252,8 @@ among those the store holds; the next `punch pull` then runs with no refusal. A 
 with `u` counts none, as the store comes back whole, so a task deleted and brought back leaves the
 next `punch pull` free to run. A store that was never pulled, the demo and a store written before
 this one count no change, so the first `punch pull` replaces it with no question, as it replaces
-the demo. A store pulled before the
-titles, the notes or the due dates were kept reads each of them as it stands, so a change made from
-then on is counted.
+the demo. A store pulled before the titles, the notes or the due dates were kept reads each of them
+as it stands, so a change made from then on is counted.
 
 ## Install
 
