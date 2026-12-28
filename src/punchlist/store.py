@@ -2,7 +2,8 @@
 
 Its changes are the toggling, the moving, the retitling, the change of the notes and of the due
 date, the making of a task a subtask or a top-level task again, the adding and the removing of a
-task, and the adding and the removing of a task list.
+task, and the adding and the removing of a task list; a pull writes its base, and a push writes
+the base entry of each task it sent.
 """
 
 import json
@@ -76,7 +77,8 @@ class StoredList:
     The tuple keeps the order the tasks were read in, the hidden ones too; the column of the tasks
     orders the shown ones by their positions, so the move of a task changes the positions of two
     tasks and nothing more. The base is the tasks as the last pull brought them, None for a task
-    list that holds none; only a pull writes it, so a change made here is what differs from it.
+    list that holds none; a pull writes it, and a push the entry of each task it sent, so a change
+    made here is what differs from it.
     The base title is the title of the task list as that pull brought it, None where the base is
     and for a task list made on this machine, which holds an empty base and no base title.
     """
@@ -160,7 +162,10 @@ def local_changes(store: Store) -> tuple[Change, ...]:
     changes: list[Change] = []
     for stored in store.lists:
         title = stored.task_list.title
-        own = {Mark.ADDED: _made_here(stored), Mark.CHANGED: _renamed(stored)}
+        own = {
+            Mark.ADDED: int(list_is_made_here(stored)),
+            Mark.CHANGED: int(list_is_renamed(stored)),
+        }
         tasks = task_changes(stored.tasks, stored.base)
         for mark in Mark:
             changes.extend([Change(mark, title, None)] * own.get(mark, 0))
@@ -229,7 +234,7 @@ def unpulled_change_count(store: Store, read: Store) -> int:
     listed = {stored.task_list.id: stored for stored in read.lists}
     count = 0
     for stored in store.lists:
-        if stored.base is None or _made_here(stored):
+        if stored.base is None or list_is_made_here(stored):
             continue
         now = listed.get(stored.task_list.id)
         if now is None:
@@ -244,18 +249,19 @@ def unpulled_change_count(store: Store, read: Store) -> int:
     return count + sum(1 + len(now.tasks) for key, now in listed.items() if key not in known)
 
 
-def _made_here(stored: StoredList) -> int:
-    """1 when the task list was made on this machine: its base is empty and it has no base title.
+def list_is_made_here(stored: StoredList) -> bool:
+    """Whether the task list was made on this machine: its base is empty and it has no base title.
 
     A task list a pull wrote holds the base title, and one with a base of tasks and no base title is
-    one a version before the titles were kept wrote; neither is made here.
+    one a version before the titles were kept wrote; neither is made here, and nor is one with no
+    base.
     """
-    return int(stored.base == () and stored.base_title is None)
+    return stored.base == () and stored.base_title is None
 
 
-def _renamed(stored: StoredList) -> int:
-    """1 when the task list holds a base title and its title is another, else 0."""
-    return int(stored.base_title is not None and stored.task_list.title != stored.base_title)
+def list_is_renamed(stored: StoredList) -> bool:
+    """Whether the task list holds a base title and its title is another."""
+    return stored.base_title is not None and stored.task_list.title != stored.base_title
 
 
 def _swapped(lists: tuple[StoredList, ...], first: int) -> tuple[StoredList, ...]:
@@ -542,7 +548,7 @@ def with_removed_list(store: Store, list_index: int) -> Store:
     stored = store.lists[list_index]
     gone = (
         ()
-        if stored.base is None or _made_here(stored)
+        if stored.base is None or list_is_made_here(stored)
         else (
             RemovedList(
                 stored.task_list.id,
@@ -564,8 +570,8 @@ def pulled_store(held: Store, read: Store) -> Store:
     the held ones; one it has not, new at Google, goes after them in the order Google gave; one
     held and not read, deleted at Google, is gone. A task list is whole as Google gave it, its
     title and its tasks included, and holds the base of those tasks and the base title, so the
-    store holds no change made on this machine; this is the one place a base is written. The held
-    store is the order alone.
+    store holds no change made on this machine; it is the one place a whole base is written, and
+    `with_sent_task` the one place an entry of it is. The held store is the order alone.
     """
     place: dict[str, int] = {}
     for stored in held.lists:
@@ -577,6 +583,33 @@ def pulled_store(held: Store, read: Store) -> Store:
             for stored in ordered
         )
     )
+
+
+def with_sent_task(store: Store, list_id: str, sent: Task) -> Store:
+    """The store with the task Google answered to a push in the place of the task of its id.
+
+    In the task list of that id the task becomes `sent`, the completed time and the updated time
+    Google set included, and its entry in the base becomes the entry of `sent`, so the store holds
+    no change of that task, even where Google keeps another text than the one sent. Every other
+    task, entry and task list stays as it was, and so does the order of the tuple. A task list
+    that is not there or holds no base, a task it does not hold and a task with no entry in the
+    base, as one added here, give the store as it is, the very same object.
+    """
+    index = next((i for i, s in enumerate(store.lists) if s.task_list.id == list_id), None)
+    if index is None:
+        return store
+    stored = store.lists[index]
+    if stored.base is None or sent.id not in {entry.id for entry in stored.base}:
+        return store
+    if sent.id not in {task.id for task in stored.tasks}:
+        return store
+    (sent_entry,) = based_tasks((sent,))
+    changed = replace(
+        stored,
+        tasks=tuple(sent if task.id == sent.id else task for task in stored.tasks),
+        base=tuple(sent_entry if entry.id == sent.id else entry for entry in stored.base),
+    )
+    return replace(store, lists=(*store.lists[:index], changed, *store.lists[index + 1 :]))
 
 
 def store_to_text(store: Store) -> str:

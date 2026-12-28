@@ -29,67 +29,88 @@ invariants = [
 
 [[tasks]]
 id = "T-0232"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of punch push sending changed tasks"
 description = "Writes the criterion of S-0055 as functional tests that run the real command against a stand-in for Google Tasks on the loopback, with an invented token, client file and store, all under one strict mark of an expected failure that the last Task removes. The stand-in holds the task lists and tasks of an invented account and answers a read with what it holds; it answers a PATCH of a task by changing that task and answering it whole, setting a completed time for a task marked done, clearing the hidden flag of a task set open and setting the updated time; it records the method, the path and the body of every request, and can fail one numbered write with the status 500. Each scenario runs the command once per class, through fixtures of class scope that are functions of the module. The tests hold: a push of five changed tasks, one retitled, one given notes, one given a due date, one marked done and a completed hidden task opened again, prints the five lines of the status and the line of the count sent, ends with 0, sends one PATCH per task with only the keys that changed, the task opened again with the open status and a null completed time, and the status then says there is no change; a push whose third write fails prints the one line of the stop and ends with 1 after three writes, the status then lists the three not sent, and a push run again sends those three, ends with 0 and leaves no change; a store that also holds a change of another kind, a task added, deleted, moved or made a subtask, or a task list added, renamed or deleted, ends with the one line that names that kind, the status 1 and no write. No test reaches an address other than the loopback, and none opens a browser.\nFiles it changes:\ntests/functional/test_push_sends.py\nRead only: tests/functional/test_push.py, tests/cli/test_push_wired.py, src/punchlist/store.py, src/punchlist/task.py\nOut of bounds: every source module, the README, the other functional tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_sends.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_push_sends.py, the criterion of S-0055 as functional tests under one strict mark of an expected failure"
 created = 2026-12-28 18:11:27+00:00
+started = 2026-12-28 18:14:18+00:00
+completed = 2026-12-28 18:18:02+00:00
+commit = "e927b034a2c6f65af454d66550dbed0125712732"
 
 [[tasks]]
 id = "T-0233"
-state = "backlog"
+state = "completed"
 title = "Add the effect that sends a JSON body with a method"
 description = "The module of the HTTP JSON calls gains the one effect that writes: a function that sends a JSON body to an address with a method and a bearer as its authorization, says that the body is JSON, and keeps a None in the body as null. It returns the JSON of the answer, an empty object for an empty answer, and outside the statuses of success it raises the error of the module, with no bearer in its text. The method is a closed set of the words of HTTP, PATCH alone so far, so the later steps add POST and DELETE as members. Its alias stands beside the aliases of the form posted and of the JSON got, and the package test that gives each effect alias one home names it too. Tests first, against a local server on the loopback, seen failing on the missing name.\nFiles it changes:\nsrc/punchlist/http_json.py\ntests/http_json/test_send_json.py\ntests/package/test_one_home.py\nRead only: tests/http_json/test_http_json.py\nOut of bounds: the push module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/http_json/test_send_json.py tests/package/test_one_home.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/http_json.py, the effect that sends a JSON body to an address with a method and a bearer"
 created = 2026-12-28 18:11:35+00:00
+started = 2026-12-28 18:18:05+00:00
+completed = 2026-12-28 18:19:37+00:00
+commit = "69ae6bc6a6d902343349a490b85f35205dd4049f"
 
 [[tasks]]
 id = "T-0234"
-state = "backlog"
+state = "completed"
 title = "Compute the body of the patch of a task changed here"
 description = "The task module gains a function with no effect that gives the body of the PATCH of a task changed here, held against its base entry. The body holds each of the title, the notes, the due date and the status that differs, under the key Google gives it: a due date taken away is sent as null and empty notes as the empty text; a task opened again carries the completed time as null too, so Google keeps no completed time on an open task, which is the Risk R-0003; a task marked done carries its status alone, and Google sets the time. The hidden flag, the updated time, the links, the parent and the position are never in it, and a task equal to its entry gives an empty body. What the standing line S-0047#3 rules for a task not shown stays as it is. Tests first, seen failing on the missing name.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_task_patch.py\nRead only: tests/task/test_task_changes.py\nOut of bounds: the store module, the push module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_task_patch.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the body of the PATCH of a task changed here against its base entry"
 created = 2026-12-28 18:11:43+00:00
+started = 2026-12-28 18:19:39+00:00
+completed = 2026-12-28 18:20:41+00:00
+commit = "ded5ae3a1111ab8cb14785464372bb3c72f4ad3a"
 
 [[tasks]]
 id = "T-0235"
-state = "backlog"
+state = "completed"
 title = "Keep a sent task in the store as Google answered it"
 description = "The store module gains the change of the store after a task is sent: the task of that id, in the task list of that id, becomes the task as Google answered it, with the completed and the updated time Google set, and its base entry becomes the entry of that answered task, so the store holds no change of it even where Google keeps another text than the one sent. Every other task, entry and task list stays as it was. A task list that is not there or holds no base, a task that is not there, and a task with no base entry, as one added here, each give back the very same store. The two private views of a task list made here and of a task list renamed, which returned a number, become public under names that ask a question and return a yes or a no, so the plan of the push reads them from this one home; the count of the changes and the status keep every line they give. The docstrings that said only a pull writes the base now say that a push writes the entry of each task it sent. Tests first, seen failing on the missing names.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_sent_task.py\nRead only: src/punchlist/task.py, tests/store/test_local_changes.py, tests/store/test_pulled_base.py\nOut of bounds: the push module, the pull module, the status module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_sent_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the store with a task sent to Google taken as Google answered it, with its base entry"
 created = 2026-12-28 18:11:56+00:00
+started = 2026-12-28 18:20:43+00:00
+completed = 2026-12-28 18:23:33+00:00
+commit = "b1094bc85dd4efb616072b0b8522440f2cae650f"
 
 [[tasks]]
 id = "T-0236"
-state = "backlog"
+state = "completed"
 title = "Plan the push of the tasks changed here"
 description = "The push module gains its plan, a function with no effect over the store and its base. The plan holds two parts. The operations are an ordered tuple that holds only the patch of a task so far; each patch holds the id and the title of its task list, the task and its base entry, and they come in the order the status lists the changes. The kinds of change it cannot send yet are a closed set, each once and in this order: a task added, a task deleted, a task moved, a task made a subtask or a top-level task again, a task list added, a task list renamed, a task list deleted. A task under another parent than its entry is a task made a subtask or a top-level task again; a task at another position is a task moved, whatever else of it changed, so a task both retitled and moved is sent in no part; a task that differs only in its title, notes, due date or status is a patch. The module also gains the line of an operation, which is the status line of its task, and the one line that refuses a plan holding a kind not built yet, which names each kind present, the last one after the word and. Nothing calls them yet; the run stays as it was. Tests first, seen failing on the missing names.\nFiles it changes:\nsrc/punchlist/push.py\ntests/push/test_plan.py\nRead only: src/punchlist/store.py, src/punchlist/task.py, src/punchlist/status.py, tests/store/test_local_changes.py\nOut of bounds: the run of the push module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_plan.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the plan of a push: the patches in order and the kinds of change it cannot send yet"
 created = 2026-12-28 18:12:06+00:00
+started = 2026-12-28 18:23:36+00:00
+completed = 2026-12-28 18:25:07+00:00
+commit = "0f7155900d202f2162f5200a3021f896dd7a8b43"
 
 [[tasks]]
 id = "T-0237"
-state = "backlog"
+state = "completed"
 title = "Send each planned patch and save the store after each"
 description = "The run of the push module is given the effect that sends JSON and the effect that saves the store, and a plain push now sends. The refusals of S-0054 stay first, then the lines of the status. A plan that holds a kind not built yet ends with its one line and the status 1, with no write. Otherwise the run sends the first operation as a PATCH to the address of the task, with the access part of the token, takes the task Google answers into the store and its base, saves the store, and reads the plan again, until no operation is left; it then prints the line that says how many changes it sent, with the status 0. A request that fails and an answer that holds no task or another task stop the push with one line and the status 1: the line says how many changes were sent, how many were not, the status line of the first not sent, the cause, and the word to run the push again. A store that cannot be saved after a send stops it too, with the status 1: its line says that Google took the change and the store could not be written, with the cause, and that the next push will ask for a pull first, in place of the word to run the push again, since Google is then ahead of the base. A dry run keeps what S-0054 landed and sends and saves nothing. The line that sending is not built yet goes away. The entry module wires, once, the sending of the HTTP module and the saving of the store bound to its path, and the help of the command says that it sends the changes. The tests move with it: the unit tests of the run gain fakes of the sending and the saving; the wired test of the real command, against a server on the loopback, answers a PATCH and sees it sent; the functional test of S-0054 that expected the line of the sending not built now expects the line of the kinds not built yet. The wording of one change and of several is held once in the module, the line of the refusal of S-0054 reading it too. The README still shows the line that goes away; the last Task rewrites it.\nFiles it changes:\nsrc/punchlist/push.py\nsrc/punchlist/cli.py\ntests/push/test_run.py\ntests/cli/test_push_wired.py\ntests/functional/test_push.py\nRead only: ./README.md, src/punchlist/http_json.py, src/punchlist/store.py, tests/cli/test_push_command.py\nOut of bounds: the pull module, the status module, the login module, the shared step of the login and the renewal that U-0023 is about, the functional tests of S-0055."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_run.py tests/cli/test_push_wired.py tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the run of a plain push that sends each patch, saves the store after each and stops midway in one line"
 created = 2026-12-28 18:12:18+00:00
+started = 2026-12-28 18:25:10+00:00
+completed = 2026-12-28 18:32:51+00:00
+commit = "a81323be7a9f020cdd71864e048e7514039cd8d2"
 
 [[tasks]]
 id = "T-0238"
-state = "backlog"
+state = "completed"
 title = "Document the sending push in the README and remove the mark of its functional tests"
 description = "The README section on the push of the changes made here says what a push does now: it sends the title, the notes, the due date and the status of each task changed here, with only what changed; a task marked done goes with its status alone, a task opened again goes open with no completed time, and the hidden flag is never sent; it ends with the line of the count sent, and the status then says there is no change; the store takes each task as Google answers it and is saved after each; a push stopped midway says so in one line and keeps what was sent, and a push run again sends the rest; a store that holds a task added, deleted, moved or made a subtask or a top-level task again, or a task list added, renamed or deleted, is refused in one line that names the kind, and nothing is sent; the dry run keeps what it did. The sections on done and open and on editing a title, which said that no sync pushes yet, now say that the push sends the status and the title of a task and that the title of a task list is not sent yet. The lines that say no sync pushes a task added, deleted, moved or made a subtask, a task list added or deleted, or the order of the task lists stay as they are. The functional tests of S-0055 lose their mark of an expected failure and gain a class of tests that read the README and fail while these lines are missing, so the check of this Task fails before its own change; the README test of S-0054 on the line of the sending not built now holds that the line is gone. A fault of an earlier Task that the criterion shows is fixed here, in the file that holds it.\nFiles it changes:\n./README.md\ntests/functional/test_push_sends.py\ntests/functional/test_push.py\nsrc/punchlist/http_json.py\ntests/http_json/test_send_json.py\ntests/package/test_one_home.py\nsrc/punchlist/task.py\ntests/task/test_task_patch.py\nsrc/punchlist/store.py\ntests/store/test_sent_task.py\nsrc/punchlist/push.py\ntests/push/test_plan.py\nsrc/punchlist/cli.py\ntests/push/test_run.py\ntests/cli/test_push_wired.py\nRead only: tests/functional/test_status.py\nOut of bounds: the other sections of the README, the pull module, the status module, every test not named."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_sends.py tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section on the push of the changes made here, with the sending"
 created = 2026-12-28 18:12:29+00:00
+started = 2026-12-28 18:32:53+00:00
+completed = 2026-12-28 18:46:40+00:00
+commit = "23de38f25ea6668513c4919e162a05a4d451073b"
 
 [[knowledge]]
 kind = "finding"

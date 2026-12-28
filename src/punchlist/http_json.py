@@ -1,17 +1,29 @@
-"""The two requests of the login -- a form posted, a JSON got -- on the standard library."""
+"""The requests of the login, the pull and the push -- a form posted, a JSON got, a JSON sent with
+a method -- on the standard library."""
 
 import json
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping
+from enum import StrEnum
 from urllib.parse import urlencode
 
 _TIMEOUT_SECONDS = 30.0
+
+
+class WriteMethod(StrEnum):
+    """The methods of a request that writes, each the word of HTTP: PATCH alone so far."""
+
+    PATCH = "PATCH"
+
 
 # Posts a form and returns the JSON of the answer; raises HttpError.
 PostForm = Callable[[str, Mapping[str, str]], dict[str, object]]
 # Gets a URL with a bearer and returns the JSON of the answer; raises HttpError.
 GetJson = Callable[[str, str], Mapping[str, object]]
+# Sends a JSON body to a URL with a method and a bearer and returns the JSON of the answer, an
+# empty object for an empty one; raises HttpError, whose text holds no bearer.
+SendJson = Callable[[WriteMethod, str, str, Mapping[str, object]], Mapping[str, object]]
 
 
 class HttpError(RuntimeError):
@@ -66,4 +78,22 @@ def get_json(url: str, bearer: str) -> dict[str, object]:
     Raises HttpError outside 2xx.
     """
     request = urllib.request.Request(url, headers={"Authorization": f"Bearer {bearer}"})
+    return _json_of(request)
+
+
+def send_json(
+    method: WriteMethod, url: str, bearer: str, body: Mapping[str, object]
+) -> dict[str, object]:
+    """Send the body as JSON to the URL with the method and the bearer as its Authorization;
+    return the JSON of the answer, an empty object for an empty one.
+
+    A None in the body is sent as null. Raises HttpError outside 2xx, its text the status and the
+    text of the answer, never the bearer.
+    """
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode(),
+        headers={"Authorization": f"Bearer {bearer}", "Content-Type": "application/json"},
+        method=method.value,
+    )
     return _json_of(request)

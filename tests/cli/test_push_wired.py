@@ -1,8 +1,9 @@
 """The real punch push command against a local server on 127.0.0.1 with invented data.
 
 The command runs in a subprocess with HOME and every path inside tmp_path; the only address it
-can reach is the loopback one of the test, which answers reads alone. No test reaches Google or
-opens a browser.
+can reach is the loopback one of the test, which answers a read with the invented pages and a
+PATCH of the one task with that task changed by the body. No test reaches Google or opens a
+browser.
 """
 
 import json
@@ -35,12 +36,17 @@ _STORE = with_toggled_task(
 )
 
 
+_TASK_PATH = "/tasks/v1/lists/l1/tasks/t1"
+
+
 @dataclass
 class _Server:
-    """A loopback server that answers the invented pages to a read and records each request."""
+    """A loopback server that answers the invented pages to a read and the task changed by the
+    body to a PATCH of its address; it records each request and the body of each PATCH."""
 
     requests: list[tuple[str, str]] = field(default_factory=list)
     bearers: list[str] = field(default_factory=list)
+    bodies: list[object] = field(default_factory=list)
     port: int = 0
 
 
@@ -49,7 +55,20 @@ def _handler(server: _Server) -> type[BaseHTTPRequestHandler]:
         def do_GET(self) -> None:
             server.requests.append((self.command, self.path.split("?")[0]))
             server.bearers.append(self.headers.get("Authorization", ""))
-            answer = _ANSWERS.get(self.path.split("?")[0])
+            self._send(_ANSWERS.get(self.path.split("?")[0]))
+
+        def do_PATCH(self) -> None:
+            server.requests.append((self.command, self.path.split("?")[0]))
+            server.bearers.append(self.headers.get("Authorization", ""))
+            length = int(self.headers.get("Content-Length", "0"))
+            body = json.loads(self.rfile.read(length))
+            server.bodies.append(body)
+            if self.path != _TASK_PATH or not isinstance(body, dict):
+                self._send(None)
+                return
+            self._send({**task_to_json(_TASK), **body, "completed": "2026-12-28T12:00:00.000Z"})
+
+        def _send(self, answer: dict[str, object] | None) -> None:
             if answer is None:
                 self.send_response(500)
                 self.end_headers()
@@ -151,16 +170,25 @@ class TestTheRealDryRun:
         ]
 
 
+@pytest.fixture(scope="class")
+def pushed(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Run]:
+    """One real push against the server, run once for the class."""
+    for server in _serving():
+        yield _push(server, tmp_path_factory.mktemp("push"))
+
+
 class TestTheRealPush:
-    @pytest.fixture
-    def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving():
-            yield _push(server, tmp_path)
+    def test_the_exit_status_is_zero(self, pushed: _Run) -> None:
+        assert pushed.result.returncode == 0
 
-    def test_the_exit_status_is_one(self, ran: _Run) -> None:
-        assert ran.result.returncode == 1
+    def test_the_last_line_says_how_many_changes_were_sent(self, pushed: _Run) -> None:
+        assert pushed.result.stdout.splitlines()[-1] == "Sent 1 change to Google."
 
-    def test_the_last_line_says_nothing_was_pushed(self, ran: _Run) -> None:
-        assert ran.result.stdout.splitlines()[-1] == (
-            "Nothing pushed: sending to Google is not built yet."
-        )
+    def test_the_server_was_sent_a_patch_of_the_task(self, pushed: _Run) -> None:
+        assert pushed.server.requests[-1] == ("PATCH", _TASK_PATH)
+
+    def test_the_patch_carries_the_status_as_json(self, pushed: _Run) -> None:
+        assert pushed.server.bodies == [{"status": "completed"}]
+
+    def test_the_patch_carries_the_bearer(self, pushed: _Run) -> None:
+        assert pushed.server.bearers[-1] == "Bearer access-1"

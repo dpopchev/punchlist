@@ -5,7 +5,8 @@ and the change of a task to the other status, the change of its title, of its no
 date, a task made the last subtask of the top-level task above it or a top-level task again below
 its parent, a task added among its siblings, the position of a task between two others, with the
 base of a pull -- the tasks as the last pull brought them -- and the count of the tasks changed
-since, and the removal of a task with the tasks below it.
+since, the body of the PATCH that sends a task changed here, and the removal of a task with the
+tasks below it.
 
 An entry of the base holds the title, the notes and the due date of its task, so a change of any
 of them made on this machine counts, and a store written before an entry held one reads it as
@@ -679,6 +680,30 @@ def _based(task: Task) -> BaseTask:
 def based_tasks(tasks: Iterable[Task]) -> tuple[BaseTask, ...]:
     """The base of the tasks, one entry each, in the order given."""
     return tuple(_based(task) for task in tasks)
+
+
+def task_patch_json(task: Task, entry: BaseTask) -> dict[str, object]:
+    """The body of the PATCH that gives Google the fields of the task that differ from its entry.
+
+    Of the title, the notes, the due date and the status, each that differs is a key of Google,
+    a due date taken away as None, empty notes as the empty text. A task opened again is sent
+    with the completed time None too, so Google keeps no completed time on an open task (R-0003);
+    a task marked done is sent with its status alone, Google setting the time. The hidden flag,
+    which Google alone writes, the updated time, the links, the parent and the position, which
+    Google changes by a move alone, are never in it, and a task as its entry gives an empty body.
+    """
+    body: dict[str, object] = {}
+    if task.title != entry.title:
+        body["title"] = task.title
+    if task.notes != entry.notes:
+        body["notes"] = task.notes
+    if task.due != entry.due:
+        body["due"] = task.due
+    if task.status is not entry.status:
+        body["status"] = task.status.value
+        if task.status is TaskStatus.NEEDS_ACTION:
+            body["completed"] = None
+    return body
 
 
 class Mark(StrEnum):
