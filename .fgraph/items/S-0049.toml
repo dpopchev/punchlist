@@ -66,3 +66,15 @@ about = [
     "store",
     "account",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the reference of the Google Tasks API says of the writes of a task list, read on 2026-12-28 by a fetch agent from the pages of the TaskList resource and of its insert, patch and delete methods under developers.google.com/workspace/tasks/reference/rest/v1/tasklists, quoted by it in short pieces and not read by the coordinator; it adds to S-0049#2. Insert is \"POST https://tasks.googleapis.com/tasks/v1/users/@me/lists\" with a TaskList as its body and no path or query parameter, answered with \"a newly created instance of TaskList\"; \"A user can have up to 2000 lists at a time.\" Patch is \"PATCH https://tasks.googleapis.com/tasks/v1/users/@me/lists/{tasklist}\" with patch semantics, answered with a TaskList. Delete is \"DELETE https://tasks.googleapis.com/tasks/v1/users/@me/lists/{tasklist}\" with an empty body and an empty answer; \"The user's default task list cannot be deleted.\"; \"If the list contains assigned tasks, both the assigned tasks and the original tasks in the assignment surface (Docs, Chat Spaces) are deleted.\" The resource holds kind, id, etag, title, updated and selfLink; kind, updated and selfLink are output only, the title is optional with \"Maximum length allowed: 1024 characters\", and in requests the default task list \"can also be referred to as @default\". The methods are delete, get, insert, list, patch and update: no method and no field sets the order of the task lists of a user, so the order of the task lists made on this machine cannot be sent. Not on the pages read, so open until a run against a real account, the developer's on a throwaway task list: whether a delete of a task list deletes its ordinary tasks with it, whether an insert answers with the id, the etag and the updated time, and what a delete of the default task list answers."
+noted = 2026-12-28 21:40:32+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "task-list",
+    "account",
+]
