@@ -16,6 +16,11 @@ completed = 2026-12-28 14:19:58+00:00
 agent = "sonnet-s0048"
 commit = "e988e2e"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0048 on 2026-12-28 in a clone of main at e988e2e, the real command on an invented store built by the functions of the store module: one task list, Errands, with a base of three tasks, then one task retitled, one deleted and one added. Run A, no token and no client file: \"+ Echo (Errands)\", \"~ Alpha now (Errands)\", \"- Charlie (Errands)\", exit 0, the store file byte-identical after, and no request at a listener on the loopback that the address setting of the tasks pointed at. Run B, the same store with an invented token file and client file in place: the same three lines, exit 0, store identical, no request. Run C, the store with no change since its pull: \"No change since the last pull.\", exit 0, store identical, no request. Standard error empty in each. The coordinator read the output of A and of C and the request count of B. Limits: the token file of run B was of a shape the runner guessed, which cannot have mattered since no request was made; \"reaches no address\" is shown for the address of the tasks alone, and by the command being given no function that sends; the store was changed by the functions the view calls, not by keys in the view; an added and a deleted task list, a moved task and a store never pulled were run by the lane and the drafter, not in this run."
+on = 2026-12-28 14:22:32+00:00
+
 [criterion]
 given = "a store pulled from an account and then changed in the view: a task added, a task deleted and the title of a task edited"
 when = "punch status runs"
