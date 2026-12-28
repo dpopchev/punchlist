@@ -1,5 +1,5 @@
 id = "U-0014"
-state = "backlog"
+state = "started"
 title = "Cut the slowest test of the task-list keys from 64 seconds to under 10"
 description = "Seen by the coordinator on 2026-12-27 in the slowest durations of the criterion run of U-0011: tests/functional/test_edit_task_lists.py::TestTheRowOfTheTitle::test_the_title_is_cut_to_the_limit_of_a_title takes 64.11 seconds, the next slowest test 7 seconds; the test came with S-0029. Every landing runs the suite as its gate, so the minute is paid at each one. The cause is not looked into: the test most likely types more than a thousand keys one by one. No behavior changes. Left out: the time of the suite as a whole, and the tests of the install, which build a wheel."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-27 12:38:50+00:00
+started = 2026-12-28 20:21:52+00:00
+agent = "haiku-u0014"
 filed_during = "U-0011"
 
 [criterion]
