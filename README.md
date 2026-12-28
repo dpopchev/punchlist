@@ -111,11 +111,11 @@ goes under the task shown before it. A task drawn at the top level only because 
 keeps its parent in the store, so `>` and `<` both leave it as it is. `J` and `K` keep a subtask
 under its parent as before. With the focus on the task lists or on
 the detail, and while the row at the bottom is open, where `>` and `<` type their characters, the
-keys do nothing; a `>` or `<` after a first `d` is the key that ends it. No sync pushes the change
-yet, so `punch pull` refuses first, while the store holds a task made a subtask or top-level again
-since the last pull; asked to go on with `punch pull --force`, it takes the tasks as Google gives
-them. If the store cannot be saved, the line under the columns says that the change could not be
-saved and the tasks stay as they were.
+keys do nothing; a `>` or `<` after a first `d` is the key that ends it. `punch push` sends the
+change, and `punch pull` refuses first, while the store holds a task made a subtask or top-level
+again since the last pull and no push has sent it; asked to go on with `punch pull --force`, it
+takes the tasks as Google gives them. If the store cannot be saved, the line under the columns says
+that the change could not be saved and the tasks stay as they were.
 
 ## Done and open
 
@@ -332,8 +332,32 @@ Google gave the parent, and a task added just after another follows the id Googl
 task deleted here is deleted at Google, with one delete for each, the subtasks before their task,
 since the reference of Google does not say whether a delete takes the subtasks with it; the store
 then drops the base entry of each. A task Google says is already gone, 404 or 410, is taken as
-deleted. The tasks come task list by task list, each with the tasks added first, then those
-changed, then those deleted, as `punch status` lists them.
+deleted. The tasks come task list by task list, each with the tasks added and moved first, then
+those changed, then those deleted.
+
+A task moved among its siblings, made a subtask or made a top-level task again is moved at Google
+by its move method, a request that names the parent and the sibling it follows, and the store takes
+the parent and the position Google answers, in the task and in its base entry. The plan keeps in
+place as many siblings as can stay in the order Google holds, and moves each other one right after
+the sibling shown above it, so a task moved past several siblings is one request, two tasks that
+exchanged places are one request, of the one that went below, and Google ends in the order the view
+draws. A task made a subtask or a top-level task again is always moved. A task added or moved
+after, or under, a task added or moved here is sent after that one, with the id Google gave it, and
+a task both moved and changed is moved first and patched after. Each request counts as one change,
+so the count of `Sent 5 changes to Google.` is the count of requests, not of the lines of `punch
+status`, which list a moved task and the task it exchanged places with as two. A task both completed
+and marked hidden by Google that was moved or made a subtask here is refused before anything is
+sent, with the one line `Nothing pushed: a task both completed and hidden by Google cannot be moved
+or made a subtask: Bravo (Errands).` that names it, and the status 1; a dry run prints the lines of
+`punch status` alone. With the last request the tasks that stayed in place take the position Google
+holds them at, so `punch status` then says there is no change; a push that has no request to send
+but tasks that hold another position than the last pull gave them, as a task made a subtask and a
+top-level task again leaves, sets them back and prints `Sent 0 changes to Google.`. A push stopped
+midway lists the task that exchanged places with a task moved as a change until the last request is
+sent, and may leave a task added or moved to follow a task moved before the stop at another place
+than the view drew it, which the push run again keeps. Google may give other siblings new positions
+after a move or a task made, which the reference does not say and the store cannot see: the next
+push then says that Google holds changes not yet pulled, and `punch pull` brings them.
 
 `punch push --dry-run` shows what a push would send to Google and sends nothing: it reads Google
 the same way, prints the same lines, exits with the status 0 and changes no byte of the store file.
@@ -350,11 +374,10 @@ the one line says that Google took it, that the store could not be written and w
 next push will ask for a pull first, since Google then holds a change the store does not, with the
 status 1.
 
-This version sends no other kind of change yet. While the store holds a task moved, a task made a
-subtask or a top-level task again, or a task list added, renamed or deleted, `punch push` prints the
-lines and then one line that names each such kind, as
-`Nothing pushed: sending a task moved is not built yet.`, sends nothing, makes no task and deletes
-none, and exits with the status 1; a dry run prints the lines alone and exits 0.
+This version sends no change of a task list yet. While the store holds a task list added, renamed or
+deleted, `punch push` prints the lines and then one line that names each such kind, as
+`Nothing pushed: sending a task list renamed is not built yet.`, sends nothing, moves, makes and
+deletes no task, and exits with the status 1; a dry run prints the lines alone and exits 0.
 
 While Google holds a change the last pull did not bring, both print the one line
 `Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.`, with the count of the

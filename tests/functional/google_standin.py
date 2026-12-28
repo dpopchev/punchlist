@@ -41,6 +41,7 @@ class Google:
     lists: dict[str, str]
     tasks: dict[str, list[dict[str, object]]]
     failing_write: int | None = None
+    renumbering: bool = False
     requests: list[tuple[str, str, object]] = field(default_factory=list)
     queries: list[dict[str, list[str]]] = field(default_factory=list)
     writes: int = 0
@@ -120,14 +121,58 @@ def _patched(google: Google, path: str, body: dict[str, object]) -> dict[str, ob
 
 def _position_after(siblings: list[dict[str, object]], previous: str | None) -> str:
     """The position of a task made right after the sibling `previous`, None for the first place:
-    the middle of the numbers of that sibling's position and the next one's, as wide as they."""
+    the middle of the numbers of that sibling's position and the next one's, as wide as they, and
+    one digit wider for as long as no number lies between them."""
     ordered = sorted(siblings, key=lambda task: str(task["position"]))
     ids = [task["id"] for task in ordered]
-    low = 0 if previous is None else int(str(ordered[ids.index(previous)]["position"]))
-    place = 0 if previous is None else ids.index(previous) + 1
-    high = int(str(ordered[place]["position"])) if place < len(ordered) else low + 1000
     width = len(str(ordered[0]["position"])) if ordered else 8
-    return str((low + high) // 2).zfill(width)
+    low = "0" * width if previous is None else str(ordered[ids.index(previous)]["position"])
+    place = 0 if previous is None else ids.index(previous) + 1
+    high = str(ordered[place]["position"]) if place < len(ordered) else str(int(low) + 1000)
+    for wider in range(width, width + 12):
+        lower, upper = int(low.ljust(wider, "0")), int(high.ljust(wider, "0"))
+        if upper - lower > 1:
+            return str((lower + upper) // 2).zfill(wider)
+    return low + "5"
+
+
+def _moved(
+    google: Google, path: str, query: dict[str, list[str]]
+) -> tuple[int, dict[str, object] | None]:
+    """The task at that path moved as its move method moves it, with the status of the answer:
+    under the parent the query names, None for the top level, right after the sibling it names,
+    None for the first place, and answered whole.
+
+    Google answers 404 for a task or a parent or a sibling it holds none of, and 400 for a task
+    that has a subtask, or a parent that has a parent, made a subtask, for a sibling under another
+    parent, and for a task both completed and hidden that is nested or put after a sibling.
+    """
+    parts = path.split("/")
+    if len(parts) != 8 or not path.startswith(TASKS) or parts[7] != "move":
+        return 404, None
+    held = google.tasks.get(parts[4], [])
+    task = next((each for each in held if each["id"] == parts[6]), None)
+    parent = query.get("parent", [None])[0]
+    previous = query.get("previous", [None])[0]
+    if task is None or any(
+        name is not None and not any(each["id"] == name for each in held)
+        for name in (parent, previous)
+    ):
+        return 404, None
+    siblings = [each for each in held if each.get("parent") == parent and each is not task]
+    above = next((each for each in held if each["id"] == parent), None)
+    nesting = parent is not None and (
+        any(each.get("parent") == task["id"] for each in held)
+        or (above is not None and above.get("parent") is not None)
+    )
+    frozen = task.get("status") == "completed" and task.get("hidden") is True
+    stray = previous is not None and not any(each["id"] == previous for each in siblings)
+    if nesting or stray or (frozen and (parent is not None or previous is not None)):
+        return 400, None
+    task["position"] = _position_after(siblings, previous)
+    task["parent"] = parent
+    task["updated"] = SET_AT_GOOGLE
+    return 200, task
 
 
 def _inserted(
@@ -169,6 +214,16 @@ def _deleted(google: Google, path: str) -> bool:
         return False
     held[:] = [task for task in held if parts[6] not in (task["id"], task.get("parent"))]
     return True
+
+
+def _renumbered(google: Google, list_id: str, parent: object) -> None:
+    """Give the tasks of a task list under a parent evenly spaced positions in their order, as
+    Google may after a write, which the reference does not say; the answer of the task already
+    built is changed in place, since it is the dict the stand-in holds."""
+    under = [task for task in google.tasks[list_id] if task.get("parent") == parent]
+    width = len(str(under[0]["position"])) if under else 8
+    for number, task in enumerate(sorted(under, key=lambda task: str(task["position"])), 1):
+        task["position"] = str(number * 1000).zfill(width)
 
 
 def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
@@ -222,7 +277,15 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
             path, query = self._record(body)
             if self._writes() or not isinstance(body, dict):
                 return
+            if path.endswith("/move"):
+                status, moved = _moved(google, path, query)
+                if moved is not None and google.renumbering:
+                    _renumbered(google, path.split("/")[4], moved.get("parent"))
+                self._send(status, moved if moved is not None else "Not Moved")
+                return
             made = _inserted(google, path, query, body)
+            if made is not None and google.renumbering:
+                _renumbered(google, path.split("/")[4], made.get("parent"))
             self._send(200, made) if made is not None else self._send(404, "Not Found")
 
         def do_DELETE(self) -> None:
@@ -246,12 +309,14 @@ def serving(
     lists: dict[str, str],
     tasks: dict[str, tuple[Task, ...]],
     failing_write: int | None = None,
+    renumbering: bool = False,
 ) -> Iterator[Google]:
     """The stand-in holding the account given, served on the loopback until the iterator ends."""
     google = Google(
         lists,
         {key: [task_to_json(task) for task in held] for key, held in tasks.items()},
         failing_write,
+        renumbering,
     )
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), _handler(google))
     google.port = httpd.server_address[1]

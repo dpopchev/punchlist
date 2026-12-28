@@ -48,7 +48,7 @@ _CHANGES = (
     "~ Foxtrot (Later)\n"
 )
 _NOT_SENT = "Nothing pushed: sending to Google is not built yet.\n"
-_KINDS_NOT_BUILT = "Nothing pushed: sending a task moved and a task list added is not built yet.\n"
+_KINDS_NOT_BUILT = "Nothing pushed: sending a task list added is not built yet.\n"
 _PULL_FIRST = "Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.\n"
 _NEVER_PULLED = (
     "Nothing pushed: no pull is recorded in this store to compare with. Run punch pull first.\n"

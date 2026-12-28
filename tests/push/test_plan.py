@@ -24,9 +24,7 @@ from punchlist.store import (
     with_added_list,
     with_added_task,
     with_dated_task,
-    with_indented_task,
     with_inserted_task,
-    with_moved_down_task,
     with_noted_task,
     with_removed_list,
     with_removed_task,
@@ -126,8 +124,6 @@ class TestAStoreWithNothingToSend:
 
 
 _KINDS: dict[UnsentKind, Callable[[Store], Store]] = {
-    UnsentKind.TASK_MOVED: lambda store: with_moved_down_task(store, 0, 0),
-    UnsentKind.TASK_NESTED: lambda store: with_indented_task(store, 0, 1),
     UnsentKind.LIST_ADDED: lambda store: with_added_list(
         store, 0, title="Fresh", list_id="local-fresh", below=True
     ),
@@ -141,23 +137,16 @@ class TestAChangeOfAKindNotBuiltYet:
     def test_it_is_named_as_its_kind(self, kind: UnsentKind) -> None:
         assert push_plan(_KINDS[kind](_PULLED)).unsent == (kind,)
 
-    def test_a_task_retitled_and_moved_is_a_task_moved_and_no_patch(self) -> None:
-        store = with_moved_down_task(with_retitled_task(_PULLED, 0, 0, "Alpha now"), 0, 0)
-        assert push_plan(store) == PushPlan((), (UnsentKind.TASK_MOVED,))
-
-    def test_a_task_made_a_subtask_is_not_also_a_task_moved(self) -> None:
-        assert push_plan(with_indented_task(_PULLED, 0, 1)).unsent == (UnsentKind.TASK_NESTED,)
-
     def test_a_task_list_made_here_with_a_task_is_that_kind_alone_and_sends_no_insert(self) -> None:
         store = with_added_list(_PULLED, 0, title="Fresh", list_id="local-fresh", below=True)
         store = with_added_task(store, 1, 0, title="Golf", task_id="local-golf", below=True)
         assert push_plan(store) == PushPlan((), (UnsentKind.LIST_ADDED,))
 
     def test_the_kinds_come_once_each_in_their_order(self) -> None:
-        store = with_moved_down_task(_PULLED, 0, 0)
-        store = with_removed_list(with_retitled_list(store, 0, "Errands now"), 1)
+        store = with_added_list(_PULLED, 0, title="Fresh", list_id="local-fresh", below=True)
+        store = with_removed_list(with_retitled_list(store, 0, "Errands now"), 2)
         assert push_plan(store).unsent == (
-            UnsentKind.TASK_MOVED,
+            UnsentKind.LIST_ADDED,
             UnsentKind.LIST_RENAMED,
             UnsentKind.LIST_DELETED,
         )
@@ -179,21 +168,20 @@ class TestTheRefusalOfTheKindsNotBuiltYet:
         assert unsent_refusal(push_plan(_sendable())) is None
 
     def test_one_kind_is_named_alone(self) -> None:
-        assert unsent_refusal(_plan(UnsentKind.TASK_MOVED)) == (
-            "Nothing pushed: sending a task moved is not built yet."
+        assert unsent_refusal(_plan(UnsentKind.LIST_ADDED)) == (
+            "Nothing pushed: sending a task list added is not built yet."
         )
 
     def test_two_kinds_are_named_with_and(self) -> None:
-        assert unsent_refusal(_plan(UnsentKind.TASK_MOVED, UnsentKind.TASK_NESTED)) == (
-            "Nothing pushed: sending a task moved and a task made a subtask or a top-level task "
-            "again is not built yet."
+        assert unsent_refusal(_plan(UnsentKind.LIST_ADDED, UnsentKind.LIST_RENAMED)) == (
+            "Nothing pushed: sending a task list added and a task list renamed is not built yet."
         )
 
     def test_three_kinds_are_named_with_commas_and_and(self) -> None:
-        plan = _plan(UnsentKind.TASK_MOVED, UnsentKind.LIST_RENAMED, UnsentKind.LIST_DELETED)
+        plan = _plan(UnsentKind.LIST_ADDED, UnsentKind.LIST_RENAMED, UnsentKind.LIST_DELETED)
         assert unsent_refusal(plan) == (
-            "Nothing pushed: sending a task moved, a task list renamed and a task list deleted "
-            "is not built yet."
+            "Nothing pushed: sending a task list added, a task list renamed and a task list "
+            "deleted is not built yet."
         )
 
 

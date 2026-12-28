@@ -24,7 +24,7 @@ from punchlist.store import (
     local_change_count,
     pulled_store,
     store_to_text,
-    with_moved_down_task,
+    with_retitled_list,
     with_retitled_task,
     with_toggled_task,
 )
@@ -352,14 +352,14 @@ class TestAStoreThatCannotBeSavedAfterASend:
 class TestAStoreThatHoldsAKindNotBuiltYet:
     @pytest.fixture
     def push(self) -> Push:
-        moved = with_moved_down_task(with_retitled_task(_PULLED, 0, 0, "Alpha now"), 0, 0)
-        return Push(store_to_text(moved), dry_run=False)
+        renamed = with_retitled_list(with_retitled_task(_PULLED, 0, 0, "Alpha now"), 0, "One now")
+        return Push(store_to_text(renamed), dry_run=False)
 
     def test_it_prints_the_lines_and_the_kind_not_built_yet(self, push: Push) -> None:
         assert push.lines == [
-            "~ Alpha now (One)",
-            "~ Bravo (One)",
-            "Nothing pushed: sending a task moved is not built yet.",
+            "~ One now (task list)",
+            "~ Alpha now (One now)",
+            "Nothing pushed: sending a task list renamed is not built yet.",
         ]
 
     def test_the_status_is_one(self, push: Push) -> None:

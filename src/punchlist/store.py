@@ -645,6 +645,74 @@ def with_inserted_task(store: Store, list_id: str, local_id: str, made: Task) ->
     return replace(store, lists=(*store.lists[:index], changed, *store.lists[index + 1 :]))
 
 
+def with_moved_task(store: Store, list_id: str, moved: Task) -> Store:
+    """The store with the parent and the position Google answered to the move of a task taken.
+
+    In the task list of that id the task of the id of `moved` takes its parent, its position and
+    its updated time, and its entry in the base takes its parent and its position, so the store
+    holds no change of that task in them; its title, its notes, its due date and its status, which
+    a patch not yet sent may hold, stay as they are in the task and in its entry. Every other task,
+    entry and task list stays as it was. A task list that is not there or holds no base, a task the
+    list does not hold and a task with no entry give the store as it is, the very same object.
+    """
+    index = next((i for i, s in enumerate(store.lists) if s.task_list.id == list_id), None)
+    if index is None:
+        return store
+    stored = store.lists[index]
+    if stored.base is None:
+        return store
+    if moved.id not in {entry.id for entry in stored.base}:
+        return store
+    if moved.id not in {task.id for task in stored.tasks}:
+        return store
+    changed = replace(
+        stored,
+        tasks=tuple(
+            replace(task, parent=moved.parent, position=moved.position, updated=moved.updated)
+            if task.id == moved.id
+            else task
+            for task in stored.tasks
+        ),
+        base=tuple(
+            replace(entry, parent=moved.parent, position=moved.position)
+            if entry.id == moved.id
+            else entry
+            for entry in stored.base
+        ),
+    )
+    return replace(store, lists=(*store.lists[:index], changed, *store.lists[index + 1 :]))
+
+
+def _at_its_entry(task: Task, entry: BaseTask | None) -> Task:
+    """The task at the position of its entry, when it has one and the same parent."""
+    if entry is None or task.parent != entry.parent:
+        return task
+    return replace(task, position=entry.position)
+
+
+def _with_kept_positions(stored: StoredList) -> StoredList:
+    """The task list with each task at the position its entry holds, as `with_kept_positions`."""
+    if stored.base is None:
+        return stored
+    entries = {entry.id: entry for entry in stored.base}
+    return replace(
+        stored, tasks=tuple(_at_its_entry(task, entries.get(task.id)) for task in stored.tasks)
+    )
+
+
+def with_kept_positions(store: Store) -> Store:
+    """The store with each task that keeps its place at Google at the position its entry holds.
+
+    A task under the parent its entry holds, whose position differs from its entry, was kept in
+    place by a push: it only exchanged its position here with a task that was moved, and Google
+    still holds it where its entry says, so the position of the entry is the one it takes. A task
+    with no entry, a task under another parent than its entry and a task list with no base stay as
+    they were, and so does the store, the very same object, when no task is such.
+    """
+    lists = tuple(_with_kept_positions(stored) for stored in store.lists)
+    return store if lists == store.lists else replace(store, lists=lists)
+
+
 def with_deleted_task(store: Store, list_id: str, task_id: str) -> Store:
     """The store with the entry of a task deleted at Google gone from the base of its task list.
 
