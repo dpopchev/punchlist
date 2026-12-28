@@ -41,3 +41,15 @@ description = "Add a step to the task list Full task of the demo, as its seventh
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_dd_delete_step.py tests/demo/test_demo.py tests/demo/test_i_edit_step.py tests/functional/test_delete_task_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Full task holding the step titled Press dd: delete as its seventh step"
 created = 2026-12-28 00:56:42+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0203 and T-0204 of S-0036 were filed from the draft of the drafter haiku-s0036, made in a clone of main at 6e2605d on 2026-12-28, and agreed by the coordinator; the developer reviews the choices below. Its runs, not repeated by the coordinator: make check exit 0 at the first sample commit with 3328 passed and 1 xfailed, and at the second with 3338 passed; make check landing exit 0 with 3338 passed; the check of the second Task exit 4 before, its new file missing, 11 failed and 51 passed with its tests on the parent, and 63 passed after. Read by the coordinator: the patch of the second Task. Choices: the step is titled Press dd: delete, 16 columns, and dd joins the keys the tests of the demo know, so the general tests guard it; it stands in the task list Full task as its seventh step, after the step that presses i and before the step that leads to Empty, which becomes the eighth with a new id; its four lines of notes were written from frames of the real punch on main: a first d draws nothing; a key after it is used up and moves nothing, and the key after that acts; dd on a task with a subtask removes both and selects the task that takes the row; dd on the last task selects the one above; u brings back what was deleted, selected. The step asks the reader to press dd on the step itself: it is deleted, the step that leads to Empty is selected, and u brings it back selected with its notes, seen by the drafter with its sample build; the note names u, so no step after it is needed, and no step for u is added. One existing test turns and is re-aimed in the second Task: the test of the step that presses i that pinned it just before the step that leads to Empty. Left out of the notes: dd on a task list, which asks once when it holds tasks, dd on a task list that holds none, and d in the detail, which the README tells. Limit said by the drafter: a plain capture shows no mark of the focus, so the words on the focus rest on where j moves the selection. Not taken: a title Press d, since d alone deletes nothing; a title with no Press guarded by its own tests alone."
+noted = 2026-12-28 00:56:51+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task",
+]
