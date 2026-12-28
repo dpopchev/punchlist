@@ -14,6 +14,11 @@ agent = "haiku-u0013"
 commit = "ac3635f"
 filed_during = "S-0028"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0013 on 2026-12-28 in a clone of main at ac3635f, each run once, class CONFIRMS. make check ended with exit 0: \"3750 passed in 201.43s\", tests passed, all checks passed, pyright 0 errors. Invariant 1: lines 110 and 111 of the README, in the section Subtasks, read \"A task drawn at the top level only because its parent is hidden keeps its parent in the store, so `>` and `<` both leave it as it is.\", and a search of the README for the words \"takes `>` as any top-level task does\" found nothing, where the first parent ad73034 still held them. Invariant 2: the collection of the tests outside the integration ones gives 3750 at ac3635f and 3750 at its first parent, with no id in one and not the other; each of the 20 module-level names of the functional tests of the angle keys that begin with an underscore is read by at least one other line, and _TO_CHARLIE is gone. The coordinator read the kept last lines of make check, the two counts and the quoted sentence. Limit: the sentence is checked as text; that > and < leave such a task as it is rests on the tests of the task module, which passed in the same run, and no run of the real view on a pulled store with a hidden parent was made. The run was made while another lane used the machine, so its time is no measure."
+on = 2026-12-28 18:46:16+00:00
+
 [criterion]
 given = "the checkout with S-0028 landed"
 when = "make check runs"
