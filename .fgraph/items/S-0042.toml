@@ -1,5 +1,5 @@
 id = "S-0042"
-state = "backlog"
+state = "started"
 title = "The tour of the demo has a step for the panel of the keys opened with ?"
 description = "Filed during S-0030 by the coordinator on 2026-12-27: once S-0030 lands, ? shows the keys of the view, and the tour of the demo names no key for it. Every task of the demo names a key of the view and what it does (B-0013), so the new step does too, and it is the natural first or last step of the tour. Left out: any change of the view, the keys of the other steps, and a demo store that already exists, which is never rewritten."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-27 09:44:24+00:00
+started = 2026-12-28 19:45:48+00:00
+agent = "haiku-s0042"
 depends_on = [
     "S-0030",
 ]
