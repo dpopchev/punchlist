@@ -18,6 +18,16 @@ invariants = [
     "the functional tests of the angle keys hold no constant that no test uses, and the suite passes with the count of tests it had",
 ]
 
+[[tasks]]
+id = "T-0239"
+state = "backlog"
+title = "Remove the constant of the angle-key tests that nothing uses"
+description = "One constant of the functional tests of the angle keys, the list of keys that leads to the third task and that no test of the module reads, is removed. No test changes, and the two modules of the tests of the angle keys keep the tests they had, all of which pass, so the check passes on its first run and after the removal with the same count.\nFiles it changes:\ntests/functional/test_nest_task.py\nRead only: tests/view_app/test_indent_task.py\nOut of bounds: any other test module, the code of the view and of the task module, the README."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_nest_task.py tests/view_app/test_indent_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_nest_task.py, the functional tests of the angle keys with no constant that no test reads"
+created = 2026-12-28 18:28:59+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The README says that > then < always leaves one change for a pull, since the position the task takes is not the one it had, and the run of S-0028 on main showed a store where that is untrue: with the three tasks at the positions 1, 2 and 3, > then < on the middle one left the store file equal to the one before, by its sha256, so the task took its old position back and counts none. Seen by the runner sonnet-s0028 on 2026-12-27 on a store never pulled, so the count of the guard itself was not read. Open: whether the sentence of the README is reworded here to say that the two keys may leave one change, or the behavior is changed so they always leave none. Not taken: a change of the criterion of U-0013 without the word of the developer."
