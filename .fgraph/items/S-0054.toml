@@ -1,0 +1,26 @@
+id = "S-0054"
+state = "backlog"
+title = "punch push --dry-run shows what a push would send and is refused while Google holds changes not yet pulled"
+description = "The first of the interim steps S-0049 is broken down into, agreed by the developer on 2026-12-28 with the word go to the tree the coordinator showed, after the draft of S-0049#3 found the whole push too big for one iteration. It only reads Google, so the developer can run it on his own account with no risk: it tries the refusal of a push on real data before any code can write there. The refusal is a comparison of what Google lists now with what the last pull stored, since S-0049#2 found no documented conditional request; it sees no change of the hidden flag nor of the completed time at Google, and none made between the reading and a later sending. Every test and every run of an agent reads a stand-in on the loopback, never Google. The line of a plain push is a stub that warns: the command runs end to end and says what is not built. Left out: sending anything to Google, which the next steps add, and the merge of the changes of Google, which is S-0050."
+parent = "F-0005"
+about = [
+    "push",
+    "change",
+    "store",
+    "account",
+]
+complexity = "medium"
+created = 2026-12-28 16:19:35+00:00
+depends_on = [
+    "S-0048",
+]
+
+[criterion]
+given = "a store with changes since the last pull, and a stored token"
+when = "punch push --dry-run runs"
+invariants = [
+    "while Google holds what the last pull stored, it prints the lines of punch status, sends nothing to Google, leaves the store file as it was and ends with the exit status 0",
+    "while Google holds a change not yet pulled, it says in one line how many such changes there are and to run punch pull first, sends nothing and ends with the exit status 1",
+    "with no stored token it says to run punch login, and with a store never pulled it says to pull first, each with the exit status 1 and reaching no address",
+    "without the option --dry-run the command does the same and then says in one line that sending to Google is not built yet, with the exit status 1",
+]
