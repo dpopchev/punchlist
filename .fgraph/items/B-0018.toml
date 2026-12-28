@@ -15,6 +15,11 @@ commit = "044d71d"
 filed_during = "S-0027"
 amends = "S-0027"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0018 with the real `uv run punch` in tmux at 80 by 24 on its own socket, in a fresh clone of main at 044d71d and one of its first parent 8f73a0e, the home folder, the XDG folders and the paths of punchlist inside one temporary folder per run, on an invented store of one task list with one task and no notes, EDITOR naming a file that does not exist, VISUAL unset, keys l, l, j, Enter, then q. A, main, the name nonexistent-editor-s0027: the row under the columns reads \"The editor nonexistent-edito... could not be started: No such file or directory.\" with the one-character mark of a cut, 78 characters after the padding, no second row of text. B, main, the name no-such-editor: \"The editor no-such-editor could not be started: No such file or directory.\", the name whole, no mark. C, main, a name of 60 characters: the name cut to 17 characters and the mark, the reason whole. D, the commit before, nonexistent-editor-s0027: \"The editor nonexistent-editor-s0027 could not be started: No such file or\", the last word lost, so the fix is what changed the row. In every run the checksum of the store is the same before and after, the exit status is 0 and no Traceback shows. The coordinator read the kept frames of A, C and D. Limits: the runner captured 23 rows of the pane and did not look at row 24; a name with wide characters was not run, the room being counted in characters (B-0018#1)."
+on = 2026-12-28 09:12:40+00:00
+
 [criterion]
 observed = "in a terminal 80 columns wide the line under the columns reads \"The editor nonexistent-editor-s0027 could not be started: No such file or\" and ends at the last column, its last word \"directory.\" not shown; the store is unchanged and q ends with the status 0"
 expected = "the whole line is shown in the one row under the columns of a terminal 80 wide, the name of the editor cut with the mark of a cut where it is long, and it still says that the editor could not be started; the store is unchanged and q ends with the status 0"
