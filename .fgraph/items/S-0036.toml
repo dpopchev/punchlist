@@ -40,12 +40,13 @@ commit = "91c6b839882476b2148d060d879e03b30ebfe636"
 
 [[tasks]]
 id = "T-0204"
-state = "backlog"
+state = "started"
 title = "Add the step for dd to the demo task list Full task"
 description = "Add a step to the task list Full task of the demo, as its seventh step, titled Press dd: delete, 16 columns of the 20 a title may take. It stands after the step that presses i and before the step that leads to the task list Empty, which moves from the seventh place to the eighth, its id changing with its number, its text untouched. Its notes are exactly these four lines: Press l first, to put the focus on the tasks: dd deletes the selected task with its subtasks. Then: The task that takes its row is selected, or the one above it when the last task is deleted. Then: The first d shows nothing and arms the deletion; any other key ends it and does nothing else. Then: Press dd on this step: it is deleted, and u brings it back. The key dd joins the keys the tests of the demo know, so the general tests of the demo guard this step too. The new tests of the step, seven, marked model, in one new file, read its title, its place just after the step that presses i and just before the step that leads to Empty, and the sentences of its notes. The one test that pinned the step that presses i just before the step that leads to Empty is re-aimed to pin it just before the step that presses dd, and renamed for it. The functional test of the criterion loses its strict xfail mark and the object of the mark, which this step makes pass; the landing gate refuses a mark left on. No doc shows the text of a step: the README names the keys and what they do, and its section on deleting a task already says what dd and u do.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_demo.py\ntests/demo/test_dd_delete_step.py\ntests/demo/test_i_edit_step.py\ntests/functional/test_delete_task_tour.py\nOut of bounds: the view, the README, the other steps and the other stories of the tour, a step for u, and the order of the steps of Full task, which is the work of S-0043."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_dd_delete_step.py tests/demo/test_demo.py tests/demo/test_i_edit_step.py tests/functional/test_delete_task_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the task list Full task holding the step titled Press dd: delete as its seventh step"
 created = 2026-12-28 00:56:42+00:00
+started = 2026-12-28 00:58:05+00:00
 
 [[knowledge]]
 kind = "finding"
