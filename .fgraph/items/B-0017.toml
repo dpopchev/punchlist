@@ -20,13 +20,16 @@ seen_on = "20e02b3"
 
 [[tasks]]
 id = "T-0205"
-state = "backlog"
+state = "completed"
 title = "Add the functional test of the keys of one write after a first d"
 description = "Add the functional test of the criterion of B-0017: the key that reaches the view in the same write as a first d is used up and takes the d back. The fault no longer shows since B-0015 made every key of the view but q a priority binding of the app, so this Task changes no behavior: it is a guard whose check passes on its first run, and it keeps the fix from being lost for the key d. The test goes through the app of the view with the test driver of Textual in a terminal of 80 by 24 and a fake save that keeps what it is given, never the command. The keys of one write are delivered by the simulate_key of the app with no wait between them, so all are in the queue before the first is read; a key sent after the burst is pressed on its own. The data is invented: one task list Errands with three open tasks Alpha, Bravo and Charlie, the focus on the tasks, the first selected. One class, five tests, one assert each, the one category marker functional and no xfail mark: after the burst d and j the selection is on Alpha; a single d after that burst deletes nothing; it leaves the selection on Alpha; the burst d and d deletes the selected task, which holds with and without the fix and is kept as a behavior of the criterion; the burst d, j, d and d deletes the selected task. The selection is read from the bottom edge of the frame and the store from the last save, or the store given when nothing was saved. No doc shows a text this Task changes.\nFiles it changes:\ntests/functional/test_keys_after_d.py\nRead only: src/punchlist/view_app.py, tests/functional/test_keys_after_o.py, tests/functional/test_keys_after_i.py\nOut of bounds: the app of the view and every other file; the keys sent in one write with Esc; the keys sent in one write after a second d."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_after_d.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_keys_after_d.py, five tests of the keys sent in one burst with a first d on the tasks"
 created = 2026-12-28 02:06:26+00:00
+started = 2026-12-28 02:07:11+00:00
+completed = 2026-12-28 02:23:17+00:00
+commit = "ef777e74c1137853e8978cf4dc2866c74f7b6649"
 
 [[knowledge]]
 kind = "finding"
