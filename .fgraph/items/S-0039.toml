@@ -41,3 +41,14 @@ description = "Adds the step to the task list Full task of the demo, after the s
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_nest_step.py tests/demo/test_detail_edit_step.py tests/functional/test_nest_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the demo store with the step that nests a task in Full task, after the step that edits the detail and before the step that leads to Empty"
 created = 2026-12-28 18:03:55+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0230 and T-0231 of S-0039 were filed from the draft of the drafter haiku-s0039, made in a clone of main at 72fd390 on 2026-12-28; the coordinator read the report with the frame of the step at 80 by 24 and no line of the patches. The drafter's runs, not repeated: the guard 1 xfailed; the last Task 11 failed and 13 passed before its change and 24 passed after; make check 3750 passed in 162 s and the landing check passed on its last sample; the real punch in tmux on a fresh demo, where each of the four sentences of the notes was tried and held, and u after > gave the frame back. The step as drafted: the title \"> and <: subtask\", tenth in Full task, with four lines of notes: that > makes the selected task the last subtask of the top-level task above, with l pressed first; that > does nothing on the first task, a task with subtasks or a subtask; that < makes a subtask top-level again below its former parent and does nothing on a top-level task; that both keys do nothing with the focus on a task list or the detail. Choices for the developer to review: the title holds no word Press, as the step for o and O; the first note opens with Press l first so that the test that every task of the demo names a key passes with no change of the list of the keys, which holds neither > nor <; the notes do not say that u takes the change back; > on the completed task A done task makes it a subtask of the task above it in the drawn order, which the notes are true of and do not say. One change by the coordinator: the draft's guard held a docstring line of 101 columns that the lint gate refused and its last Task shortened, so the guard is asked to be within 100 columns from the start. Not tried: a hidden task, the demo holding none."
+noted = 2026-12-28 18:04:05+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+]
