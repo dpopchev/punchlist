@@ -242,6 +242,17 @@ def _full_task() -> StoredList:
             _step(
                 key,
                 10,
+                "> and <: subtask",
+                "Press l first: > makes the selected task the last subtask of the top-level task "
+                "above.\n"
+                "> does nothing on the first task, a task with subtasks or a subtask.\n"
+                "< makes a subtask top-level again, below its former parent; on a top-level "
+                "task it does nothing.\n"
+                "With the focus on a task list or the detail, both keys do nothing.",
+            ),
+            _step(
+                key,
+                11,
                 "Next: list Empty",
                 "Press h, then j until Empty is selected.\n"
                 "A task list can hold no task. Press l there: it steps into the empty tasks, "
