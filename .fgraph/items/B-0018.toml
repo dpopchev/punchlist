@@ -1,5 +1,5 @@
 id = "B-0018"
-state = "backlog"
+state = "started"
 title = "The line that says an editor could not be started fits the terminal whatever the name of the editor"
 description = "Seen by the runner opus-s0027 on 2026-12-27 in its run of invariant 3 of S-0027, in the kept frame the coordinator read. The Task of the editor module asked for every line of the editor within 78 characters; the line of an editor that cannot be started holds its name whole and the text of the system, so a name of 27 characters passes the width. The same may hold for the line of an EDITOR that cannot be split, which holds the text of the error; not run. Left out: a line that wraps onto a second row, and any change to the other lines of the editor."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-27 02:22:36+00:00
+started = 2026-12-28 08:23:35+00:00
+agent = "haiku-b0018"
 filed_during = "S-0027"
 amends = "S-0027"
 
