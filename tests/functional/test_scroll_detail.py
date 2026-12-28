@@ -5,7 +5,7 @@ the detail 21 rows, pressing keys, with a fake save, never main(); the data is i
 list Errands holds Alpha, with 25 lines of notes and a due date (29 rows in the detail), Bravo,
 with one line of notes and a due date, and Charlie, with 60 lines of notes and a due date (64 rows).
 The scroll keys are Ctrl+d and Ctrl+u, half a column down and up, and Ctrl+e and Ctrl+y, one row
-down and up. The tests that pass on main, which has none of them, stand outside the mark.
+down and up.
 """
 
 import asyncio
@@ -23,8 +23,6 @@ from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
-
-_NOT_YET = pytest.mark.xfail(strict=True, reason="S-0044: no key scrolls the detail yet")
 
 
 def _task(id: str, title: str, notes: str, due: str, position: str) -> Task:
@@ -147,20 +145,16 @@ class TestAnotherTaskIsDrawnFromItsTitle:
 
 
 class TestTheKeysBringEveryRowIntoView:
-    @_NOT_YET
     def test_half_a_column_down_on_a_detail_of_29_rows_draws_the_status(self) -> None:
         assert _scenario([*_TO_ALPHA, _HALF_DOWN]).rows[-1] == "Status: open"
 
-    @_NOT_YET
     def test_half_a_column_down_three_times_draws_the_middle_of_60_lines(self) -> None:
         keys = [*_TO_CHARLIE, _HALF_DOWN, _HALF_DOWN, _HALF_DOWN]
         assert _scenario(keys).rows[0] == "  Charlie note row 29"
 
-    @_NOT_YET
     def test_half_a_column_down_five_times_draws_the_status_of_notes_of_60_lines(self) -> None:
         assert _scenario([*_TO_CHARLIE, *[_HALF_DOWN] * 5]).rows[-1] == "Status: open"
 
-    @_NOT_YET
     def test_half_a_column_up_twice_from_the_end_draws_the_notes_from_their_line_22(self) -> None:
         keys = [*_TO_CHARLIE, *[_HALF_DOWN] * 5, _HALF_UP, _HALF_UP]
         assert _scenario(keys).rows[0] == "  Charlie note row 22"
@@ -169,25 +163,20 @@ class TestTheKeysBringEveryRowIntoView:
         keys = [*_TO_CHARLIE, *[_HALF_DOWN] * 5, *[_HALF_UP] * 5]
         assert _scenario(keys).rows[0] == "Title: Charlie"
 
-    @_NOT_YET
     def test_one_row_down_draws_the_notes_as_the_first_row(self) -> None:
         assert _scenario([*_TO_CHARLIE, _ROW_DOWN]).rows[0] == "Notes:"
 
-    @_NOT_YET
     def test_one_row_down_three_times_draws_the_second_line_of_notes_as_the_first_row(self) -> None:
         assert _scenario([*_TO_CHARLIE, *[_ROW_DOWN] * 3]).rows[0] == "  Charlie note row 02"
 
-    @_NOT_YET
     def test_one_row_up_after_two_down_draws_the_notes_as_the_first_row(self) -> None:
         assert _scenario([*_TO_CHARLIE, _ROW_DOWN, _ROW_DOWN, _ROW_UP]).rows[0] == "Notes:"
 
 
 class TestTheSelectedFieldStaysInViewWhenTheRowsMove:
-    @_NOT_YET
     def test_the_notes_are_selected_when_the_title_has_left_the_rows_shown(self) -> None:
         assert _scenario([*_TO_CHARLIE, _ROW_DOWN]).marked == "Notes:"
 
-    @_NOT_YET
     def test_j_after_the_middle_of_the_notes_draws_the_due_date_in_reverse(self) -> None:
         keys = [*_TO_CHARLIE, _HALF_DOWN, _HALF_DOWN, _HALF_DOWN, "j"]
         assert _scenario(keys).marked == "Due: 2027-03-01"
@@ -196,7 +185,6 @@ class TestTheSelectedFieldStaysInViewWhenTheRowsMove:
         keys = [*_TO_CHARLIE, _HALF_DOWN, _HALF_DOWN, _HALF_DOWN, "k"]
         assert _scenario(keys).marked == "Title: Charlie"
 
-    @_NOT_YET
     def test_h_after_the_middle_of_the_notes_brings_the_notes_back_as_the_first_row(self) -> None:
         keys = [*_TO_CHARLIE, _HALF_DOWN, _HALF_DOWN, _HALF_DOWN, "h"]
         assert _scenario(keys).rows[0] == "Notes:"
