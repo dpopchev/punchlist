@@ -42,3 +42,13 @@ side = "project"
 about = [
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0017 handed U-0017 back on 2026-12-28 with its one Task completed at one commit, 78a9802, by the developer's name and with no attribution; it landed at 2f290b5. The coordinator read the log of the branch and its whole change: the paragraph of the docstring of the screen of the panel of the keys, word for word the draft, and one new test of the app of the view that asserts the words \"not looked up\" are gone from it; no other line under the source. The lane's check: 1 failed before the change, 1 passed after; ruff, the format check and pyright clean; the four test files of the panel with the new one 146 passed. The lane confirmed each sentence against the lines of the app of the view it describes, the bindings, the check of the actions and the one place a screen is pushed; that priority bindings are looked up before those of the panel it took from the drafter's reading of Textual 8.2.8 and did not read again. The landing printed no governed line. No difference from the draft, no finding beyond U-0028, no word that is no term. The choices of U-0017#1 stay for the developer to review."
+noted = 2026-12-28 22:21:12+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+]
