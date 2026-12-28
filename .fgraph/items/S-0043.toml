@@ -19,6 +19,11 @@ depends_on = [
 filed_during = "S-0033"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0043 on 2026-12-28 in a clone of main at 338c9b4, the real punch in tmux on its own socket at 80 by 24 on a home folder with no store file and the shipped settings, each sequence once, class CONFIRMS. After j, j, l and j ten times, a frame after each: the task list Full task is drawn as A task with it all, A subtask, Press x: mark done, o and O: add a task, Press i: edit title, Press dd: delete, Press u: undo, Press i: edit detail, the step of the angle keys, Next: list Empty and last A done task. Two rows hold a sentence that leads on to a row: the first says to press j to go on to its subtask, and A subtask is the row below; Next: list Empty says \"Press j to go on to the done task below.\", and j selected A done task. The rows three to nine tell the reader to act on the step itself. The last row, A done task, says \"A done task stands below the open ones.\" and \"Press h, then j until Empty is selected.\", names no next task, and h then j selected the task list Empty; l and o there opened the row of the title of a new task, as the step above says. The whole detail of the last two rows is drawn. The demo store written at 338c9b4 against the one its first parent c46a22c writes differs in two lines alone, the notes of A done task and of Next: list Empty; no title, id, position or status and no other task differs. Exit 0 after q for every run, no Traceback. The coordinator read the kept notes of the eleven rows, the frame of Next: list Empty and the comparison of the two stores. Limits: the notes of the eleven rows were taken from the store file and the frames, and whether a sentence leads on was read by the runner and again by the coordinator; a demo store that already exists is not rewritten, so the change shows on a first run alone."
+on = 2026-12-28 21:00:06+00:00
+
 [criterion]
 given = "a home folder with no store file, on a punch that draws the completed tasks below the open ones"
 when = "punch runs and the tasks of the demo task list Full task are stepped through with j"
