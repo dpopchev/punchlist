@@ -14,6 +14,11 @@ agent = "haiku-u0014"
 commit = "f578d41"
 filed_during = "U-0011"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0014 on 2026-12-28 in clones of main at f578d41 and of its first parent 020d0ae, in the safe environment, class CONFIRMS. make check at f578d41 exited 0: \"4029 passed in 165.49s (0:02:45)\", \"[DONE] tests passed\", \"[DONE] all checks passed\". The ten slowest durations it printed hold no test of the functional test file of the keys of the task lists; the slowest are setups of the tests of the install, 19.18 s, and of the functional tests of the push, about 10 s, with two other agents at work on the machine. The collection gives 4029 tests at f578d41 and 4029 at its first parent, and no test id differs between the two. The one test run alone passed with 2.34 s for its call, 4.29 s in all. Its body, read: it gives the row of the title 1000 characters as one paste after the key o and 30 typed keys, 1030 in all, and asserts that the title of the saved task list is 1024 characters long. The coordinator read the kept end of make check, the counts and the body of the test. Limits: the baseline of 64 seconds is the lane's one run before the change, 64.43 s, and the drafter's three; no run removed the limit of the row to see the test fail; the Given of the item names main at 7676023 and a suite of about 14 minutes, which the parallel run of U-0020 had already cut."
+on = 2026-12-28 20:40:32+00:00
+
 [criterion]
 given = "main at 7676023, where the functional test of the title of a new task list cut to the limit of a title takes 64 seconds of a suite of about 14 minutes"
 when = "make check runs"
