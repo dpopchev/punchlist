@@ -40,13 +40,15 @@ commit = "37a93999e9446a869af3539ae53fc41f0309ac45"
 
 [[tasks]]
 id = "T-0231"
-state = "started"
+state = "completed"
 title = "Add the tour step that nests a task to the demo"
 description = "Adds the step to the task list Full task of the demo, after the step that edits the detail and before the step that leads to Empty; the new step takes the number 10 and the step that leads to Empty the number 11, its text untouched. The title of the new step is:\n> and <: subtask\nIts notes are these four lines, so the whole detail of the step is drawn in a terminal of 80 columns and 24 rows:\nPress l first: > makes the selected task the last subtask of the top-level task above.\n> does nothing on the first task, a task with subtasks or a subtask.\n< makes a subtask top-level again, below its former parent; on a top-level task it does nothing.\nWith the focus on a task list or the detail, both keys do nothing.\nThe title names both keys in the form of the step for o and O. The model tests of the step go in a new file, seen failing first. The model test of the step that edits the detail, which pins the step after it, is aimed at the new step and renamed. The mark of the functional guard is removed. No doc shows the text of a step, so no doc changes.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_detail_edit_step.py\ntests/demo/test_nest_step.py\ntests/functional/test_nest_tour.py\nOut of bounds: what the two keys do in the view, the keys of the other steps, the order of the other steps, the README, the title and the notes of any other step, a demo store that already exists."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_nest_step.py tests/demo/test_detail_edit_step.py tests/functional/test_nest_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the demo store with the step that nests a task in Full task, after the step that edits the detail and before the step that leads to Empty"
 created = 2026-12-28 18:03:55+00:00
 started = 2026-12-28 18:06:23+00:00
+completed = 2026-12-28 18:10:53+00:00
+commit = "1aaa2e810b11336d9847ca70d9425677d1e106fa"
 
 [[knowledge]]
 kind = "finding"
