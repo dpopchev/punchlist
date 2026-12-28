@@ -41,3 +41,15 @@ description = "Adds the step to the task list Arrange of the demo, after the ste
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_task_list_step.py tests/functional/test_task_list_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the demo store with the step that adds and deletes task lists in the task list Arrange, after the step that moves a task list up and before the step that moves a task"
 created = 2026-12-28 19:12:59+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0241 and T-0242 of S-0040 were filed from the draft of the drafter haiku-s0040, made in a clone of main at a98cbf8 on 2026-12-28; the demo module, the view modules and the tests of the demo are unchanged since. The coordinator read the report and the kept frame of the step at 80 by 24, and no line of the patches. The step stands in the task list Arrange as its fourth step, after Press K: list up and before J and K: move a task, with the title \"o, O and dd: a list\" and four lines of notes given word for word in T-0242; the two steps after it take the next numbers, ids and positions, and the demo goes from 23 tasks to 24. In the frame the whole detail is drawn, the notes over 13 rows, Due and Status, with three spare rows. The drafter tried each sentence on the real view in tmux: o added a task list below the selected one and O above it, selected at once; the title was typed on the bottom row, Enter saved it, Esc and an empty title added nothing; dd deleted an empty task list at once, and on one with tasks asked \"Delete this task list with its 7 tasks? y deletes, any other key keeps\", where n and Esc kept it and y deleted it; u brought back the deleted task list, an empty one and one with its tasks. Its runs: the guard 1 xfailed; the second Task 9 failed and 1 passed before its change and 10 passed after; make check 3761 passed in 157 s. For the developer to review: the title names three keys in 19 of the 20 characters the column draws, where \"o and O: add a list\" with dd in the notes alone is the other form; the step stands in Arrange and shifts two steps by one; the notes ask to try it, which changes the demo store as the other steps do; d as the answer to the question was not tried. One test of the notes, their length under 320 characters, passes before the step exists, as in S-0039. A slip of the drafter with nothing left behind: it kept its sample clone for a time under the folder of the worktrees, where the disk rule names the scratch folder, and removed it."
+noted = 2026-12-28 19:13:09+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task-list",
+]
