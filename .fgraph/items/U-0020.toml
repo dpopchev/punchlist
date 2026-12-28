@@ -1,0 +1,11 @@
+id = "U-0020"
+state = "backlog"
+title = "Cut the time of the test suite of make check from about 17 minutes to under 5"
+description = "Asked by the developer on 2026-12-28: time pytest, and put an Upkeep after the Backlog items to increase the performance of the tests. The baseline is what agents reported that day and is not yet a clean measure: a drafter's make check printed 3401 passed in 17 min 33 s while other agents ran, and every landing has taken about 15 minutes at its gate; one functional file of 30 tests took 4 minutes. A profile of the suite by a subagent follows this filing, and the baseline and the target of the title are rewritten in Backlog from what it measures and from the word of the developer, the target of 5 minutes being the coordinator's proposal. How the time is cut is the Tasks' to say, after the profile. No term of the record names the tests. Left out: dropping or weakening a test, a change of what the landing gate checks, and a CI pipeline."
+complexity = "medium"
+created = 2026-12-28 10:27:18+00:00
+
+[criterion]
+given = "a clone of main after make sync, on the machine of the developer with nothing else running"
+when = "make check runs"
+then = "it ends with all checks passed in under 5 minutes of wall time for its tests, with every test that ran before still collected and passing, none skipped, deselected or removed for the time it takes"
