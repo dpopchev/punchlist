@@ -1,5 +1,5 @@
 id = "S-0044"
-state = "backlog"
+state = "started"
 title = "A detail longer than its column is read whole in the view"
 description = "Filed during S-0038 by the coordinator on 2026-12-28 from a run of the drafter haiku-s0038 with the real punch at 80 by 24, on a sample task whose notes took about 25 rows: with the focus on the tasks or on the title the detail shows its first 20 rows and the rest is cut; with the due date selected the detail moves so that the due date is its last row, the title and the start of the notes leave the frame and the status is never drawn; a further j changes nothing. So since S-0027 gave j and k in the detail to its fields, the status of a long detail cannot be read in the view, nor the middle of notes longer than two columns of rows. Which keys bring the rows into view is not decided: j and k moving through long notes before they leave the field, or keys of their own. Left out: any change of the fields that are edited, the width of the columns, and a detail in a terminal of another size."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-28 06:01:16+00:00
+started = 2026-12-28 23:19:00+00:00
+agent = "sonnet-s0044"
 filed_during = "S-0038"
 amends = "S-0027"
 
