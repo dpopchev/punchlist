@@ -97,3 +97,15 @@ about = [
     "task",
     "setting",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0047 handed S-0047 back on 2026-12-28 with its five Tasks completed at five commits, 2b130f3, f6c2bed, 2cdf463, 0066ea2 and d562896, none with an attribution line, and it landed at de9195f. Checked by the coordinator: the log of the branch, the whole diff of the source, the README and the example environment file, and the kept frame of the run with no setting, which shows the two completed tasks marked hidden with their done mark below the open ones; the tests were not read. The lane's own runs, not repeated: its checks red then green per Task (30 xfailed; 26 passed and 26 xfailed; 56 passed; 985 passed of the view folders; 39 passed), the functional and view folders 1573 passed after the last Task, and three runs of the real command at 80x24 on an invented store: no setting, false, and the word maybe, which ended in one line and the exit status 1. Differences from the draft: the functional scenarios pass the value as a plain keyword, and five docstrings of the store and task modules say \"draws the shown tasks\" in place of \"shows no hidden task\". For the review of the developer: with the setting at false, x on an open parent leaves its open subtasks at the top level with no indent, between unrelated tasks, filed as S-0053; the README and the docstring of the toggle say that a task opened again is no longer hidden \"as at Google\", which nobody has checked and S-0049#1 settles; the leftovers of wording are filed as U-0021. One slip of the lane against its rules, with no effect: it waited on a process found by name with pgrep and stopped nothing."
+noted = 2026-12-28 12:29:36+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "setting",
+]
