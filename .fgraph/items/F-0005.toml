@@ -1,0 +1,21 @@
+id = "F-0005"
+state = "backlog"
+title = "Changes made on this machine and at Google Tasks reach each other, and none is overwritten unseen"
+description = "Asked by the developer on 2026-12-28 after his first pull from his own account: the push is missing, a push is to be disallowed as git disallows one, pull and push work as in git, and a conflict is settled with the marks +, - and ~. The tree was shown and agreed the same day. Read by the coordinator: punch push is refused while Google holds changes not yet pulled, as a push of git that is not a fast-forward; said so in the reply, with what would change the reading, a switch that turns the push off. Choices of the coordinator, shown to him: no forced push, which he named in his first request and which the pull before a push makes unneeded; a task deleted here is deleted at Google by the push, shown with - first; the order of the tasks made here is pushed, and a pull keeps it until then. Governed by U-0007#1, local first with Google the main target of the sync, and S-0006#2, the address of the API a setting so every test runs against a stand-in on this machine; F-0002#2 says Google gives no sync token, so what changed at Google is found by a listing. The login already asks for the scope that reads and writes. Left out: a forced push, a sync with a server other than Google Tasks, a sync that runs by itself, and the tour of the demo."
+about = [
+    "sync",
+    "pull",
+    "push",
+    "store",
+    "account",
+    "change",
+    "conflict",
+]
+created = 2026-12-28 08:47:54+00:00
+criteria = [
+    "punch status lists what changed on this machine since the last pull, one line per change, marked + for added, - for deleted and ~ for changed",
+    "punch push sends the changes of this machine to Google, and is refused with nothing sent while Google holds changes not yet pulled",
+    "punch pull with changes on this machine takes the changes of Google for everything not changed here and keeps the changes made here",
+    "a task changed on both sides is shown by punch pull as a conflict with both versions, nothing of it overwritten until one side is chosen for all conflicts",
+    "the conflicts left by a pull are settled one by one in the view, each by a key",
+]
