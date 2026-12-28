@@ -22,3 +22,13 @@ invariants = [
     "the demo holds a task that names ? and says what it does: it opens a panel that lists every key of the view, which ?, Esc and q close and j and k scroll",
     "every other task of the demo is as it was, and each still names a key of the view and what it does",
 ]
+
+[[tasks]]
+id = "T-0249"
+state = "backlog"
+title = "Add the functional guard of the tour step that names the keys panel"
+description = "Adds the functional test of the criterion of S-0042: the first run of punch with no store file, the keys pressed in the view, and the tasks the view draws, which must hold the step that names the keys panel on its row in the task list Start here, the sixth row, selected with l and then j five times. The test carries one strict mark of an expected failure, so it passes as an expected failure while the demo has no such step; the Task that adds the step removes the mark, and until then the landing gate refuses the work item. Every line of the new file is within 100 columns from its first commit, its docstring included.\nFiles it changes:\ntests/functional/test_keys_tour.py\nRead only: tests/functional/test_task_list_tour.py\nOut of bounds: the step and its notes, the demo module, the model tests of the demo, the keys of the other steps, the panel of the keys, the README."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_keys_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_keys_tour.py, the functional test of the criterion of S-0042 under one strict mark of an expected failure"
+created = 2026-12-28 19:45:28+00:00
