@@ -5,8 +5,7 @@ fake save that keeps what was saved; the setting through get_settings and the va
 app; the refusal through the real command in a subprocess whose HOME, XDG folders and paths are
 inside tmp_path, with no address to reach and no browser. The data is invented: one task list holds
 two open tasks, a completed task, two completed tasks Google marks hidden, and an open task Google
-marks hidden. A scenario names the value of the setting it gives to the app; the app takes no such
-value yet.
+marks hidden. A scenario names the value of the setting it gives to the app.
 """
 
 import asyncio
@@ -16,7 +15,6 @@ import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import pytest
 from textual.widgets import Static
@@ -30,10 +28,6 @@ from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
-
-_NOT_YET = pytest.mark.xfail(
-    strict=True, reason="S-0047: the view takes no setting that shows or hides the completed tasks"
-)
 
 
 def _task(id: str, title: str, position: str, *, done: bool = False, hidden: bool = False) -> Task:
@@ -92,17 +86,16 @@ class _Seen:
 def _app(saved: list[Store], show_completed: bool | str, after_done: AfterDone) -> ViewApp:
     """The app over the store, given the value of the setting show_completed.
 
-    The value of `_SETTINGS` is looked up by name in the settings, so a run before the setting
-    exists fails in the scenario.
+    The value of `_SETTINGS` is the one the settings hold, as the entry point gives it.
     """
-    value: Any = (
-        getattr(get_settings(), "show_completed", None)
-        if show_completed == _SETTINGS
-        else show_completed
-    )
-    extra: dict[str, Any] = {"show_completed": value}
+    value = get_settings().show_completed if show_completed == _SETTINGS else show_completed
     return ViewApp(
-        _STORE, Sync.LOCAL_ONLY, saved.append, lambda: "new", after_done=after_done, **extra
+        _STORE,
+        Sync.LOCAL_ONLY,
+        saved.append,
+        lambda: "new",
+        after_done=after_done,
+        show_completed=bool(value),
     )
 
 
@@ -147,124 +140,99 @@ def _task_of(store: Store, id: str) -> Task:
 
 
 class TestWithTheShippedDefault:
-    @_NOT_YET
     def test_every_completed_task_is_drawn_below_the_open_ones(self) -> None:
         assert list(_scenario(_to_row(_ALPHA)).rows) == _ALL_SHOWN
 
-    @_NOT_YET
     def test_a_completed_task_google_marks_hidden_is_drawn_marked_done(self) -> None:
         assert "[x] Delta done hidden" in _scenario(_to_row(_ALPHA)).rows
 
-    @_NOT_YET
     def test_an_open_task_google_marks_hidden_is_not_drawn(self) -> None:
         assert not any("Foxtrot" in row for row in _scenario(_to_row(_ALPHA)).rows)
 
-    @_NOT_YET
     def test_the_detail_of_a_completed_hidden_task_says_it_is_done(self) -> None:
         assert _scenario(_to_row(_DELTA)).detail[3].startswith("Status: done")
 
-    @_NOT_YET
     def test_the_detail_of_a_completed_hidden_task_starts_with_its_title(self) -> None:
         assert _scenario(_to_row(_DELTA)).detail[0] == "Title: Delta done hidden"
 
-    @_NOT_YET
     def test_the_bottom_edge_has_the_title_of_a_completed_hidden_task(self) -> None:
         assert _scenario(_to_row(_DELTA)).bottom == "Delta done hidden"
 
 
 class TestWithTheSettingTrue:
-    @_NOT_YET
     def test_every_completed_task_is_drawn_below_the_open_ones(self) -> None:
         assert list(_scenario(_to_row(_ALPHA), True).rows) == _ALL_SHOWN
 
-    @_NOT_YET
     def test_an_open_task_google_marks_hidden_is_not_drawn(self) -> None:
         assert not any("Foxtrot" in row for row in _scenario(_to_row(_ALPHA), True).rows)
 
 
 class TestWithTheSettingFalse:
-    @_NOT_YET
     def test_no_completed_task_is_drawn(self) -> None:
         assert list(_scenario(_to_row(_ALPHA), False).rows) == _OPEN_ONLY
 
-    @_NOT_YET
     def test_an_open_task_google_marks_hidden_is_not_drawn(self) -> None:
         assert not any("Foxtrot" in row for row in _scenario(_to_row(_ALPHA), False).rows)
 
-    @_NOT_YET
     def test_j_stays_on_the_last_open_task(self) -> None:
         assert _scenario([*_to_row(_BRAVO), "j", "j"], False).bottom == "Bravo open"
 
-    @_NOT_YET
     def test_x_takes_an_open_task_out_of_the_column(self) -> None:
         assert list(_scenario([*_to_row(_ALPHA), "x"], False).rows) == ["[ ] Bravo open"]
 
-    @_NOT_YET
     def test_the_task_that_took_the_row_is_selected_with_stay(self) -> None:
         assert _scenario([*_to_row(_ALPHA), "x"], False).selected == "> [ ] Bravo open"
 
-    @_NOT_YET
     def test_the_task_that_took_the_row_is_selected_with_follow(self) -> None:
         seen = _scenario([*_to_row(_ALPHA), "x"], False, AfterDone.FOLLOW)
         assert seen.selected == "> [ ] Bravo open"
 
-    @_NOT_YET
     def test_the_detail_and_the_edge_are_those_of_the_task_that_took_the_row(self) -> None:
         seen = _scenario([*_to_row(_ALPHA), "x"], False)
         assert (seen.detail[0], seen.bottom) == ("Title: Bravo open", "Bravo open")
 
-    @_NOT_YET
     def test_x_on_the_last_open_task_selects_the_one_before(self) -> None:
         assert _scenario([*_to_row(_BRAVO), "x"], False).selected == "> [ ] Alpha open"
 
-    @_NOT_YET
     def test_x_on_the_only_open_task_leaves_an_empty_column(self) -> None:
         assert _scenario([*_to_row(_ALPHA), "x", "x"], False).rows == ()
 
-    @_NOT_YET
     def test_u_brings_the_task_back_to_its_row(self) -> None:
         seen = _scenario([*_to_row(_ALPHA), "x", "u"], False)
         assert (list(seen.rows), seen.selected) == (_OPEN_ONLY, "> [ ] Alpha open")
 
-    @_NOT_YET
     def test_the_store_keeps_every_task_after_x(self) -> None:
         saved = _last_saved(_scenario([*_to_row(_ALPHA), "x"], False))
         assert [task.id for task in saved.lists[0].tasks] == [t.id for t in _STORE.lists[0].tasks]
 
-    @_NOT_YET
     def test_the_store_holds_the_task_as_completed_after_x(self) -> None:
         saved = _last_saved(_scenario([*_to_row(_ALPHA), "x"], False))
         assert _task_of(saved, "a").status is TaskStatus.COMPLETED
 
-    @_NOT_YET
     def test_the_store_is_as_it_was_after_x_and_u(self) -> None:
         saved = _last_saved(_scenario([*_to_row(_ALPHA), "x", "u"], False))
         assert saved == _STORE
 
 
 class TestXOnACompletedTaskGoogleMarkedHidden:
-    @_NOT_YET
     def test_it_is_drawn_open_among_the_open_tasks(self) -> None:
         rows = _scenario([*_to_row(_DELTA), "x"], True).rows
         assert rows[:3] == ("[ ] Alpha open", "[ ] Bravo open", "[ ] Delta done hidden")
 
-    @_NOT_YET
     def test_it_stays_shown_when_the_store_is_read_with_the_setting_false(self) -> None:
         saved = _last_saved(_scenario([*_to_row(_DELTA), "x"], True))
-        only_open: dict[str, Any] = {"show_completed": False}
-        assert "d" in [task.id for task in outline_tasks(saved.lists[0].tasks, **only_open)]
+        assert "d" in [
+            task.id for task in outline_tasks(saved.lists[0].tasks, show_completed=False)
+        ]
 
-    @_NOT_YET
     def test_the_store_holds_it_open(self) -> None:
         saved = _last_saved(_scenario([*_to_row(_DELTA), "x"], True))
         assert _task_of(saved, "d").status is TaskStatus.NEEDS_ACTION
 
-    @_NOT_YET
     def test_u_gives_the_column_back_as_it_was(self) -> None:
         seen = _scenario([*_to_row(_DELTA), "x", "u"], True)
         assert (list(seen.rows), seen.selected) == (_ALL_SHOWN, "> [x] Delta done hidden")
 
-    @_NOT_YET
     def test_an_open_task_google_marks_hidden_stays_hidden_after_it(self) -> None:
         seen = _scenario([*_to_row(_DELTA), "x"], True)
         assert not any("Foxtrot" in row for row in seen.rows)

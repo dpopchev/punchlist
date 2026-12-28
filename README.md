@@ -34,12 +34,14 @@ selected row would leave it, as in vim, so the selected row of each column stays
 brings the selected row back into the window. No mark shows the rows above or below the window.
 The detail breaks a line longer than its column into rows at the spaces, a row of the notes kept
 under its field, and its window counts those rows, so the selected field stays in sight too; notes
-longer than the terminal show the part the window holds. A task that Google marks hidden is not
-shown in the column of the tasks, nor in the detail or on the bottom edge, and no key shows it; a
-completed task is shown, marked `[x]`, below the open tasks. A subtask whose parent is hidden
-stands at the top level, and a task list whose tasks are all hidden reads as one with no task: its
-column is empty, and `l` and `Enter` put the focus on it, where `o` adds the first task. The store
-keeps every hidden task as it was, `punch pull` included. The line that says which sync is set up
+longer than the terminal show the part the window holds. A completed task is shown, marked `[x]`,
+below the open tasks, in the column of the tasks, in the detail and on the bottom edge, and so is a
+completed task that Google marks hidden, which it does for the tasks completed in its own clients;
+with the setting `show_completed` at `false` no completed task is shown. An open task that Google
+marks hidden is never shown, and no key shows it. A subtask whose parent is not shown stands at the
+top level, and a task list whose tasks are all not shown reads as one with no task: its column is
+empty, and `l` and `Enter` put the focus on it, where `o` adds the first task. The store keeps
+every task not shown as it was, `punch pull` included. The line that says which sync is set up
 stays under the frame. `h`, `l`, `Enter`, `J`, `K` and `q` act as before, and so do `j` and `k` in
 the other two columns.
 
@@ -124,9 +126,14 @@ at the place its position gives. Only the status is saved, so no position and no
 changes, and the change is saved to the store at once, so it holds after `q` and a new run. After
 `x` the selection stays on the row, so the task that takes the row is selected and the detail shows
 it; with the setting `after_done` at `follow` the selection goes with the task instead, and the
-detail keeps showing it. A task made open again keeps the completed time it had, so marked done
-again it gets that time back; one marked done here holds none, since the time is not read on this
-machine and no sync pushes it yet. The subtasks and the parent of the task keep their status. With
+detail keeps showing it. With `show_completed` at `false` a task marked done leaves the column, so
+the task that takes its row is selected, or the last one when it stood on the last row, whatever
+`after_done` says, and `u` brings it back; the store keeps it, completed. A completed task that
+Google marks hidden is opened by `x` like any other and stays shown: it is no longer marked hidden
+in the store, as at Google once a task is open again. A task made open again keeps the completed
+time it had, so marked done again it gets that time back; one marked done here holds none, since
+the time is not read on this machine and no sync pushes it yet.
+The subtasks and the parent of the task keep their status. With
 the focus on the task lists or on the detail, and on a task list that shows no task, `x` does
 nothing and saves nothing. No sync pushes the change yet, so `punch pull` refuses first, while the
 store holds a task marked since the last pull; asked to go on, it puts the status back as Google has
@@ -295,10 +302,12 @@ log_level = "INFO"
 open_browser = false
 login_wait_seconds = 300.0
 after_done = "stay"
+show_completed = true
 ```
 
 The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`,
-`PUNCHLIST_OPEN_BROWSER`, `PUNCHLIST_LOGIN_WAIT_SECONDS`, `PUNCHLIST_AFTER_DONE`), the file
+`PUNCHLIST_OPEN_BROWSER`, `PUNCHLIST_LOGIN_WAIT_SECONDS`, `PUNCHLIST_AFTER_DONE`,
+`PUNCHLIST_SHOW_COMPLETED`), the file
 `local/.env`, the file `local/config.toml` of the working folder, your config file, the file
 `PUNCHLIST_CONFIG_FILE` names or the shipped one, and the defaults.
 
@@ -309,9 +318,15 @@ The order, highest first: the environment variables (`PUNCHLIST_LOG_LEVEL`,
 moves a task between the open and the completed ones: with `stay`, the shipped value, it stays on
 the row, so the next task is selected; with `follow` it goes with the task.
 
+`show_completed` takes `true` or `false` and says whether the completed tasks are shown. With
+`true`, the shipped value, every completed task is shown below the open ones, those Google marks
+hidden too, since Google marks hidden the tasks completed in its own clients. With `false` none is
+shown: `x` on an open task takes it out of the column, and `u` brings it back. An open task that
+Google marks hidden is never shown, whatever the value.
+
 A config file that is no TOML, or a value of the wrong type, no log level or no value of
-`after_done` in a file or a variable, ends punch with one line that names the file or the variable
-and the setting, and exit status 1, before the view opens.
+`after_done` or `show_completed` in a file or a variable, ends punch with one line that names the
+file or the variable and the setting, and exit status 1, before the view opens.
 
 ## The Google client
 
