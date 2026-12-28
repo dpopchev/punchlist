@@ -40,7 +40,8 @@ def _step(
 
 
 def _start_here() -> StoredList:
-    """The first task list: the keys that move the focus and the selection, then the way out."""
+    """The first task list: the keys that move the focus and the selection, the panel of every
+    key, then the way out."""
     key = "punchlist:demo:start"
     return StoredList(
         TaskList(key, "Start here", ""),
@@ -84,12 +85,22 @@ def _start_here() -> StoredList:
             _step(
                 key,
                 6,
+                "Press ?: the keys",
+                "? opens a list of every key of the view, from any column.\n"
+                "It is longer than the screen: j and k go down and up through it "
+                "one line at a time.\n"
+                "? again, Esc or q closes it; q closes the list and does not leave punch.\n"
+                "While it is open, the other keys do nothing. Press ? now.",
+            ),
+            _step(
+                key,
+                7,
                 "Press q: leave",
                 "q leaves the view.\nThis tour is saved, so the next run shows it again.",
             ),
             _step(
                 key,
-                7,
+                8,
                 "Get your own tasks",
                 "After q, run punch login and then punch pull.\n"
                 "The pull stores the task lists of your Google account and replaces this "
