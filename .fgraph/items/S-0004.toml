@@ -18,6 +18,11 @@ depends_on = [
     "S-0002",
 ]
 
+[verified]
+answer = "yes"
+text = "Answered on 2026-12-28 from the run of the developer against his own Google account, as F-0001#1 decides, with the command as it is named now: with a stored token, punch logout ended with the exit status 0, and the punch login after it asked with a consent link again, so the token was gone from this machine; his word, yes to both questions of the coordinator. That the token was revoked at Google is read from the status alone: the logout ends with 0 only when Google answers the revoke request with a success or with the 400 of a token already invalid, and with 1 on any other answer; nobody looked at the third-party access of the account. No agent saw his token or ran the command against Google."
+on = 2026-12-28 10:24:27+00:00
+
 [criterion]
 given = "a stored token"
 when = "gtasks logout runs"
