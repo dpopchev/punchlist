@@ -48,6 +48,10 @@ _CHANGES = (
     "~ Foxtrot (Later)\n"
 )
 _NOT_SENT = "Nothing pushed: sending to Google is not built yet.\n"
+_KINDS_NOT_BUILT = (
+    "Nothing pushed: sending a task added, a task deleted, a task moved and a task list added "
+    "is not built yet.\n"
+)
 _PULL_FIRST = "Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.\n"
 _NEVER_PULLED = (
     "Nothing pushed: no pull is recorded in this store to compare with. Run punch pull first.\n"
@@ -268,14 +272,14 @@ class TestADryRunWhileGoogleHoldsWhatTheLastPullStored:
         assert ran.left_the_store_as_it_was(0)
 
 
-class TestAPushWhileSendingIsNotBuilt:
+class TestAPushOfAStoreThatHoldsChangesItCannotSendYet:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
         for server in _serving(_pages()):
             yield _push(server, tmp_path, _changed_store())
 
-    def test_it_prints_the_lines_and_says_nothing_was_pushed(self, ran: _Run) -> None:
-        assert ran.result.stdout == _CHANGES + _NOT_SENT
+    def test_it_prints_the_lines_and_names_the_kinds_not_built_yet(self, ran: _Run) -> None:
+        assert ran.result.stdout == _CHANGES + _KINDS_NOT_BUILT
 
     def test_the_exit_status_is_one(self, ran: _Run) -> None:
         assert ran.ended_with(1)

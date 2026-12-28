@@ -1,26 +1,30 @@
-"""The run of the push over fakes: what it reads, what it prints and the status it ends with.
+"""The run of the push over fakes: what it reads, what it sends, what it saves, what it prints and
+the status it ends with.
 
-Every effect is a fake over invented data, so no test reaches Google; the run is given no way to
-save the store and none to write to Google.
+Every effect is a fake over invented data, so no test reaches Google: the sending answers the
+task it is sent changed by the body, as Google answers a PATCH, and the saving keeps each store
+it is given.
 """
 
 import json
 from collections.abc import Mapping
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import pytest
 
 from punchlist.demo import demo_store
-from punchlist.http_json import HttpError
+from punchlist.http_json import HttpError, WriteMethod
 from punchlist.overview import STORE_NOT_READ
-from punchlist.push import NEVER_PULLED, NO_LOGIN, NOT_SENT, push_refusal, run
+from punchlist.push import NEVER_PULLED, NO_LOGIN, push_refusal, run
 from punchlist.status import NO_CHANGE
 from punchlist.store import (
     Store,
     StoredList,
+    local_change_count,
     pulled_store,
     store_to_text,
+    with_added_task,
     with_retitled_task,
     with_toggled_task,
 )
@@ -70,8 +74,28 @@ def _pages(tasks: tuple[Task, ...] = _TASKS) -> dict[str, dict[str, object]]:
     }
 
 
+_SET_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
+
+
+@dataclass(frozen=True)
+class Sent:
+    """One request that writes, as the fake of the sending was given it."""
+
+    method: WriteMethod
+    url: str
+    bearer: str
+    body: Mapping[str, object]
+
+
 class Push:
-    """One run of the push over fakes: the files, the pages of Google, and what was asked."""
+    """One run of the push over fakes: the files, the pages of Google, and what was asked, sent
+    and saved.
+
+    The sending answers the task of the address, as the pages hold it, changed by the body, with
+    the completed time `_SET_AT_GOOGLE` for a task marked completed; the write numbered
+    `failing_write`, counted from 1, raises HttpError 500, and `answer` given is answered as it is.
+    The saving keeps each store, or raises `save_error`.
+    """
 
     def __init__(
         self,
@@ -82,6 +106,9 @@ class Push:
         client: str | None = _CLIENT_TEXT,
         pages: Mapping[str, dict[str, object] | HttpError] | None = None,
         renewal: dict[str, object] | HttpError | None = None,
+        failing_write: int | None = None,
+        answer: dict[str, object] | None = None,
+        save_error: Exception | None = None,
     ) -> None:
         self.files: dict[Path, str] = {}
         if token is not None:
@@ -92,10 +119,15 @@ class Push:
             self.files[_STORE_PATH] = held
         self.pages = _pages() if pages is None else pages
         self.renewal = renewal
+        self.failing_write = failing_write
+        self.answer = answer
+        self.save_error = save_error
         self.lines: list[str] = []
         self.requests: list[str] = []
         self.bearers: list[str] = []
         self.posts: list[str] = []
+        self.sent: list[Sent] = []
+        self.saved: list[Store] = []
         self.status = run(
             client_path=_CLIENT_PATH,
             token_path=_TOKEN_PATH,
@@ -104,12 +136,34 @@ class Push:
             read_text=self._read_text,
             post_form=self._post_form,
             get_json=self._get_json,
+            send_json=self._send_json,
             write_token=self._write_text,
             remove_token=self._remove_text,
+            save=self._save,
             now=lambda: _NOW,
             out=self.lines.append,
             dry_run=dry_run,
         )
+
+    def _send_json(
+        self, method: WriteMethod, url: str, bearer: str, body: Mapping[str, object]
+    ) -> dict[str, object]:
+        self.sent.append(Sent(method, url, bearer, body))
+        if len(self.sent) == self.failing_write:
+            raise HttpError(500, "Backend Error")
+        if self.answer is not None:
+            return self.answer
+        task_id = url.rpartition("/")[2]
+        task = next(task for task in _TASKS if task.id == task_id)
+        answered = {**task_to_json(task), **body}
+        if answered["status"] == "completed" and answered["completed"] is None:
+            answered["completed"] = _SET_AT_GOOGLE
+        return answered
+
+    def _save(self, store: Store) -> None:
+        if self.save_error is not None:
+            raise self.save_error
+        self.saved.append(store)
 
     def _read_text(self, path: Path) -> str:
         if path not in self.files:
@@ -181,16 +235,141 @@ class TestADryRunWhileGoogleHoldsWhatTheLastPullStored:
         assert push.files[_STORE_PATH] == store_to_text(_CHANGED)
 
 
-class TestAPushWhileSendingIsNotBuilt:
+class TestADryRunSendsNothing:
+    @pytest.fixture
+    def push(self) -> Push:
+        return Push()
+
+    def test_it_sends_no_request_that_writes(self, push: Push) -> None:
+        assert push.sent == []
+
+    def test_it_saves_no_store(self, push: Push) -> None:
+        assert push.saved == []
+
+
+class TestAPushOfTasksChangedHere:
     @pytest.fixture
     def push(self) -> Push:
         return Push(dry_run=False)
 
-    def test_it_prints_the_lines_and_then_that_nothing_was_pushed(self, push: Push) -> None:
-        assert push.lines == [*_LINES, NOT_SENT]
+    def test_it_prints_the_lines_and_then_how_many_changes_it_sent(self, push: Push) -> None:
+        assert push.lines == [*_LINES, "Sent 2 changes to Google."]
+
+    def test_the_status_is_zero(self, push: Push) -> None:
+        assert push.status == 0
+
+    def test_it_sends_each_task_to_its_address_in_turn(self, push: Push) -> None:
+        assert [sent.url for sent in push.sent] == [
+            f"{_API}/lists/l1/tasks/a",
+            f"{_API}/lists/l1/tasks/b",
+        ]
+
+    def test_each_is_a_patch(self, push: Push) -> None:
+        assert {sent.method for sent in push.sent} == {WriteMethod.PATCH}
+
+    def test_each_is_sent_with_the_access_part_of_the_token(self, push: Push) -> None:
+        assert {sent.bearer for sent in push.sent} == {"access-1"}
+
+    def test_each_body_holds_what_changed_here(self, push: Push) -> None:
+        assert [dict(sent.body) for sent in push.sent] == [
+            {"title": "Alpha now"},
+            {"status": "completed"},
+        ]
+
+    def test_the_store_is_saved_after_each_task_sent(self, push: Push) -> None:
+        assert [local_change_count(store) for store in push.saved] == [1, 0]
+
+    def test_the_store_keeps_the_completed_time_google_set(self, push: Push) -> None:
+        assert push.saved[-1].lists[0].tasks[1].completed == _SET_AT_GOOGLE
+
+
+class TestAPushThatFailsAtTheSecondWrite:
+    @pytest.fixture
+    def push(self) -> Push:
+        return Push(dry_run=False, failing_write=2)
+
+    def test_it_says_in_one_line_what_was_sent_and_what_was_not(self, push: Push) -> None:
+        assert push.lines == [
+            *_LINES,
+            "Push stopped: 1 change sent, 1 not sent, the first of them ~ Bravo (One): "
+            "HTTP 500: Backend Error. Run punch push again to send the rest.",
+        ]
 
     def test_the_status_is_one(self, push: Push) -> None:
         assert push.status == 1
+
+    def test_the_store_saved_holds_the_change_sent_as_sent(self, push: Push) -> None:
+        assert [local_change_count(store) for store in push.saved] == [1]
+
+
+class TestAnAnswerThatHoldsNoTask:
+    @pytest.fixture
+    def push(self) -> Push:
+        return Push(dry_run=False, answer={})
+
+    def test_it_stops_at_the_first_with_the_cause(self, push: Push) -> None:
+        assert push.lines[-1] == (
+            "Push stopped: 0 changes sent, 2 not sent, the first of them ~ Alpha now (One): "
+            "the answer of Google could not be read: the task has no id. "
+            "Run punch push again to send the rest."
+        )
+
+    def test_it_saves_no_store(self, push: Push) -> None:
+        assert push.saved == []
+
+
+class TestAnAnswerOfAnotherTask:
+    def test_it_stops_at_the_first_with_the_cause(self) -> None:
+        push = Push(dry_run=False, answer=task_to_json(_task("z", "Zulu", "9")))
+        assert push.lines[-1] == (
+            "Push stopped: 0 changes sent, 2 not sent, the first of them ~ Alpha now (One): "
+            "the answer of Google could not be read: the answer is of another task. "
+            "Run punch push again to send the rest."
+        )
+
+
+class TestAStoreThatCannotBeSavedAfterASend:
+    @pytest.fixture
+    def push(self) -> Push:
+        return Push(dry_run=False, save_error=OSError("disk full"))
+
+    def test_it_says_google_took_the_change_and_the_next_push_asks_for_a_pull(
+        self, push: Push
+    ) -> None:
+        assert push.lines == [
+            *_LINES,
+            "Push stopped: 1 change sent, 1 not sent; Google took ~ Alpha now (One), but the "
+            "store could not be written: disk full. The next push will ask for a pull first.",
+        ]
+
+    def test_the_status_is_one(self, push: Push) -> None:
+        assert push.status == 1
+
+    def test_it_sends_nothing_more(self, push: Push) -> None:
+        assert len(push.sent) == 1
+
+
+class TestAStoreThatHoldsAKindNotBuiltYet:
+    @pytest.fixture
+    def push(self) -> Push:
+        added = with_added_task(_CHANGED, 0, 0, title="New", task_id="local-n", below=True)
+        return Push(store_to_text(added), dry_run=False)
+
+    def test_it_prints_the_lines_and_the_kind_not_built_yet(self, push: Push) -> None:
+        assert push.lines == [
+            "+ New (One)",
+            *_LINES,
+            "Nothing pushed: sending a task added is not built yet.",
+        ]
+
+    def test_the_status_is_one(self, push: Push) -> None:
+        assert push.status == 1
+
+    def test_it_sends_nothing(self, push: Push) -> None:
+        assert push.sent == []
+
+    def test_it_saves_nothing(self, push: Push) -> None:
+        assert push.saved == []
 
 
 class TestWhileGoogleHoldsAChangeNotYetPulled:
@@ -206,6 +385,12 @@ class TestWhileGoogleHoldsAChangeNotYetPulled:
 
     def test_the_status_is_one(self, push: Push) -> None:
         assert push.status == 1
+
+    def test_it_sends_nothing(self, push: Push) -> None:
+        assert push.sent == []
+
+    def test_it_saves_nothing(self, push: Push) -> None:
+        assert push.saved == []
 
 
 class TestWithNoStoredToken:
