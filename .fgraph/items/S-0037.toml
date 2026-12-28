@@ -1,5 +1,5 @@
 id = "S-0037"
-state = "started"
+state = "completed"
 title = "The tour of the demo has a step for undoing a change with u"
 description = "Filed by the coordinator on 2026-12-26 while the Tasks of S-0026 were filed: the draft of S-0026 leaves the demo and its tests untouched, so the tour has no step for u once u lands. It follows the steps filed for x, for o, for i and for dd, and the developer may have them worked as one item. Left out: any change of what u does, a step for a key that is not yet bound."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-26 19:40:32+00:00
 started = 2026-12-28 03:40:48+00:00
+completed = 2026-12-28 04:14:25+00:00
 agent = "haiku-s0037"
+commit = "e314e3a"
 depends_on = [
     "S-0026",
 ]
