@@ -47,3 +47,14 @@ about = [
     "task",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0239 and T-0240 of U-0013 were filed from the draft of the drafter haiku-u0013, made in a clone of main at fb199b6 on 2026-12-28, with one change by the coordinator; it read the report and no line of the patches. Confirmed by the drafter on the code: the wrong sentence stands in the section Subtasks of the README, at its lines 110 and 111, and says that a task drawn at the top level only because its parent is hidden takes > as any top-level task does; the function of the task module that makes a subtask gives the tasks back unchanged for any task that has a parent, and the one that makes a top-level task gives them back unchanged when the parent is not shown, both held by tests that pass; the one constant no test reads is _TO_CHARLIE of the functional tests of the angle keys, and no other name of the two test modules is unused. The sentence after the change: \"A task drawn at the top level only because its parent is hidden keeps its parent in the store, so `>` and `<` both leave it as it is.\" The change by the coordinator: the draft proved the README sentence with a new module of two tests, which would raise the count of the tests that the second invariant of U-0013 keeps, so the Task takes a check that reads the README itself and adds no test; the draft's own runs with its test were 2 failed before and 2 passed after, and make check 3752 passed. For the developer to review: the sentence keeps the word hidden of the criterion, where the standing line S-0047#3 speaks of a parent not shown, a completed parent while completed tasks are hidden included; S-0053 may change what stands at the top level and this sentence with it; U-0021 corrects other lines of the README on a task not shown. The open finding U-0013#1, on the two keys pressed one after the other, is left as it is and waits for the word of the developer."
+noted = 2026-12-28 18:29:17+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+]
