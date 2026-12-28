@@ -1,0 +1,16 @@
+id = "U-0022"
+state = "backlog"
+title = "The task module holds no counter of the changes of a task list that the tests alone call"
+description = "Found by the coordinator at the hand-back of S-0048 on 2026-12-28. Since S-0048 the store counts its changes as the length of the list of the changes and no longer calls the counter of the changed tasks of the task module, which stays as a wrapper of one line that seven test files call, about fifty times, and no source file does. A function kept for its tests alone is a second name for one reading. The step moves those tests to the list of the changes, or to its length, and removes the wrapper, every test kept. Left out: any change of what a change is, of the pull or of the status."
+about = [
+    "change",
+    "task",
+]
+complexity = "low"
+created = 2026-12-28 14:04:10+00:00
+filed_during = "S-0048"
+
+[criterion]
+given = "a store pulled from an account and then changed by a task marked done and a task retitled"
+when = "punch pull runs"
+then = "it refuses with the line that names 2 changes, as today, and the tests of the changes of a task list read the list of the changes, the task module holding no function that only they call"
