@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from contextlib import nullcontext
+from dataclasses import replace
 from functools import partial
 from typing import ClassVar, assert_never
 
@@ -27,9 +28,11 @@ from punchlist.view import (
     DueError,
     NewId,
     Past,
+    Scroll,
     View,
     added_list,
     added_task,
+    clamped_top,
     column_rows,
     deleted_list,
     deleted_task,
@@ -55,6 +58,7 @@ from punchlist.view import (
     opens_title_row,
     outdent_selected_task,
     recorded_change,
+    scrolled_view,
     selected_row,
     selected_row_at,
     shown_window,
@@ -79,7 +83,8 @@ class ColumnText(Static):
     moved only when the selected row would leave them; given none, it shows every row from the top.
     Given `selected_at`, the selected row is asked for at the width of each paint in place of
     `selected`, and a highlighted row, when there is one, is that row: the rows of the detail
-    wrap, so the row of its selected field depends on the width.
+    wrap, so the row of its selected field depends on the width. Given a `top`, the window starts
+    at that row, kept inside the rows, whatever row is selected, until it is given none again.
     """
 
     def __init__(
@@ -89,6 +94,7 @@ class ColumnText(Static):
         *,
         selected: int | None = None,
         selected_at: RowAt | None = None,
+        top: int | None = None,
         id: str | None = None,
         classes: str | None = None,
     ) -> None:
@@ -97,7 +103,13 @@ class ColumnText(Static):
         self._row = row
         self._selected = selected
         self._selected_at = selected_at
+        self._set_top = top
         self._top = 0
+
+    @property
+    def top(self) -> int:
+        """The index of the first row shown at the last paint or draw."""
+        return self._top
 
     def show(
         self,
@@ -106,16 +118,18 @@ class ColumnText(Static):
         *,
         selected: int | None = None,
         selected_at: RowAt | None = None,
+        top: int | None = None,
     ) -> None:
         """Draw the rows of `rows_at`, the row at that index highlighted, at the next paint.
 
-        The window moves at once to the selected row, so a key pressed after another is read
-        against the window the first one left.
+        The window moves at once to the selected row, or to the `top` given, so a key pressed
+        after another is read against the window the first one left.
         """
         self._rows_at = rows_at
         self._row = row
         self._selected = selected
         self._selected_at = selected_at
+        self._set_top = top
         self._shown()
         self.refresh()
 
@@ -132,6 +146,10 @@ class ColumnText(Static):
         row = self._row if self._selected_at is None or self._row is None else selected
         if selected is None:
             return 0, rows, row
+        if self._set_top is not None:
+            height = self.content_size.height
+            self._top = clamped_top(len(rows), height, self._set_top)
+            return self._top, rows[self._top : self._top + max(height, 0)], row
         window = shown_window(rows, selected, self.content_size.height, self._top)
         self._top = window.top
         return window.top, list(window.rows), row
@@ -274,6 +292,7 @@ class KeysScreen(ModalScreen[None]):
 _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above", "help"}
     | {"edit", "enter", "delete", "undo", "left", "right", "quit", "indent", "outdent"}
+    | {"scroll_half_down", "scroll_half_up", "scroll_row_down", "scroll_row_up"}
 )
 
 
@@ -290,6 +309,12 @@ def _rows_at(view: View, store: Store, column: Column) -> RowsAt:
 def _selected_at(view: View, store: Store, column: Column) -> RowAt:
     """The row one column of the view has selected, by the width it draws at."""
     return lambda width: selected_row_at(view, store, column, width)
+
+
+def _top_set(view: View, column: Column) -> int | None:
+    """The first row a scroll key set for one column: the detail alone has one, and only until
+    another key is pressed."""
+    return view.detail_top if column is Column.DETAIL else None
 
 
 def _highlighted(view: View, column: Column) -> int | None:
@@ -321,15 +346,20 @@ class ViewApp(App[None]):
     leave it, so the selected row of each column is always shown. The selected row of the focused
     column is drawn in reverse; in the detail it is the first row of the selected field, the title,
     the notes or the due date, which the detail shows for every task. j and k move inside the
-    focused column, from field to field in the detail; l moves the focus to the right and h to the
-    left, and Enter moves it to the right but in the detail, where it edits as i does; q leaves. J
-    and K move the selected task list, with the focus on the task lists, or the selected task, with
-    the focus on the tasks, one place down or up among the tasks of its own group, the open ones or
-    the completed ones, which the column draws below the open ones, and save the order at once. x,
-    with the focus on the tasks, marks the selected task done, or open again, and saves the change
-    at once: a task marked done goes down among the completed ones and one opened again back among
-    the open ones, at the place its position gives, and the selection stays on the row, or goes
-    with the task, as `after_done` says; with the focus elsewhere x does nothing.
+    focused column, from field to field in the detail; with the focus on a detail whose rows do not
+    all fit its column, Ctrl+d and Ctrl+u scroll its rows by half the column, down and up, and
+    Ctrl+e and Ctrl+y by one row, until another key is pressed, and a scroll that takes every row of
+    the field selected out of the column selects the field of the row now first, or last, shown;
+    with the focus elsewhere, or a detail that fits, they move nothing; l moves the focus to the
+    right and h to the left, and Enter moves it to the right but in the detail, where it edits as i
+    does; q leaves. J and K move the selected task list, with the focus on the task lists, or the
+    selected task, with the focus on the tasks, one place down or up among the tasks of its own
+    group, the open ones or the completed ones, which the column draws below the open ones, and
+    save the order at once. x, with the focus on the tasks, marks the selected task done, or open
+    again, and saves the change at once: a task marked done goes down among the completed ones and
+    one opened again back among the open ones, at the place its position gives, and the selection
+    stays on the row, or goes with the task, as `after_done` says; with the focus elsewhere x does
+    nothing.
     o and O, with the focus on the tasks, open a row at the bottom
     for the title of a new task below or above the selected one: the keys type their letters there
     and move nothing, Enter saves the task at once and selects it, and Esc, or Enter on a title that
@@ -401,6 +431,10 @@ class ViewApp(App[None]):
         Binding("enter", "enter", "Edit or right", show=False, priority=True),
         Binding("q", "quit", "Quit"),
         Binding("question_mark", "help", "Keys", priority=True),
+        Binding("ctrl+d", "scroll_half_down", "Half down", show=False, priority=True),
+        Binding("ctrl+u", "scroll_half_up", "Half up", show=False, priority=True),
+        Binding("ctrl+e", "scroll_row_down", "Row down", show=False, priority=True),
+        Binding("ctrl+y", "scroll_row_up", "Row up", show=False, priority=True),
     ]
 
     def __init__(
@@ -441,6 +475,7 @@ class ViewApp(App[None]):
                     _highlighted(self._view, column),
                     selected=selected_row(self._view, column),
                     selected_at=_selected_at(self._view, self._store, column),
+                    top=_top_set(self._view, column),
                     id=column.value,
                     classes=_classes(self._view, column),
                 )
@@ -457,8 +492,13 @@ class ViewApp(App[None]):
         frame.border_title = Content(edges.top) if edges.top else None
         frame.border_subtitle = Content(edges.bottom) if edges.bottom else None
 
-    def _move(self, view: View) -> None:
-        """Keep the view and draw it: titles, rows, the highlight, and `focused` on the focus."""
+    def _move(self, view: View, *, scrolled: bool = False) -> None:
+        """Keep the view and draw it: titles, rows, the highlight, and `focused` on the focus.
+
+        Any key but a scroll key draws the detail from the field selected, so the top a scroll
+        key set is dropped unless the view is `scrolled`.
+        """
+        view = view if scrolled else replace(view, detail_top=None)
         self._view = view
         self._title(self.query_one("#frame", Horizontal))
         for column in Column:
@@ -468,6 +508,7 @@ class ViewApp(App[None]):
                 _highlighted(view, column),
                 selected=selected_row(view, column),
                 selected_at=_selected_at(view, self._store, column),
+                top=_top_set(view, column),
             )
             widget.set_class(column is view.focus, "focused")
 
@@ -524,6 +565,29 @@ class ViewApp(App[None]):
     def action_up(self) -> None:
         """Move the selection of the focused column up, or select the field of the detail before."""
         self._move(moved_up_view(self._view, self._store))
+
+    def _scroll(self, scroll: Scroll) -> None:
+        """Scroll the detail, with the focus on it, from the first row it shows now; elsewhere,
+        or where its rows fit the column, nothing changes."""
+        detail = self.query_one("#detail", ColumnText)
+        size = (detail.content_size.width, detail.content_size.height)
+        self._move(scrolled_view(self._view, self._store, size, detail.top, scroll), scrolled=True)
+
+    def action_scroll_half_down(self) -> None:
+        """Scroll the detail down by half its height."""
+        self._scroll(Scroll.HALF_DOWN)
+
+    def action_scroll_half_up(self) -> None:
+        """Scroll the detail up by half its height."""
+        self._scroll(Scroll.HALF_UP)
+
+    def action_scroll_row_down(self) -> None:
+        """Scroll the detail down by one row."""
+        self._scroll(Scroll.ROW_DOWN)
+
+    def action_scroll_row_up(self) -> None:
+        """Scroll the detail up by one row."""
+        self._scroll(Scroll.ROW_UP)
 
     def action_move_down(self) -> None:
         """Move the selected task list or task one place down, saved at once."""

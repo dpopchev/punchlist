@@ -139,12 +139,17 @@ def _unlisted(panel: str) -> list[str]:
     """The keys of the bindings of the app that no row of the panel names."""
     listed = {key for row in _rows(panel) for key in row[_KEY_COLUMN].split()}
     listed |= {char for key in listed for char in key}
-    wanted = {
-        "Enter" if binding.key == "enter" else key_to_character(binding.key) or binding.key
-        for binding in ViewApp.BINDINGS
-        if not isinstance(binding, tuple)
-    }
+    wanted = {_named(binding.key) for binding in ViewApp.BINDINGS if not isinstance(binding, tuple)}
     return sorted(wanted - listed)
+
+
+def _named(key: str) -> str:
+    """A key of a binding as the panel names it: a character, Enter, or a letter after Ctrl+."""
+    if key == "enter":
+        return "Enter"
+    if key.startswith("ctrl+"):
+        return "Ctrl+" + key.removeprefix("ctrl+")
+    return key_to_character(key) or key
 
 
 def _without_what_it_does(panel: str) -> list[str]:
