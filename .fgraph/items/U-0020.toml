@@ -38,3 +38,10 @@ text = "The one Task T-0229 of U-0020 was filed from the draft of the drafter so
 noted = 2026-12-28 17:03:33+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-u0020 handed U-0020 back on 2026-12-28 with its one Task completed at one commit, 7aee43f, with no attribution line, and it landed at 72fd390 with no line of a governing decision printed. The coordinator read the log of the branch, the whole diff with the lock file, and the kept run of the suite. The check was red before, 2 failed, and green after, 2 passed. The lane's one run of the pytest line that make test prints, in parallel on 14 cores at a load of 4 before and 11 after: 3624 passed in 152.62 s, 155 s of wall time, no test failing in parallel. The change: the test target of make passes the number of workers from the variable TEST_WORKERS, one per core by default and 1 for a serial run; pytest-xdist 3.9.0 is a development dependency and brings execnet 2.1.2, with no other change of the lock file; no existing test file changed; the pytest options of the project file and the quick and integration targets stay as they were. The slowest tests of that run, for the review of the tests the developer asked for the same day: the setup of the install tests, 6 to 12 s each, and two tests of the scrolling of the panel of the keys, about 6 s each."
+noted = 2026-12-28 17:31:47+00:00
+mark = "open"
+side = "process"
