@@ -26,3 +26,13 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/tour_first_run.py, the one function of the first run that the four tour tests import in place of their own copy"
 created = 2026-12-28 22:33:26+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task T-0266 of U-0018 was filed from the draft of the drafter haiku-u0018, made in a clone of main at 36bd8b0 on 2026-12-28; the coordinator read the report and no line of the patch. Found: nine functional tests of tour steps hold the same helper of the first run, byte for byte, with the same store path; the test of the steps of Full task holds another helper and is no copy. The Task changes the four files U-0018 names, the steps for x, for o and O, for i and for dd; the five others are U-0029, filed in the same turn, since widening to nine changes the scope of U-0018. The shared helper stands in a helper module of the functional tests of its own, imported by its plain name as the stand-in of Google is, and is the copy as it was under a public name. The check: a new test of the package of three tests reads the sources and asserts that none of the four defines a helper of its own, that each imports the shared one, and that the helper module defines it; every file of the Task being a test file, the check passes on its first run and the Task is a guard, proven by three sample edits of the drafter, each failing one of the three tests: a copy put back, an import from another module, the shared function renamed. One change of the coordinator to the draft: the check also runs the four tour tests, so it shows them passing, 7 tests in all. The ids of the four files are the same before and after, 4 passed before and after; the suite collects 4161 before and 4164 after, the three new tests of the package, which the coordinator read as within the Then, whose count is of the tests of those files. make check on the sample 4164 passed in 145 s. What the test of the package cannot see: a copy under another name, a copy inside a test, a changed body of the helper. For the developer to review: the names of the helper and of its module. Slips of the drafter with no effect: it read files with cat and a one-off script in its clone, no file rewritten that way."
+noted = 2026-12-28 22:33:41+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+]
