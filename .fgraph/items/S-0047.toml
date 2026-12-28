@@ -109,3 +109,21 @@ about = [
     "task",
     "setting",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A completed task is shown while the setting show_completed is true, its shipped value, whether Google marks it hidden or not, and no completed task is shown while it is false; an open task that Google marks hidden is never shown. A task not shown is not in the column of the tasks, not in the detail, not on the bottom edge of the frame, and never a sibling in a move by J or K. What S-0020#2 ruled beside that stays: under each parent the tasks stand by position compared as text, a tie settled by id, the open ones first and the completed ones below them since S-0033, each subtask under its parent and indented, a completed task marked [x] and the others [ ]; a task whose parent is not shown stands at the top level so no shown task is dropped, which S-0053 is filed to change; and the store keeps every task not shown as it was. One thing the store no longer keeps: x on a completed task that Google marks hidden opens it and clears that mark, so it stays shown. Why: after his first pull on 2026-12-28 the developer could not see the tasks completed in the clients of Google, which Google marks hidden, and asked for a setting that says whether the completed tasks are hidden; S-0047 landed it at de9195f with the rule in one function of the module of the task. This replaces the part of S-0020#2 that showed no hidden task at all. Not taken: a key that shows or hides the completed tasks for one run, showing an open hidden task, a setting per task list. Decided by the developer on 2026-12-28, written by the coordinator."
+noted = 2026-12-28 12:29:50+00:00
+mark = "standing"
+side = "project"
+about = [
+    "task",
+    "view",
+    "setting",
+]
+governs = [
+    "src/punchlist/task.py",
+]
+supersedes = [
+    "S-0020#2",
+]
