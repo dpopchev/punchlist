@@ -13,7 +13,7 @@ pytestmark = pytest.mark.model
 
 _LIST_TITLE_WIDTH = 10  # 12 wide inside at 80 columns, 16 at 110; the mark takes two
 _TASK_TITLE_WIDTH = 20  # 28 wide inside at 80 columns, 40 at 110; mark, box and depth take 8
-_KEYS = ("j", "k", "h", "l", "Enter", "q", "J", "K", "x", "i")
+_KEYS = ("j", "k", "h", "l", "Enter", "q", "J", "K", "x", "i", "dd")
 # A key names a key when it stands alone: no letter, digit or underscore on either side of it.
 _KEY_WORD = re.compile(r"(?<!\w)(" + "|".join(_KEYS) + r")(?!\w)")
 _GOOGLE_ID = re.compile(r"[A-Za-z0-9_-]+")

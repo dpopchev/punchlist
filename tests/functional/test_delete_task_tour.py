@@ -20,10 +20,7 @@ from punchlist.view_app import ViewApp
 
 _STORE_PATH = Path("/fake/data/store.json")
 
-_NOT_YET = pytest.mark.xfail(
-    strict=True, reason="the step that presses dd is added by the next Task of S-0036"
-)
-pytestmark = [pytest.mark.functional, _NOT_YET]
+pytestmark = pytest.mark.functional
 
 
 def _first_run_tasks(keys: Sequence[str]) -> str:
