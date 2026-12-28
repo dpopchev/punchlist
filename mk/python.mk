@@ -88,9 +88,12 @@ endef
 # K=<expression> is pytest's -k, the selector the check of a Task of fgraph names.
 M ?=
 K ?=
+# TEST_WORKERS is the number of pytest-xdist workers of make test: auto is one per core, 1 runs
+# the tests in turn (TEST_WORKERS=1 with -x or -s to read a failure in order).
+TEST_WORKERS ?= auto
 .PHONY: test
-test: ## Pytest with doctests (M=<marker> one category, K=<expression> matching tests)
-	$(call _pytest,-m "$(if $(M),$(M),not integration)" $(if $(K),-k "$(K)"))
+test: ## Pytest with doctests, in parallel (M=<marker> one category, K=<expression> matching tests, TEST_WORKERS=<workers>)
+	$(call _pytest,-n $(TEST_WORKERS) -m "$(if $(M),$(M),not integration)" $(if $(K),-k "$(K)"))
 	$(call log_done,tests passed)
 
 .PHONY: test-quick
