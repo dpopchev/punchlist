@@ -15,13 +15,13 @@ from pathlib import Path
 
 from punchlist.task import (
     BaseTask,
+    Mark,
     Task,
     TaskError,
     added_tasks,
     base_task_from_json,
     base_task_to_json,
     based_tasks,
-    changed_task_count,
     dated_tasks,
     indented_tasks,
     moved_down_tasks,
@@ -30,6 +30,7 @@ from punchlist.task import (
     outdented_tasks,
     removed_tasks,
     retitled_tasks,
+    task_changes,
     task_from_json,
     task_to_json,
     toggled_tasks,
@@ -126,20 +127,70 @@ class Store:
         return sum(len(stored.tasks) for stored in self.lists)
 
 
+@dataclass(frozen=True)
+class Change:
+    """One change made on this machine since the last pull: a task or a task list added, changed
+    or deleted.
+
+    The title is that of the task or of the task list, and `task_list` the title of the task list
+    the task is in, None when the change is of the task list itself.
+    """
+
+    mark: Mark
+    title: str
+    task_list: str | None
+
+
+def local_changes(store: Store) -> tuple[Change, ...]:
+    """The changes the store holds that were made on this machine since the last pull: the one
+    home of what a change is, which `local_change_count` counts and `punch status` lists.
+
+    The task lists come in the order of the store, and in each the added changes come first, then
+    the changed, then the deleted, a change of the task list itself before those of its tasks of
+    that mark. A change is a task that differs from its entry in the base of its list or has none,
+    as one added here, and an entry that has no task (`task_changes`); a task list whose title
+    differs from the base title is changed, one; a task list made here, which holds an empty base
+    and no base title, is added, and so is each task added to it; a task list removed here is
+    deleted, with one change for each task its base held, as a task removed with its subtasks is
+    one for each, and comes after the task lists held, in the order they were removed. A task list
+    with no base holds none, a rename edited back is none, and moving a task list changes nothing.
+    A task list removed before its title was kept is named by an empty title.
+    """
+    changes: list[Change] = []
+    for stored in store.lists:
+        title = stored.task_list.title
+        own = {Mark.ADDED: _made_here(stored), Mark.CHANGED: _renamed(stored)}
+        tasks = task_changes(stored.tasks, stored.base)
+        for mark in Mark:
+            changes.extend([Change(mark, title, None)] * own.get(mark, 0))
+            changes.extend(
+                Change(mark, change.title, title) for change in tasks if change.mark is mark
+            )
+    for gone in store.removed:
+        changes.append(Change(Mark.DELETED, gone.title, None))
+        titles = (*gone.task_titles, *[""] * gone.task_count)[: gone.task_count]
+        changes.extend(Change(Mark.DELETED, each, gone.title) for each in titles)
+    return tuple(changes)
+
+
 def local_change_count(store: Store) -> int:
     """How many changes the store holds that were made on this machine since the last pull.
 
-    The sum, over its task lists, of the tasks that differ from the base of their list or have no
-    entry in it, as one added here, and of the task lists whose title differs from the base title,
-    one each; a task list made here, which holds an empty base and no base title, counts one and
-    one for each task added to it; a task list removed here counts one and one for each task its
-    base held, as a task removed with its subtasks counts one for each. A task list with no base
-    holds none, a rename edited back is none, and moving a task list changes no count.
+    The number of the changes `local_changes` gives, so the count the pull refuses by and the lines
+    `punch status` prints are one reading of the store.
     """
-    return sum(
-        changed_task_count(stored.tasks, stored.base) + _renamed(stored) + _made_here(stored)
-        for stored in store.lists
-    ) + sum(1 + gone.task_count for gone in store.removed)
+    return len(local_changes(store))
+
+
+def never_pulled(store: Store) -> bool:
+    """Whether the store holds no pull: none of its task lists holds a base and none is removed.
+
+    The demo, a store written before the base was kept, a store with no task list and one that
+    only holds task lists made here with no base to hold them against are as that, so there is
+    nothing a change could be compared with. A store a pull wrote from an account with no task
+    list is as that too.
+    """
+    return not store.removed and all(stored.base is None for stored in store.lists)
 
 
 def _made_here(stored: StoredList) -> int:
