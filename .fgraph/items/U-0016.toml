@@ -17,3 +17,12 @@ filed_during = "S-0033"
 given = "main with the setting after_done landed"
 when = "make check runs"
 then = "it passes with the same behavior of punch, and the module of the view imports nothing from the settings module"
+
+[[tasks]]
+id = "T-0260"
+state = "backlog"
+title = "Move the enum of the two words of after_done into a module of its own"
+description = "The enum of the two words of the setting after done, stay and follow, moves as it is out of the settings module into a small module of its own that holds nothing else, and the settings module takes the enum from there. The module of the view takes the enum from that small module instead of from the settings module. A new test reads the source of the module of the view with the ast module and asserts that it imports nothing from the settings module, so it fails while the view still imports from there. The setting, its values, its variable, its key in the config file and every line punch prints stay as they are; the app of the view and the tests that take the enum from the settings module keep doing so, since the settings module still holds the name.\nFiles it changes:\nsrc/punchlist/after_done.py\nsrc/punchlist/config.py\nsrc/punchlist/view.py\ntests/package/test_view_reads_no_settings.py\nRead only: tests/package/test_store_reads_no_outline.py, tests/package/test_view_reaches_nothing.py, src/punchlist/view_app.py\nOut of bounds: the app of the view, the entry module, the shipped config file, the README, the test files that import the enum from the settings module."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_view_reads_no_settings.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/view.py, the view module taking the enum of the two words of after_done from its own small module and nothing from the settings module"
+created = 2026-12-28 21:46:36+00:00
