@@ -1,0 +1,21 @@
+id = "B-0024"
+state = "backlog"
+title = "A task added below a task moved keeps its place when a push stops between them and is run again"
+description = "The same cause as B-0021, met with one task added and one moved in place of two added: a task whose position Google gave sorts as text against the positions made on this machine of its siblings not yet sent, so after a stop the store draws them in another order and the push run again sends that order. Read by the coordinator in the kept run of the lane. In the random runs of the drafter against a model of the reference, 118 of 1435 pushes stopped at a random write and run again ended in another order than the view drew, and none of the pushes that ran through. Only the order is touched: no title, note, date, status or deletion. The fix of B-0021 and of this item is likely one change, and the two may be drafted together and stay two items. Left out: a push that runs through, and what Google itself does with the positions of other siblings."
+about = [
+    "push",
+    "change",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-28 21:35:07+00:00
+depends_on = [
+    "S-0057",
+]
+filed_during = "S-0057"
+
+[criterion]
+observed = "Seen by the lane sonnet-s0057 with the real command against a stand-in on the loopback, the store holding the tasks Alpha, Bravo, Charlie and Delta with two subtasks, then Alpha moved below Bravo, Golf added below Alpha, Charlie retitled and Delta deleted, the stand-in answering the second write with the status 500. The first punch push prints the lines of the changes and \"Push stopped: 1 change sent, 5 not sent, the first of them + Golf (Errands): HTTP 500: Backend Error. Run punch push again to send the rest.\" and exits with the status 1, the move of Alpha sent. The store then draws Bravo, Golf, Alpha, Charlie now. The second punch push prints \"Sent 5 changes to Google.\" and exits with the status 0, its insert of Golf naming Bravo as the previous sibling, and the stand-in ends in the order Bravo, Golf, Alpha, Charlie now."
+expected = "After the stop the store draws Bravo, Alpha, Golf, Charlie now, as before the push; the second punch push prints \"Sent 5 changes to Google.\" and exits with the status 0, its insert of Golf naming Alpha as the previous sibling, and the stand-in ends in the order Bravo, Alpha, Golf, Charlie now."
+steps = "The steps cannot be written as plain commands from an empty repository: they need a stand-in for Google Tasks on the loopback that answers one chosen write with the status 500, an invented token and client file, and changes of the store made through the functions of the store, which no command of the shell holds. In words: pull four top-level tasks from the stand-in, move the first below the second, add a task below the moved one, make the stand-in fail the second write, run punch push, then let the stand-in answer and run punch push again. The first Task of this item writes them as a functional test on the shared stand-in of the functional tests."
+seen_on = "df313f2"
