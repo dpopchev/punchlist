@@ -19,6 +19,11 @@ depends_on = [
 filed_during = "S-0029"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0040 on 2026-12-28 in a clone of main at f9f982e, the real punch in tmux on its own socket at 80 by 24 on a home folder with no store file, each sequence once, class CONFIRMS. Invariant 1: after j l j j j the step \"o, O and dd: a list\" is selected, fourth in Arrange, its four lines of notes, Due and Status all drawn; tried key by key on fresh demos, h then o with a typed title and Enter added a task list directly below the selected one, selected at once, the bottom row reading \"Title of the new task list: Enter saves, Esc cancels\"; O added one above the selected task list; o then a title and Esc added nothing; dd on the empty new task list deleted it at once with no question and u brought it back; dd on Start here showed once \"Delete this task list with its 7 tasks? y deletes, any other key keeps\", where n and d kept the task list and y deleted it, and u brought it back with its 7 tasks. Invariant 2: the demo store written at f9f982e against the one its first parent 4fc08e2 writes differs in Arrange alone, 6 tasks against 5: the new task under the id and position that J and K: move a task had, and that step and Order is saved under the next ids and positions with their titles and notes unchanged; the tasks of Start here, Full task and Empty are identical. Exit 0 after q for both, no Traceback. The coordinator read the kept frame of the question, the frame after u and the comparison of the two stores. Limit: that each task names a key was read by the runner from the titles and the first 60 characters of the notes; the three tasks of Full task that show a task and no key, A task with it all, A subtask and A done task, are unchanged from before. A demo store that already exists is not rewritten, so the step shows on a first run alone."
+on = 2026-12-28 19:30:26+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
