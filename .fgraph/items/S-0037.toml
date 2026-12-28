@@ -19,6 +19,11 @@ depends_on = [
 filed_during = "S-0026"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0037 on 2026-12-28 in a clone of main at e8ba257, which holds e314e3a, with the real punch in tmux at 80 by 24 on a home folder with no store file; three kept frames and the written store read by the coordinator. Invariant 1: Full task shows \"Press u: undo\" after \"Press dd: delete\" and before \"Next: list Empty\", with its four note lines whole in the detail; x on it marks it done and moves it below the open tasks, u opens it again on its row and selects it; on \"Press x: mark done\", x then J on the task that took its row, the first u takes back the J alone and the second u takes back the x, one change per press; q exits 0. A second run on the store the first wrote: the frame after u is identical to the frame before it and the md5 of the store file is the same before the run, after u and after q; exit 0. Invariant 2: the store the first run wrote holds 21 tasks in Start here (7), Arrange (5) and Full task (9), Empty holding none, and each names a key of the view; the runner read \"Get your own tasks\" as naming none, but its notes open with \"After q\", as the coordinator read in the kept store, so it names q as it did before this item. The only note about a deletion is that of the step for dd, which says u brings the task back; no note says a deleted task cannot be brought back. No Traceback in any frame. Limit: the plain capture shows no mark of the focus, and the notes are read as the detail wraps them."
+on = 2026-12-28 04:17:05+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
