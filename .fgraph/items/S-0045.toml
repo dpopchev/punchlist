@@ -1,0 +1,20 @@
+id = "S-0045"
+state = "backlog"
+title = "The setup steps of punch login lead to a Google client that the own account alone can use"
+description = "Asked by the developer on 2026-12-28 after his first login against Google ended in \"access denied\", the app being in testing and his account no test user: he prefers the more closed and restricted setup, since punchlist is local first, and asked for the steps to be a little more verbose and tested now. The coordinator read the pages of Google on the audience of an app and on the quick setup for personal use on the same day: a project in Personal mode lets in the one account that made it, needs no verification, shows no screen of an unverified app and has no expiry of the token after seven days; it is chosen once for a new project and an External project cannot be switched to it. The developer tries the steps by hand first, from the reply of the coordinator, and the wording that worked for him is what the Tasks write; until then the steps above are the proposal. Governed by F-0003#1, the setup steps are printed by punch login alone, and S-0002#2, the standard library alone. Left out: a client that punch ships, any change of the login flow itself, and the steps for an app shared with other accounts."
+about = [
+    "login",
+    "client",
+    "account",
+]
+complexity = "low"
+created = 2026-12-28 06:52:45+00:00
+amends = "S-0002"
+
+[criterion]
+given = "no client file at the path of the client"
+when = "punch login runs"
+invariants = [
+    "it prints numbered steps that name, in this order, the account to sign in with, the page of Google that makes a client for personal use by its address, the application type Desktop app, the download of the JSON file before its dialog closes, the enabling of the Google Tasks API in the same project, and the path the file is moved to, and it ends with the exit status it has today",
+    "the steps say what Google shows when it refuses the account, an app in testing or another account than the one that made the client, and what to do then; the README holds the same steps",
+]
