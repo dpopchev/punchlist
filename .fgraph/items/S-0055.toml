@@ -1,5 +1,5 @@
 id = "S-0055"
-state = "started"
+state = "completed"
 title = "punch push sends the title, the notes, the due date and the status of a task changed here"
 description = "The second of the interim steps of S-0049, agreed by the developer on 2026-12-28: the first step that writes to Google. It brings the sending itself, the saving of the store after each change sent and the line of a push stopped midway, and it is where the Risk R-0003 is answered. Every test and every run of an agent writes to a stand-in on the loopback, never to Google; the first push against a real account is the developer's own, on a throwaway task list after a run with --dry-run, as the Risk R-0004 asks. What Google does with the hidden flag and the completed time of a task opened again is not documented (S-0049#2) and is seen in that run alone. Left out: a task added, deleted or moved and any change of a task list, which the next steps add, and a forced push."
 parent = "F-0005"
@@ -12,7 +12,9 @@ about = [
 complexity = "high"
 created = 2026-12-28 16:19:43+00:00
 started = 2026-12-28 18:12:43+00:00
+completed = 2026-12-28 18:52:27+00:00
 agent = "opus-s0055"
+commit = "0ab6adf"
 depends_on = [
     "S-0054",
 ]
