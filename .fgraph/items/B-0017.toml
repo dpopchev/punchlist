@@ -1,5 +1,5 @@
 id = "B-0017"
-state = "backlog"
+state = "started"
 title = "A key that reaches punch in the same write as a first d is used up and takes the d back"
 description = "Seen by the lane sonnet-s0025 in its run of the real punch in tmux on the branch of S-0025, as the probe its brief asked for. A second case of the same run: d, a space and d sent in one write, with the focus on the tasks, delete the selected task with its subtasks, the space not being used up. The rule of S-0025, any other key takes a pending d back and does nothing else, holds key by key, each key in a write of its own, and in the tests, which press one key and wait. The lane names a cause, which is a theory and not checked by the coordinator: the hook of the app reads a key before the action of the earlier d has set the flag, so the flag is still down when the next key of the same write is read. It belongs to the family of B-0015 and B-0016, keys of one write after o and after i, with another effect: here the keys are not lost, they act. Why it matters: two keys typed fast over a slow line may arrive in one write, and the d left pending then deletes a task on the next single d. Left out: the keys of one write after a second d."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-26 18:28:01+00:00
+started = 2026-12-28 02:06:36+00:00
+agent = "sonnet-b0017"
 filed_during = "S-0025"
 
 [criterion]
