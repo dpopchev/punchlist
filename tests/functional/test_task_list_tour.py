@@ -19,7 +19,6 @@ from punchlist.sync import Sync
 from punchlist.view_app import ViewApp
 
 _STORE_PATH = Path("/fake/data/store.json")
-_NOT_YET = pytest.mark.xfail(strict=True, reason="the demo holds no step for task lists yet")
 
 pytestmark = pytest.mark.functional
 
@@ -59,7 +58,6 @@ def _first_run_tasks(keys: Sequence[str]) -> str:
     return drawn["tasks"]
 
 
-@_NOT_YET
 def test_arrange_draws_the_step_that_adds_and_deletes_a_task_list() -> None:
     # Start here, then Arrange with j, the focus to the tasks with l, then the step that adds and
     # deletes a task list, the fourth row of Arrange, selected with j three times.
