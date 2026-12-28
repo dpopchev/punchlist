@@ -194,7 +194,9 @@ def _full_task() -> StoredList:
                 key,
                 3,
                 "A done task",
-                "[x] marks a task that is done.\nPress j to go on to the next task.",
+                "[x] marks a task that is done.\n"
+                "A done task stands below the open ones.\n"
+                "Press h, then j until Empty is selected.",
                 done_at=_DONE_AT,
             ),
             _step(
@@ -276,9 +278,9 @@ def _full_task() -> StoredList:
                 key,
                 11,
                 "Next: list Empty",
-                "Press h, then j until Empty is selected.\n"
-                "A task list can hold no task. Press l there: it steps into the empty tasks, "
-                "and o adds its first task.",
+                "Press j to go on to the done task below.\n"
+                "The task list Empty, the next one, holds no task.\n"
+                "Press l there: it steps into the empty tasks, and o adds its first task.",
             ),
         ),
     )

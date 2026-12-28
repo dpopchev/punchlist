@@ -49,7 +49,6 @@ def _selected_row(keys: Sequence[str]) -> str:
     return next(t.notes for s in demo_store().lists for t in s.tasks if t.title == title)
 
 
-@pytest.mark.xfail(strict=True, reason="S-0043: the notes of the demo are not yet changed")
 class TestTheStepsOfFullTaskLeadOn:
     def test_the_step_above_the_done_task_leads_on_with_j_to_it(self) -> None:
         assert "Press j to go on to the done task below." in _selected_row(_TO_NEXT)
