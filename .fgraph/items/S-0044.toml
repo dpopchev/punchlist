@@ -84,3 +84,15 @@ about = [
     "detail",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0044 handed S-0044 back on 2026-12-29 with its four Tasks completed at four commits, 64e2814, f4565d4, 93b3503 and 795e0a3, by the developer's name and with no attribution; it landed at 7bc6b79, a trial merge with main, which S-0049 had changed in the README since the start, printing no conflict. The coordinator read the log of the branch and its whole change of the source; the tests, the README and the frames it did not read. In the source: the model of the detail gives the lines of each field; the model of the view holds the top row a scroll key set, none by default, a closed set of four scrolls, and pure functions for the top after a scroll and for the view after it, which act only with the focus on the detail and rows that do not fit and select the field of the rows shown once no row of the selected one is; the column of the app takes a top and tells the top it shows; the one method that draws a move drops the held top for every move that is no scroll; four priority bindings join the actions refused while the row of a title is open; four rows of the panel of the keys. The lane's checks: the guard 12 passed, 10 xfailed; the model from 2 import errors to 35 passed; the app from 11 failed, 73 passed to 84 passed; the last from 18 failed, 12 passed to 30 passed; ruff, the format check and pyright clean; the tests of the view, the app of the view, the detail, the keys, the package and four functional files 1281 passed. Its runs of the real punch at 80 by 24 on an invented store, the detail column 21 rows high: on 25 lines of notes ctrl+d draws the status as the last row; on 60 lines three ctrl+d draw the notes 29 to 49 and five draw the status last, j then selects the due date, k the notes, k the title; a detail that fits and a focus on the tasks draw byte for byte the same with the four keys pressed; the panel shows the four rows; with the row of the title open ctrl+d and ctrl+e leave the detail unscrolled; the checksum of the store file is the same before the first run and after the last. Differences from the draft: the docstring of the app rewrapped under 100 columns, nothing else. The Bash tool of the lane refused the recorded check line for its removal at the end, so it ran the same files with the same variables through a script of its own, and fgraph ran the recorded checks itself at each completion. A slip of the lane: its first run of pytest had no temporary folder of its own set, so one temporary folder of that run may be left in the temporary folder of the system, and it removed none since it could not tell which. The landing printed no governed line. Words the lane proposes that are no term: scroll -- to move the rows a column shows up or down without selecting another row; window -- the rows of a column that are drawn; field -- one of the title, the notes and the due date of the detail, which j and k select."
+noted = 2026-12-28 23:47:02+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "detail",
+    "task",
+]
