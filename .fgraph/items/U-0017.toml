@@ -21,12 +21,15 @@ then = "the panel scrolls and the selection of the view behind it is where it wa
 
 [[tasks]]
 id = "T-0261"
-state = "backlog"
+state = "completed"
 title = "Rewrite the docstring of the panel of the keys"
 description = "Changes the docstring of the screen of the panel of the keys in the app of the view so that it says what the code does, sentence by sentence: the keys of the view, all but q, are priority bindings of the app, looked up before those of the panel and refused by the check of the actions while the panel stands over the view, so they touch nothing behind it; the keys of the panel act, j and k scrolling the list. The sentence that the keys of the view are not looked up while the panel is on top is taken out, and with it the claim that only the keys of the panel act. Nothing else changes: no key, no action, no printed line, no doc. The new test reads that docstring and asserts that the wrong words are gone, so it is red before the change and green after; it guards words and no behavior. The existing tests of the panel pass before and after and show the behavior stays as it was.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_key_panel_docstring.py\nRead only: tests/view_app/test_key_panel.py, tests/view_app/test_key_panel_opens.py, tests/view_app/test_key_panel_scroll.py, tests/functional/test_keys_panel.py\nOut of bounds: every docstring other than that of the screen of the panel, the bindings, the check of the actions, the keys module, the README and every other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_key_panel_docstring.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the docstring of the screen of the panel of the keys saying that the keys of the view, all but q, are priority bindings of the app that the check of the actions refuses while the panel is on top, and no longer that they are not looked up"
 created = 2026-12-28 22:09:31+00:00
+started = 2026-12-28 22:10:25+00:00
+completed = 2026-12-28 22:16:23+00:00
+commit = "78a980256e0f9c2a9631c118edc5ef633f3cb9ab"
 
 [[knowledge]]
 kind = "finding"
