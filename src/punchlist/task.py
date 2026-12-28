@@ -5,8 +5,8 @@ and the change of a task to the other status, the change of its title, of its no
 date, a task made the last subtask of the top-level task above it or a top-level task again below
 its parent, a task added among its siblings, the position of a task between two others, with the
 base of a pull -- the tasks as the last pull brought them -- and the count of the tasks changed
-since, the body of the PATCH that sends a task changed here, and the removal of a task with the
-tasks below it.
+since, the body of the PATCH that sends a task changed here, the body of the POST that makes a
+task added here, and the removal of a task with the tasks below it.
 
 An entry of the base holds the title, the notes and the due date of its task, so a change of any
 of them made on this machine counts, and a store written before an entry held one reads it as
@@ -703,6 +703,24 @@ def task_patch_json(task: Task, entry: BaseTask) -> dict[str, object]:
         body["status"] = task.status.value
         if task.status is TaskStatus.NEEDS_ACTION:
             body["completed"] = None
+    return body
+
+
+def task_insert_json(task: Task) -> dict[str, object]:
+    """The body of the POST that makes the task, added on this machine, at Google.
+
+    The title always, the notes when there are some, the due date when there is one, and the status
+    for a task marked done after it was added, Google setting the completed time. The id, which
+    Google gives, the parent and the position, which the query of the request names and Google
+    sets, the times, the hidden flag and the links are never in it.
+    """
+    body: dict[str, object] = {"title": task.title}
+    if task.notes:
+        body["notes"] = task.notes
+    if task.due is not None:
+        body["due"] = task.due
+    if task.status is TaskStatus.COMPLETED:
+        body["status"] = task.status.value
     return body
 
 
