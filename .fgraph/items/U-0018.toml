@@ -1,5 +1,5 @@
 id = "U-0018"
-state = "started"
+state = "completed"
 title = "The functional tests of the tour steps drive the first run through one shared helper"
 description = "Found by the lane haiku-s0036 on 2026-12-28: the helper of the functional test of the step for dd is a copy of that of the step for i, the same body; the tests of the steps for x and for o and O hold the same helper, each drafted from the one before, so four copies can drift apart, and each later tour step would add one. A cleanup of the tests with no change of behavior. Left out: the model tests of the steps, and any change of what the functional tests assert."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-28 01:16:41+00:00
 started = 2026-12-28 22:33:44+00:00
+completed = 2026-12-28 22:46:26+00:00
 agent = "haiku-u0018"
+commit = "e051813"
 depends_on = [
     "S-0036",
 ]
