@@ -63,3 +63,15 @@ about = [
     "view",
     "task-list",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0040 handed S-0040 back on 2026-12-28 with its two Tasks completed at two commits, 41e9c01 and 3e62b69, none with an attribution line, and it landed at f9f982e with no line of a governing decision printed. The coordinator read the log of the branch, the change of the demo module and the kept frame of the real punch at 80 by 24, where the step stands fourth in Arrange, selected, with its title, its four lines of notes, Due and Status all drawn; the tests it did not read. The lane's checks: the guard 1 xfailed; the last Task 7 failed and 1 passed before its change and 8 passed after; the tests of the demo and of the two tour steps together 125 passed. Differences from the draft, in the model tests alone: the tests of the count of the lines of the notes and of their length under 320 characters are left out, the second having passed before the step existed; in their place stand tests of the fourth place of the step, of the ids of the two steps after it, and one that every other task of the demo is as it was, by a list of the titles of each task list, which passes before the change by design."
+noted = 2026-12-28 19:26:06+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task-list",
+]
