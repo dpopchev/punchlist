@@ -118,11 +118,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     tasks of Google and, while Google holds what the last pull stored, prints the lines of
     `punch status` and exits 0, writing no file but a renewed token and sending no change; while
     Google holds a change not yet pulled, with no login stored and for a store that holds no pull
-    it prints one line and exits 1. `punch push` does the same and then sends the title, the notes,
-    the due date and the status of each task changed here, saving the store after each, and says
-    how many it sent, with the status 0; a store that holds a change of another kind is refused in
-    one line before anything is sent, and a push that stops midway says in one line what was sent
-    and what was not, each with the status 1. `punch --version` prints the version of the
+    it prints one line and exits 1. `punch push` does the same and then sends each change made
+    here, of a task or of a task list, saving the store after each, and says how many it sent,
+    with the status 0; a move Google refuses and the deletion of the default task list are refused
+    in one line before anything is sent, and a push that stops midway says in one line what was
+    sent and what was not, each with the status 1. `punch --version` prints the version of the
     installed package. Any other argument is a usage error (exit 2).
     """
     out = partial(print, flush=True)

@@ -24,7 +24,6 @@ from punchlist.store import (
     with_indented_task,
     with_moved_down_task,
     with_outdented_task,
-    with_retitled_list,
     with_retitled_task,
 )
 from punchlist.task import Task, TaskStatus, arranged_tasks
@@ -318,37 +317,6 @@ class TestATaskBothCompletedAndHiddenThatWasMoved:
         )
 
 
-@pytest.fixture(scope="class")
-def kind_not_built(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Refused]:
-    """A push of a store that holds a task moved and a task list renamed."""
-    store = _pulled_store(_ERRANDS)
-    changed = with_retitled_list(with_moved_down_task(store, 0, _row(store, "a")), 0, "Now")
-    for google in _account():
-        punch = machine(google, tmp_path_factory.mktemp("push"), changed)
-        yield _Refused(google, punch("push"))
-
-
-class TestAStoreThatAlsoHoldsATaskListRenamed:
-    def test_its_last_line_names_the_task_list_renamed_alone(
-        self, kind_not_built: _Refused
-    ) -> None:
-        assert kind_not_built.push.stdout.splitlines()[-1] == (
-            "Nothing pushed: sending a task list renamed is not built yet."
-        )
-
-    def test_it_sends_nothing_and_ends_with_the_status_one(self, kind_not_built: _Refused) -> None:
-        push = kind_not_built.push
-        assert (
-            push.stdout.splitlines()[-1],
-            kind_not_built.google.writes_made(),
-            push.returncode,
-        ) == (
-            "Nothing pushed: sending a task list renamed is not built yet.",
-            [],
-            1,
-        )
-
-
 _README = " ".join(
     (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
 )
@@ -387,9 +355,6 @@ class TestTheReadmeSaysWhatAPushSendsOfTasksMoved:
 
     def test_that_a_push_stopped_midway_may_leave_a_task_at_another_place(self) -> None:
         assert "at another place than the view drew it" in _README
-
-    def test_the_line_of_a_kind_not_built_yet_names_a_task_list_renamed(self) -> None:
-        assert "`Nothing pushed: sending a task list renamed is not built yet.`" in _README
 
     def test_that_the_view_says_punch_push_sends_a_task_made_a_subtask(self) -> None:
         assert "`punch push` sends the change, and `punch pull` refuses first" in _README

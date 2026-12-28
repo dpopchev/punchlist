@@ -13,6 +13,7 @@ No test reaches Google or opens a browser.
 import subprocess
 from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
 from google_standin import LISTS, Google, list_path, machine, serving, task_path, tasks_path
@@ -35,9 +36,6 @@ from punchlist.task import Task, TaskStatus, arranged_tasks
 from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
-_NOT_SENT_YET = pytest.mark.xfail(
-    strict=True, reason="S-0049: punch push sends no change of a task list yet"
-)
 
 
 def _task(id: str, title: str, position: str) -> Task:
@@ -184,7 +182,6 @@ def pushed(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pushed]:
         yield _Pushed(google, push, status, punch("push"), count)
 
 
-@_NOT_SENT_YET
 class TestAPushOfEveryKindOfChange:
     def test_it_prints_the_lines_of_punch_status_and_how_many_it_sent(
         self, pushed: _Pushed
@@ -224,7 +221,6 @@ class TestAPushOfEveryKindOfChange:
         assert pushed.status.stdout == _NO_CHANGE
 
 
-@_NOT_SENT_YET
 class TestAPushOfEveryKindRunAgain:
     def test_it_says_there_is_no_change_and_ends_with_zero(self, pushed: _Pushed) -> None:
         assert (pushed.again.stdout, pushed.again.returncode) == (_NO_CHANGE, 0)
@@ -328,7 +324,6 @@ def pushed_twice(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_PushedTw
         yield _PushedTwice(google, first, between, count, punch("push"), punch("status"))
 
 
-@_NOT_SENT_YET
 class TestAPushThatFailsMidwayInATaskListAdded:
     def test_it_says_in_one_line_what_was_sent_and_what_was_not_and_ends_with_one(
         self, pushed_twice: _PushedTwice
@@ -380,7 +375,6 @@ def default_deleted(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Run]:
         yield _Run(google, push, store_to_text(store), after)
 
 
-@_NOT_SENT_YET
 class TestTheDefaultTaskListDeleted:
     """Each test holds the line of the refusal, so a push refused for another reason fails it."""
 
@@ -396,3 +390,46 @@ class TestTheDefaultTaskListDeleted:
     def test_it_leaves_the_store_file_as_it_was(self, default_deleted: _Run) -> None:
         run = default_deleted
         assert (run.last_line(), run.after) == (_DEFAULT_REFUSED, run.before)
+
+
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeSaysWhatAPushSendsOfTaskLists:
+    def test_that_a_push_sends_each_task_list_changed_here(self) -> None:
+        assert "sends each task and each task list changed here, made here or deleted" in _README
+
+    def test_that_a_task_list_added_is_made_at_google_before_its_tasks(self) -> None:
+        assert "A task list added here is made at Google with its title alone, before" in _README
+
+    def test_that_its_tasks_are_made_in_the_task_list_google_made(self) -> None:
+        assert "its tasks are then made in the task list Google made" in _README
+
+    def test_that_a_task_list_renamed_is_sent_with_its_title_alone(self) -> None:
+        assert "A task list renamed here is sent with its title alone" in _README
+
+    def test_that_a_task_list_deleted_is_one_request_after_every_other_change(self) -> None:
+        assert "is deleted at Google with one request, after every other change" in _README
+
+    def test_that_a_task_list_gone_at_google_is_taken_as_deleted(self) -> None:
+        assert "A task list Google says is already gone, 404 or 410, is taken as deleted" in _README
+
+    def test_the_line_that_refuses_the_default_task_list(self) -> None:
+        assert f"`{_DEFAULT_REFUSED}`" in _README
+
+    def test_that_a_push_run_again_makes_no_second_task_list(self) -> None:
+        assert "makes the rest of its tasks in it and no second task list" in _README
+
+    def test_that_the_order_of_the_task_lists_is_not_sent(self) -> None:
+        assert "The order of the task lists is kept on this machine alone and is not" in _README
+
+    def test_that_no_kind_of_change_is_left_not_built(self) -> None:
+        assert "is not built yet" not in _README
+
+    def test_that_the_title_of_a_task_list_is_sent(self) -> None:
+        assert "`punch push` sends the title of a task and the title of a task list" in _README
+
+    def test_that_a_task_list_made_here_is_made_by_punch_push(self) -> None:
+        assert "until `punch push` makes it at Google" in _README

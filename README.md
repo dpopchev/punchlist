@@ -74,8 +74,8 @@ view with no task list, no task and no detail, its edges bare, where `o` and `O`
 `k`, `l`, `x`, `i` and `dd` do nothing. Each change is saved to the store at once, so it holds
 after `q` and a new run, and `u` takes it back, a task list deleted with all its tasks. If the
 store cannot be saved, the line under the columns says that the change could not be saved and the
-task lists stay as they were. A task list made here has no id of Google's, and no sync pushes it or
-its deletion yet; see the pull below.
+task lists stay as they were. A task list made here has no id of Google's until `punch push` makes
+it at Google, and `punch push` deletes at Google a task list deleted here; see the push below.
 
 ## The order of the tasks
 
@@ -172,7 +172,7 @@ the title as it was, which save nothing. The spaces around the title are dropped
 no more than the 1024 characters of a title at Google. With the focus on the detail and its title
 selected, `i` and `Enter` open the same row for the title of the task the detail shows. On a task
 list that shows no task and in a store with no task list `i` does nothing. `punch push` sends the
-title of a task and no title of a task list yet; until a title is sent `punch pull` refuses first,
+title of a task and the title of a task list; until a title is sent `punch pull` refuses first,
 while the store holds a title changed since the last pull, and asked to go on it puts the title back
 as Google has it. If the store cannot be saved, the line under the columns says that the change
 could not be saved and the title stays as it was.
@@ -313,9 +313,9 @@ and reaches no address, with a token stored or without.
 
 `punch push` sends to Google the changes made on this machine since the last pull. It reads the
 task lists and tasks of the account, holds them against what the last pull stored, and while Google
-holds just that it prints the lines `punch status` prints for the same store, sends each task
-changed here, made here or deleted here in the order of those lines, and ends with the line
-`Sent 5 changes to Google.`, with the count, and the status 0; `punch status` then prints
+holds just that it prints the lines `punch status` prints for the same store, sends each task and
+each task list changed here, made here or deleted here in the order of those lines, and ends with
+the line `Sent 5 changes to Google.`, with the count, and the status 0; `punch status` then prints
 `No change since the last pull.`, and a push run again sends nothing and makes no second task. A
 task is sent with what changed here alone: its title, its notes, its due date, taken away when the
 row was emptied, or its status. A task marked done is sent with its status alone, and a task opened
@@ -374,12 +374,23 @@ the one line says that Google took it, that the store could not be written and w
 next push will ask for a pull first, since Google then holds a change the store does not, with the
 status 1.
 
-This version sends no change of a task list yet. While the store holds a task list added, renamed or
-deleted, `punch push` prints the lines and then one line that names each such kind, as
-`Nothing pushed: sending a task list renamed is not built yet.`, sends nothing, moves, makes and
-deletes no task, and exits with the status 1; a dry run prints the lines alone and exits 0.
+A task list added here is made at Google with its title alone, before its tasks, and the store
+takes the id Google gives it in the place of the id made on this machine, so its tasks are then made
+in the task list Google made, each as a task added here. A task list renamed here is sent with its
+title alone, before its tasks, and the store takes the title Google answers. A task list deleted
+here is deleted at Google with one request, after every other change, whatever the tasks it held,
+since the store keeps no id of its tasks to delete them one by one; `punch status` and the dry run
+list it and each of its tasks before it goes, and it counts as one change sent. A task list Google
+says is already gone, 404 or 410, is taken as deleted. A task list made here and deleted here again
+before a push sends nothing. The default task list of Google cannot be deleted: a push that would
+delete it reads which task list is the default and is refused before anything is sent, with the one
+line `Nothing pushed: the default task list of Google cannot be deleted: Errands (task list).` that
+names it, and the status 1; a dry run prints the lines alone. A push stopped after a task list was
+made keeps it made, and the push run again makes the rest of its tasks in it and no second task
+list. The order of the task lists is kept on this machine alone and is not sent, since Google gives
+a task list no position.
 
-While Google holds a change the last pull did not bring, both print the one line
+While Google holds a change the last pull did not bring, a push and a dry run print the one line
 `Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.`, with the count of the
 changes and `changes` for more than one, and exit with the status 1, as git refuses a push that is
 no fast-forward. A change at Google is a task given another title, other notes, another due date,
