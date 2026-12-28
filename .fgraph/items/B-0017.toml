@@ -14,6 +14,11 @@ agent = "sonnet-b0017"
 commit = "2ff9d72"
 filed_during = "S-0025"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0017 on 2026-12-28 with the real punch of a clone of main at 59e3a5a, which holds the landing 2ff9d72, in tmux at 80 by 24 on an invented store of the task list Errands with the open tasks Alpha, Bravo and Charlie; both runs ended with exit status 0 after q, no frame holds a Traceback, no fault of the harness and no run repeated. The steps CONFIRM: after l, then d and j sent in one write, the frame is unchanged with the selection on Alpha, so the j was used up and the d taken back; after a single d the frame is unchanged, read by the coordinator in the kept frame, and the sha256 of the store file is 2580c896 as before the run; after a second d Alpha is gone and Bravo is selected with Charlie under it, read by the coordinator in the kept frame, and the store file holds Errands, Bravo and Charlie, sha256 1912ce0f. The edge CONFIRMS, on a fresh copy of the same store: after l, then d, j, d and d sent in one write, Alpha is deleted and Bravo and Charlie stay, read by the coordinator in the kept frame, the store file with the same sha256 1912ce0f. The fault was removed by B-0015 at 0d3a193; B-0017 landed its regression test alone. Limit said by the runner: a plain capture shows no mark of the focus, so the frame after l does not differ from the first frame; that l moved the focus is shown by what d and j then did."
+on = 2026-12-28 02:42:20+00:00
+
 [criterion]
 observed = "With the focus on the tasks and the first task selected, the keys d and j sent to the terminal in one write move the selection to the second task: j is not used up. The d stays pending: a single d sent after it, in a write of its own, deletes the second task, and the store file no longer holds it. The view keeps running and prints no traceback."
 expected = "The keys d and j sent in one write leave the selection on the first task: j is used up and takes the d back. A single d sent after it deletes nothing and the store file is unchanged; only a second d after that one deletes the first task."
