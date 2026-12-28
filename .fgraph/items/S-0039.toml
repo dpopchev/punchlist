@@ -62,3 +62,14 @@ about = [
     "demo",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0039 handed S-0039 back on 2026-12-28 with its two Tasks completed at two commits, 37a9399 and 1aaa2e8, none with an attribution line, and it landed at 936ff35 with no line of a governing decision printed. The coordinator read the log of the branch, the change of the demo module and the kept frame of the real punch at 80 by 24, where the step stands tenth in Full task, selected, with its four lines of notes, Due and Status all drawn; the tests it did not read. The lane's checks: the guard 1 xfailed; the last Task 11 failed and 13 passed before its change and 24 passed after. The one difference from the draft is the one the coordinator asked for, the docstring of the guard within 100 columns from its first commit. Seen by the lane on the form of the recorded checks, for the coordinator and no defect of the item: the Bash tool of a lane refuses the recorded line as written, since it removes a folder inside a script, so the lane ran the same pytest files with the same variables set on the command line, while fgraph ran the recorded check itself and passed; and the temporary folder of a recorded check is made under the temporary folder of the system, which is memory-backed, unless TMPDIR is set."
+noted = 2026-12-28 18:16:54+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+]
