@@ -14,7 +14,7 @@ from importlib import metadata
 from punchlist.account import disconnect_account
 from punchlist.config import ConfigError, Settings, editor_command, get_settings
 from punchlist.console import Out
-from punchlist.editor import edit_in_editor
+from punchlist.editor import edit_in_editor, editor_refusal
 from punchlist.http_json import get_json, post_form
 from punchlist.login import run
 from punchlist.loopback import open_loopback
@@ -148,6 +148,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                     save=save,
                     new_id=new_task_id,
                     edit_notes=partial(edit_in_editor, editor_command()),
+                    refusal_of_editor=partial(editor_refusal, editor_command()),
                     after_done=settings.after_done,
                 ),
                 out=out,

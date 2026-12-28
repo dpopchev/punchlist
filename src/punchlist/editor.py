@@ -47,6 +47,19 @@ def _words(command: str) -> list[str]:
     return words
 
 
+def editor_refusal(command: str) -> str | None:
+    """The one line that says why no editor can be started from `command`, None when one can.
+
+    It is asked before the terminal is given to the editor: no editor set, and a command that
+    cannot be split as a shell splits it, are refused here. It starts nothing and reads nothing.
+    """
+    try:
+        _words(command)
+    except EditorError as error:
+        return str(error)
+    return None
+
+
 @contextmanager
 def _staged(text: str, folder: Path | None) -> Iterator[Path]:
     """A new private file in `folder`, the temporary folder when None, holding the text; it is

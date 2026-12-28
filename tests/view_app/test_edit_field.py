@@ -2,14 +2,14 @@
 date, the editor of the notes, the lines that say why nothing changed, and the keys around them."""
 
 import asyncio
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 import pytest
 from textual.widgets import Static
 
-from punchlist.editor import NO_EDITOR_LINE, EditorError, no_editor
+from punchlist.editor import NO_EDITOR_LINE, EditorError, EditText, no_editor
 from punchlist.store import Store, StoredList
 from punchlist.sync import Sync
 from punchlist.task import Task, TaskStatus
@@ -231,12 +231,24 @@ class TestEnter:
         assert _seen([*_DETAIL, "l"]).row_shown is False
 
 
+def _no_refusal() -> None:
+    """The refusal of an editor that may run: none, so the editor is given the notes."""
+    return None
+
+
 class _Suspending(ViewApp):
     """The app as it runs in a terminal, its suspension a fake that resumes only when its body
     ends without an error, as the suspension of Textual does."""
 
-    def __init__(self, editor: _Editor) -> None:
-        super().__init__(_STORE, Sync.LOCAL_ONLY, lambda stored: None, lambda: "n", editor)
+    def __init__(self, editor: EditText, refusal: Callable[[], str | None] = _no_refusal) -> None:
+        super().__init__(
+            _STORE,
+            Sync.LOCAL_ONLY,
+            lambda stored: None,
+            lambda: "n",
+            editor,
+            refusal_of_editor=refusal,
+        )
         self.steps: list[str] = []
 
     @property
@@ -250,18 +262,25 @@ class _Suspending(ViewApp):
         self.steps.append("resumed")
 
 
-def _steps(editor: _Editor) -> list[str]:
-    """The steps of the suspension while i on the notes gives them to the editor."""
+def _drive(
+    editor: EditText, refusal: Callable[[], str | None] = _no_refusal
+) -> tuple[list[str], str]:
+    """The steps of the suspension and the line under the columns, after i on the notes."""
 
-    async def drive() -> list[str]:
-        app = _Suspending(editor)
+    async def drive() -> tuple[list[str], str]:
+        app = _Suspending(editor, refusal)
         async with app.run_test(size=(80, 24)) as pilot:
             await pilot.pause()
             await pilot.press(*_NOTES, "i")
             await pilot.pause()
-            return app.steps
+            return app.steps, str(app.query_one("#sync", Static).render())
 
     return asyncio.run(drive())
+
+
+def _steps(editor: EditText, refusal: Callable[[], str | None] = _no_refusal) -> list[str]:
+    """The steps of the suspension while i on the notes gives them to the editor."""
+    return _drive(editor, refusal)[0]
 
 
 class TestTheTerminalIsGivenBack:
@@ -270,3 +289,25 @@ class TestTheTerminalIsGivenBack:
 
     def test_after_an_editor_that_failed(self) -> None:
         assert _steps(_Editor(fails="It failed.")) == ["suspended", "resumed"]
+
+
+_UNSPLITTABLE_LINE = "The variable EDITOR cannot be split as a shell would: No closing quotation."
+
+
+class TestARefusalHoldsTheTerminal:
+    def test_with_no_editor_set_the_terminal_is_not_given_away(self) -> None:
+        assert _steps(no_editor, lambda: NO_EDITOR_LINE) == []
+
+    def test_with_no_editor_set_the_line_says_so(self) -> None:
+        assert _drive(no_editor, lambda: NO_EDITOR_LINE)[1] == NO_EDITOR_LINE
+
+    def test_with_an_editor_that_cannot_be_split_the_terminal_is_not_given_away(self) -> None:
+        assert _steps(_Editor(), lambda: _UNSPLITTABLE_LINE) == []
+
+    def test_with_an_editor_that_cannot_be_split_the_editor_is_not_asked(self) -> None:
+        editor = _Editor()
+        _steps(editor, lambda: _UNSPLITTABLE_LINE)
+        assert editor.given == []
+
+    def test_with_an_editor_that_cannot_be_split_the_line_says_so(self) -> None:
+        assert _drive(_Editor(), lambda: _UNSPLITTABLE_LINE)[1] == _UNSPLITTABLE_LINE

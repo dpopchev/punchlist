@@ -301,6 +301,14 @@ def _classes(view: View, column: Column) -> str:
     return "column focused" if column is view.focus else "column"
 
 
+RefusalOfEditor = Callable[[], str | None]
+
+
+def no_refusal() -> str | None:
+    """The question asked where none is put: no line refuses the editor, so it is run."""
+    return None
+
+
 class ViewApp(App[None]):
     """The task lists, the tasks of the selected task list and the detail of the selected task.
 
@@ -402,6 +410,7 @@ class ViewApp(App[None]):
         new_id: NewId,
         edit_notes: EditText = no_editor,
         after_done: AfterDone = AfterDone.STAY,
+        refusal_of_editor: RefusalOfEditor = no_refusal,
     ) -> None:
         super().__init__()
         self._store = store
@@ -409,6 +418,7 @@ class ViewApp(App[None]):
         self._save = save
         self._new_id = new_id
         self._edit_notes = edit_notes
+        self._refusal_of_editor = refusal_of_editor
         self._after_done = after_done
         self._view = View()
         self._below = True
@@ -632,10 +642,16 @@ class ViewApp(App[None]):
     def _edited_in_editor(self, notes: str) -> None:
         """Give the notes to the editor and save what it saved, against the view it opened on.
 
-        The app is suspended while the editor holds the terminal and drawn again after; under the
-        test driver, which has no terminal to give, the editor is called as it is. An editor that
-        cannot edit is said in one line and changes nothing.
+        An editor that cannot be started is said in one line before the app is suspended, so the
+        terminal is not given away for it, and the notes change nothing. Otherwise the app is
+        suspended while the editor holds the terminal and drawn again after; under the test driver,
+        which has no terminal to give, the editor is called as it is. An editor that ends with an
+        error is said in one line and changes nothing.
         """
+        refusal = self._refusal_of_editor()
+        if refusal is not None:
+            self._say(refusal)
+            return
         opened = self._view
         suspended = nullcontext() if self.is_headless else self.suspend()
         with suspended:
@@ -714,6 +730,7 @@ def show_view(
     new_id: NewId,
     edit_notes: EditText = no_editor,
     after_done: AfterDone = AfterDone.STAY,
+    refusal_of_editor: RefusalOfEditor = no_refusal,
 ) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
@@ -723,6 +740,15 @@ def show_view(
     added or deleted, and the store as it was before each change taken back with u; `new_id` names
     each task and each task list added, and `edit_notes` is given the notes to edit and gives back
     what the editor saved; `after_done` says whether the selection stays on its row after x or goes
-    with the task.
+    with the task; `refusal_of_editor` gives the line that says why the editor cannot be started,
+    None when it can, asked before the terminal is given to the editor.
     """
-    ViewApp(store, sync, save, new_id, edit_notes, after_done).run()
+    ViewApp(
+        store,
+        sync,
+        save,
+        new_id,
+        edit_notes,
+        after_done,
+        refusal_of_editor=refusal_of_editor,
+    ).run()
