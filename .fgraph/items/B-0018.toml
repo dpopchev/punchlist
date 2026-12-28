@@ -21,12 +21,13 @@ seen_on = "9827147"
 
 [[tasks]]
 id = "T-0211"
-state = "backlog"
+state = "started"
 title = "Cut the name of an editor in the line that says it could not be started"
 description = "Cuts the name of the editor, where it is long, in the line that says the editor could not be started, so the whole line fits the 78 characters of the row under the columns of a terminal 80 wide. The words before the name, the words could not be started and the reason of the system with its full stop stay whole; the name is cut first, with the mark of a cut the view module already gives a title too long for its column, and only when no room is left for the name is the reason cut too, the name then shown as the mark alone. The line is one pure function of the name and the reason in the editor module, and the run of the editor passes it the name of the file and the error. The room is counted in characters. The tests of the function go in a new file with the edge marker, as the neighbouring tests of the editor module carry it: a short name said whole, the recorded name of 24 characters cut with the mark, its line within 78 characters, a name of 300 characters, the words and the reason kept whole, and a reason of 100 characters cut once no room is left for the name. The tests of the editor gain one that the error of a missing editor with the recorded name is within 78 characters, and the tests of the view gain one class that reads the row under the columns as drawn at 80 wide and asserts that it ends with the reason. No doc of the repository shows the text of this line, so no doc changes.\nFiles it changes:\nsrc/punchlist/editor.py\ntests/editor/test_not_started_line.py\ntests/editor/test_edit_in_editor.py\ntests/view_app/test_edit_field.py\nRead only: src/punchlist/view.py\nOut of bounds: the view module, the app, the line of an EDITOR that cannot be split, the other lines of the editor module, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/editor/test_not_started_line.py tests/editor/test_edit_in_editor.py tests/view_app/test_edit_field.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/editor.py, the line of an editor that could not be started, at most 78 characters with the name of the editor cut where it is long"
 created = 2026-12-28 08:23:22+00:00
+started = 2026-12-28 08:23:58+00:00
 
 [[knowledge]]
 kind = "finding"
