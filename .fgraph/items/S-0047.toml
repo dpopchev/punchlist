@@ -16,6 +16,11 @@ agent = "sonnet-s0047"
 commit = "de9195f"
 amends = "S-0020"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0047 on 2026-12-28 in a clone of main at de9195f, the real command in tmux at 80x24 on an invented store of nine tasks in one task list: two open, an open parent with two subtasks, one completed, two completed and marked hidden, one open and marked hidden. Run A, the setting unset: eight rows, the three completed tasks marked [x] below the open ones, the two hidden ones among them, and the open hidden task in no frame; with a hidden completed task selected the detail read \"Status: done, completed 2026-01-01T00:00:00Z\" and the bottom edge its title; x on it left it shown as [ ] above the completed ones, the selection staying on the row; exit 0. Run B, PUNCHLIST_SHOW_COMPLETED=false: five open rows and no completed one; x on the first open task took it out and selected the next; u brought it back; after q the store file was byte-identical to its copy, cmp 0; exit 0. Run C, PUNCHLIST_SHOW_COMPLETED=maybe: one line, \"PUNCHLIST_SHOW_COMPLETED: the setting show_completed cannot be read: Input should be a valid boolean, unable to interpret input\", no view, exit 1. No Traceback in any run. The coordinator read the frames A after x, B after x and C. Two readings of the criterion, as S-0047#1 says: the bottom edge shows the title of a completed task and no done mark, as for every task, and the line of a refused value names the variable and the setting, not the value. Not run: the setting given in the config file of the user, which the tests cover, and x on an open parent with the setting at false, which the lane ran and S-0053 is filed for."
+on = 2026-12-28 12:32:38+00:00
+
 [criterion]
 given = "a store pulled from an account, with a task list that holds open tasks and completed tasks, some of the completed ones marked hidden by Google"
 when = "punch runs"
