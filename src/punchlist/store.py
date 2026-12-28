@@ -204,72 +204,107 @@ def _with_changed_task(
     )
 
 
-def with_moved_down_task(store: Store, list_index: int, task_index: int) -> Store:
+def with_moved_down_task(
+    store: Store, list_index: int, task_index: int, *, show_completed: bool = True
+) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` one place down.
 
-    The row is the row of the column of the tasks of that task list, which shows no hidden task.
+    The row is the row of the column of the tasks of that task list, which draws `shown_tasks`.
     The task goes one place down among its shown siblings of its own group, open or completed, its
     subtasks with it, by the positions the two exchange; every hidden task, every task of the other
     group, the order of the tasks in the tuple and every other task list stay as they were. A task
     list or a row that is not there, and a task with no shown sibling of its group below it, leave
     the store as it is.
     """
-    return _with_changed_task(store, list_index, task_index, moved_down_tasks)
+    return _with_changed_task(
+        store, list_index, task_index, partial(moved_down_tasks, show_completed=show_completed)
+    )
 
 
-def with_moved_up_task(store: Store, list_index: int, task_index: int) -> Store:
+def with_moved_up_task(
+    store: Store, list_index: int, task_index: int, *, show_completed: bool = True
+) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` one place up.
 
     As `with_moved_down_task`, the first sibling of its group being the one it leaves alone.
     """
-    return _with_changed_task(store, list_index, task_index, moved_up_tasks)
+    return _with_changed_task(
+        store, list_index, task_index, partial(moved_up_tasks, show_completed=show_completed)
+    )
 
 
-def with_toggled_task(store: Store, list_index: int, task_index: int) -> Store:
+def with_toggled_task(
+    store: Store, list_index: int, task_index: int, *, show_completed: bool = True
+) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` toggled.
 
-    The row is the row of the column of the tasks of that task list, which shows no hidden task.
+    The row is the row of the column of the tasks of that task list, which draws `shown_tasks`.
     The task is given the other status, open or completed, so the column draws it in the other
     group; every hidden task, the order of the tasks in the tuple, the positions and every other
     task list stay as they were. A task list or
     a row that is not there leaves the store as it is, the very same object.
     """
-    return _with_changed_task(store, list_index, task_index, toggled_tasks)
+    return _with_changed_task(
+        store, list_index, task_index, partial(toggled_tasks, show_completed=show_completed)
+    )
 
 
-def with_retitled_task(store: Store, list_index: int, task_index: int, title: str) -> Store:
+def with_retitled_task(
+    store: Store, list_index: int, task_index: int, title: str, *, show_completed: bool = True
+) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` retitled.
 
-    The row is the row of the column of the tasks of that task list, which shows no hidden task.
+    The row is the row of the column of the tasks of that task list, which draws `shown_tasks`.
     The task is given that title and no other field changes; every hidden task, the order of the
     tasks in the tuple, the positions, the base and every other task list stay as they were, so
     the retitled task differs from its entry in the base. A task list or a row that is not there
     and a title the task holds already leave the store as it is, the very same object.
     """
-    return _with_changed_task(store, list_index, task_index, partial(retitled_tasks, title=title))
+    return _with_changed_task(
+        store,
+        list_index,
+        task_index,
+        partial(retitled_tasks, title=title, show_completed=show_completed),
+    )
 
 
-def with_noted_task(store: Store, list_index: int, task_index: int, notes: str) -> Store:
+def with_noted_task(
+    store: Store, list_index: int, task_index: int, notes: str, *, show_completed: bool = True
+) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` given notes.
 
     As `with_retitled_task`, the notes in place of the title: no other field changes, the base is
     kept, so the task differs from its entry in the base. A task list or a row that is not there
     and notes the task holds already leave the store as it is, the very same object.
     """
-    return _with_changed_task(store, list_index, task_index, partial(noted_tasks, notes=notes))
+    return _with_changed_task(
+        store,
+        list_index,
+        task_index,
+        partial(noted_tasks, notes=notes, show_completed=show_completed),
+    )
 
 
-def with_dated_task(store: Store, list_index: int, task_index: int, due: str | None) -> Store:
+def with_dated_task(
+    store: Store, list_index: int, task_index: int, due: str | None, *, show_completed: bool = True
+) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` given a due.
 
     As `with_retitled_task`, the due date in place of the title, None taking it away. A task list
     or a row that is not there and a due date the task holds already leave the store as it is,
     the very same object.
     """
-    return _with_changed_task(store, list_index, task_index, partial(dated_tasks, due=due))
+    return _with_changed_task(
+        store,
+        list_index,
+        task_index,
+        partial(dated_tasks, due=due, show_completed=show_completed),
+    )
 
 
-def with_indented_task(store: Store, list_index: int, task_index: int) -> Store:
+def with_indented_task(
+    store: Store, list_index: int, task_index: int, *, show_completed: bool = True
+) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` a subtask.
 
     The task becomes the last subtask of the top-level task above it and no other field changes;
@@ -278,30 +313,40 @@ def with_indented_task(store: Store, list_index: int, task_index: int) -> Store:
     a row that is not there, a task that cannot be one (`indented_tasks`) leave the store as it
     is, the very same object.
     """
-    return _with_changed_task(store, list_index, task_index, indented_tasks)
+    return _with_changed_task(
+        store, list_index, task_index, partial(indented_tasks, show_completed=show_completed)
+    )
 
 
-def with_outdented_task(store: Store, list_index: int, task_index: int) -> Store:
+def with_outdented_task(
+    store: Store, list_index: int, task_index: int, *, show_completed: bool = True
+) -> Store:
     """The store with the subtask in the row `task_index` of the task list `list_index` top-level.
 
     As `with_indented_task`: the task becomes a top-level task below its former parent
     (`outdented_tasks`), and a task list or a row that is not there and a task that is drawn at
     the top level leave the store as it is, the very same object.
     """
-    return _with_changed_task(store, list_index, task_index, outdented_tasks)
+    return _with_changed_task(
+        store, list_index, task_index, partial(outdented_tasks, show_completed=show_completed)
+    )
 
 
-def with_removed_task(store: Store, list_index: int, task_index: int) -> Store:
+def with_removed_task(
+    store: Store, list_index: int, task_index: int, *, show_completed: bool = True
+) -> Store:
     """The store with the task in the row `task_index` of the task list `list_index` removed.
 
-    The row is the row of the column of the tasks of that task list, which shows no hidden task.
+    The row is the row of the column of the tasks of that task list, which draws `shown_tasks`.
     The task goes with every task below it, the hidden ones included, so none is left naming a
     parent that is gone; every other task, the order of the tuple, the positions, the base and
     every other task list stay as they were, so each task removed that the base holds is a change
     made on this machine. A task list or a row that is not there leaves the store as it is, the
     very same object.
     """
-    return _with_changed_task(store, list_index, task_index, removed_tasks)
+    return _with_changed_task(
+        store, list_index, task_index, partial(removed_tasks, show_completed=show_completed)
+    )
 
 
 def with_retitled_list(store: Store, list_index: int, title: str) -> Store:
@@ -324,7 +369,14 @@ def with_retitled_list(store: Store, list_index: int, title: str) -> Store:
 
 
 def with_added_task(
-    store: Store, list_index: int, task_index: int, *, title: str, task_id: str, below: bool
+    store: Store,
+    list_index: int,
+    task_index: int,
+    *,
+    title: str,
+    task_id: str,
+    below: bool,
+    show_completed: bool = True,
 ) -> Store:
     """The store with a new open task of that title and id beside the task in the row `task_index`.
 
@@ -340,7 +392,9 @@ def with_added_task(
         store,
         list_index,
         task_index,
-        partial(added_tasks, title=title, task_id=task_id, below=below),
+        partial(
+            added_tasks, title=title, task_id=task_id, below=below, show_completed=show_completed
+        ),
     )
 
 

@@ -23,27 +23,27 @@ class Outline:
     selected: int = 0
 
 
-def outline_of(tasks: Iterable[Task]) -> Outline:
+def outline_of(tasks: Iterable[Task], *, show_completed: bool = True) -> Outline:
     """The outline of the tasks of one task list, the first row selected.
 
-    A hidden task is left out. A task whose parent is not among the shown tasks
+    A task `shown_tasks` leaves out is left out. A task whose parent is not among the shown tasks
     stands at the top level, so no shown task is dropped.
     """
     return Outline(
         tuple(
             Row(task.title, depth, task.status is TaskStatus.COMPLETED)
-            for task, depth in arranged_tasks(tasks)
+            for task, depth in arranged_tasks(tasks, show_completed=show_completed)
         )
     )
 
 
-def outline_tasks(tasks: Iterable[Task]) -> tuple[Task, ...]:
+def outline_tasks(tasks: Iterable[Task], *, show_completed: bool = True) -> tuple[Task, ...]:
     """The shown tasks in the order of the rows, so the row at an index stands for the task there.
 
-    A hidden task is left out. A task whose parent is not among the shown tasks
+    A task `shown_tasks` leaves out is left out. A task whose parent is not among the shown tasks
     stands at the top level, as in the rows.
     """
-    return tuple(task for task, _ in arranged_tasks(tasks))
+    return tuple(task for task, _ in arranged_tasks(tasks, show_completed=show_completed))
 
 
 def selected_task(outline: Outline, tasks: Sequence[Task]) -> Task | None:

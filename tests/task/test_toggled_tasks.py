@@ -54,7 +54,7 @@ class TestToggledTask:
             task.links,
         )
 
-    def test_nothing_else_of_a_completed_task_changes(self) -> None:
+    def test_nothing_else_of_a_completed_task_changes_but_it_is_no_longer_hidden(self) -> None:
         task = _task("a", "1", "p", done=True, hidden=True)
         assert toggled_task(task) == Task(
             task.id,
@@ -66,7 +66,7 @@ class TestToggledTask:
             task.updated,
             task.parent,
             task.position,
-            task.hidden,
+            False,
             task.links,
         )
 
