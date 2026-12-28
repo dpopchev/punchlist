@@ -1,0 +1,18 @@
+id = "B-0023"
+state = "backlog"
+title = "J and K leave where it is a subtask that is drawn at the top level because its parent is hidden"
+description = "Filed from the report of the drafter sonnet-s0057 on 2026-12-28 and not checked by the coordinator. The risk R-0003 says Google may never make an open task that is hidden, so the state may not occur with a real account. The expected is the lean of the coordinator, that such a task is not movable, for the developer to confirm when the item is ordered. Left out: where such a subtask is drawn, which S-0053 holds for a hidden completed parent, and any change of the push."
+about = [
+    "view",
+    "task",
+    "change",
+]
+complexity = "low"
+created = 2026-12-28 21:07:42+00:00
+filed_during = "S-0057"
+
+[criterion]
+observed = "Reported by the drafter sonnet-s0057 from a model run of the functions of the view, not seen with the real command: with the focus on the tasks, J or K on a subtask whose parent is an open task that Google marks hidden, and which is therefore drawn at the top level, exchanges its position with that of the top-level task drawn beside it, though the two have different parents. The store then holds a change of position that no push can send, and punch status keeps listing it."
+expected = "J and K on such a subtask change nothing: the store file stays byte for byte as it was and punch status lists no change, as the key > already leaves such a task as it is."
+steps = "The steps cannot be written as commands from an empty repository: the state needs an open task that Google marks hidden holding a subtask, which no key of the view makes and only a store file written by hand or a pull from a stand-in holds. The first Task of this item writes that store in a test and shows the exchange with the view; until then the observed is a report and no fact."
+seen_on = "a7bb888"
