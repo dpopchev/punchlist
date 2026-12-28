@@ -411,6 +411,7 @@ class ViewApp(App[None]):
         edit_notes: EditText = no_editor,
         after_done: AfterDone = AfterDone.STAY,
         refusal_of_editor: RefusalOfEditor = no_refusal,
+        show_completed: bool = True,
     ) -> None:
         super().__init__()
         self._store = store
@@ -420,7 +421,7 @@ class ViewApp(App[None]):
         self._edit_notes = edit_notes
         self._refusal_of_editor = refusal_of_editor
         self._after_done = after_done
-        self._view = View()
+        self._view = View(show_completed=show_completed)
         self._below = True
         self._editing: DetailField | None = None
         self._opened = self._view
@@ -731,6 +732,7 @@ def show_view(
     edit_notes: EditText = no_editor,
     after_done: AfterDone = AfterDone.STAY,
     refusal_of_editor: RefusalOfEditor = no_refusal,
+    show_completed: bool = True,
 ) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
@@ -741,7 +743,8 @@ def show_view(
     each task and each task list added, and `edit_notes` is given the notes to edit and gives back
     what the editor saved; `after_done` says whether the selection stays on its row after x or goes
     with the task; `refusal_of_editor` gives the line that says why the editor cannot be started,
-    None when it can, asked before the terminal is given to the editor.
+    None when it can, asked before the terminal is given to the editor; `show_completed` says
+    whether the completed tasks are shown, those Google marks hidden included.
     """
     ViewApp(
         store,
@@ -751,4 +754,5 @@ def show_view(
         edit_notes,
         after_done,
         refusal_of_editor=refusal_of_editor,
+        show_completed=show_completed,
     ).run()

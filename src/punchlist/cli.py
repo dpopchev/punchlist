@@ -150,6 +150,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                     edit_notes=partial(edit_in_editor, editor_command()),
                     refusal_of_editor=partial(editor_refusal, editor_command()),
                     after_done=settings.after_done,
+                    show_completed=settings.show_completed,
                 ),
                 out=out,
             )

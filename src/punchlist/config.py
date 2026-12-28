@@ -161,6 +161,7 @@ class Settings(BaseSettings):
     open_browser: bool = False
     login_wait_seconds: float = 300.0
     after_done: AfterDone = AfterDone.STAY
+    show_completed: bool = True
 
     # -- ENVIRONMENT configuration (local/.env, process environment) -------------
     # Directories, relative to the repo root where `make` runs; a deployment sets

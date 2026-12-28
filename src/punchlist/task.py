@@ -172,13 +172,19 @@ def _placed_under(
     return placed
 
 
-def shown_tasks(tasks: Iterable[Task]) -> list[Task]:
-    """The tasks Google does not mark hidden, in the order given; the one home of that rule.
+def shown_tasks(tasks: Iterable[Task], *, show_completed: bool = True) -> list[Task]:
+    """The tasks the view shows, in the order given; the one home of that rule.
 
-    A subtask of a hidden task is kept, its `parent` naming a task no longer shown. The hidden
-    tasks stay in the store; they are only not given here.
+    A completed task is shown when `show_completed` is true, whether Google marks it hidden or not,
+    since Google marks hidden what its own clients complete. An open task is shown unless Google
+    marks it hidden. A subtask of a task not shown is kept, its `parent` naming a task no longer
+    shown. The tasks not shown stay in the store; they are only not given here.
     """
-    return [task for task in tasks if not task.hidden]
+    return [
+        task
+        for task in tasks
+        if (show_completed if task.status is TaskStatus.COMPLETED else not task.hidden)
+    ]
 
 
 def _is_top(task: Task, ids: Collection[str]) -> bool:
@@ -186,15 +192,15 @@ def _is_top(task: Task, ids: Collection[str]) -> bool:
     return task.parent is None or task.parent not in ids
 
 
-def arranged_tasks(tasks: Iterable[Task]) -> list[tuple[Task, int]]:
+def arranged_tasks(tasks: Iterable[Task], *, show_completed: bool = True) -> list[tuple[Task, int]]:
     """Each shown task with its depth, in the order of the rows; the one arrangement of both views.
 
     Under each parent, the top level included, the open tasks come first by position and the
     completed ones below them by position, a completed parent standing below with all its
-    subtasks. A hidden task is left out. A task whose parent is not among the shown tasks, a
-    hidden parent included, stands at the top level, so no shown task is dropped.
+    subtasks. A task `shown_tasks` leaves out is left out. A task whose parent is not among the
+    shown tasks stands at the top level, so no shown task is dropped.
     """
-    given = shown_tasks(tasks)
+    given = shown_tasks(tasks, show_completed=show_completed)
     ids = {task.id for task in given}
     children: dict[str, list[Task]] = {}
     for task in given:
@@ -214,35 +220,37 @@ def _swapped_positions(tasks: Sequence[Task], first: Task, second: Task) -> tupl
     )
 
 
-def _under_parent_of(tasks: Sequence[Task], task: Task) -> list[Task]:
+def _under_parent_of(tasks: Sequence[Task], task: Task, *, show_completed: bool) -> list[Task]:
     """The shown tasks under the parent of `task`, `task` among them, in no order.
 
-    A hidden task is never one, and a task whose parent is not among the shown tasks is a
-    top-level one.
+    A task `shown_tasks` leaves out is never one, and a task whose parent is not among the shown
+    tasks is a top-level one.
     """
-    shown = shown_tasks(tasks)
+    shown = shown_tasks(tasks, show_completed=show_completed)
     ids = {each.id for each in shown}
     parent = None if _is_top(task, ids) else task.parent
     return [each for each in shown if (None if _is_top(each, ids) else each.parent) == parent]
 
 
-def _siblings(tasks: Sequence[Task], task: Task) -> list[Task]:
+def _siblings(tasks: Sequence[Task], task: Task, *, show_completed: bool) -> list[Task]:
     """The shown tasks under the parent of `task`, `task` among them, by position alone.
 
     The two groups are not told apart, so the neighbors of a position are those the store gives.
     """
-    return _ordered(_under_parent_of(tasks, task))
+    return _ordered(_under_parent_of(tasks, task, show_completed=show_completed))
 
 
-def _column_siblings(tasks: Sequence[Task], task: Task) -> list[Task]:
+def _column_siblings(tasks: Sequence[Task], task: Task, *, show_completed: bool) -> list[Task]:
     """The shown tasks under the parent of `task`, `task` among them, in the order of the rows.
 
     The open ones come first and the completed ones below them, each group by position.
     """
-    return _grouped(_under_parent_of(tasks, task))
+    return _grouped(_under_parent_of(tasks, task, show_completed=show_completed))
 
 
-def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ...]:
+def _moved_tasks(
+    tasks: Sequence[Task], index: int, step: int, *, show_completed: bool
+) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` exchanged with its sibling `step` places on.
 
     The row is a row of the shown tasks. The siblings are the shown tasks under one parent, in the
@@ -253,11 +261,11 @@ def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ..
     given back as they were. A hidden task, and a task of the other group between the two by
     position, keeps its position, and only the two exchanged change.
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    siblings = _column_siblings(tasks, task)
+    siblings = _column_siblings(tasks, task, show_completed=show_completed)
     place = siblings.index(task) + step
     if not 0 <= place < len(siblings) or siblings[place].position == task.position:
         return tuple(tasks)
@@ -266,7 +274,9 @@ def _moved_tasks(tasks: Sequence[Task], index: int, step: int) -> tuple[Task, ..
     return _swapped_positions(tasks, task, siblings[place])
 
 
-def moved_down_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+def moved_down_tasks(
+    tasks: Sequence[Task], index: int, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` one place down among its siblings.
 
     It and the next shown sibling of its own group, open or completed, exchange their positions, a
@@ -275,15 +285,17 @@ def moved_down_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     it. The tuple keeps its order, and the last shown sibling of its group, a row past the last
     and a negative one leave the tasks as they were.
     """
-    return _moved_tasks(tasks, index, 1)
+    return _moved_tasks(tasks, index, 1, show_completed=show_completed)
 
 
-def moved_up_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+def moved_up_tasks(
+    tasks: Sequence[Task], index: int, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` one place up among its siblings.
 
     As `moved_down_tasks`, the first sibling of its group being the one it leaves alone.
     """
-    return _moved_tasks(tasks, index, -1)
+    return _moved_tasks(tasks, index, -1, show_completed=show_completed)
 
 
 def toggled_task(task: Task) -> Task:
@@ -291,33 +303,38 @@ def toggled_task(task: Task) -> Task:
 
     The completed time is kept as it is: a completed task made open keeps the time it had, so
     marked done again it gets that time back, and an open task made completed keeps the time it
-    holds, none when it never had one, since the clock is not read on this machine. Every other
-    field stays as it was.
+    holds, none when it never had one, since the clock is not read on this machine. A completed
+    task that Google marked hidden is no longer hidden once opened, as at Google, so it stays
+    shown. Every other field stays as it was.
     """
     match task.status:
         case TaskStatus.NEEDS_ACTION:
             return replace(task, status=TaskStatus.COMPLETED)
         case TaskStatus.COMPLETED:
-            return replace(task, status=TaskStatus.NEEDS_ACTION)
+            return replace(task, status=TaskStatus.NEEDS_ACTION, hidden=False)
         case _:
             assert_never(task.status)
 
 
-def toggled_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+def toggled_tasks(
+    tasks: Sequence[Task], index: int, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` given the other status.
 
     The row is a row of the shown tasks, so a hidden task is never reached; its subtasks and its
     parent keep their status. The tuple keeps its order and every other task, and a row past the
     last and a negative one leave the tasks as they were.
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     chosen = arranged[index]
     return tuple(toggled_task(task) if task.id == chosen.id else task for task in tasks)
 
 
-def retitled_tasks(tasks: Sequence[Task], index: int, title: str) -> tuple[Task, ...]:
+def retitled_tasks(
+    tasks: Sequence[Task], index: int, title: str, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` given that title, and no other field changed.
 
     The row is a row of the shown tasks, so a hidden task is never reached. The tuple keeps its
@@ -326,35 +343,39 @@ def retitled_tasks(tasks: Sequence[Task], index: int, title: str) -> tuple[Task,
     holds already leave the tasks as they were. The title is taken as given: dropping its spaces
     is the work of the view.
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     chosen = arranged[index]
     return tuple(replace(task, title=title) if task.id == chosen.id else task for task in tasks)
 
 
-def noted_tasks(tasks: Sequence[Task], index: int, notes: str) -> tuple[Task, ...]:
+def noted_tasks(
+    tasks: Sequence[Task], index: int, notes: str, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` given those notes, and no other field changed.
 
     As `retitled_tasks`: a hidden task is never reached, the order, the position and the updated
     time stay, and a row that is not there and notes the task holds already leave the tasks as
     they were. The notes are taken as given: their limit is the work of the view.
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     chosen = arranged[index]
     return tuple(replace(task, notes=notes) if task.id == chosen.id else task for task in tasks)
 
 
-def dated_tasks(tasks: Sequence[Task], index: int, due: str | None) -> tuple[Task, ...]:
+def dated_tasks(
+    tasks: Sequence[Task], index: int, due: str | None, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` given that due date, None for none.
 
     As `retitled_tasks`: a hidden task is never reached, the order, the position and the updated
     time stay, and a row that is not there and a due date the task holds already leave the tasks
     as they were. The due date is taken as given, in the form of Google (`due_of_day`).
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     chosen = arranged[index]
@@ -391,7 +412,9 @@ def _subtree_ids(tasks: Iterable[Task], root: str) -> set[str]:
     return found
 
 
-def removed_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+def removed_tasks(
+    tasks: Sequence[Task], index: int, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks without the one in the row at `index` and every task below it.
 
     The row is a row of the shown tasks, so a hidden task is never reached, but its subtasks are
@@ -399,7 +422,7 @@ def removed_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     naming a parent that is gone. The other tasks keep their order and every field, the positions
     of the siblings included. A row past the last and a negative one leave the tasks as they were.
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     gone = _subtree_ids(tasks, arranged[index].id)
@@ -473,7 +496,9 @@ def _with_parent_and_position(
     )
 
 
-def indented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+def indented_tasks(
+    tasks: Sequence[Task], index: int, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` made the last subtask of the task above it.
 
     The row is a row of the shown tasks. The task above is the shown top-level sibling just before
@@ -485,11 +510,11 @@ def indented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     that has a parent, a task that has a subtask, hidden ones too, the first shown sibling, which
     has no task above it, a task above that has a parent itself, and a place that is none.
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    siblings = _column_siblings(tasks, task)
+    siblings = _column_siblings(tasks, task, show_completed=show_completed)
     place = siblings.index(task)
     if task.parent is not None or place == 0 or any(each.parent == task.id for each in tasks):
         return tuple(tasks)
@@ -500,7 +525,9 @@ def indented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     return _with_parent_and_position(tasks, task, above.id, position_between(last, None))
 
 
-def outdented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
+def outdented_tasks(
+    tasks: Sequence[Task], index: int, *, show_completed: bool = True
+) -> tuple[Task, ...]:
     """The tasks with the subtask in the row at `index` made a top-level task below its parent.
 
     The row is a row of the shown tasks. The task loses its parent and takes a position, made by
@@ -510,15 +537,15 @@ def outdented_tasks(tasks: Sequence[Task], index: int) -> tuple[Task, ...]:
     no other task changes. The tasks come back as they were for a row that is not there, a task
     drawn at the top level, a subtask whose parent is hidden among them, and a place that is none.
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    shown = {each.id: each for each in shown_tasks(tasks)}
+    shown = {each.id: each for each in shown_tasks(tasks, show_completed=show_completed)}
     parent = shown.get(task.parent) if task.parent is not None else None
     if parent is None:
         return tuple(tasks)
-    siblings = _siblings(tasks, parent)
+    siblings = _siblings(tasks, parent, show_completed=show_completed)
     place = siblings.index(parent)
     after = siblings[place + 1].position if place + 1 < len(siblings) else None
     return _with_parent_and_position(tasks, task, None, position_between(parent.position, after))
@@ -532,7 +559,13 @@ def _new_task(task_id: str, title: str, parent: str | None, position: str) -> Ta
 
 
 def added_tasks(
-    tasks: Sequence[Task], index: int, *, title: str, task_id: str, below: bool
+    tasks: Sequence[Task],
+    index: int,
+    *,
+    title: str,
+    task_id: str,
+    below: bool,
+    show_completed: bool = True,
 ) -> tuple[Task, ...]:
     """The tasks with a new open task of that title and id beside the one in the row at `index`.
 
@@ -547,7 +580,7 @@ def added_tasks(
     there, an id the tasks hold, and a place that is none, as beside a sibling of the same
     position, give the tasks as they were.
     """
-    arranged = [task for task, _ in arranged_tasks(tasks)]
+    arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if any(task.id == task_id for task in tasks):
         return tuple(tasks)
     if not arranged:
@@ -555,7 +588,7 @@ def added_tasks(
     if not 0 <= index < len(arranged):
         return tuple(tasks)
     task = arranged[index]
-    siblings = _siblings(tasks, task)
+    siblings = _siblings(tasks, task, show_completed=show_completed)
     place = siblings.index(task)
     before = siblings[place - 1].position if place > 0 else None
     after = siblings[place + 1].position if place + 1 < len(siblings) else None

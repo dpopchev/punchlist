@@ -35,9 +35,16 @@ _STORE = Store(
 )
 
 
-def _detail(field: DetailField = DetailField.TITLE, **selected: int) -> View:
+def _detail(
+    field: DetailField = DetailField.TITLE, *, list_selected: int = 0, task_selected: int = 0
+) -> View:
     """The view with the focus on the detail and that field selected."""
-    return View(Column.DETAIL, field_selected=field, **selected)
+    return View(
+        Column.DETAIL,
+        list_selected=list_selected,
+        task_selected=task_selected,
+        field_selected=field,
+    )
 
 
 class TestJAndKInTheDetail:
