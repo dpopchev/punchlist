@@ -14,6 +14,11 @@ agent = "haiku-u0012"
 commit = "393321c"
 filed_during = "S-0027"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0012 on 2026-12-28 in a clone of main at 393321c and, for the comparison, one at 399b3be, with the real punch in tmux at 80 by 24 on the demo store a first run wrote, keys l, l, j, i, the raw stream of the pane kept; two frames and the sequences of the four streams read by the coordinator. With EDITOR and VISUAL unset on main: the line under the columns reads \"No editor is set: set the variable EDITOR to edit the notes.\", the stream before q holds one sequence that enters the alternate screen and none that leaves it, and the sha256 of the store file is the same before and after i; exit 0. With EDITOR an unclosed quote on main: the line \"The variable EDITOR cannot be split as a shell would: No closing quotation.\", the same counts and the store unchanged; exit 0. With EDITOR a script that appends one invented line: the stream holds enter, leave, enter, so the terminal is still given to an editor that can start, the line shows under the notes and the store changed; exit 0. At 399b3be with no editor: the same line as on main with enter, leave, enter, so the suspension that main no longer makes was there before. No Traceback in any stream. Limit: that the screen never leaves the terminal is read from the sequences 1049h and 1049l of the stream, taken as the enter and the leave of the alternate screen; no person watched a real terminal for a flicker."
+on = 2026-12-28 07:58:15+00:00
+
 [criterion]
 given = "a store with a task, the variables EDITOR and VISUAL not set"
 when = "i is pressed in the view with the focus on the notes of the detail"
