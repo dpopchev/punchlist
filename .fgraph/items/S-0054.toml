@@ -78,13 +78,15 @@ commit = "6dc886bbef1ed26bd945594bc7bb07f41058b2a7"
 
 [[tasks]]
 id = "T-0228"
-state = "started"
+state = "completed"
 title = "Document the push in the README and remove the mark of its functional tests"
 description = "The README gains a section, headed The push of the changes made here, that says what the command does today: with the option for a dry run it reads Google, prints what a push would send and sends nothing; it is refused in one line while Google holds changes not yet pulled, with no login stored and on a store never pulled; a plain push says that sending to Google is not built yet. The functional tests of the push lose their mark of an expected failure and gain a class of tests that read the README and fail while the section is missing, so the check of this Task fails before its own change. A fault of an earlier Task that the criterion shows is fixed here, in the file that holds it.\nFiles it changes:\n./README.md\ntests/functional/test_push.py\nsrc/punchlist/store.py\ntests/store/test_unpulled_changes.py\nsrc/punchlist/push.py\ntests/push/test_run.py\ntests/package/test_view_reaches_nothing.py\nsrc/punchlist/cli.py\ntests/cli/test_push_command.py\ntests/cli/test_push_wired.py\nRead only: tests/functional/test_status.py\nOut of bounds: the other sections of the README, the pull module, the status module, every test not named."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section on the push of the changes made here"
 created = 2026-12-28 16:21:21+00:00
 started = 2026-12-28 16:31:01+00:00
+completed = 2026-12-28 16:56:55+00:00
+commit = "9f300e0c0ed822c67215c4852dd5eb85297fa64f"
 
 [[knowledge]]
 kind = "finding"
