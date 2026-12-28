@@ -56,6 +56,7 @@ _START_STEPS = (
     "  [ ] Press k: step back\n"
     "  [ ] Press Enter: detail\n"
     "  [ ] Press h: go left\n"
+    "  [ ] Press ?: the keys\n"
     "  [ ] Press q: leave\n"
     "  [ ] Get your own tasks"
 )
@@ -201,10 +202,10 @@ class TestTheStepsNameTheKeysAndWhatTheyDo:
         assert "moves the focus" in _Machine().punch(["l"]).detail
 
     def test_the_last_step_of_the_first_task_list_names_the_login(self) -> None:
-        assert "punch login" in _Machine().punch(["l", "j", "j", "j", "j", "j", "j"]).detail
+        assert "punch login" in _Machine().punch(["l", *["j"] * 7]).detail
 
     def test_the_last_step_of_the_first_task_list_names_the_pull(self) -> None:
-        assert "punch pull" in _Machine().punch(["l", "j", "j", "j", "j", "j", "j"]).detail
+        assert "punch pull" in _Machine().punch(["l", *["j"] * 7]).detail
 
     def test_the_second_step_of_arrange_names_the_key_that_moves_a_list_down(self) -> None:
         assert _Machine().punch(["j", "l", "j"]).detail.startswith("Title: Press J")
