@@ -59,3 +59,14 @@ about = [
     "demo",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0043 handed S-0043 back on 2026-12-28 with its two Tasks completed at two commits, 921230d and 247e88d, by the developer's name and with no attribution; it landed at 338c9b4. The coordinator read the log of the branch, its whole change of the source, which is the notes of the two steps in the demo module, word for word those of T-0253, and the lane's frame of the last row of Full task on the real punch at 80 by 24, A done task selected with its three lines of notes, Due and Status drawn; it read no test. The lane's checks: the guard 4 xfailed; the second Task 9 failed before the change of the notes and 9 passed after; the tests of the demo and of the first run with the tours, 213 passed. Its run of the real punch on a home folder with no store file: the row Next: list Empty says to press j to go on to the done task below; one j more selects A done task, the last row; h and then j select the task list Empty. One difference from the draft: a sentence of the docstring of the guard file that would have gone stale with the mark was not written. The landing printed no governed line. The lane named no finding and no word that is no term. The choices of S-0043#1 stay for the developer to review."
+noted = 2026-12-28 20:57:30+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+]
