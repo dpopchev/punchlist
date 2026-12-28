@@ -1,0 +1,18 @@
+id = "U-0029"
+state = "backlog"
+title = "The functional tests of the five later tour steps drive the first run through the shared helper"
+description = "Found by the drafter haiku-u0018 on 2026-12-28 on main at 36bd8b0: nine functional tests of tour steps hold the same helper, byte for byte, and U-0018 names four of them in its Given and its Then; the five added since it was filed are left by its one Task, the scope of U-0018 being the four. A cleanup of the tests with no change of behavior: the five import the shared helper and the test of the package that guards the four is widened to the nine. Left out: the test of the steps of Full task, which holds another helper, and any change of what the tests assert."
+about = [
+    "demo",
+]
+complexity = "low"
+created = 2026-12-28 22:33:33+00:00
+depends_on = [
+    "U-0018",
+]
+filed_during = "U-0018"
+
+[criterion]
+given = "the functional tests of the tour steps of the demo for the detail, for the angle keys, for the task lists, for the panel of the keys and for u, each holding its own copy of the helper that runs the first run of punch and reads the tasks the view draws, beside the helper the tests of the steps for x, for o and O, for i and for dd share"
+when = "make check runs"
+then = "every test of those five files passes as before, their count unchanged, and no functional test of a tour step holds a copy of the helper: the nine use the one shared helper"
