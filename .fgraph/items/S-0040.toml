@@ -27,22 +27,28 @@ invariants = [
 
 [[tasks]]
 id = "T-0241"
-state = "backlog"
+state = "completed"
 title = "Add the functional guard of the tour step that adds and deletes task lists"
 description = "Adds the functional test of the criterion of S-0040: the first run of punch with no store file, the keys pressed in the view, and the tasks the view draws, which must hold the step that adds and deletes task lists on its row in the task list Arrange, the fourth row, selected with j three times after the focus goes to the tasks with l. The test carries one strict mark of an expected failure, so it passes as an expected failure while the demo has no such step; the Task that adds the step removes the mark, and until then the landing gate refuses the work item. Every line of the new file is within 100 columns from its first commit, its docstring included.\nFiles it changes:\ntests/functional/test_task_list_tour.py\nRead only: tests/functional/test_nest_tour.py\nOut of bounds: the step and its notes, the demo module, the model tests of the demo, the keys of the other steps, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_task_list_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_task_list_tour.py, the functional test of the criterion of S-0040 under one strict mark of an expected failure"
 created = 2026-12-28 19:12:50+00:00
+started = 2026-12-28 19:13:42+00:00
+completed = 2026-12-28 19:14:42+00:00
+commit = "41e9c0177b535a46dfd574d46e00dd3be779e45d"
 
 [[tasks]]
 id = "T-0242"
-state = "backlog"
+state = "completed"
 title = "Add the tour step that adds and deletes task lists to the demo"
 description = "Adds the step to the task list Arrange of the demo, after the step that moves a task list up and before the step that moves a task; the new step takes the number 4, and the step that moves a task and the step that says the order is saved take the numbers 5 and 6, their text untouched. The title of the new step is:\no, O and dd: a list\nIts notes are these four lines, so the whole detail of the step is drawn in a terminal of 80 columns and 24 rows:\nPress h first: o adds a task list below the selected one, O above it.\nIts title is typed on the bottom row: Enter saves it, Esc cancels.\ndd deletes the selected task list. One with tasks asks first: y deletes it, any other key keeps it.\nTry it: o, a title, Enter, then dd: it goes at once, and u brings it back.\nThe model tests of the step go in a new file, seen failing first: that Arrange holds the step with this title at its fourth place, each line of its notes, the numbers of the two steps after it, and that every other task of the demo is as it was. The docstring of the task list Arrange names the keys o, O and dd too. The mark of the functional guard is removed. No doc shows the text of a step, so no doc changes.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_task_list_step.py\ntests/functional/test_task_list_tour.py\nOut of bounds: what the keys do in the view, the keys of the other steps, the README, the title and the notes of any other step, a demo store that already exists."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_task_list_step.py tests/functional/test_task_list_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the demo store with the step that adds and deletes task lists in the task list Arrange, after the step that moves a task list up and before the step that moves a task"
 created = 2026-12-28 19:12:59+00:00
+started = 2026-12-28 19:14:44+00:00
+completed = 2026-12-28 19:19:54+00:00
+commit = "3e62b6953f19e3dee324e9aa51e35df28540fe2a"
 
 [[knowledge]]
 kind = "finding"
