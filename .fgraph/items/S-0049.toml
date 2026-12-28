@@ -25,3 +25,14 @@ invariants = [
     "with the option --dry-run it prints the same lines, sends nothing and leaves the store file as it was",
     "with no stored token it says to run punch login and ends with the exit status 1, and a push that fails midway says in one line what was sent and what was not",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What a push sends for the hidden flag of a task is not decided: since S-0047 the store clears the flag of a completed task when it is opened on this machine, the count of the changes does not hold the flag, and whether Google clears it itself when a task is opened again was not checked against the API. The draft of S-0049 reads the reference of the Google Tasks API on the flag, with the completed time of R-0003, before it proposes what the push sends. Filed by the coordinator on 2026-12-28 from the report of the drafter sonnet-s0047."
+noted = 2026-12-28 10:26:13+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "task",
+]
