@@ -1,0 +1,18 @@
+id = "B-0022"
+state = "backlog"
+title = "A paste longer than the limit of a title is cut to the limit in the row of a title"
+description = "Found by the drafter haiku-u0014 on 2026-12-28 while it measured the slowest test of the task-list keys: it tried to give the row the long title as one paste. The cause, as it read it and the coordinator did not check: the input of Textual refuses a whole insert that would pass its maximum length, where a typed key past the limit is dropped one at a time. Not checked: the row of the title of a task and the row of a due date, which are the same kind of row, and a real terminal. Left out: the notes, which open in the editor, and any change of the limit of a title."
+about = [
+    "view",
+    "task-list",
+    "task",
+]
+complexity = "low"
+created = 2026-12-28 20:21:42+00:00
+filed_during = "U-0014"
+
+[criterion]
+observed = "In the view app driven by the test driver of Textual, with the focus on the task lists, o opens the row of the title of a new task list; a paste of 1030 characters into the row leaves the row empty, its value 0 characters long, and Enter then saves no task list: the whole paste is dropped with no line that says so. A paste of 1000 characters followed by 30 typed keys saves a title of exactly 1024 characters."
+expected = "A paste that passes the limit of a title leaves in the row the text up to the limit, 1024 characters, as typed keys do, and Enter saves a task list under that title; a paste within the limit is taken whole as today."
+steps = "On a home folder with no store file run punch; the focus is on the task lists. Press o, paste a text of 1030 characters into the row of the title, press Enter, and read the task lists the view draws. A terminal that pastes with a bracketed paste gives the view the paste as one event, which is the case seen; the steps were run through the test driver of Textual with one paste event, and not in a real terminal."
+seen_on = "5a3abec"
