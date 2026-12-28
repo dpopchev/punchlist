@@ -200,6 +200,29 @@ class TestAStoreWithNoChange:
         assert ran.left_the_store_as_it_was
 
 
+_README = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+
+
+class TestTheReadmeHoldsTheSectionOnTheStatus:
+    def test_its_heading(self) -> None:
+        assert "\n## The status of the changes made here\n" in _README
+
+    def test_a_line_of_an_added_task(self) -> None:
+        assert "\n+ Echo (Errands)\n" in _README
+
+    def test_a_line_of_a_changed_task(self) -> None:
+        assert "\n~ Alpha now (Errands)\n" in _README
+
+    def test_a_line_of_a_deleted_task(self) -> None:
+        assert "\n- Charlie (Errands)\n" in _README
+
+    def test_the_line_of_a_store_with_no_change(self) -> None:
+        assert _NO_CHANGE.strip() in " ".join(_README.split())
+
+    def test_the_line_of_a_store_never_pulled(self) -> None:
+        assert _NEVER_PULLED.strip() in " ".join(_README.split())
+
+
 class TestAStoreNeverPulled:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
