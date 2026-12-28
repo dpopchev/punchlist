@@ -1,5 +1,5 @@
 id = "S-0038"
-state = "started"
+state = "completed"
 title = "The tour of the demo has a step for editing the notes and the due date in the detail, and none of its notes says that j and k scroll a long detail"
 description = "Filed during S-0027 by the coordinator on 2026-12-27: once S-0027 lands, j and k in the detail move between its fields, so the note of the demo that says a long detail scrolls with j and k is untrue, and the tour names no key for editing the notes or the due date. Every task of the demo names a key of the view and what it does (B-0013), so the new step does too. Left out: any change of the view, the keys of the other steps, and a demo store that already exists, which is never rewritten."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-26 23:23:50+00:00
 started = 2026-12-28 06:01:50+00:00
+completed = 2026-12-28 06:35:55+00:00
 agent = "haiku-s0038"
+commit = "399b3be"
 depends_on = [
     "S-0027",
 ]
