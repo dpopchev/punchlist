@@ -35,13 +35,14 @@ commit = "6ca8d47a0c268ac20184d6b56de93e17fb14a706"
 
 [[tasks]]
 id = "T-0259"
-state = "backlog"
+state = "started"
 title = "Rewrite the selection tests of x and of u after x"
 description = "The selection tests of x in the view app tests of the setting after done keep their names and one assert each, and change their scenario. The tests of x with stay and with no setting press x on another row than the first, since on the first row a selection that stays and one that goes back to the first row are the same row. The test of u after x presses j, x, k and u, so the selection before the change is not the one after it. Under a sample edit of the view module that puts the selection on the first row after x, three tests fail, and under one that moves it one row down the same three fail; under one that makes u keep the selection of the view, the stay case of the test of u after x fails; under one that moves only a selection on the first row, the test of the second x fails; on the real source all seven tests of the file pass. No behavior of the program changes and no test is added or removed. A guard: the change is of a test file alone, so its check passes before and after; the proof is the four sample edits, which the lane repeats in its worktree and takes back before its commit.\nFiles it changes:\ntests/view_app/test_after_done.py\nRead only: src/punchlist/view.py, src/punchlist/view_app.py\nOut of bounds: every source module, every other test file, the undo tests, which the Task before changes."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_after_done.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/view_app/test_after_done.py, the selection tests of x and of u after x with scenarios that fail when the selection after x goes to the first row or moves a row"
 created = 2026-12-28 21:20:43+00:00
+started = 2026-12-28 21:23:49+00:00
 
 [[knowledge]]
 kind = "finding"
