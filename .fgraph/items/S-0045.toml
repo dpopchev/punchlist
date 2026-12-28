@@ -30,3 +30,18 @@ about = [
     "client",
     "account",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "S-0045 no longer waits for the developer: on 2026-12-28 he reported that his OAuth client runs and gave the six steps that worked, an External app left in Testing with his own account as its one test user and a client of the type Desktop app, and the criterion was rewritten to them the same day on his word. The first refusal, access denied for an app in testing, is explained by the steps: his account was not yet under the test users of the project his client came from. Still open: he has not yet said what punch login, punch pull and punch logout printed, so the stories S-0002 to S-0005 keep no answer and hold the release tag, as F-0001#1 says; and with the status Testing the token expires after seven days, which is the Risk R-0001 as it stands."
+noted = 2026-12-28 08:32:11+00:00
+mark = "open"
+side = "project"
+about = [
+    "login",
+    "client",
+    "account",
+]
+supersedes = [
+    "S-0045#1",
+]
