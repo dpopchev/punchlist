@@ -22,23 +22,29 @@ then = "it passes with the same behavior of punch, and each of those tests fails
 
 [[tasks]]
 id = "T-0258"
-state = "backlog"
+state = "completed"
 title = "Rewrite the undo tests of one change per press"
 description = "Two tests of the view app tests of undo change their assert and keep their names. The test that u takes back one change per press asserts that the first task stays done once the second change is taken back, where it read the second task, which is open whether u takes back one change or all of them. The test that the second press takes back the change before asserts that the second press saves once more, four saves in all, where it read the last store saved, which is the same when the first press takes back everything. Under a sample edit of the view module that makes u take back every change at once both tests fail, and under one that makes u take back two changes per press both fail; on the real source all 17 tests of the file pass. No behavior of the program changes and no test is added or removed. A guard: the change is of a test file alone, so its check passes before and after; the proof is the two sample edits, which the lane repeats in its worktree and takes back before its commit.\nFiles it changes:\ntests/view_app/test_undo.py\nRead only: src/punchlist/view.py, src/punchlist/view_app.py\nOut of bounds: every source module, every other test file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_undo.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/view_app/test_undo.py, the two tests of one change per press with asserts that fail when u takes back more than one change"
 created = 2026-12-28 21:20:43+00:00
+started = 2026-12-28 21:21:22+00:00
+completed = 2026-12-28 21:23:44+00:00
+commit = "6ca8d47a0c268ac20184d6b56de93e17fb14a706"
 
 [[tasks]]
 id = "T-0259"
-state = "backlog"
+state = "completed"
 title = "Rewrite the selection tests of x and of u after x"
 description = "The selection tests of x in the view app tests of the setting after done keep their names and one assert each, and change their scenario. The tests of x with stay and with no setting press x on another row than the first, since on the first row a selection that stays and one that goes back to the first row are the same row. The test of u after x presses j, x, k and u, so the selection before the change is not the one after it. Under a sample edit of the view module that puts the selection on the first row after x, three tests fail, and under one that moves it one row down the same three fail; under one that makes u keep the selection of the view, the stay case of the test of u after x fails; under one that moves only a selection on the first row, the test of the second x fails; on the real source all seven tests of the file pass. No behavior of the program changes and no test is added or removed. A guard: the change is of a test file alone, so its check passes before and after; the proof is the four sample edits, which the lane repeats in its worktree and takes back before its commit.\nFiles it changes:\ntests/view_app/test_after_done.py\nRead only: src/punchlist/view.py, src/punchlist/view_app.py\nOut of bounds: every source module, every other test file, the undo tests, which the Task before changes."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_after_done.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/view_app/test_after_done.py, the selection tests of x and of u after x with scenarios that fail when the selection after x goes to the first row or moves a row"
 created = 2026-12-28 21:20:43+00:00
+started = 2026-12-28 21:23:49+00:00
+completed = 2026-12-28 21:29:52+00:00
+commit = "46deff37f112d1d07bab3e30363db6ce107735de"
 
 [[knowledge]]
 kind = "finding"
