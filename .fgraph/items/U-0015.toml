@@ -37,3 +37,14 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/view_app/test_after_done.py, the selection tests of x and of u after x with scenarios that fail when the selection after x goes to the first row or moves a row"
 created = 2026-12-28 21:20:43+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The report that U-0015 was filed from is true for six tests of the view app, shown by the drafter haiku-u0015 on 2026-12-28 in a clone of main at 9f8a545 by sample edits of the view module, each taken back after its run; the Tasks T-0258 and T-0259 were filed from its draft, and the coordinator read the report and no patch. Weak, passing with the behavior of their name gone: in the undo tests, the test that u takes back one change per press and the test that the second press takes back the change before, both passing when u takes back every change at once or two per press; in the tests of the setting after done, the two tests of x with stay and the one with no setting, passing when the selection after x goes to the first row, since they press x on the first row; and the stay case of the test of u after x, passing when u keeps the selection of the view. One correction of the report: the first-row tests of x do fail when the selection moves a row, and miss only the reset to the first row. Fine and left alone: the tests of the selection and the focus that u brings back, and the tests of x of the toggle file. The rewrites keep every name, one assert each and the count of the suite, 4038 before and after. Proof per rewrite, last lines of pytest: undo file under each of the two edits 2 failed and 15 passed, on the real source 17 passed; after-done file under the reset 3 failed and 4 passed, under the move one row down 3 failed and 4 passed, under u keeping the selection 1 failed and 6 passed, under the move of a first-row selection alone 1 failed and 6 passed, on the real source 7 passed; make check on the sample 4038 passed in 151 s. For the developer to review: the tests of x no longer press x on the first row, so a reset to the first row is caught by them and a fault on the first row alone by the test of the second x only; that test now marks the row j reaches and keeps its name; the test of the second press of u asserts a count of four saves, a stand-in for the state. Not run by the drafter: the check lines in their literal form, the same pytest files and variables having run through a wrapper. Both Tasks are guards, a test file alone having no red that fgraph complete can see."
+noted = 2026-12-28 21:20:54+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+]
