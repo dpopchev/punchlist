@@ -7,7 +7,8 @@ task, and the adding and the removing of a task list.
 
 import json
 import os
-from collections.abc import Callable, Sequence
+from collections import Counter
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from enum import Enum
 from functools import partial
@@ -191,6 +192,56 @@ def never_pulled(store: Store) -> bool:
     list is as that too.
     """
     return not store.removed and all(stored.base is None for stored in store.lists)
+
+
+def _unpulled_in_tasks(base: Sequence[BaseTask], listed: Iterable[Task]) -> int:
+    """How many tasks differ between the base and the tasks Google lists: one for each id on one
+    side alone and one for each id on both whose entries differ."""
+    held = {entry.id: entry for entry in base}
+    now = {entry.id: entry for entry in based_tasks(listed)}
+    return len(held.keys() ^ now.keys()) + sum(
+        1 for key in held.keys() & now.keys() if held[key] != now[key]
+    )
+
+
+def _unpulled_in_removed(gone: RemovedList, listed: StoredList) -> int:
+    """How many changes Google holds in a task list removed here: its title, when one is kept, and
+    each title of a task that is more or fewer at Google than the titles the store keeps."""
+    titles = Counter(task.title for task in listed.tasks)
+    kept = Counter(gone.task_titles)
+    retitled = int(bool(gone.title) and listed.task_list.title != gone.title)
+    return retitled + (titles - kept).total() + (kept - titles).total()
+
+
+def unpulled_change_count(store: Store, read: Store) -> int:
+    """How many changes Google holds that the last pull did not bring: what Google lists now,
+    `read`, held against the base of the store, whatever was changed on this machine since.
+
+    A task list a pull wrote counts one when Google gives it another title than its base title,
+    and one for each task that differs from its entry in the base in a field the base keeps, one
+    Google added and one it deleted; a task list Google deleted counts one and one for each entry
+    of its base. A task list removed here counts as `_unpulled_in_removed` says, and one and one
+    for each task it held when Google deleted it too. A task list Google holds that the store
+    neither holds nor removed is one added there, one and one for each of its tasks. A task list
+    made here and one with no base count none; the hidden flag, the completed time, the updated
+    time and the links of a task are not kept in the base, so a change of them counts none.
+    """
+    listed = {stored.task_list.id: stored for stored in read.lists}
+    count = 0
+    for stored in store.lists:
+        if stored.base is None or _made_here(stored):
+            continue
+        now = listed.get(stored.task_list.id)
+        if now is None:
+            count += 1 + len(stored.base)
+            continue
+        renamed = stored.base_title is not None and now.task_list.title != stored.base_title
+        count += int(renamed) + _unpulled_in_tasks(stored.base, now.tasks)
+    for gone in store.removed:
+        now = listed.get(gone.id)
+        count += 1 + gone.task_count if now is None else _unpulled_in_removed(gone, now)
+    known = {stored.task_list.id for stored in store.lists} | {gone.id for gone in store.removed}
+    return count + sum(1 + len(now.tasks) for key, now in listed.items() if key not in known)
 
 
 def _made_here(stored: StoredList) -> int:

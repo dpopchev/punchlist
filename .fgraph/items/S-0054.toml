@@ -29,49 +29,64 @@ invariants = [
 
 [[tasks]]
 id = "T-0224"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of punch push with its dry-run option"
 description = "Writes the criterion of S-0054 as functional tests that run the real command against a stand-in server on the loopback, with an invented token, an invented client file and an invented store, all under one strict mark of an expected failure that the last Task removes. They hold: the lines of the status and the exit status 0 of a dry run while Google holds what the last pull stored, with no write request and the store file unchanged; the one line and the exit status 1 while Google holds a change not yet pulled; the line of no login and the line of a store never pulled, each with the exit status 1 and no request; the line of a plain push that says sending to Google is not built yet, with the exit status 1. No test reaches an address other than the loopback, and none opens a browser.\nFiles it changes:\ntests/functional/test_push.py\nRead only: tests/functional/test_status.py, tests/cli/test_pull_command.py, src/punchlist/cli.py\nOut of bounds: every source module, the README, the tests of the status and of the pull."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_push.py, the criterion of S-0054 as functional tests under one strict mark of an expected failure"
 created = 2026-12-28 16:20:45+00:00
+started = 2026-12-28 16:22:14+00:00
+completed = 2026-12-28 16:25:27+00:00
+commit = "29f14213d305b19594d572688f4bc5d2d020ac61"
 
 [[tasks]]
 id = "T-0225"
-state = "backlog"
+state = "completed"
 title = "Count the changes Google holds against the last pull"
 description = "The store module gains a function with no effect that counts the changes Google holds against what the last pull stored: what Google lists now, read as a store with no base, is compared with the base of the store by the comparison the changes made here are found with. A task list Google added or deleted counts one and one more for each task in it; a task Google added, deleted or changed counts one; the hidden flag, the completed time, the updated time and the links of a task count nothing; a change made alike on both sides still counts. Tests first, seen failing on the missing name.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_unpulled_changes.py\nRead only: src/punchlist/task.py, src/punchlist/pull.py, tests/store/test_local_changes.py\nOut of bounds: the entry module, the pull module, the status module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_unpulled_changes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the count of the changes that Google holds and the last pull did not bring"
 created = 2026-12-28 16:20:53+00:00
+started = 2026-12-28 16:25:56+00:00
+completed = 2026-12-28 16:26:52+00:00
+commit = "9762fb09f18affd398459a6d93db10241213ebf7"
 
 [[tasks]]
 id = "T-0226"
-state = "backlog"
+state = "completed"
 title = "Add the push module that reads Google and sends nothing"
 description = "Adds the push module, given no way to save the store and no way to write to Google: its run takes every effect as an injected callable and returns the exit status. On a store never pulled it says in one line that no pull is recorded and to run the pull first, with the status 1 and no request; with no change made here it prints the line of the status, with the status 0; with no stored token it says to run the login first, with the status 1 and no request. Else it renews the token as the pull does and reads the task lists and tasks of Google with the reading of the pull: a read that failed is said in one line with its cause, status 1; changes that Google holds and the last pull did not bring are said in one line with their count and the word to pull first, status 1; otherwise it prints the lines of the status, with the status 0 for a dry run, and for a plain push it adds the line that sending to Google is not built yet, with the status 1. The package test of what the view reaches is adjusted for the new module. Tests first, with a fake for every effect.\nFiles it changes:\nsrc/punchlist/push.py\ntests/push/test_run.py\ntests/package/test_view_reaches_nothing.py\nRead only: src/punchlist/pull.py, src/punchlist/status.py, src/punchlist/overview.py, src/punchlist/token.py, src/punchlist/store.py, src/punchlist/client.py, tests/pull/test_refuses.py\nOut of bounds: the entry module, the pull module, the store module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_run.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the run of a push that reads Google, refuses or prints the lines of the status, and sends nothing"
 created = 2026-12-28 16:21:03+00:00
+started = 2026-12-28 16:27:19+00:00
+completed = 2026-12-28 16:28:19+00:00
+commit = "d597922a343a75bd6bc9d920ce2f24b1c7681d26"
 
 [[tasks]]
 id = "T-0227"
-state = "backlog"
+state = "completed"
 title = "Add the push command with its dry-run option"
 description = "The entry module gains the command push with one option for a dry run, and wires the run of the push module once: the reading of the stored token, of the client file and of the store, the renewal of the token and the reading of Google are the effects the pull is wired with, and no effect that saves the store or writes to Google is passed. The help of the command says what it does and what the option does. Tests first: the parser takes the command and its option, and the wired command gives the lines and the exit status of the run against a stand-in on the loopback.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/cli/test_push_command.py\ntests/cli/test_push_wired.py\nRead only: src/punchlist/push.py, tests/cli/test_pull_command.py, tests/cli/test_status_command.py\nOut of bounds: the push module, the pull module, the store module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/cli/test_push_command.py tests/cli/test_push_wired.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, the command push with its option for a dry run, wired to the push module"
 created = 2026-12-28 16:21:11+00:00
+started = 2026-12-28 16:28:19+00:00
+completed = 2026-12-28 16:30:56+00:00
+commit = "6dc886bbef1ed26bd945594bc7bb07f41058b2a7"
 
 [[tasks]]
 id = "T-0228"
-state = "backlog"
+state = "completed"
 title = "Document the push in the README and remove the mark of its functional tests"
 description = "The README gains a section, headed The push of the changes made here, that says what the command does today: with the option for a dry run it reads Google, prints what a push would send and sends nothing; it is refused in one line while Google holds changes not yet pulled, with no login stored and on a store never pulled; a plain push says that sending to Google is not built yet. The functional tests of the push lose their mark of an expected failure and gain a class of tests that read the README and fail while the section is missing, so the check of this Task fails before its own change. A fault of an earlier Task that the criterion shows is fixed here, in the file that holds it.\nFiles it changes:\n./README.md\ntests/functional/test_push.py\nsrc/punchlist/store.py\ntests/store/test_unpulled_changes.py\nsrc/punchlist/push.py\ntests/push/test_run.py\ntests/package/test_view_reaches_nothing.py\nsrc/punchlist/cli.py\ntests/cli/test_push_command.py\ntests/cli/test_push_wired.py\nRead only: tests/functional/test_status.py\nOut of bounds: the other sections of the README, the pull module, the status module, every test not named."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section on the push of the changes made here"
 created = 2026-12-28 16:21:21+00:00
+started = 2026-12-28 16:31:01+00:00
+completed = 2026-12-28 16:56:55+00:00
+commit = "9f300e0c0ed822c67215c4852dd5eb85297fa64f"
 
 [[knowledge]]
 kind = "finding"

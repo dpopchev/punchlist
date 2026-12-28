@@ -12,7 +12,7 @@ PACKAGE = Path(__file__).resolve().parents[2] / "src" / "punchlist"
 # The modules the view runs through, from the entry of the view to its shell.
 _VIEW_MODULES = ("overview", "sync", "view", "view_app", "outline", "detail")
 # The modules that reach a server or read the client file.
-_REACHING = ("client", "http_json", "loopback", "login", "pull", "account")
+_REACHING = ("client", "http_json", "loopback", "login", "pull", "push", "account")
 
 
 def _imported(module: str) -> set[str]:

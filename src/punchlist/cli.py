@@ -20,6 +20,7 @@ from punchlist.login import run
 from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
 from punchlist.pull import run as run_pull
+from punchlist.push import run as run_push
 from punchlist.status import run as run_status
 from punchlist.store import load_store, save_store, store_file_exists, write_store_text
 from punchlist.text_file import read_text_file
@@ -85,6 +86,14 @@ def build_parser(open_browser: bool, version: str = "punch") -> argparse.Argumen
         "status",
         help="list the changes made on this machine since the last pull, one line each",
     )
+    push = commands.add_parser(
+        "push", help="show the changes made on this machine that a push would send to Google"
+    )
+    push.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="read Google and print the changes a push would send, and send nothing",
+    )
     return parser
 
 
@@ -105,8 +114,13 @@ def main(argv: Sequence[str] | None = None) -> None:
     or deleted included, unless `--force` is given. `punch status` prints one line for each of
     those changes, marked + for an added task or task list, ~ for a changed one and - for a deleted
     one, or one line that says there is none or no pull to compare with, and exits 0; it reads the
-    store alone, writes nothing and sends nothing. `punch --version` prints the version of the
-    installed package. Any other argument is a usage error (exit 2).
+    store alone, writes nothing and sends nothing. `punch push --dry-run` reads the task lists and
+    tasks of Google and, while Google holds what the last pull stored, prints the lines of
+    `punch status` and exits 0; while Google holds a change not yet pulled, with no login stored
+    and for a store that holds no pull it prints one line and exits 1; `punch push` does the same
+    and then says that nothing was sent, with the status 1, since sending is not built yet. Both
+    write no file but a renewed token and send no change. `punch --version` prints the version of
+    the installed package. Any other argument is a usage error (exit 2).
     """
     out = partial(print, flush=True)
     settings = load_settings_or_exit(get_settings, out)
@@ -131,6 +145,23 @@ def main(argv: Sequence[str] | None = None) -> None:
                 now=time.time,
                 out=out,
                 force=args.force,
+            )
+        )
+    if command == "push":
+        sys.exit(
+            run_push(
+                client_path=settings.client_path,
+                token_path=settings.token_path,
+                store_path=settings.store_path,
+                api_url=settings.tasks_api_url,
+                read_text=read_text_file,
+                post_form=post_form,
+                get_json=get_json,
+                write_token=write_token,
+                remove_token=remove_token,
+                now=time.time,
+                out=out,
+                dry_run=args.dry_run,
             )
         )
     if command == "status":
