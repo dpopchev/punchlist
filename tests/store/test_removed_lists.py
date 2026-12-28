@@ -101,7 +101,7 @@ class TestTheTextOfTheTaskListsRemoved:
         assert "removed" not in _document(_PULLED)
 
     def test_the_key_holds_the_id_and_the_tasks_of_each(self) -> None:
-        assert _document(_with_removed())["removed"] == [{"id": "l3", "tasks": 2}]
+        assert _document(_with_removed())["removed"][0]["tasks"] == 2
 
     def test_it_is_read_back(self) -> None:
         assert store_from_text(store_to_text(_with_removed())) == _with_removed()

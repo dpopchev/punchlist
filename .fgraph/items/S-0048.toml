@@ -25,58 +25,76 @@ invariants = [
 
 [[tasks]]
 id = "T-0218"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of punch status"
 description = "Adds the criterion of S-0048 as functional tests of the real command, run in a subprocess over invented stores, all under one strict xfail mark that the last Task removes. The stores are built with the functions of the store module that the view calls: one store pulled and then changed by an added task, a deleted task, a retitled task, a task marked done and an added task list; one pulled store with no change; and the demo, never pulled. The changed store is run with a token file and a client file in place and with none. A loopback stand-in records every path asked of it, with the address setting of the tasks pointed at it. The tests ask for the exact lines printed, a store file with no byte changed and no request recorded, each test also asking for the exit status 0, so that each fails before the command exists. The lines of the changed store, in this order: + Echo (Errands), then ~ Alpha now (Errands), then ~ Bravo (Errands), then - Charlie (Errands), then + Fresh (task list). The store with no change prints the one line: No change since the last pull. The store never pulled prints the one line: Nothing to compare with: no pull is recorded in this store.\nFiles it changes:\ntests/functional/test_status.py\nRead only: tests/cli/test_pull_force.py, src/punchlist/cli.py\nOut of bounds: every source file and the README, which the later Tasks change."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_status.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_status.py, the criterion of S-0048 as functional tests under one strict xfail mark"
 created = 2026-12-28 13:15:40+00:00
+started = 2026-12-28 13:17:09+00:00
+completed = 2026-12-28 13:18:41+00:00
+commit = "8f72fb1936b9a66e08a6d8d8866490cce508e2ae"
 
 [[tasks]]
 id = "T-0219"
-state = "backlog"
+state = "completed"
 title = "Keep the titles of a removed task list in the store"
 description = "The store module makes a removed task list keep the title it held when it was removed and the titles of the tasks its base held, in the order of the base, so that a later listing of the changes can name them. In the text of the store file the entry of a removed task list gains two keys, one for the title and one for the titles of the tasks, beside the count of the tasks, which stays a whole number. An entry with neither key still reads, as an empty title and no titles, so a store file written before this Task loads as before. A title that is no text, and titles that are no list of texts, are refused as the store refuses any other ill-typed value. The count of the changes, the refusal of the pull and every printed line stay as they are. Three existing test files change only because the value of a removed task list and its entry gained those two parts.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_removed_titles.py\ntests/store/test_edit_lists.py\ntests/store/test_removed_lists.py\ntests/view/test_edit_task_lists.py\nRead only: src/punchlist/pull.py\nOut of bounds: the pull, the view, the entry module, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_removed_titles.py tests/store/test_edit_lists.py tests/store/test_removed_lists.py tests/view/test_edit_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the removed task list that keeps its title and the titles of its tasks"
 created = 2026-12-28 13:15:48+00:00
+started = 2026-12-28 13:18:41+00:00
+completed = 2026-12-28 13:20:19+00:00
+commit = "178d517cc5d3ce7ae2645fbcf4d50bb73b23ee89"
 
 [[tasks]]
 id = "T-0220"
-state = "backlog"
+state = "completed"
 title = "List the changes of the tasks of a task list against its base"
 description = "The task module gains the list of the changes of the tasks of one task list against its base, each change a mark and a title. The mark is a new closed set of three words, added, changed and deleted, whose values are the signs +, ~ and -. A task with no entry in the base is added, whatever was done to it since. A task that differs from its entry in a field the base keeps (status, parent, position, title, notes, due) is changed, named by its current title. An entry with no task is deleted, named by the title of the entry. No base gives no change. The order is the added ones, then the changed ones, both in the order of the tasks, then the deleted ones in the order of the base. The count of the changed tasks becomes the length of this list, so there is one reading of what a change is, and the tests of that count stay as they are and stay green.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_task_changes.py\nRead only: tests/task/test_changed_tasks.py\nOut of bounds: the store module, the pull, the entry module, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_task_changes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the list of the changes of the tasks of one task list, each a mark and a title"
 created = 2026-12-28 13:15:57+00:00
+started = 2026-12-28 13:20:19+00:00
+completed = 2026-12-28 13:21:08+00:00
+commit = "7a0be991e8b5f381f7ee9e7a791f31001feecf7a"
 
 [[tasks]]
 id = "T-0221"
-state = "backlog"
+state = "completed"
 title = "List the changes made on this machine in the store"
 description = "The store module gains the list of the changes made on this machine since the last pull, the one home of what a change is: each change holds a mark, a title and the title of its task list, none for a change of a task list itself. The order is the task lists in the order of the store; within a task list the marks go added, changed, deleted, and for one mark the change of the task list itself comes before those of its tasks; the removed task lists come last, each as its own line first and then each of its tasks, by the titles the store keeps of them. A task list made here is added, with each of its tasks; a renamed task list is changed, named by its new title. The count of the changes that the pull reads becomes the length of this list, and its tests stay as they are and stay green. A second function says whether a store was never pulled: no task list holds a base and none is removed; a task list made here holds an empty base, so a store with one is not such a store.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_local_changes.py\nRead only: src/punchlist/task.py, src/punchlist/pull.py, tests/store/test_removed_lists.py\nOut of bounds: the pull, the view, the entry module, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_local_changes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the list of the changes of the whole store since the last pull"
 created = 2026-12-28 13:16:06+00:00
+started = 2026-12-28 13:21:09+00:00
+completed = 2026-12-28 13:22:22+00:00
+commit = "556fa14084303bd38a7587327179d479bc82cb49"
 
 [[tasks]]
 id = "T-0222"
-state = "backlog"
+state = "completed"
 title = "Add the status command"
 description = "A new status module turns the list of the changes of the store into lines and runs the command: it is given a function that loads the store and one that prints, and no function that saves or sends, so it can write nothing and reach no address, and it asks for no token. A line reads: the mark, a space, the title, a space and the title of the task list in parentheses; a change of a task list itself has the words task list in the parentheses. A title is never cut; a line break inside it becomes a space, and an empty title prints as (no title). A store with no change prints one line, No change since the last pull, and a store never pulled prints one line, Nothing to compare with: no pull is recorded in this store, both with the exit status 0. A store file that is missing reads as the empty store, prints the line of a store never pulled and is not created. A store that cannot be read gives the line of its cause that the overview gives, with the exit status 1. The entry module gains the command status with no option, wired to the loading of the store alone, and its help lists it; the docstring of its main function says so.\nFiles it changes:\nsrc/punchlist/status.py\nsrc/punchlist/cli.py\ntests/status/test_status.py\ntests/cli/test_status_command.py\nRead only: src/punchlist/store.py, src/punchlist/overview.py, src/punchlist/console.py, tests/overview/test_unreadable_store.py\nOut of bounds: the pull, the view, the functional tests and the README, which the last Task changes."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/status/test_status.py tests/cli/test_status_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/status.py, the module that prints the changes of the store as lines"
 created = 2026-12-28 13:16:16+00:00
+started = 2026-12-28 13:22:22+00:00
+completed = 2026-12-28 13:26:17+00:00
+commit = "a0cf993ae9f8dc976d57de7418d49871788c7df6"
 
 [[tasks]]
 id = "T-0223"
-state = "backlog"
+state = "completed"
 title = "Remove the criterion mark of punch status and describe the command in the README"
-description = "Removes the strict xfail mark from the functional tests of the status command, so that they run as plain tests and the landing gate finds no criterion mark left. Adds to the README a section on the status of the changes made here: the form of a line, the three marks, the order of the lines, that a moved task prints as two changed tasks and a task marked done as one changed task with no word for what changed, the one line of a store with no change and the one line of a store never pulled, the exit status 0, and that the command reads the store file alone and reaches no address. The files of the earlier Tasks are listed here as well, so that a failure of the gate in any of them is fixed and committed in this Task.\nFiles it changes:\n./README.md\ntests/functional/test_status.py\nsrc/punchlist/store.py\nsrc/punchlist/task.py\nsrc/punchlist/status.py\nsrc/punchlist/cli.py\ntests/store/test_removed_titles.py\ntests/store/test_edit_lists.py\ntests/store/test_removed_lists.py\ntests/store/test_local_changes.py\ntests/view/test_edit_task_lists.py\ntests/task/test_task_changes.py\ntests/status/test_status.py\ntests/cli/test_status_command.py\nOut of bounds: the pull, the view, any change of what the command prints."
+description = "Removes the strict xfail mark from the functional tests of the status command, so that they run as plain tests and the landing gate finds no criterion mark left. Adds to the README a section on the status of the changes made here: the form of a line, the three marks, the order of the lines, that a moved task prints as two changed tasks and a task marked done as one changed task with no word for what changed, the one line of a store with no change and the one line of a store never pulled, the exit status 0, and that the command reads the store file alone and reaches no address. Adds to the functional tests of the status one class of tests that reads the README of the repository and asks that it holds that section: its heading, a line of each of the three marks as the command prints it, and the two one-line cases word for word, so that the check of this Task fails while the section is missing. The files of the earlier Tasks are listed here as well, so that a failure of the gate in any of them is fixed and committed in this Task.\nFiles it changes:\n./README.md\ntests/functional/test_status.py\nsrc/punchlist/store.py\nsrc/punchlist/task.py\nsrc/punchlist/status.py\nsrc/punchlist/cli.py\ntests/store/test_removed_titles.py\ntests/store/test_edit_lists.py\ntests/store/test_removed_lists.py\ntests/store/test_local_changes.py\ntests/view/test_edit_task_lists.py\ntests/task/test_task_changes.py\ntests/status/test_status.py\ntests/cli/test_status_command.py\nOut of bounds: the pull, the view, any change of what the command prints."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_status.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "README.md, the section on the status of the changes made here"
 created = 2026-12-28 13:16:25+00:00
+started = 2026-12-28 13:26:17+00:00
+completed = 2026-12-28 14:03:48+00:00
+commit = "89bdc54d99a50cae23986b87679fef3fae28b12e"
 
 [[knowledge]]
 kind = "finding"
@@ -89,3 +107,8 @@ about = [
     "store",
     "sync",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-0223 gains tests of the README in the functional tests of the status. Why: its check as filed runs the functional tests alone, and those pass on the commit before it once their mark is gone, since the command exists from T-0222; so the check did not observe the expected output of the Task, the section of the README, and fgraph complete refused the Task at e00e2f1 for a check that exits 0 before its first work commit. The check itself is not changed, and the work of e00e2f1 stays. Not taken: a change of the check of a started Task, which is a halt for the developer; marking the Task a guard, which fgraph takes in Backlog alone; completing it with no red. The slip is the coordinator's, who filed the check on 2026-12-28 from the draft without seeing that it named no test of the README."
+noted = 2026-12-28 13:45:59+00:00

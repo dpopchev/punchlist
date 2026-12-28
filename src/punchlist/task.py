@@ -681,20 +681,58 @@ def based_tasks(tasks: Iterable[Task]) -> tuple[BaseTask, ...]:
     return tuple(_based(task) for task in tasks)
 
 
-def changed_task_count(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> int:
-    """How many changes the tasks hold against the base: 0 for no base.
+class Mark(StrEnum):
+    """The three marks of a change made on this machine: added, changed and deleted."""
+
+    ADDED = "+"
+    CHANGED = "~"
+    DELETED = "-"
+
+
+@dataclass(frozen=True)
+class TaskChange:
+    """One change of a task against the base: its mark and the title of the task.
+
+    The title is the one the task holds, and for a task deleted the one its entry in the base held.
+    """
+
+    mark: Mark
+    title: str
+
+
+def task_changes(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> tuple[TaskChange, ...]:
+    """The changes the tasks hold against the base, none for no base: the one home of what a task
+    change is.
 
     A change is a task that differs from its entry in the base or has none, and an entry that has
     no task. One per task, so a moved pair is two and a change undone is none. A task with no
-    entry in the base is one added on this machine since the base was written, and counts one,
-    whatever is done to it after. An entry with no task is one deleted on this machine, and counts
-    one: a task deleted with its subtasks counts one for each, and a task added and then deleted
-    has no entry and counts none. A task list with no base counts none.
+    entry in the base is one added on this machine since the base was written, marked ADDED
+    whatever is done to it after, one that differs from its entry is CHANGED, whatever the
+    difference: its status, its parent, its position, its title, its notes or its due date. An
+    entry with no task is one deleted on this machine, marked DELETED with the title of the entry:
+    a task deleted with its subtasks is one change for each, and a task added and then deleted has
+    no entry and holds none. The changes come added first, then changed, in the order of the
+    tasks, then deleted, in the order of the base. A task list with no base holds none.
     """
     if base is None:
-        return 0
+        return ()
     held = list(tasks)
     entries = {entry.id: entry for entry in base}
     ids = {task.id for task in held}
-    changed = sum(1 for task in held if entries.get(task.id) != _based(task))
-    return changed + sum(1 for entry in base if entry.id not in ids)
+    added = [TaskChange(Mark.ADDED, task.title) for task in held if task.id not in entries]
+    changed = [
+        TaskChange(Mark.CHANGED, task.title)
+        for task in held
+        if task.id in entries and entries[task.id] != _based(task)
+    ]
+    deleted = [TaskChange(Mark.DELETED, entry.title) for entry in base if entry.id not in ids]
+    return (*added, *changed, *deleted)
+
+
+def changed_task_count(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> int:
+    """How many changes the tasks hold against the base: 0 for no base.
+
+    The number of the changes `task_changes` gives, so one per task and none for a change undone;
+    the count and the list of the changes are never two readings of the store.
+    """
+    return len(task_changes(tasks, base))

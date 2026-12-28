@@ -276,6 +276,37 @@ this one count no change, so the first `punch pull` replaces it with no question
 the demo. A store pulled before the titles, the notes or the due dates were kept reads each of them
 as it stands, so a change made from then on is counted.
 
+## The status of the changes made here
+
+`punch status` lists the changes made on this machine since the last pull, one line each, and
+exits with the status 0. A line is a mark, the title and, in brackets, the task list of a task: `+`
+for a task or a task list added, `~` for one changed and `-` for one deleted, as in
+
+```text
++ Echo (Errands)
+~ Alpha now (Errands)
+~ Bravo (Errands)
+- Charlie (Errands)
++ Fresh (task list)
+```
+
+A task list is named by its own title and the words `task list` in the brackets. The lines are the
+changes `punch pull` counts when it refuses, so a store that refuses with 5 changes lists 5 lines;
+a change is the same there: a task marked done or open again, moved, made a subtask or a top-level
+task again, or given other notes or another due date is `~`, a task given another title is `~` with
+its new title, a moved task is two lines since it exchanges its position with another, a task
+deleted is `-` with the title it had and so is each of its subtasks, and a task list deleted is `-`
+with each task it held at the last pull. The lines come by task list, in the order of the view, and
+in each the added first, then the changed, then the deleted, a task list before its tasks; the task
+lists deleted come last. A title is never cut or wrapped, so a long one is the whole line, a title
+with a line break is on one line and a task with no title is `(no title)`. With no change since the
+last pull it prints the one line `No change since the last pull.`, and for a store that holds no pull
+to compare with, as the demo or a store with no file, the one line
+`Nothing to compare with: no pull is recorded in this store.`; `punch pull` replaces such a store
+with no question. A store that cannot be read gives the line `punch` gives for it and the status 1.
+It reads the store file and nothing else: it changes no byte of it, creates none, asks for no login
+and reaches no address, with a token stored or without.
+
 ## Install
 
 `make install` builds the wheel of this checkout and installs it with `uv tool install`, so `punch`

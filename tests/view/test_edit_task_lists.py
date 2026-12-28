@@ -171,7 +171,7 @@ class TestDeletedList:
 
     def test_the_task_list_is_remembered_as_removed(self) -> None:
         store = deleted_list(_lists(0), _STORE, lambda store: None).store
-        assert store.removed == (RemovedList("l1", 2),)
+        assert store.removed == (RemovedList("l1", 2, "One", ("a", "b")),)
 
     def test_the_store_is_saved_once_whole(self) -> None:
         saved: list[Store] = []
