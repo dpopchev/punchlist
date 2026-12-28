@@ -1,0 +1,25 @@
+id = "S-0052"
+state = "backlog"
+title = "The conflicts left by a pull are settled one by one in the view"
+description = "Agreed by the developer on 2026-12-28 as the last step of F-0005. Open until its draft: the two keys, where the conflicts are drawn among the three columns, and whether the view reaches Google or reads what the pull kept aside; the criterion is rewritten in Backlog once the developer has seen the proposal. Left out: a merge of the two versions of one field by hand, and the tour of the demo."
+parent = "F-0005"
+realizes = 5
+about = [
+    "conflict",
+    "view",
+    "change",
+]
+complexity = "high"
+created = 2026-12-28 08:48:58+00:00
+depends_on = [
+    "S-0051",
+]
+
+[criterion]
+given = "a store whose last pull found two conflicts and settled none"
+when = "punch runs"
+invariants = [
+    "the view says how many conflicts wait and shows each with the version of this machine and the version of Google",
+    "one key keeps the version of this machine and another takes the version of Google for the selected conflict, which then leaves the list, and the choice holds after quitting",
+    "with no conflict waiting the view opens as it does today",
+]
