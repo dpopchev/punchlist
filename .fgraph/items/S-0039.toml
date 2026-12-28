@@ -1,5 +1,5 @@
 id = "S-0039"
-state = "backlog"
+state = "started"
 title = "The tour of the demo has a step for making a task a subtask with > and a top-level task again with <"
 description = "Filed during S-0028 by the coordinator on 2026-12-27: once S-0028 lands, the angle keys change the parent of a task, and the tour of the demo names no key for it. Every task of the demo names a key of the view and what it does (B-0013), so the new step does too. Left out: any change of the view, the keys of the other steps, and a demo store that already exists, which is never rewritten."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-27 03:20:22+00:00
+started = 2026-12-28 18:04:06+00:00
+agent = "haiku-s0039"
 depends_on = [
     "S-0028",
 ]
