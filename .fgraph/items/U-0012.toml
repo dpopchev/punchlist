@@ -1,5 +1,5 @@
 id = "U-0012"
-state = "backlog"
+state = "started"
 title = "The view says that no editor is set without giving the terminal away first"
 description = "Filed during S-0027 by the coordinator on 2026-12-27 from the diff of the lane opus-s0027 at df08140 and its hand-back: the app suspends itself before it asks the injected editor, so with no editor set the terminal is given away and taken back only to show the line; the lane saw the frame drawn again in tmux and expects a flicker in a real terminal, which nobody has looked at. The same holds for an EDITOR that cannot be split. Left out: an editor that is set and fails, which must hold the terminal to run. A smell seen in the same diff and left: the due date compares days by a length constant named for the line of the refusal."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-27 02:02:44+00:00
+started = 2026-12-28 07:22:46+00:00
+agent = "haiku-u0012"
 filed_during = "S-0027"
 
 [criterion]
