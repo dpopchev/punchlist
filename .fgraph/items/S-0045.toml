@@ -1,5 +1,5 @@
 id = "S-0045"
-state = "backlog"
+state = "started"
 title = "The setup steps of punch login lead to a Google client that the own account alone can use"
 description = "Asked by the developer on 2026-12-28 after his first login against Google ended in \"access denied\", the app being in testing and his account no test user: he prefers the more closed and restricted setup, since punchlist is local first, and asked for the steps to be a little more verbose. Later the same day he got his client running and gave the six steps that worked for him, with the word to use them: a project made or picked at https://console.cloud.google.com (his example name punchlist-tasks, no organization for a personal Gmail account); the Google Tasks API enabled for it; Google Auth Platform, Overview, Get started, with App name punchlist, User support email and Contact Information the own address, Audience External, then Create, the Publishing status left at Testing so only approved accounts can sign in; Google Auth Platform, Audience, Test users, Add users, the own address, Save; Google Auth Platform, Clients, Create client, Application type Desktop app, Name punchlist-desktop, Create; the JSON downloaded immediately, the full secret being shown at creation only, and saved at the path of the client file. The steps print no address of a person: the own address is said as the Google account of the user, and the path is the one the settings give, never a home folder written out. The line on the seven days is the coordinator's addition, from the page of Google on the audience of an app read the same day: the authorizations of a test user expire seven days from the consent. Not taken: the Personal mode of Google, which the coordinator proposed first and nobody has seen work with punch; publishing the app, which the developer finds too open. Governed by F-0003#1, the setup steps are printed by punch login alone, and S-0002#2, the standard library alone. Left out: a client that punch ships, any change of the login flow itself, and the steps for an app shared with other accounts."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 06:52:45+00:00
+started = 2026-12-28 09:19:29+00:00
+agent = "haiku-s0045"
 amends = "S-0002"
 
 [criterion]
