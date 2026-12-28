@@ -37,13 +37,15 @@ commit = "64e28145d2a8868e9cbdf0c7c2637ceb02b4a4c8"
 
 [[tasks]]
 id = "T-0269"
-state = "started"
+state = "completed"
 title = "Add the scroll of the detail to the model of the view"
 description = "The model of the detail gains a function that gives the lines of each field that can be selected: the title its line, the notes their name and each of their lines, the due date its line with the status and the links that follow it. The model of the view gains, as pure functions with no effect and no Textual: a closed set of the four scrolls, a row or half a column, down or up; a function that keeps a top row within the first row and the row where the last row stands on the last row shown, for a count of rows and a height; a function that gives the top after a scroll, half the height and at least one row for half a column, the top kept where no height is known; a function that gives the rows of one field at a width, after wrapping; and a function that gives the view after a scroll. That last one acts only with the focus on the detail and rows that do not fit; it sets a top held in a new field of the view, none by default, which means the detail follows the selected field as today; it keeps the field selected while one of its rows is shown, else it selects the field of the first row shown after a scroll down and of the last row shown after a scroll up. The docstring of the module of the view says the scroll. Tests first, one assert per test, in the category of their neighbours.\nFiles it changes:\nsrc/punchlist/detail.py\nsrc/punchlist/view.py\ntests/detail/test_field_lines.py\ntests/view/test_scroll_detail.py\nRead only: src/punchlist/view_app.py, tests/view/test_window.py, tests/detail/test_fields.py\nOut of bounds: the app of the view and its column, the panel of the keys, the README, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_scroll_detail.py tests/detail/test_field_lines.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the functions that give the top row after a scroll and the field that stays in view"
 created = 2026-12-28 23:18:11+00:00
 started = 2026-12-28 23:22:29+00:00
+completed = 2026-12-28 23:25:00+00:00
+commit = "f4565d4a4b865f408e030f33c3be70271114b92b"
 
 [[tasks]]
 id = "T-0270"
