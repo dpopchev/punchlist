@@ -66,13 +66,15 @@ commit = "ded5ae3a1111ab8cb14785464372bb3c72f4ad3a"
 
 [[tasks]]
 id = "T-0235"
-state = "started"
+state = "completed"
 title = "Keep a sent task in the store as Google answered it"
 description = "The store module gains the change of the store after a task is sent: the task of that id, in the task list of that id, becomes the task as Google answered it, with the completed and the updated time Google set, and its base entry becomes the entry of that answered task, so the store holds no change of it even where Google keeps another text than the one sent. Every other task, entry and task list stays as it was. A task list that is not there or holds no base, a task that is not there, and a task with no base entry, as one added here, each give back the very same store. The two private views of a task list made here and of a task list renamed, which returned a number, become public under names that ask a question and return a yes or a no, so the plan of the push reads them from this one home; the count of the changes and the status keep every line they give. The docstrings that said only a pull writes the base now say that a push writes the entry of each task it sent. Tests first, seen failing on the missing names.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_sent_task.py\nRead only: src/punchlist/task.py, tests/store/test_local_changes.py, tests/store/test_pulled_base.py\nOut of bounds: the push module, the pull module, the status module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_sent_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the store with a task sent to Google taken as Google answered it, with its base entry"
 created = 2026-12-28 18:11:56+00:00
 started = 2026-12-28 18:20:43+00:00
+completed = 2026-12-28 18:23:33+00:00
+commit = "b1094bc85dd4efb616072b0b8522440f2cae650f"
 
 [[tasks]]
 id = "T-0236"
