@@ -43,3 +43,13 @@ side = "project"
 about = [
     "demo",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0018 handed U-0018 back on 2026-12-28 with its one Task completed at one commit, 38623d8, by the developer's name and with no attribution; it landed at e051813. The coordinator read the log of the branch and its whole change: a new helper module of the functional tests holding the function of the first run as the copies held it, under a public name; the four tour tests of x, of o and O, of i and of dd losing their copy, its store path and the imports it alone used, and importing the shared one, their docstrings, names, keys and assertions as they were; and a new test of the package of three tests. No file under the source. The lane's check: 7 passed, the three tests of the package and the four tour tests; the ids of the four the same before and after; ruff, the format check and pyright clean; the package tests with the nine tour tests 32 passed. Its three sample edits, each taken back: a copy put back in one of the four failed the test that none defines a helper of its own, 1 failed, 6 passed; an import from another module failed the test of the import and the tour test itself, 2 failed, 5 passed; the shared function renamed stopped the recorded check at collection, 4 errors, and on the file of the package alone failed the test that the helper module defines it, 1 failed, 2 passed. One difference from the draft: the import stands directly after that of pytest, as the tests of the push place theirs. The landing printed no governed line. The lane's brief of fgraph was refused for the id of the Task and answered for the id of the item. No finding beyond U-0029, no word that is no term."
+noted = 2026-12-28 22:46:49+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+]
