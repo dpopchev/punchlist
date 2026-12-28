@@ -1,0 +1,27 @@
+id = "S-0049"
+state = "backlog"
+title = "punch push sends the changes made on this machine to Google, and is refused while Google holds changes not yet pulled"
+description = "Agreed by the developer on 2026-12-28 as the second step of F-0005: a push refused as git refuses one that is no fast-forward. Every test and every run of an agent sends to a stand-in on this machine, through the setting of the address of the API (S-0006#2); the first push to the real account is the developer's. F-0002#2: Google gives no sync token, a position is changed by the move method alone, and a completed time is kept by Google. The Risk R-0003, an open task pushed with the completed time it kept, is answered here or kept open with its reason. Left out: a forced push, the merge of the changes of Google, which is the next step, and a push that runs by itself."
+parent = "F-0005"
+realizes = 2
+about = [
+    "push",
+    "change",
+    "account",
+    "store",
+]
+complexity = "high"
+created = 2026-12-28 08:48:38+00:00
+depends_on = [
+    "S-0048",
+]
+
+[criterion]
+given = "a store with changes since the last pull, and a stored token"
+when = "punch push runs"
+invariants = [
+    "while Google holds what the last pull stored, it prints the lines of punch status, sends each change to Google and ends with the exit status 0, and punch status then lists no change",
+    "while Google holds a change not yet pulled it sends nothing, says in one line to pull first and ends with the exit status 1",
+    "with the option --dry-run it prints the same lines, sends nothing and leaves the store file as it was",
+    "with no stored token it says to run punch login and ends with the exit status 1, and a push that fails midway says in one line what was sent and what was not",
+]
