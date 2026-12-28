@@ -29,3 +29,14 @@ about = [
     "account",
     "sync",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The second invariant of S-0003, a refresh that Google refuses, is answered from the tests with their stand-in for Google and not from a run against the real account; every other part of S-0002 to S-0005 keeps the rule of F-0001#1, the run of the developer. Why: seeing it for real takes removing the access of punchlist in the Google account and waiting about an hour for the access part of the token to expire, for a case that is rare; the limit is written into the answer of S-0003. Not taken: that real run, which the coordinator offered with its steps. Decided by the developer on 2026-12-28 with the word accept, to the options the coordinator showed."
+noted = 2026-12-28 10:27:42+00:00
+side = "project"
+about = [
+    "login",
+    "token",
+    "account",
+]
