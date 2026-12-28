@@ -101,3 +101,16 @@ about = [
     "change",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0054 handed S-0054 back on 2026-12-28 with its five Tasks completed at five commits, 29f1421, 9762fb0, d597922, 6dc886b and 9f300e0, none with an attribution line, and it landed at d311f15 with no line of a governing decision printed. The coordinator read the log of the branch, every changed line of the source and of the README, and the kept run of a plain push; the tests it did not read. The lane's checks: 28 xfailed for the guard; 24 passed after an ImportError; 50 passed after a missing module; 11 passed after 10 failed; 35 passed after the 7 README tests failed; the folders of its Tasks together 691 passed. Its four runs of the real command against its own stand-in on the loopback, the store byte-identical after each: a dry run with Google as the last pull stored it, the two lines of the status, exit 0, three reads and no write; the same with one task retitled at Google, the line of the refusal with 1 change, exit 1; a plain push, the two lines and the line that sending is not built yet, exit 1; a dry run with no token file, the line of no login, exit 1, no request. No difference from the draft in the source or the tests. What the developer may review: the run reads the login first, then the client file, then the store, so with no login stored a store with no change answers with the line of no login and not with the line of no change; a push renews an expired token and writes it, the one file it writes; the line of a missing client file is the one of the pull. Filed from this hand-back: U-0023, the reading of the login, the client file and the renewal repeated in the pull and the push modules, with no functional test of a push with an expired token. The word base, which the lane names again in its terms line, stays the open proposal of S-0054#1, asked of the developer and not yet answered. One slip of the lane with no effect: it edited the tests of its last Task before it completed the Task before, which fgraph refused at the start and then warned about."
+noted = 2026-12-28 17:26:50+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "change",
+    "store",
+    "token",
+]
