@@ -20,3 +20,14 @@ criteria = [
     "a task changed on both sides is shown by punch pull as a conflict with both versions, nothing of it overwritten until one side is chosen for all conflicts",
     "the conflicts left by a pull are settled one by one in the view, each by a key",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "The criterion of S-0049 is broken down into five steps that each run, and four Stories are added to F-0005 for it: S-0054 (punch push --dry-run, which reads Google and sends nothing), S-0055 (the title, notes, due date and status of a changed task), S-0056 (a task added and a task deleted), S-0057 (a task moved or made a subtask), each waiting for the one before. S-0049 keeps its criterion and its place as the realizer of the second criterion of the Feature, waits for S-0057 and lands last: it adds the task lists added, renamed or deleted, refuses the delete of the default task list, takes away the line that says sending is not built, and is run against its whole Given, When and Then. The four new Stories realize no criterion of the Feature. Until S-0049 lands, a push refuses, before it sends anything, a store that holds a kind of change it cannot send yet. Why: the draft of S-0049#3 found twelve to fourteen Tasks in the whole push, too many for one iteration, and the first step lets the developer try the refusal on his own account before any code can write there, which answers the Risk R-0004 in part. Not taken: S-0049 built in one piece, and leaving F-0005 at punch status. Agreed by the developer on 2026-12-28 with the word go to the tree the coordinator showed."
+noted = 2026-12-28 16:20:07+00:00
+side = "project"
+about = [
+    "push",
+    "change",
+    "sync",
+]
