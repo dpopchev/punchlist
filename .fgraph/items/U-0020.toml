@@ -9,6 +9,11 @@ completed = 2026-12-28 17:31:15+00:00
 agent = "sonnet-u0020"
 commit = "72fd390"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0020 on 2026-12-28 in a clone of main at 72fd390 after make sync, on the machine of the developer with 14 cores, two runs of make check and two collections, each as predicted, class CONFIRMS. Run 1: \"3738 passed in 144.09s (0:02:24)\", \"[DONE] tests passed\", \"[DONE] all checks passed\", exit 0, 168 s of wall time for the whole of make check, load 5.5 before and 11.3 after. Run 2: \"3738 passed in 138.72s (0:02:18)\", the same two lines, exit 0, 165 s, load 11.3 before and 10.9 after; the same 3738 tests passed in both, none failed, skipped or deselected beyond the marker. Collection: 3738 tests at 72fd390 and 3736 at its first parent d311f15, the only ids that differ being the two new tests of tests/package/test_tests_run_in_parallel.py, and no id of d311f15 missing. The coordinator read the kept ends of both runs and the counts. Limit: the Given names a machine with nothing else running, and other agents ran during both runs, so the times are an upper bound, under half the target of 5 minutes. The slowest test in both runs is the one of U-0014, about 70 s, which holds the wall time of the tests; the setup of the install tests follows at 5 to 20 s each."
+on = 2026-12-28 17:39:44+00:00
+
 [criterion]
 given = "a clone of main after make sync, on the machine of the developer with nothing else running"
 when = "make check runs"
