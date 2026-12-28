@@ -1,0 +1,22 @@
+id = "B-0025"
+state = "backlog"
+title = "punch push sends the deletion of a task list that was renamed here before it was deleted"
+description = "Found by the drafter opus-s0049 on 2026-12-28 with a probe of the refusal of the push on main at 3fbe1e5 and with the real command on its sample of S-0049: until S-0049 lands the real command refuses such a store earlier, as a kind not built yet, so the expected holds once S-0049 is on main. The way on today is punch pull --force, which drops the changes made here. The cause as the drafter read it, a theory and no part of the observed, is kept as a Finding on this item. Left out: any other refusal of the push."
+about = [
+    "push",
+    "task-list",
+    "store",
+    "change",
+]
+complexity = "medium"
+created = 2026-12-28 22:31:58+00:00
+depends_on = [
+    "S-0049",
+]
+filed_during = "S-0049"
+
+[criterion]
+observed = "punch push prints the lines of the status, a line of a task list deleted under the title it was renamed to and one line per task of it, then \"Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.\", and ends with the exit status 1 with no write, while Google holds exactly what the last pull stored; every later push ends the same way"
+expected = "punch push prints the same lines of the status, sends one DELETE of the task list, prints \"Sent 1 change to Google.\" and ends with the exit status 0, and punch status then prints \"No change since the last pull.\""
+steps = "The steps cannot be written as commands from an empty repository alone, since the pull and the push need a stand-in for Google Tasks on the loopback and the changes are made by keys in the view. In words: start a stand-in that holds three task lists, the third with two tasks; with an invented token and client file and the address of the API set to the stand-in, run punch pull; run punch, select the third task list, rename it with i and Enter, delete it with dd and y, quit with q; run punch push."
+seen_on = "3fbe1e5"
