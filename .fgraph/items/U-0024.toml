@@ -1,0 +1,16 @@
+id = "U-0024"
+state = "backlog"
+title = "The three changes of the store after a push find the task list and its base in one place"
+description = "Seen by the lane sonnet-s0056 on 2026-12-28 and read by the coordinator in the change of the branch: the two changes of the store that S-0056 adds repeat the opening lines of the one S-0055 added, which find the task list by its id and give the store back when it is not there or holds no base. The store module is about 900 lines and the push module about 540 after S-0056. No behavior changes. Left out: splitting either module, and any change of what a push sends."
+about = [
+    "store",
+    "push",
+]
+complexity = "low"
+created = 2026-12-28 20:02:26+00:00
+filed_during = "S-0056"
+
+[criterion]
+given = "a clone of main after make sync, with S-0056 landed"
+when = "make check runs"
+then = "it ends with all checks passed and as many tests as before, and the change of the store after a task sent, after a task made at Google and after a task deleted at Google each read the task list and its base through one shared step of the store module, each still giving back the very same store where the task list is not there or holds no base"
