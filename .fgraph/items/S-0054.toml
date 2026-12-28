@@ -52,3 +52,12 @@ description = "Adds the push module, given no way to save the store and no way t
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_run.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the run of a push that reads Google, refuses or prints the lines of the status, and sends nothing"
 created = 2026-12-28 16:21:03+00:00
+
+[[tasks]]
+id = "T-0227"
+state = "backlog"
+title = "Add the push command with its dry-run option"
+description = "The entry module gains the command push with one option for a dry run, and wires the run of the push module once: the reading of the stored token, of the client file and of the store, the renewal of the token and the reading of Google are the effects the pull is wired with, and no effect that saves the store or writes to Google is passed. The help of the command says what it does and what the option does. Tests first: the parser takes the command and its option, and the wired command gives the lines and the exit status of the run against a stand-in on the loopback.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/cli/test_push_command.py\ntests/cli/test_push_wired.py\nRead only: src/punchlist/push.py, tests/cli/test_pull_command.py, tests/cli/test_status_command.py\nOut of bounds: the push module, the pull module, the store module, the functional tests, the README."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/cli/test_push_command.py tests/cli/test_push_wired.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/cli.py, the command push with its option for a dry run, wired to the push module"
+created = 2026-12-28 16:21:11+00:00
