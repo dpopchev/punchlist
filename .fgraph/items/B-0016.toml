@@ -14,6 +14,11 @@ agent = "sonnet-b0016"
 commit = "547e9ad"
 filed_during = "S-0024"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0016 on 2026-12-28 with the real punch of a clone of main at 6e2605d, which holds the landing 547e9ad, in tmux at 80 by 24 with no redirect, on an invented store of one task list Errands with one open task Task0. The steps as written, CONFIRMS: after one call send-keys i X Enter the frame shows the top edge and the column of the task lists reading ErrandsX and no open row, read by the coordinator in the kept frame; the store file holds the title ErrandsX and the task Task0; after q the exit status is 0, read by the coordinator in the kept status file. Edge, CONFIRMS, on its own folder: after l and one call send-keys i X Enter the frame shows the task Task0X in the column of the tasks, the detail and the bottom edge, the task list still Errands, read by the coordinator in the kept frame; the store file holds the title Errands and the task Task0X; exit status 0. No fault of the harness and no run repeated. Limits: no frame could be taken after q, the session being gone, so no Traceback was looked for there beyond the exit status 0; the write is that of tmux send-keys, no other terminal was tried."
+on = 2026-12-28 00:03:30+00:00
+
 [criterion]
 observed = "With the focus on the task lists, the keys i, X and Enter sent to the terminal in one write open the row of the title holding the title of the selected task list and leave it open: X and Enter are neither typed into the row nor acted on by the view. The title is unchanged, the store file is unchanged, the view keeps running and exits with no status."
 expected = "The row of the title opens holding the title of the selected task list, takes X at its end, and Enter saves the title with X added: the column of the task lists and the top edge show it, the row is closed, and the store file holds the new title."
