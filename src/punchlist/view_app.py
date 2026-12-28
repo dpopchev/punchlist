@@ -231,10 +231,11 @@ class TitleRow(Input):
 class KeysScreen(ModalScreen[None]):
     """The panel of the keys of the view: one screen over the view, closed by ?, Esc or q.
 
-    It is the one place where a screen stands in front of another. It is modal, so the keys of the
-    view, whose bindings are those of the app, are not looked up while it is on top: only the keys
-    of the panel act, j and k scrolling it, and the view behind it is not touched. The list is drawn
-    whole in a box that scrolls, never taking the focus, so no other key moves it.
+    It is the one place where a screen stands in front of another. The keys of the view, all but q,
+    are priority bindings of the app: they are looked up before those of the panel, and the check of
+    the actions refuses them while the panel is on top, so they touch nothing behind it. The keys of
+    the panel act, j and k scrolling it. The list is drawn whole in a box that scrolls, never taking
+    the focus, so no other key moves it.
     """
 
     CSS = """
