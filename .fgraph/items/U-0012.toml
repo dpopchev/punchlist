@@ -41,3 +41,14 @@ about = [
     "view",
     "detail",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0012 handed U-0012 back on 2026-12-28 with its one Task completed at one commit, with no attribution line, and it landed at 393321c. The coordinator checked the commit and its author, the changed lines of the editor module, the app and the entry point, which match the draft, and the state of the Task; the two test files it read as the patch of the draft only. The lane's runs, not repeated by the coordinator: with the tests in place and the source unchanged the check ended at collection, the new answer missing from the editor module, and the file of the view tests alone printed 7 failed and 31 passed; after the change the check printed 42 passed. On the real punch in tmux at 80 by 24, read from the raw stream of the pane: with EDITOR and VISUAL unset, i on the notes gave the line \"No editor is set: set the variable EDITOR to edit the notes.\" with the alternate screen entered once and not left before q; with EDITOR an unclosed quote, the line \"The variable EDITOR cannot be split as a shell would: No closing quotation.\" with the same counts; both exits 0. One difference from the patch: a signature of a test helper stands on one line, as the formatter wants it. The lane set TMPDIR to the scratch folder on disk in front of the check, its text unchanged. The commit of the Task printed no line of the gate, so the gate seen run is that of the landing. No finding and no term were reported."
+noted = 2026-12-28 07:55:26+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "detail",
+]
