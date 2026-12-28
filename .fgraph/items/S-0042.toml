@@ -62,3 +62,14 @@ about = [
     "demo",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0042 handed S-0042 back on 2026-12-28 with its two Tasks completed at two commits, d9ce7c8 and fd57db8, by the developer's name and with no attribution; it landed at ed8bee0. The coordinator read the log of the branch, its whole change of the source, which is the demo module alone, one new step numbered 6 in the task list Start here with the title and the four lines of notes of T-0250 word for word and the two steps after it numbered 7 and 8, and the lane's frame of the panel of the keys open after ? at 80 by 24; it read no test. The lane's checks: the guard 1 xfailed, and failing on its assertion with the mark lifted; the second Task 8 failed and 44 passed before its change, 52 passed after; the tests of the demo, of the keys and of the five functional files named, 239 passed. Its run of the real punch on a home folder with no store file: l and j five times selected the step with its whole detail drawn; ? opened the panel titled Keys; q closed it and a second q left the view. One difference from the draft: the model test of the step of the task lists builds the titles it leaves out as a tuple on two lines, to stay within 100 columns. The landing printed no governed line, so no standing decision is touched. The lane named no finding and no word that is no term. The choices of S-0042#1 stay for the developer to review."
+noted = 2026-12-28 19:59:46+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+]
