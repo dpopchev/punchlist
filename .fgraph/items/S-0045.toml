@@ -72,3 +72,14 @@ about = [
     "login",
     "client",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0045 handed S-0045 back on 2026-12-28 with its one Task completed at one commit, 918f77d, with no attribution line, and it landed at 2128429. Checked by the coordinator: the log of the branch, one commit of seven files; the diff of the client module and of the README, which are the draft word for word; and the kept output of the lane's run of the real punch login with no client file and no token file, the six steps, an empty line, the two closing lines and the exit status 1. The lane's runs, not repeated: the check as recorded stops at the collection of the test of the README with the source unchanged, exit 2, and the four other files alone print 9 failed and 25 passed; after the change 42 passed; the two files of the login that the check does not hold print 71 passed; ruff and pyright clean. Noted for the developer: the path at the end of the sixth step is never broken, so a long path makes that one line pass 100 columns, as in the lane's run in its temporary folder; the path under the config folder of a home folder is short. A slip the lane reported: an edit of the client module wrote a placeholder line, replaced before any run or commit. No finding, no term."
+noted = 2026-12-28 09:58:01+00:00
+mark = "open"
+side = "project"
+about = [
+    "login",
+    "client",
+]
