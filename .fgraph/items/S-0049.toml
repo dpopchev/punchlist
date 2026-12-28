@@ -44,13 +44,15 @@ commit = "4436a548449ddd933f063f5d33f18c991b87c621"
 
 [[tasks]]
 id = "T-0263"
-state = "started"
+state = "completed"
 title = "Keep a task list made, renamed or deleted at Google in the store"
 description = "The store module gains three changes of the store after a push, each with no effect. The first puts the task list Google answered to an insert in the place of the task list of the id made here: it takes the id, the title and the updated time Google gave and keeps its place in the order of the store and its tasks; its base stays empty and its base title becomes the title Google answered, so it is no longer made here and each of its tasks, which have no entry, is a task added to it; it gives back the very same store for a task list that is not there or was not made here, and for an answer whose id is that of another task list held or removed. The second takes the task list Google answered to the patch of its title: it takes the title and the updated time, and its base title becomes that title, so the store holds no change of it even where Google keeps another text; its tasks and its base stay as they were; it gives back the very same store for a task list that is not there or holds no base title, as one made here. The third forgets a task list removed here once Google deleted it: its entry goes from the task lists removed, so the store holds no change of it nor of its tasks; it gives back the very same store for an id no task list removed holds. Every other task list stays as it was. The docstring of the module says that a push also writes the base title of each task list it made or renamed and forgets each task list removed that it deleted. Tests first, seen failing on the missing names.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_sent_lists.py\nRead only: src/punchlist/task_list.py, tests/store/test_sent_task.py, tests/store/test_removed_lists.py, tests/store/test_local_changes.py\nOut of bounds: the push module, the pull module, the status module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_sent_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the store holding the task list Google made in the place of the one made here, the title Google answered to a rename, and no longer the task list removed that Google deleted"
 created = 2026-12-28 22:31:22+00:00
 started = 2026-12-28 22:43:53+00:00
+completed = 2026-12-28 22:46:51+00:00
+commit = "6daceed7044bd7922c18e1153cbe480fc788ba3d"
 
 [[tasks]]
 id = "T-0264"
