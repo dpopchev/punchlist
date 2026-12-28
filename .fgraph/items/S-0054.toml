@@ -54,13 +54,15 @@ commit = "9762fb09f18affd398459a6d93db10241213ebf7"
 
 [[tasks]]
 id = "T-0226"
-state = "started"
+state = "completed"
 title = "Add the push module that reads Google and sends nothing"
 description = "Adds the push module, given no way to save the store and no way to write to Google: its run takes every effect as an injected callable and returns the exit status. On a store never pulled it says in one line that no pull is recorded and to run the pull first, with the status 1 and no request; with no change made here it prints the line of the status, with the status 0; with no stored token it says to run the login first, with the status 1 and no request. Else it renews the token as the pull does and reads the task lists and tasks of Google with the reading of the pull: a read that failed is said in one line with its cause, status 1; changes that Google holds and the last pull did not bring are said in one line with their count and the word to pull first, status 1; otherwise it prints the lines of the status, with the status 0 for a dry run, and for a plain push it adds the line that sending to Google is not built yet, with the status 1. The package test of what the view reaches is adjusted for the new module. Tests first, with a fake for every effect.\nFiles it changes:\nsrc/punchlist/push.py\ntests/push/test_run.py\ntests/package/test_view_reaches_nothing.py\nRead only: src/punchlist/pull.py, src/punchlist/status.py, src/punchlist/overview.py, src/punchlist/token.py, src/punchlist/store.py, src/punchlist/client.py, tests/pull/test_refuses.py\nOut of bounds: the entry module, the pull module, the store module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_run.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the run of a push that reads Google, refuses or prints the lines of the status, and sends nothing"
 created = 2026-12-28 16:21:03+00:00
 started = 2026-12-28 16:27:19+00:00
+completed = 2026-12-28 16:28:19+00:00
+commit = "d597922a343a75bd6bc9d920ce2f24b1c7681d26"
 
 [[tasks]]
 id = "T-0227"
