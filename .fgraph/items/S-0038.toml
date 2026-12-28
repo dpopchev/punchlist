@@ -65,3 +65,16 @@ about = [
     "detail",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0038 handed S-0038 back on 2026-12-28 with its two Tasks completed at two commits, none with an attribution line, and it landed at 399b3be. The coordinator checked the two commits and their author, the changed lines of the demo module and of the model test of the step for u, which match the agreed text word for word, and the state of the last Task; the two new test files it read as the patch of the draft only. The lane's runs, not repeated by the coordinator: the check of T-0208 printed 1 xfailed; the check of T-0209 printed 14 failed and 9 passed before the step and 23 passed after; on the real punch in tmux at 80 by 24 the step that presses Enter showed its three note lines, the due date and the status, the step that edits the detail showed its title, its four note lines whole, the due date and the status, and q exited with status 0. A slip of the lane: its first run of the check started in the checkout of main and not in its worktree, failed for the missing test file, and made uv build the ignored virtual environment of the checkout again from main, as make sync does; no tracked file and no commit was touched, the run had its temporary home, and the landing found the checkout clean. A slip of the coordinator: its brief told the lane to press j from the task lists to reach a step, and the lane pressed the right keys and reported them. The lane set TMPDIR to the scratch folder on disk in front of the check, its text unchanged. The commit of the last Task printed no line of the gate to the lane, so the gate seen run is that of the landing. No term was reported."
+noted = 2026-12-28 06:36:07+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "detail",
+    "task",
+]
