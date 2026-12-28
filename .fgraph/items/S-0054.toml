@@ -42,13 +42,15 @@ commit = "29f14213d305b19594d572688f4bc5d2d020ac61"
 
 [[tasks]]
 id = "T-0225"
-state = "started"
+state = "completed"
 title = "Count the changes Google holds against the last pull"
 description = "The store module gains a function with no effect that counts the changes Google holds against what the last pull stored: what Google lists now, read as a store with no base, is compared with the base of the store by the comparison the changes made here are found with. A task list Google added or deleted counts one and one more for each task in it; a task Google added, deleted or changed counts one; the hidden flag, the completed time, the updated time and the links of a task count nothing; a change made alike on both sides still counts. Tests first, seen failing on the missing name.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_unpulled_changes.py\nRead only: src/punchlist/task.py, src/punchlist/pull.py, tests/store/test_local_changes.py\nOut of bounds: the entry module, the pull module, the status module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_unpulled_changes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the count of the changes that Google holds and the last pull did not bring"
 created = 2026-12-28 16:20:53+00:00
 started = 2026-12-28 16:25:56+00:00
+completed = 2026-12-28 16:26:52+00:00
+commit = "9762fb09f18affd398459a6d93db10241213ebf7"
 
 [[tasks]]
 id = "T-0226"
