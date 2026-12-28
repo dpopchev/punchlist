@@ -126,3 +126,16 @@ about = [
     "store",
     "account",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane opus-s0055 handed S-0055 back on 2026-12-28 with its seven Tasks completed at seven commits, e927b03, 69ae6bc, ded5ae3, b1094bc, 0f71559, a81323b and 23de38f, none with an attribution line, and it landed at 0ab6adf. The standing line S-0047#3, which governs the task module, is kept: the body of a patch reads the title, the notes, the due date and the status alone and never the hidden flag, and what is shown is untouched. The coordinator read the log of the branch, the whole change of the source and of the README, and the kept run with a failing write; the tests it did not read; the branch merged with main without a conflict in the README. The lane's checks: the guard 29 xfailed; then red on the missing names and green with 18, 12, 16, 24 and 113 passed; the last Task 11 failed on lines of the README and 74 passed after; the touched folders together 1200 passed in 84 s. Its runs of the real command against its own stand-in on the loopback, with an invented token, client file and store: a push of five changed tasks printed the five lines and \"Sent 5 changes to Google.\", exit 0, five PATCH requests each with the changed key alone, the task opened again with completed and status, and the status then said no change; with the third write failing, the line of the stop with 2 sent and 3 not sent, exit 1, the status listing the three, and a second push sending them; a store that also held an added task, the line that sending a task added is not built yet, exit 1, GET requests alone, the store unchanged; the stand-in holding one unpulled change, the refusal of S-0054 for the push and the dry run. Differences from the draft: a store that cannot be saved after a send has its own line, \"Push stopped: 1 change sent, 1 not sent; Google took ~ Alpha now (One), but the store could not be written: disk full. The next push will ask for a pull first.\", the change Google took counted as sent; the wording of one change and of several has one home; tests added for an empty answer, for a changed link not sent, for a task list with no base and for the base entry of the answered task; the README no longer claims that u takes a sent change back, which was untrue. For the developer to review: after a store that could not be saved the next push asks for a pull, and the pull refuses while the store holds a change, so until S-0050 lands the only way on is punch pull --force, which drops the changes not yet sent; S-0050 is the item that takes this away, so no item is filed for it. Filed from this hand-back: B-0019, the cause of an HTTP error with an empty answer. Not filed, held with the review of the tests on U-0020#4: the functional tests of S-0054 run the command once per test. Still unseen in any run: what Google does with the hidden flag of a task set open (S-0049#2, R-0003). Words the lane needed that are no term: plan -- the ordered operations a push sends, read from the store and its base with no effect; operation -- one request a push sends to Google for one change; unsent kind -- a kind of change a push cannot send yet, named in its refusal line."
+noted = 2026-12-28 18:53:34+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "change",
+    "store",
+    "account",
+]
