@@ -1,5 +1,5 @@
 id = "S-0056"
-state = "started"
+state = "completed"
 title = "punch push sends a task added here and deletes at Google a task deleted here"
 description = "The third of the interim steps of S-0049, agreed by the developer on 2026-12-28. A task deleted here is deleted at Google, shown first as a line marked - by the status, as the developer agreed for F-0005. What becomes of the subtasks of a task deleted at Google is not documented (S-0049#2); the step sends a delete for each task the store dropped and proposes the order. Every test and every run of an agent writes to a stand-in on the loopback, never to Google. Left out: a task moved or made a subtask, and any change of a task list, which the next steps add."
 parent = "F-0005"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-28 16:19:50+00:00
 started = 2026-12-28 19:29:46+00:00
+completed = 2026-12-28 20:06:02+00:00
 agent = "sonnet-s0056"
+commit = "6ab61e0"
 depends_on = [
     "S-0055",
 ]
