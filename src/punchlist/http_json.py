@@ -12,9 +12,12 @@ _TIMEOUT_SECONDS = 30.0
 
 
 class WriteMethod(StrEnum):
-    """The methods of a request that writes, each the word of HTTP: PATCH alone so far."""
+    """The methods of a request that writes, each the word of HTTP: the POST that makes a task,
+    the PATCH that changes one and the DELETE that deletes one."""
 
+    POST = "POST"
     PATCH = "PATCH"
+    DELETE = "DELETE"
 
 
 # Posts a form and returns the JSON of the answer; raises HttpError.
@@ -87,13 +90,18 @@ def send_json(
     """Send the body as JSON to the URL with the method and the bearer as its Authorization;
     return the JSON of the answer, an empty object for an empty one.
 
-    A None in the body is sent as null. Raises HttpError outside 2xx, its text the status and the
-    text of the answer, never the bearer.
+    A None in the body is sent as null. A DELETE sends no body, whatever the body given, and no
+    word that it is JSON, and its empty answer is an empty object. Raises HttpError outside 2xx,
+    its status in `status` and its text the status and the text of the answer, never the bearer.
     """
+    sends_body = method is not WriteMethod.DELETE
+    headers = {"Authorization": f"Bearer {bearer}"}
+    if sends_body:
+        headers["Content-Type"] = "application/json"
     request = urllib.request.Request(
         url,
-        data=json.dumps(body).encode(),
-        headers={"Authorization": f"Bearer {bearer}", "Content-Type": "application/json"},
+        data=json.dumps(body).encode() if sends_body else None,
+        headers=headers,
         method=method.value,
     )
     return _json_of(request)
