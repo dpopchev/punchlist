@@ -108,8 +108,8 @@ ones too, and on a subtask, and `<` changes nothing on a top-level task; nothing
 task above is the top-level task drawn just before it, so a subtask drawn between them is passed,
 and a hidden task is never it, and for the first completed task it is the last open one: the task
 goes under the task shown before it. A task drawn at the top level only because its parent is hidden
-takes `>` as any top-level task does, never goes under another such task, and `<` leaves it as it
-is. `J` and `K` keep a subtask under its parent as before. With the focus on the task lists or on
+keeps its parent in the store, so `>` and `<` both leave it as it is. `J` and `K` keep a subtask
+under its parent as before. With the focus on the task lists or on
 the detail, and while the row at the bottom is open, where `>` and `<` type their characters, the
 keys do nothing; a `>` or `<` after a first `d` is the key that ends it. No sync pushes the change
 yet, so `punch pull` refuses first, while the store holds a task made a subtask or top-level again
