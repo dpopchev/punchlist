@@ -20,6 +20,11 @@ depends_on = [
 filed_during = "S-0027"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0038 on 2026-12-28 in a clone of main at dd3cd84, which holds 399b3be, with the real punch in tmux at 80 by 24 on a home folder with no store file, EDITOR a script of the runner that appends one invented line; two kept frames and the diff of the demo module read by the coordinator. Invariant 1: Full task shows \"Press i: edit detail\" after \"Press u: undo\" and before \"Next: list Empty\", its whole detail drawn with its four note lines, the due date and the status and two free rows below; as its notes say, l moved onto the detail, i on the title opened the title on the bottom row and Esc closed it, Enter on the due date opened the row \"Due date as YYYY-MM-DD, empty for none: Enter saves, Esc cancels\" and 2027-01-15 with Enter showed \"Due: 2027-01-15\", i on the notes ran the editor and its invented line showed under the notes; q exited 0. Invariant 2: the store of a first run at e314e3a holds 21 tasks and that of main 22; the differences are the second note line of \"Press Enter: detail\", from \"A long detail scrolls with j and k.\" to \"With the focus on the detail, j and k move between its title, notes and due date.\", the step added, and the id of \"Next: list Empty\", whose title and notes are unchanged; no other task differs in title, notes or status and no note says j or k scrolls. No Traceback in any frame. Limit: a plain capture draws no mark of the field in focus in the detail, so the field in focus was read from what the bottom row opened."
+on = 2026-12-28 06:39:02+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
