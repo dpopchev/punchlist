@@ -88,3 +88,15 @@ about = [
     "change",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0057 handed S-0057 back on 2026-12-28 with its four Tasks completed at four commits, 7be335d, 14b7428, d3c2723 and df313f2, by the developer's name and with no attribution; it landed at 63d1f36. The coordinator read the log of the branch, its whole change of the push module, the store module and the README, and the kept run of the stopped push; it read no test. The design is that of S-0057#1, with no difference of substance from the draft. The lane's checks: the guard 24 xfailed; the store Task an import error before and 22 passed after; the push Task an import error before and 184 passed after; the last Task 15 failed and 123 passed before and 138 passed after; the tests of the push, the store and the functional tests of the push together 860 passed. Its runs of the real command against its stand-in on the loopback, with an invented token, client file and store: a task moved below its sibling, one made a subtask and a subtask made top-level again each printed \"Sent 1 change to Google.\" with one POST to the move address, an empty body, punch status with no change and the stand-in in the order of the view; a move, an add, a retitle and three deletes sent 6 requests in that order and a second push sent nothing; a task both completed and hidden that was moved gave the line \"Nothing pushed: a task both completed and hidden by Google cannot be moved or made a subtask: Bravo (Errands).\" with the status 1 and no write; a move beside a task list renamed gave \"Nothing pushed: sending a task list renamed is not built yet.\" with the status 1 and no write. The run with the second write failing showed the limit that B-0024 now holds: after the stop the view draws Golf above the moved Alpha and the push run again sends that order. Seen in that run and as the draft says: after a stop punch status lists the sibling the moved task exchanged places with as a change until the last request is sent. The landing printed no governed line; the lane changed no line of the task module that S-0047#3 governs. Findings filed before the landing: B-0024 for the order after a stopped push with a move, U-0026 for the fake of the push copied in three test files. Words of the hand-back that are no term of the record, as S-0057#1 has them: move, kept in place. Left as it is: the docstrings of two functional test files of the earlier steps still name their own items, which is true of them."
+noted = 2026-12-28 21:38:53+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "change",
+    "store",
+]
