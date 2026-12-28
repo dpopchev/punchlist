@@ -2,8 +2,8 @@
 detail selected, the moves, the change of the status of the selected task, the adding of a task by
 the title typed, the adding of a task list by the title typed, the edit of the title of the
 selected task or task list and of the field of the detail selected, the making of the selected task
-a subtask or a top-level task again, the deletion of the selected task or task list and the undoing
-of the last change of the run."""
+a subtask or a top-level task again, the deletion of the selected task or task list, the undoing
+of the last change of the run and the scroll of the detail."""
 
 import re
 import textwrap
@@ -15,7 +15,7 @@ from enum import Enum
 from typing import Protocol, assert_never
 
 from punchlist.after_done import AfterDone
-from punchlist.detail import DetailField, detail_lines, due_day, field_line
+from punchlist.detail import DetailField, detail_lines, due_day, field_line, field_lines
 from punchlist.outline import (
     Outline,
     moved_down_outline,
@@ -71,6 +71,9 @@ class View:
     The indices are read against the store, so the view holds no title, no task and no line.
     `show_completed` is the setting of that name, read once at the entry point and kept for the
     run; every row the view reads is a row of the tasks `shown_tasks` gives for it.
+
+    `detail_top` is the index of the first row of the detail that a scroll key set, or None
+    where no scroll key was pressed since another key: the detail then follows the field selected.
     """
 
     focus: Column = Column.LISTS
@@ -78,6 +81,7 @@ class View:
     task_selected: int = 0
     field_selected: DetailField = DetailField.TITLE
     show_completed: bool = True
+    detail_top: int | None = None
 
 
 @dataclass(frozen=True)
@@ -1064,3 +1068,92 @@ def shown_window(rows: Sequence[str], selected: int, height: int, top: int) -> W
     """
     first = window_top(len(rows), selected, height, top)
     return Window(first, tuple(rows[first : first + max(height, 0)]))
+
+
+class Scroll(Enum):
+    """The scrolls of the detail, each the move of one key: a row or half a column, down or up."""
+
+    ROW_DOWN = "row_down"
+    ROW_UP = "row_up"
+    HALF_DOWN = "half_down"
+    HALF_UP = "half_up"
+
+
+def clamped_top(count: int, height: int, top: int) -> int:
+    """The index of the first row shown for `count` rows at `height` rows, `top` kept as far as
+    it leaves a row at the first place and no empty row below the last one. With no height, as
+    before the first layout, the top is kept."""
+    if height <= 0:
+        return max(top, 0)
+    return min(max(top, 0), max(count - height, 0))
+
+
+def scrolled_top(count: int, height: int, top: int, scroll: Scroll) -> int:
+    """The index of the first row shown after the scroll, for `count` rows at `height` rows.
+
+    A row scrolls by one row and half a column by half the height, at least one row. The top
+    stops at the first row and at the last that leaves no empty row below the rows. With no
+    height, as before the first layout, the top is kept.
+    """
+    if height <= 0:
+        return max(top, 0)
+    match scroll:
+        case Scroll.ROW_DOWN:
+            step = 1
+        case Scroll.ROW_UP:
+            step = -1
+        case Scroll.HALF_DOWN:
+            step = max(height // 2, 1)
+        case Scroll.HALF_UP:
+            step = -max(height // 2, 1)
+        case _:
+            assert_never(scroll)
+    return clamped_top(count, height, top + step)
+
+
+def detail_rows_of(view: View, store: Store, width: int, field: DetailField) -> range:
+    """The indices of the rows of the detail at `width` that belong to the field.
+
+    The rows of the lines of the field (`field_lines`) after the rows every line above it wraps
+    into; empty where no task is selected.
+    """
+    task = _selected_task(view, store)
+    if task is None:
+        return range(0)
+    lines = detail_lines(task)
+    span = field_lines(task, field)
+    first = sum(len(wrapped_rows(line, width)) for line in lines[: span.start])
+    count = sum(len(wrapped_rows(line, width)) for line in lines[span.start : span.stop])
+    return range(first, first + count)
+
+
+def _field_at(view: View, store: Store, width: int, row: int) -> DetailField:
+    """The field whose rows hold the row of the detail; the last field for a row past them."""
+    for field in _FIELDS:
+        if row in detail_rows_of(view, store, width, field):
+            return field
+    return _FIELDS[-1]
+
+
+def scrolled_view(
+    view: View, store: Store, size: tuple[int, int], top: int, scroll: Scroll
+) -> View:
+    """The view after a scroll key: the detail moved from the first row shown, `top`.
+
+    `size` is the width and the height of the detail. Only with the focus on the detail and rows
+    that do not all fit the height does it scroll; otherwise the view is as it was. The field
+    selected stays in view, one of its rows at least: when the scroll takes every row of it out,
+    the field of the first row shown is selected after a scroll down, that of the last row shown
+    after a scroll up. The view keeps the top it is given until another key is pressed.
+    """
+    width, height = size
+    rows = len(column_rows(view, store, Column.DETAIL, width))
+    if view.focus is not Column.DETAIL or height <= 0 or rows <= height:
+        return view
+    first = scrolled_top(rows, height, top, scroll)
+    shown = range(first, first + height)
+    own = detail_rows_of(view, store, width, view.field_selected)
+    if own.start < shown.stop and shown.start < own.stop:
+        return replace(view, detail_top=first)
+    edge = shown.start if own.stop <= shown.start else shown.stop - 1
+    return replace(view, detail_top=first, field_selected=_field_at(view, store, width, edge))
