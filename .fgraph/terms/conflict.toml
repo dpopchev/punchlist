@@ -1,0 +1,3 @@
+name = "conflict"
+meaning = "a task or a task list changed both in the store and at Google since the last pull"
+added = 2026-12-28 08:47:34.236937+00:00
