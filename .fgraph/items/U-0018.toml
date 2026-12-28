@@ -21,7 +21,7 @@ then = "every test of those files passes as before, their count unchanged, and t
 
 [[tasks]]
 id = "T-0266"
-state = "started"
+state = "completed"
 title = "Share the first-run helper of the tour steps"
 description = "Four functional tests of tour steps, for x, for o and O, for i and for dd, each hold their own copy of the function that runs the first run of punch with no store, presses the keys in the view and returns the tasks the view draws; the four copies have the same body. This Task moves that one function, as it is, into a helper module of the functional tests of its own, imported by its plain name as the other helper modules of the functional tests are, and makes the four tests import it. Each test keeps its name, its keys and its assertion, and the helper module keeps the store path the copies held. It changes no source. A new test of the package reads the sources of the four tests and of the helper module and asserts, one assert per test, that no one of the four defines a helper of its own, that each imports the shared one by its name, and that the helper module defines it. Every file of the Task is a test file, so the check passes once they are written: the Task is a guard, and the new test is proven by sample edits, each taken back before the next and never committed: a copy put back in one of the four, an import from another module, and the shared function renamed.\nFiles it changes:\ntests/functional/tour_first_run.py\ntests/functional/test_mark_done_tour.py\ntests/functional/test_add_task_tour.py\ntests/functional/test_edit_title_tour.py\ntests/functional/test_delete_task_tour.py\ntests/package/test_tour_steps_share_one_helper.py\nRead only: tests/package/test_view_reaches_nothing.py, tests/functional/throwaway_machine.py\nOut of bounds: every source module, the five other functional tests of tour steps that hold the same copy, the test of the steps of Full task, the conftest of the functional tests, and the assertions, the names and the keys of the tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_tour_steps_share_one_helper.py tests/functional/test_mark_done_tour.py tests/functional/test_add_task_tour.py tests/functional/test_edit_title_tour.py tests/functional/test_delete_task_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -29,6 +29,8 @@ guard = true
 expected_output = "tests/functional/tour_first_run.py, the one function of the first run that the four tour tests import in place of their own copy"
 created = 2026-12-28 22:33:26+00:00
 started = 2026-12-28 22:34:13+00:00
+completed = 2026-12-28 22:42:22+00:00
+commit = "38623d8720d0775bb1a45e6f32e7bf31b1d0b10e"
 
 [[knowledge]]
 kind = "finding"
