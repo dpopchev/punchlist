@@ -22,7 +22,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0239"
-state = "started"
+state = "completed"
 title = "Remove the constant of the angle-key tests that nothing uses"
 description = "One constant of the functional tests of the angle keys, the list of keys that leads to the third task and that no test of the module reads, is removed. No test changes, and the two modules of the tests of the angle keys keep the tests they had, all of which pass, so the check passes on its first run and after the removal with the same count.\nFiles it changes:\ntests/functional/test_nest_task.py\nRead only: tests/view_app/test_indent_task.py\nOut of bounds: any other test module, the code of the view and of the task module, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_nest_task.py tests/view_app/test_indent_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -30,6 +30,8 @@ guard = true
 expected_output = "tests/functional/test_nest_task.py, the functional tests of the angle keys with no constant that no test reads"
 created = 2026-12-28 18:28:59+00:00
 started = 2026-12-28 18:29:43+00:00
+completed = 2026-12-28 18:32:40+00:00
+commit = "b79f98070d0444a03e3aaf119f5838f8a0f438e5"
 
 [[tasks]]
 id = "T-0240"
