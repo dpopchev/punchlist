@@ -75,3 +75,21 @@ def field_line(task: Task, field: DetailField) -> int:
             return 2 + len(_notes_lines(task))
         case _:
             assert_never(field)
+
+
+def field_lines(task: Task, field: DetailField) -> range:
+    """The indices of the lines of the detail that belong to the field.
+
+    The title has its own line, the notes their name and each line of them, and the due date its
+    line with the status and the links that follow it, which are shown and never selected.
+    """
+    start = field_line(task, field)
+    match field:
+        case DetailField.TITLE:
+            return range(start, field_line(task, DetailField.NOTES))
+        case DetailField.NOTES:
+            return range(start, field_line(task, DetailField.DUE))
+        case DetailField.DUE:
+            return range(start, len(detail_lines(task)))
+        case _:
+            assert_never(field)

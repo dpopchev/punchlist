@@ -13,13 +13,18 @@ _KEY_COLUMN = 10
 _WIDTH = 72
 
 
+def _named_key(key: str) -> str:
+    """A key of a binding as a user names it: a character, Enter, or a letter after Ctrl+."""
+    if key == "enter":
+        return "Enter"
+    if key.startswith("ctrl+"):
+        return "Ctrl+" + key.removeprefix("ctrl+")
+    return key_to_character(key) or key
+
+
 def _bound() -> set[str]:
-    """The keys of the bindings of the app, as a user names them: a character, or Enter."""
-    return {
-        "Enter" if binding.key == "enter" else key_to_character(binding.key) or binding.key
-        for binding in ViewApp.BINDINGS
-        if isinstance(binding, Binding)
-    }
+    """The keys of the bindings of the app, as a user names them."""
+    return {_named_key(binding.key) for binding in ViewApp.BINDINGS if isinstance(binding, Binding)}
 
 
 def _named(group: KeyGroup | None = None) -> set[str]:

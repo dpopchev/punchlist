@@ -34,7 +34,8 @@ selected row would leave it, as in vim, so the selected row of each column stays
 brings the selected row back into the window. No mark shows the rows above or below the window.
 The detail breaks a line longer than its column into rows at the spaces, a row of the notes kept
 under its field, and its window counts those rows, so the selected field stays in sight too; notes
-longer than the terminal show the part the window holds. A completed task is shown, marked `[x]`,
+longer than the terminal show the part the window holds, and the scroll keys of the detail, read
+under Reading a long detail, bring the rest into view. A completed task is shown, marked `[x]`,
 below the open tasks, in the column of the tasks, in the detail and on the bottom edge, and so is a
 completed task that Google marks hidden, which it does for the tasks completed in its own clients;
 with the setting `show_completed` at `false` no completed task is shown. An open task that Google
@@ -200,6 +201,25 @@ date shows `Notes:` and `Due:` with nothing after them, so both can be given. Ea
 after `q` and a new run, and `u` takes it back. With the focus on the detail of a task list that
 shows no task, `j`, `k`, `i` and `Enter` do nothing. Links and a time of day are not edited.
 
+## Reading a long detail
+
+A detail with more rows than its column, as notes of two screens or more, shows a window over its
+rows. With the focus on it, `Ctrl+d` scrolls the rows down by half the column and `Ctrl+u` up by
+half the column, `Ctrl+e` down by one row and `Ctrl+y` up by one row, each as far as the first row
+and as far as the last, where the status is the last row drawn. They scroll the detail and nothing
+else: with the focus on the task lists or on the tasks, with a detail that fits its column, while
+the row at the bottom is open and while the panel of the keys is over the view, they move no row
+and change nothing, and a scroll saves nothing.
+
+The field selected stays in view, at least one row of it. When a scroll takes every row of the field
+selected out of the column, the field of the row now first shown is selected after a scroll down,
+and the field of the row now last shown after a scroll up; the status and the links belong to the
+due date for this. The row drawn in reverse is the first row of the field selected, so it is not
+drawn while that row is out of the column. A scroll holds until another key is pressed: `j` and `k`
+select a field and bring its first row into view as before, `i` and `Enter` edit it, `h` leaves
+the detail with the field selected brought back into view, and another task shows its detail from
+its title. A detail that fits its column is drawn from its first row, as before.
+
 ## Deleting a task
 
 With the focus on the tasks, `d` pressed twice, `dd`, deletes the selected task with all its
@@ -238,7 +258,8 @@ again.
 
 `?`, with the focus on any column, opens a panel over the view that lists every key of the view with
 what it does, in groups: moving, the task lists, the tasks, the detail, undoing, quitting and the
-keys of the panel itself. It is the one screen that stands in front of the view, and the columns
+keys of the panel itself; the four scroll keys of the detail, `Ctrl+d`, `Ctrl+u`, `Ctrl+e` and
+`Ctrl+y`, have a row each. It is the one screen that stands in front of the view, and the columns
 stay as they were behind it. `?`, `Esc` and `q` close it; `q` there closes the panel and does not
 leave the view. `j` and `k` scroll it one row, as far as its first and its last row, for a terminal
 too small to show the whole list. No other key does anything while it is open: an arrow key, `x`,

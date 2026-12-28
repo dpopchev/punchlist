@@ -24,40 +24,52 @@ invariants = [
 
 [[tasks]]
 id = "T-0268"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of scrolling the detail"
 description = "Adds the criterion of S-0044 as functional tests that drive the view as a user does, through the app of the view under the test driver of Textual at 80 columns and 24 rows, with a fake save, in the form of the functional tests of the detail edit. The store is invented and built by the function of the store that a pull uses: one task list with a task of 25 lines of notes and a due date, a task of one line of notes, and a task of 60 lines of notes. The keys are ctrl+d and ctrl+u, half a column down and up, and ctrl+e and ctrl+y, one row down and up. Each test reads the rows the detail paints or the text drawn in reverse, one assert per test. The tests that fail today stand under one strict mark of an expected failure defined once at the top of the file: the status drawn as the last row after a scroll down, the middle of the long notes drawn, a scroll up after scrolls down, one row down and one row up, the notes selected once the title has left, j after the middle of the notes drawing the due date in reverse, and h after the middle bringing the first row of the notes back. The tests that pass today stand outside the mark: a detail that fits is moved by none of the four keys and keeps its field selected, no key scrolls with the focus on the task lists or on the tasks, j twice reaches the due date and k then the notes, another task is drawn from its title, as many scrolls up as down draw the title again, and k after the middle of the notes draws the title in reverse. The last Task of the item removes the mark.\nFiles it changes:\ntests/functional/test_scroll_detail.py\nRead only: tests/functional/test_edit_detail.py, tests/functional/test_column_window.py, src/punchlist/view_app.py\nOut of bounds: every source module, every other test file, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_scroll_detail.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_scroll_detail.py, the criterion as functional tests, those that fail today under one strict mark of an expected failure"
 created = 2026-12-28 23:17:59+00:00
+started = 2026-12-28 23:19:43+00:00
+completed = 2026-12-28 23:22:25+00:00
+commit = "64e28145d2a8868e9cbdf0c7c2637ceb02b4a4c8"
 
 [[tasks]]
 id = "T-0269"
-state = "backlog"
+state = "completed"
 title = "Add the scroll of the detail to the model of the view"
 description = "The model of the detail gains a function that gives the lines of each field that can be selected: the title its line, the notes their name and each of their lines, the due date its line with the status and the links that follow it. The model of the view gains, as pure functions with no effect and no Textual: a closed set of the four scrolls, a row or half a column, down or up; a function that keeps a top row within the first row and the row where the last row stands on the last row shown, for a count of rows and a height; a function that gives the top after a scroll, half the height and at least one row for half a column, the top kept where no height is known; a function that gives the rows of one field at a width, after wrapping; and a function that gives the view after a scroll. That last one acts only with the focus on the detail and rows that do not fit; it sets a top held in a new field of the view, none by default, which means the detail follows the selected field as today; it keeps the field selected while one of its rows is shown, else it selects the field of the first row shown after a scroll down and of the last row shown after a scroll up. The docstring of the module of the view says the scroll. Tests first, one assert per test, in the category of their neighbours.\nFiles it changes:\nsrc/punchlist/detail.py\nsrc/punchlist/view.py\ntests/detail/test_field_lines.py\ntests/view/test_scroll_detail.py\nRead only: src/punchlist/view_app.py, tests/view/test_window.py, tests/detail/test_fields.py\nOut of bounds: the app of the view and its column, the panel of the keys, the README, the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_scroll_detail.py tests/detail/test_field_lines.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the functions that give the top row after a scroll and the field that stays in view"
 created = 2026-12-28 23:18:11+00:00
+started = 2026-12-28 23:22:29+00:00
+completed = 2026-12-28 23:25:00+00:00
+commit = "f4565d4a4b865f408e030f33c3be70271114b92b"
 
 [[tasks]]
 id = "T-0270"
-state = "backlog"
+state = "completed"
 title = "Scroll the detail with Ctrl+d, Ctrl+u, Ctrl+e and Ctrl+y"
 description = "In the app of the view the column takes an optional top row and tells the top row it shows; with a top given it starts there, kept within its rows, and does not follow the selected row. Four priority bindings, ctrl+d, ctrl+u, ctrl+e and ctrl+y, run actions that ask the column of the detail its size and its top and draw the view the model gives for that scroll. The method of the app that draws a move drops the held top for every move that is no scroll, so any other key draws the selected field again. The four actions join the set of the actions that act only while the row of a title is closed, so the keys of that row keep their own meaning there; the refusal of the priority actions while the panel of the keys is in front, and the use of the key after a first d, already cover the new keys. Nothing is saved by a scroll. The panel of the keys gains four rows in its group of the detail, one per key, in the cell width it has: scroll the detail down by half a column, up by half a column, down by one row, up by one row. The rows belong to this Task because two earlier tests demand a row for every binding of the app; those two tests now name a key with ctrl by the word Ctrl, a plus and its letter. The docstring of the class of the app says the scroll keys. New tests, one assert each: the column given a top; each of the four keys; another key drawing the selected field again; nothing saved; nothing scrolled with the row of a title open, with the panel open and after a first d; the panel closed leaving the scroll the view had. After this Task the marked functional tests of the item pass under their strict mark, which the last Task removes.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\ntests/view_app/test_scroll_detail.py\ntests/keys/test_key_help.py\ntests/functional/test_keys_panel.py\nRead only: src/punchlist/view.py, src/punchlist/detail.py, tests/view_app/test_selected_at.py\nOut of bounds: the functions of the model, the README, the demo, the keys of the other columns."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_scroll_detail.py tests/keys/test_key_help.py tests/functional/test_keys_panel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, four priority bindings with their actions and a column that starts at a top row it is given"
 created = 2026-12-28 23:18:24+00:00
+started = 2026-12-28 23:25:04+00:00
+completed = 2026-12-28 23:31:37+00:00
+commit = "93b3503df8e662833d0bc9f3bf029d622d331b0d"
 
 [[tasks]]
 id = "T-0271"
-state = "backlog"
+state = "completed"
 title = "Document the scroll of the detail in the README and remove the mark of its functional tests"
 description = "Removes the mark of an expected failure and its definition from the functional tests of the scroll, all of which then pass. The README gains a section on reading a long detail, after the one on editing the detail: the four keys with what each does; where they act and where not, the focus elsewhere, a detail that fits, the row of a title open, the panel of the keys open; that nothing is saved; that a field stays in view while one of its rows is shown and that the selection moves to the field of the rows shown once none is; that the reversed mark of the selected field is not drawn while its first row is out; and that a scroll holds until another key is pressed. The paragraph of the view that says notes longer than the terminal show the part that fits points to the new section, and the paragraph of the panel of the keys says the four keys have a row each. A new test file of the package reads the README with its words joined and asserts one phrase per test. The files of the earlier Tasks are listed so that a fault the whole suite shows in them is corrected here.\nFiles it changes:\n./README.md\ntests/functional/test_scroll_detail.py\ntests/package/test_readme_scroll_detail.py\nsrc/punchlist/detail.py\nsrc/punchlist/view.py\ntests/detail/test_field_lines.py\ntests/view/test_scroll_detail.py\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\ntests/view_app/test_scroll_detail.py\ntests/keys/test_key_help.py\ntests/functional/test_keys_panel.py\nRead only: src/punchlist/demo.py, tests/client/test_readme_setup.py\nOut of bounds: the steps of the demo, every behavior of a key."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_scroll_detail.py tests/package/test_readme_scroll_detail.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section on reading a long detail with its four keys"
 created = 2026-12-28 23:18:35+00:00
+started = 2026-12-28 23:31:43+00:00
+completed = 2026-12-28 23:40:31+00:00
+commit = "795e0a374adb8bd3a4c34d9338c5d114aaf56984"
 
 [[knowledge]]
 kind = "finding"
