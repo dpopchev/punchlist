@@ -24,3 +24,14 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/test_edit_task_lists.py, the test of the title cut to the limit sending its long title as one paste and typing the tail as keys"
 created = 2026-12-28 20:21:33+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task T-0251 of U-0014 was filed from the draft of the drafter haiku-u0014, made in a clone of main at 5a3abec on 2026-12-28; the coordinator read the report and no line of the patch. The cause, measured: the test types 1030 keys one by one through the test driver of Textual at about 63 ms a key, 100 keys taking 6.55 s and 1030 keys 64.50 s. The change is in the test alone: the first 1000 characters go to the row as one paste and the last 30 are typed, so the typed keys still cross the limit of 1024. The drafter's timings of the one test run alone, three runs each: 64.91, 64.40 and 64.64 s before, 2.13, 2.28 and 2.23 s after; make check on the sample 3897 passed in 156 s, the slowest test 7.66 s, a setup of the install, and 3897 tests collected before and after. The coordinator filed the Task as a guard, against the draft: its one changed file is a test file, which fgraph complete would put on the commit before and find passing, so no red can be shown; the limit of 80 seconds in the check, which the draft proposed, tells the output from its absence, the file being killed at the limit on main and passing in about 47 s on the sample. For the developer to review: the limit is on the whole file and not on the one test, so the bound of 10 seconds of the criterion is read from the list of the slowest durations of make check and not by the check, and a machine under load could reach the limit; the test now proves the cut by the limit of the row for typed keys after a paste, and the cut that the function of the title of a new task list makes itself is not reached by this test before or after the change; the drafter did not run the check of the test failing with the limit of the row removed, since that changes a source module. Found on the way and filed as B-0022: a paste longer than the limit leaves the row empty and saves nothing. The Given of the item names main at 7676023 and a suite of about 14 minutes, its baseline as written; the suite now takes about 156 s."
+noted = 2026-12-28 20:21:52+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task-list",
+]
