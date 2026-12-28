@@ -1,5 +1,5 @@
 id = "S-0043"
-state = "started"
+state = "completed"
 title = "The steps of the demo task list Full task read in the order the column draws them once completed tasks stand below"
 description = "Found by the drafter sonnet-s0033 on 2026-12-27 in its sample of S-0033, which leaves the demo out: with the completed tasks below, the task list Full task reads A task with it all, A subtask, Next: list Empty, A done task, so the step A done task says to press j to go on to the next task while it is the last row, and the step that leads to the list Empty stands before it. Seen in the frames kept by the drafter, before and after; not seen by the coordinator on main, where S-0033 is not landed. No test of the demo fails on it. Left out: any other task list of the demo, and the step for x, which is S-0032."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-27 13:51:45+00:00
 started = 2026-12-28 20:45:45+00:00
+completed = 2026-12-28 20:57:18+00:00
 agent = "haiku-s0043"
+commit = "338c9b4"
 depends_on = [
     "S-0033",
 ]
