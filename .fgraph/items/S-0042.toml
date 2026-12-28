@@ -40,13 +40,15 @@ commit = "d9ce7c8b3ce9c649e606cfd55acf8ae4548f6c9c"
 
 [[tasks]]
 id = "T-0250"
-state = "started"
+state = "completed"
 title = "Add the tour step that names the keys panel to the demo"
 description = "Adds the step that names the keys panel to the task list Start here of the demo, after the step that moves the focus left and before the step that leaves the view; the new step takes the number 6, and the step that leaves the view and the step that gets your own tasks take the numbers 7 and 8, their text untouched. The title of the new step is:\nPress ?: the keys\nIts notes are these four lines, so the whole detail of the step is drawn in a terminal of 80 columns and 24 rows:\n? opens a list of every key of the view, from any column.\nIt is longer than the screen: j and k go down and up through it one line at a time.\n? again, Esc or q closes it; q closes the list and does not leave punch.\nWhile it is open, the other keys do nothing. Press ? now.\nThe model tests of the step go in a new file, seen failing first: that Start here holds the step at its sixth place, that the two steps after it keep their text and take the numbers seven and eight, each line of its notes, and that every other task of the demo is as it was. The model test of the step of the task lists, which lists the other tasks of the demo, leaves out the step of the panel too, and the functional test of the first run takes the new row and the seven presses that reach the last step of Start here. The docstring of the task list Start here names the panel of the keys too. The mark of the functional guard is removed. The README names the four task lists and no step, so no doc changes.\nFiles it changes:\nsrc/punchlist/demo.py\ntests/demo/test_keys_step.py\ntests/demo/test_task_list_step.py\ntests/functional/test_first_run.py\ntests/functional/test_keys_tour.py\nOut of bounds: what the keys do in the view, the panel of the keys, the keys of the other steps, the README, the title and the notes of any other step, a demo store that already exists."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_keys_step.py tests/demo/test_task_list_step.py tests/functional/test_keys_tour.py tests/functional/test_first_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the demo store with the step that names the keys panel in the task list Start here, after the step that moves the focus left and before the step that leaves the view"
 created = 2026-12-28 19:45:38+00:00
 started = 2026-12-28 19:47:22+00:00
+completed = 2026-12-28 19:53:53+00:00
+commit = "fd57db8fee1cbec7a8e80d55d5d77578e84c01fe"
 
 [[knowledge]]
 kind = "finding"
