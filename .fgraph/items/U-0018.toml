@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "S-0036"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0018 on 2026-12-29 in a clone of main at e051813 and a second clone at its parent, in the safe environment, class CONFIRMS. make check exited 0: \"4164 passed in 249.85s (0:04:09)\", \"[DONE] tests passed\", \"[DONE] all checks passed\"; it was run twice, the first run under a wrapper that hid the exit status of make and printed the same count, the second kept as the answer. The four files of the tour steps for x, for o and O, for i and for dd hold the same four test ids at e051813 and at its parent, 4 collected at both, and \"4 passed in 7.84s\" at e051813. Each of the four holds the import of the function of the first run from the shared helper module and one function, its test; the helper module defines that function once, and no file of the source holds it. The landing changes six files, the four tests, the new helper module and the new test of the package, and no file under the source. The coordinator read the kept end of make check, the two lists of ids and the lines of the functions and imports with the stat of the landing. Limits: five other tour tests still hold their own copy, which is U-0029; the gate took 250 s in this run against about 150 s alone, three other agents running on the machine."
+on = 2026-12-28 23:00:27+00:00
+
 [criterion]
 given = "the functional tests of the tour steps of the demo, for x, for o and O, for i and for dd, each holding its own copy of the helper that runs the first run of punch and reads the tasks the view draws"
 when = "make check runs"
