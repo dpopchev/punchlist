@@ -28,13 +28,14 @@ invariants = [
 
 [[tasks]]
 id = "T-0254"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of punch push sending a task moved, made a subtask or made a top-level task again"
 description = "Writes the criterion of S-0057 as functional tests that run the real command against the stand-in for Google Tasks on the loopback, with an invented token, client file and store, all under one strict mark of an expected failure that the last Task removes. The shared stand-in gains the move method of a task: a POST to the address of a task with the word move, under the parent and after the sibling its query names, answered with the task whole at its new position; it answers 404 for a task, a parent or a sibling it does not hold, and 400 for a task made a subtask that has subtasks, a parent that is itself a subtask, a sibling under another parent, and a task both completed and hidden that is nested or put after a sibling; it keeps a position between two others for as long as a number lies between them and one digit wider after that; and it has an option that renumbers the siblings after each write, which the reference does not say Google does and no test of this Task sets. Scenarios, each run once per class: a push of a task moved below another, a task added below it, a task made a subtask, a subtask made a top-level task again and a task retitled, checking the lines, the count, the order of the requests, the query and the empty body of each move, the order Google ends in, and punch status then and a push run again; a push stopped at the third write and run again; a task both completed and hidden that was moved, refused in one line with no write; a store that also holds a task list renamed, which names that kind alone. Each test fails with the code as it is, since the file is under the mark. Tests first, one assert each.\nFiles it changes:\ntests/functional/google_standin.py\ntests/functional/test_push_moves.py\nRead only: tests/functional/test_push_adds_deletes.py, tests/functional/test_push_sends.py, src/punchlist/push.py, src/punchlist/store.py\nOut of bounds: every source module, the README, the other functional tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_moves.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_push_moves.py, the criterion of S-0057 as functional tests under one strict mark of an expected failure"
 created = 2026-12-28 21:07:11+00:00
+started = 2026-12-28 21:08:23+00:00
 
 [[tasks]]
 id = "T-0255"
