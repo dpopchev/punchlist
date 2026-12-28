@@ -42,3 +42,16 @@ description = "Adds the step that edits the detail to the task list Full task of
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_detail_edit_step.py tests/demo/test_u_undo_step.py tests/functional/test_detail_edit_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the demo store with the step Press i: edit detail in Full task after the step that presses u and before the step that leads to Empty, and no note of the demo that says j or k scrolls the detail"
 created = 2026-12-28 06:01:38+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0208 and T-0209 of S-0038 were filed from the second draft of the drafter haiku-s0038, made in a clone of main at d045014 and agreed by the coordinator on 2026-12-28, for the review of the developer. The step is titled \"Press i: edit detail\" and stands in Full task after \"Press u: undo\"; its four note lines, 310 characters, say that l moves from the tasks onto the detail and j and k move between its title, notes and due date, that i or Enter edits a field with the title and the due date typed on the row at the bottom, that the notes open in the editor the variable EDITOR names, and that Enter saves the day typed and Esc leaves the row. The line \"A long detail scrolls with j and k.\" of the step that presses Enter becomes \"With the focus on the detail, j and k move between its title, notes and due date.\" The coordinator sent the first draft back: its five lines, about 580 characters, were shown at 110 columns and 42 rows only, and at 80 by 24 the detail cut them after 14 rows of text with the due date and the status not drawn; the second draft shows the whole detail of the step in 18 of the 20 rows, in a frame the coordinator read. Dropped for the size, though seen on the real punch: the form of a day as 2027-01-15, the line that refuses 2027-02-30 with nothing saved, the line the view prints with no EDITOR set, and j stopping at the due date. What the long sample showed is filed as S-0044. The drafter's runs, not repeated: the check of T-0208 exits 4 on main and prints 1 xfailed after it; the check of T-0209 printed 14 failed and 9 passed before the step and 23 passed after; make check and make check landing 3370 passed at the last sample commit. That every other task of the demo is as it was rests on the diff, not on a test, and the id of the step that leads to Empty changes with its number, as in S-0037. Not filed, left to the developer: the notes \"Press j to go on to its subtask.\" and \"Press j to go on to the next task.\" hold only with the focus on the tasks, where the tour has put the reader. Choices left to the developer: the title, the place and the wording of the lines."
+noted = 2026-12-28 06:01:48+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "detail",
+    "task",
+]
