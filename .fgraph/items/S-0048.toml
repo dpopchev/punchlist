@@ -1,0 +1,22 @@
+id = "S-0048"
+state = "backlog"
+title = "punch status lists the changes made on this machine since the last pull"
+description = "The first step of F-0005, agreed by the developer on 2026-12-28: it runs with no Google and shows what a push would send. punch pull counts the changes today when it refuses to replace them (S-0022); this lists them. What a store never pulled prints is settled with S-0041, which asks the same of the pull. Left out: sending anything, the changes at Google, and a view of the changes inside the columns."
+parent = "F-0005"
+realizes = 1
+about = [
+    "change",
+    "store",
+    "sync",
+]
+complexity = "medium"
+created = 2026-12-28 08:48:29+00:00
+
+[criterion]
+given = "a store pulled from an account and then changed in the view: a task added, a task deleted and the title of a task edited"
+when = "punch status runs"
+invariants = [
+    "it prints one line per change, marked + for an added task or task list, - for a deleted one and ~ for a changed one, each with its title and its task list, and ends with the exit status 0",
+    "with no change since the last pull it says so in one line and ends with the exit status 0",
+    "it changes no byte of the store file and reaches no address, with a token or without",
+]
