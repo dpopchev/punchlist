@@ -19,6 +19,11 @@ depends_on = [
 filed_during = "S-0028"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0039 on 2026-12-28 in a clone of main at 936ff35, the real punch in tmux on its own socket at 80 by 24 on a home folder with no store file, each sequence once, class CONFIRMS. Invariant 1: after j j l and j eight times the step \"> and <: subtask\" is selected, tenth in Full task, its four lines of notes, Due and Status all drawn with two spare rows; tried key by key on fresh demos, > on Press x: mark done made it the last subtask of A task with it all, after A subtask; > did nothing on the first task, on a task with subtasks and on a subtask; < on A subtask made it a top-level task directly below its former parent; < did nothing on a top-level task; both keys did nothing with the focus on the task lists and on the detail. Invariant 2: the demo store written at 936ff35 holds 23 tasks against the 22 its first parent 05dbe49 writes, and the only differences are the new task, under the id that Next: list Empty had, and Next: list Empty under the next id and position with its title and notes unchanged; every other task is identical. Exit 0 after q, no Traceback. The coordinator read the kept frames after > and after < and the comparison of the two stores. Limit: that every task still names a key was checked by the runner in the source and the frames and not listed task by task; a demo store that already exists is not rewritten, so the step shows on a first run alone."
+on = 2026-12-28 18:21:15+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
