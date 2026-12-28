@@ -41,12 +41,13 @@ commit = "7be335ddef1cf4b26bfda97eb8b03ffb6e529a79"
 
 [[tasks]]
 id = "T-0255"
-state = "backlog"
+state = "started"
 title = "Keep a task moved at Google in the store"
 description = "The store module gains two changes of the store, with no effect. The first takes the answer of Google to a move: the task of that id takes its parent, its position and its updated time, and its base entry takes its parent and its position; its title, notes, due date and status stay as the task and the entry hold them, so a patch not yet sent is not lost, and the tasks it exchanged its position with are not touched. It gives back the very same store for a task list that is not there or holds no base, a task that is not there and a task with no entry. The second, for the end of a push, puts each task that has an entry and the parent of that entry at the position the entry holds, which is where Google still holds a task that was only kept in place; it gives back the very same store when no task is such, and leaves a task added here, a task under another parent than its entry and a task list with no base as they are. Tests first, seen failing on the missing names.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_moved_task.py\nRead only: src/punchlist/task.py, tests/store/test_inserted_task.py\nOut of bounds: the push module, the pull module, the status module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_moved_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the store holding the parent and the position Google answered to a move, and the tasks kept in place at the position Google holds them at"
 created = 2026-12-28 21:07:11+00:00
+started = 2026-12-28 21:10:24+00:00
 
 [[tasks]]
 id = "T-0256"
