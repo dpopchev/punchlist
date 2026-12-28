@@ -65,13 +65,15 @@ commit = "bd4b0155122a800f3cd8ed640eb0108a76a4999b"
 
 [[tasks]]
 id = "T-0246"
-state = "started"
+state = "completed"
 title = "Keep a task made at Google and a task deleted at Google in the store"
 description = "The store module gains two changes of the store after a push. The first puts the task Google answered to an insert in the place of the task added here: the task takes the id, the position, the times, the hidden flag and the links Google gave and keeps its place in the tuple, its entry goes at the end of the base, and every task that named the local id as its parent names the id Google made, so a subtask added under it is sent after it, under that id. It gives back the very same store for a task list that is not there or holds no base, a task that is not there, a task that already has an entry, and an answer with the id of another task of the task list. The second takes the entry of a task deleted at Google out of the base, and gives back the very same store for a task list that is not there or holds no base, an entry that is not there, and a task the task list still holds. Every other task, entry and task list stays as it was. The docstring of the module says that a push also writes the entry of a task it made and takes away the entry of a task it deleted. Tests first, seen failing on the missing names.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_inserted_task.py\ntests/store/test_deleted_task.py\nRead only: src/punchlist/task.py, tests/store/test_sent_task.py\nOut of bounds: the push module, the pull module, the status module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_inserted_task.py tests/store/test_deleted_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the store with the task Google made in the place of the task added here, with its base entry, and with the entry of a task deleted at Google gone"
 created = 2026-12-28 19:29:06+00:00
 started = 2026-12-28 19:36:00+00:00
+completed = 2026-12-28 19:37:33+00:00
+commit = "1e1e6f44a083deb64d939f1a1d94a2ea0147bd63"
 
 [[tasks]]
 id = "T-0247"
