@@ -33,10 +33,7 @@ from punchlist.task import Task, TaskStatus, based_tasks
 from punchlist.task_list import TaskList
 from punchlist.token import Token, token_to_text
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="S-0048: punch status is not there yet"),
-]
+pytestmark = pytest.mark.functional
 
 _CHANGES = (
     "+ Echo (Errands)\n"
