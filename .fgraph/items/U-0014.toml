@@ -42,3 +42,14 @@ about = [
     "view",
     "task-list",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0014 handed U-0014 back on 2026-12-28 with its one Task completed at one commit, 1ec8c2f, by the developer's name and with no attribution; it landed at f578d41. The coordinator read the log of the branch, its whole change, 13 lines added and 4 removed in the one functional test file of the keys of the task lists, and the lane's timings. The change is the draft's, the same content: the helper that drives the view takes an optional paste, posted after the first key, and the test of the cut sends 1000 characters as a paste and types 30, keeping its one assert that the saved title is 1024 characters long. The lane's runs: the one test alone 64.43 s before and 2.20, 2.08 and 2.05 s after; the recorded check 90 passed in 49.34 s within its limit of 80 s; the file collects 90 tests before and after; ruff, the format check and pyright clean. The Task being a guard, no red was shown. The landing printed no governed line. A matter of the process, for the developer and outside this repository: the write guard of the lane refused a Write of the timings to the scratchpad of the session, which the brief of the lane named, so the lane kept them under the ignored scratch folder of its worktree; whether a lane may write its evidence to the scratchpad is a rule of the global configuration, which the coordinator did not touch. The lane named no finding of the program and no word that is no term; B-0022 stays as filed."
+noted = 2026-12-28 20:34:33+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task-list",
+]
