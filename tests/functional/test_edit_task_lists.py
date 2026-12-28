@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from itertools import count
 
 import pytest
+from textual import events
 from textual.widgets import Input, Static
 
 from punchlist.pull import pull_refusal
@@ -90,10 +91,11 @@ def _text(app: ViewApp, column: str) -> str:
     return str(app.query_one(f"#{column}", Static).render())
 
 
-def _scenario(keys: Sequence[str], store: Store = _STORE) -> _Seen:
+def _scenario(keys: Sequence[str], store: Store = _STORE, paste: str = "") -> _Seen:
     """Open the view of the store, press the keys, and return what was drawn and saved.
 
-    The ids of the task lists and tasks added are n1, n2 and so on.
+    The ids of the task lists and tasks added are n1, n2 and so on. A paste, if given, arrives
+    after the first key, which opens the row, and the other keys type on after it.
     """
     saved: list[Store] = []
     numbers = count(1)
@@ -102,7 +104,14 @@ def _scenario(keys: Sequence[str], store: Store = _STORE) -> _Seen:
         app = ViewApp(store, Sync.LOCAL_ONLY, saved.append, lambda: f"n{next(numbers)}")
         async with app.run_test() as pilot:
             await pilot.pause()
-            await pilot.press(*keys)
+            typed = keys
+            if paste:
+                await pilot.press(keys[0])
+                await pilot.pause()
+                app.post_message(events.Paste(paste))
+                await pilot.pause()
+                typed = keys[1:]
+            await pilot.press(*typed)
             await pilot.pause()
             rows = [row for row in app.query("#title").results(Input) if row.display]
             asks = [row for row in app.query("#ask").results(Static) if row.display]
@@ -236,7 +245,7 @@ class TestTheRowOfTheTitle:
         assert (seen.saved, seen.lists) == ((), "> Errands\n  Cleared")
 
     def test_the_title_is_cut_to_the_limit_of_a_title(self) -> None:
-        saved = _last_saved(_scenario(_o("x" * 1030)))
+        saved = _last_saved(_scenario(_o("x" * 30), paste="x" * 1000))
         assert len(saved.lists[1].task_list.title) == 1024
 
 
