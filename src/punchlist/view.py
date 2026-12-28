@@ -12,7 +12,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
 from enum import Enum
-from typing import assert_never
+from typing import Protocol, assert_never
 
 from punchlist.config import AfterDone
 from punchlist.detail import DetailField, detail_lines, due_day, field_line
@@ -65,16 +65,19 @@ class Column(Enum):
 
 @dataclass(frozen=True)
 class View:
-    """The focused column, by index the selected task list and the selected task, and the field
-    of the detail selected.
+    """The focused column, by index the selected task list and the selected task, the field
+    of the detail selected, and whether the completed tasks are shown.
 
     The indices are read against the store, so the view holds no title, no task and no line.
+    `show_completed` is the setting of that name, read once at the entry point and kept for the
+    run; every row the view reads is a row of the tasks `shown_tasks` gives for it.
     """
 
     focus: Column = Column.LISTS
     list_selected: int = 0
     task_selected: int = 0
     field_selected: DetailField = DetailField.TITLE
+    show_completed: bool = True
 
 
 @dataclass(frozen=True)
@@ -103,28 +106,44 @@ def _moved_task_list(
     return Arrangement(replace(view, list_selected=view.list_selected + step), arranged)
 
 
-def _row_of(store: Store, list_index: int, task_id: str) -> int:
-    """The row of the column of the tasks of that task list where the task of that id stands."""
-    return [task.id for task in outline_tasks(store.lists[list_index].tasks)].index(task_id)
+def _row_of(view: View, store: Store, task_id: str) -> int:
+    """The row of the column of the tasks of the selected task list where the task stands.
+
+    A task the column no longer shows, as an open one marked done while the completed tasks are
+    not shown, has no row: the row of the view stays, kept on the last row there is.
+    """
+    shown = outline_tasks(store.lists[view.list_selected].tasks, show_completed=view.show_completed)
+    ids = [task.id for task in shown]
+    return ids.index(task_id) if task_id in ids else min(view.task_selected, max(len(ids) - 1, 0))
+
+
+class _TaskChange(Protocol):
+    """A change of the task in a row of a task list, as the store gives it: the row of the tasks
+    that `show_completed` says are shown."""
+
+    def __call__(
+        self, store: Store, list_index: int, task_index: int, /, *, show_completed: bool
+    ) -> Store: ...
 
 
 def _changed_task(
     view: View,
     store: Store,
     save: SaveStore,
-    changed: Callable[[Store, int, int], Store],
+    changed: _TaskChange,
 ) -> Arrangement:
     """The arrangement after the selected task changed by `changed`, saved when it changed.
 
     The selection follows the task to the row where it stands after the change.
     """
     task = _selected_task(view, store)
-    arranged = changed(store, view.list_selected, view.task_selected)
+    arranged = changed(
+        store, view.list_selected, view.task_selected, show_completed=view.show_completed
+    )
     if task is None or arranged == store:
         return Arrangement(view, store)
     save(arranged)
-    selected = _row_of(arranged, view.list_selected, task.id)
-    return Arrangement(replace(view, task_selected=selected), arranged)
+    return Arrangement(replace(view, task_selected=_row_of(view, arranged, task.id)), arranged)
 
 
 def move_selected_down(view: View, store: Store, save: SaveStore) -> Arrangement:
@@ -183,6 +202,25 @@ def _staying_on_row(before: Arrangement, after: Arrangement) -> Arrangement:
     return Arrangement(kept, after.store)
 
 
+def _shown_ids(view: View, store: Store) -> list[str]:
+    """The ids of the tasks of the selected task list in the rows of its column, in order."""
+    stored = _stored_list(view, store)
+    shown = outline_tasks(stored.tasks, show_completed=view.show_completed) if stored else ()
+    return [task.id for task in shown]
+
+
+def _kept_in_rows(after: Arrangement) -> Arrangement:
+    """The arrangement with the selected row kept on the last row there is, row 0 for none.
+
+    A row moved to another task has the title of its detail selected.
+    """
+    last = max(len(_shown_ids(after.view, after.store)) - 1, 0)
+    if after.view.task_selected <= last:
+        return after
+    kept = replace(after.view, task_selected=last, field_selected=DetailField.TITLE)
+    return Arrangement(kept, after.store)
+
+
 def toggle_selected_task(
     view: View, store: Store, save: SaveStore, after_done: AfterDone
 ) -> Arrangement:
@@ -194,16 +232,26 @@ def toggle_selected_task(
     was marked done and back among them at the place its position gives when it was opened again,
     the positions untouched. With `after_done` follow the selection goes with the task, to the row
     where it stands; with stay it stays on the row, so the task that takes that row is selected.
-    The other selections and the field of the detail are kept. Raises what `save` raises,
-    StoreError or OSError; the caller then goes on with the view and the store it had.
+    A task that is no longer shown after the change, an open one marked done while the completed
+    tasks are not shown, has no row to follow: the selection stays on the row, kept on the last
+    row there is, whatever `after_done` says. The other selections and the field of the detail are
+    kept. Raises what `save` raises, StoreError or OSError; the caller then goes on with the view
+    and the store it had.
     """
     match view.focus:
         case Column.TASKS:
+            task = _selected_task(view, store)
             followed = _changed_task(view, store, save, with_toggled_task)
         case Column.LISTS | Column.DETAIL:
             return Arrangement(view, store)
         case _:
             assert_never(view.focus)
+    if (
+        task is not None
+        and followed.store != store
+        and task.id not in _shown_ids(followed.view, followed.store)
+    ):
+        return _kept_in_rows(_staying_on_row(Arrangement(view, store), followed))
     match after_done:
         case AfterDone.FOLLOW:
             return followed
@@ -298,12 +346,18 @@ def added_task(
         return Arrangement(view, store)
     task_id = new_id()
     arranged = with_added_task(
-        store, view.list_selected, view.task_selected, title=title, task_id=task_id, below=below
+        store,
+        view.list_selected,
+        view.task_selected,
+        title=title,
+        task_id=task_id,
+        below=below,
+        show_completed=view.show_completed,
     )
     if arranged == store:
         return Arrangement(view, store)
     save(arranged)
-    selected = _row_of(arranged, view.list_selected, task_id)
+    selected = _row_of(view, arranged, task_id)
     return Arrangement(
         replace(view, task_selected=selected, field_selected=DetailField.TITLE), arranged
     )
@@ -358,7 +412,9 @@ def edited_title(view: View, store: Store, save: SaveStore, typed: str) -> Arran
                 view,
                 store,
                 save,
-                lambda held, list_index, row: with_retitled_task(held, list_index, row, title),
+                lambda held, list_index, row, *, show_completed: with_retitled_task(
+                    held, list_index, row, title, show_completed=show_completed
+                ),
             )
         case Column.LISTS:
             arranged = with_retitled_list(store, view.list_selected, title)
@@ -479,7 +535,12 @@ def edited_due(view: View, store: Store, save: SaveStore, due: str | None) -> Ar
     if task is None or due_day(task) == (due or "")[:_SHOWN_TYPED]:
         return Arrangement(view, store)
     return _changed_task(
-        view, store, save, lambda held, list_index, row: with_dated_task(held, list_index, row, due)
+        view,
+        store,
+        save,
+        lambda held, list_index, row, *, show_completed: with_dated_task(
+            held, list_index, row, due, show_completed=show_completed
+        ),
     )
 
 
@@ -504,7 +565,9 @@ def edited_notes(view: View, store: Store, save: SaveStore, saved: str) -> Arran
         view,
         store,
         save,
-        lambda held, list_index, row: with_noted_task(held, list_index, row, notes),
+        lambda held, list_index, row, *, show_completed: with_noted_task(
+            held, list_index, row, notes, show_completed=show_completed
+        ),
     )
 
 
@@ -537,11 +600,13 @@ def deleted_task(view: View, store: Store, save: SaveStore) -> Arrangement:
     """
     if not deletes_task(view, store):
         return Arrangement(view, store)
-    arranged = with_removed_task(store, view.list_selected, view.task_selected)
+    arranged = with_removed_task(
+        store, view.list_selected, view.task_selected, show_completed=view.show_completed
+    )
     if arranged == store:
         return Arrangement(view, store)
     save(arranged)
-    left = len(outline_tasks(arranged.lists[view.list_selected].tasks))
+    left = len(_shown_ids(view, arranged))
     selected = min(view.task_selected, max(left - 1, 0))
     return Arrangement(
         replace(view, task_selected=selected, field_selected=DetailField.TITLE), arranged
@@ -695,13 +760,16 @@ def _overview(view: View, store: Store) -> Overview:
 def _outline(view: View, store: Store) -> Outline:
     """The outline of the selected task list with the selected task of the view."""
     stored = _stored_list(view, store)
-    return replace(outline_of(stored.tasks if stored else ()), selected=view.task_selected)
+    return replace(
+        outline_of(stored.tasks if stored else (), show_completed=view.show_completed),
+        selected=view.task_selected,
+    )
 
 
 def _selected_task(view: View, store: Store) -> Task | None:
     """The task the view has selected, None when the selected task list shows none."""
     stored = _stored_list(view, store)
-    shown = outline_tasks(stored.tasks) if stored else ()
+    shown = outline_tasks(stored.tasks, show_completed=view.show_completed) if stored else ()
     if view.task_selected >= len(shown):
         return None
     return shown[view.task_selected]
