@@ -35,13 +35,15 @@ commit = "b79f98070d0444a03e3aaf119f5838f8a0f438e5"
 
 [[tasks]]
 id = "T-0240"
-state = "started"
+state = "completed"
 title = "Correct the README sentence on the angle keys for a task under a hidden parent"
 description = "The section Subtasks of the README says what the two angle keys do to a task drawn at the top level only because its parent is hidden. Its sentence wrongly says that such a task takes the key that makes a subtask as any top-level task does; it is corrected to say that the task keeps its parent in the store, so both keys leave it as it is, which is what the task module does and its tests hold. The sentence after the change reads: A task drawn at the top level only because its parent is hidden keeps its parent in the store, so the two keys, each written in the README as code, both leave it as it is. No test is added, since the criterion keeps the count of the tests: the check reads the README with its white space joined and fails while the corrected words are missing or the wrong ones are still there.\nFiles it changes:\n./README.md\nOut of bounds: every other section of the README, the sentence on the two keys pressed one after the other that the open finding of U-0013 is about, the code of the view and of the task module and their docstrings, every test."
 check = "bash -c 'T=$(tr -s \"[:space:]\" \" \" < README.md) && case \"$T\" in *\"is hidden keeps its parent in the store\"*) ;; *) exit 1 ;; esac && case \"$T\" in *\"is hidden takes\"*) exit 1 ;; esac'"
 expected_output = "./README.md, the sentence of the section Subtasks that says a task under a hidden parent keeps its parent and both angle keys leave it as it is"
 created = 2026-12-28 18:29:07+00:00
 started = 2026-12-28 18:32:44+00:00
+completed = 2026-12-28 18:36:14+00:00
+commit = "2bc1f55a38989351b1184e616d5d379dd052311f"
 
 [[knowledge]]
 kind = "finding"
