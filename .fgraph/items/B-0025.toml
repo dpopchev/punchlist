@@ -20,3 +20,15 @@ observed = "punch push prints the lines of the status, a line of a task list del
 expected = "punch push prints the same lines of the status, sends one DELETE of the task list, prints \"Sent 1 change to Google.\" and ends with the exit status 0, and punch status then prints \"No change since the last pull.\""
 steps = "The steps cannot be written as commands from an empty repository alone, since the pull and the push need a stand-in for Google Tasks on the loopback and the changes are made by keys in the view. In words: start a stand-in that holds three task lists, the third with two tasks; with an invented token and client file and the address of the API set to the stand-in, run punch pull; run punch, select the third task list, rename it with i and Enter, delete it with dd and y, quit with q; run punch push."
 seen_on = "3fbe1e5"
+
+[[knowledge]]
+kind = "finding"
+text = "The cause of B-0025 as the drafter opus-s0049 read it on 2026-12-28, a theory not shown by a test: the store keeps of a task list removed the title it had on this machine, the renamed one, and the count of the changes Google holds compares that kept title with the title Google lists, so a task list renamed here and then removed reads as a task list Google renamed. If so, the fix keeps of a removed task list the title of the last pull, which may change the format of the store file; the drafter of B-0025 shows the cause first."
+noted = 2026-12-28 22:32:02+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "task-list",
+    "store",
+]
