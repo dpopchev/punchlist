@@ -71,7 +71,6 @@ _IN = "greater_than_sign"
 _OUT = "less_than_sign"
 _TO_ALPHA = ["l"]
 _TO_BRAVO = ["l", "j"]
-_TO_CHARLIE = ["l", "j", "j"]
 _TREE_TO_BRAVO_ONE = ["l", "j", "j"]
 _TREE_TO_CHARLIE = ["l", "j", "j", "j"]
 _U = ["u"]
