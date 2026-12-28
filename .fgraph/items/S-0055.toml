@@ -42,13 +42,15 @@ commit = "e927b034a2c6f65af454d66550dbed0125712732"
 
 [[tasks]]
 id = "T-0233"
-state = "started"
+state = "completed"
 title = "Add the effect that sends a JSON body with a method"
 description = "The module of the HTTP JSON calls gains the one effect that writes: a function that sends a JSON body to an address with a method and a bearer as its authorization, says that the body is JSON, and keeps a None in the body as null. It returns the JSON of the answer, an empty object for an empty answer, and outside the statuses of success it raises the error of the module, with no bearer in its text. The method is a closed set of the words of HTTP, PATCH alone so far, so the later steps add POST and DELETE as members. Its alias stands beside the aliases of the form posted and of the JSON got, and the package test that gives each effect alias one home names it too. Tests first, against a local server on the loopback, seen failing on the missing name.\nFiles it changes:\nsrc/punchlist/http_json.py\ntests/http_json/test_send_json.py\ntests/package/test_one_home.py\nRead only: tests/http_json/test_http_json.py\nOut of bounds: the push module, the entry module, the functional tests, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/http_json/test_send_json.py tests/package/test_one_home.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/http_json.py, the effect that sends a JSON body to an address with a method and a bearer"
 created = 2026-12-28 18:11:35+00:00
 started = 2026-12-28 18:18:05+00:00
+completed = 2026-12-28 18:19:37+00:00
+commit = "69ae6bc6a6d902343349a490b85f35205dd4049f"
 
 [[tasks]]
 id = "T-0234"
