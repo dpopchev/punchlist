@@ -313,6 +313,29 @@ A config file that is no TOML, or a value of the wrong type, no log level or no 
 `after_done` in a file or a variable, ends punch with one line that names the file or the variable
 and the setting, and exit status 1, before the view opens.
 
+## The Google client
+
+`punch login` needs a client file at the path the Files section below names. With none there, it
+prints these steps, then two closing lines, and exits with status 1:
+
+1. Open https://console.cloud.google.com and create a project (or pick one). Example Project name:
+   punchlist-tasks (No organization for personal Gmail).
+2. Enable the Google Tasks API for that project.
+3. Open Google Auth Platform -> Overview -> Get started: set App name to punchlist, User support
+   email to your address, Audience to External, Contact Information to your address, then click
+   Create (leave Publishing status as Testing so only approved accounts can sign in).
+4. Open Google Auth Platform -> Audience -> Test users -> + Add users, add your address, and click
+   Save.
+5. Open Google Auth Platform -> Clients -> Create client, pick Application type: Desktop app, set
+   Name to punchlist-desktop, and click Create.
+6. Download the JSON immediately (the full secret is only shown at creation) and save it at the path
+   of the client file.
+
+While the publishing status is Testing, only the listed test users can sign in; Google answers any
+other account with "access denied".
+
+Google asks for the login again after seven days.
+
 ## Files
 
 The Google client file is `client.json` in the same folder `punchlist` under `$XDG_CONFIG_HOME`

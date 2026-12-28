@@ -51,12 +51,38 @@ def test_json_that_is_no_object_is_refused() -> None:
 
 class TestSetupSteps:
     steps = setup_steps(Path("/somewhere/client.json"))
+    flat = " ".join(" ".join(steps).split())
+
+    def test_the_six_steps_are_numbered_in_order(self) -> None:
+        numbers = [line.split(" ")[0] for line in self.steps if line[:1].isdigit()]
+        assert numbers == ["1.", "2.", "3.", "4.", "5.", "6."]
 
     def test_names_the_console(self) -> None:
         assert "console.cloud.google.com" in "\n".join(self.steps)
 
-    def test_names_the_desktop_app_type(self) -> None:
-        assert "Desktop app" in "\n".join(self.steps)
+    def test_step_three_sets_the_audience_to_external(self) -> None:
+        assert "Audience to External" in self.flat
 
-    def test_ends_by_naming_the_path(self) -> None:
-        assert "/somewhere/client.json" in self.steps[-1]
+    def test_step_three_leaves_the_publishing_status_at_testing(self) -> None:
+        assert "leave Publishing status as Testing" in self.flat
+
+    def test_step_four_adds_the_test_user(self) -> None:
+        assert "Audience -> Test users -> + Add users, add your address" in self.flat
+
+    def test_step_five_names_the_desktop_app_type(self) -> None:
+        assert "Application type: Desktop app" in self.flat
+
+    def test_step_six_names_the_path(self) -> None:
+        assert "/somewhere/client.json" in "\n".join(self.steps)
+
+    def test_the_closing_lines_say_only_the_test_users_can_sign_in(self) -> None:
+        assert "only the listed test users can sign in" in self.flat
+
+    def test_the_closing_lines_say_the_login_is_asked_again_after_seven_days(self) -> None:
+        assert "asks for the login again after seven days." in self.flat
+
+    def test_every_line_is_at_most_100_characters(self) -> None:
+        assert all(len(line) <= 100 for line in self.steps)
+
+    def test_every_line_is_ascii(self) -> None:
+        assert all(line.isascii() for line in self.steps)
