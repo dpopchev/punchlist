@@ -74,13 +74,15 @@ commit = "556fa14084303bd38a7587327179d479bc82cb49"
 
 [[tasks]]
 id = "T-0222"
-state = "started"
+state = "completed"
 title = "Add the status command"
 description = "A new status module turns the list of the changes of the store into lines and runs the command: it is given a function that loads the store and one that prints, and no function that saves or sends, so it can write nothing and reach no address, and it asks for no token. A line reads: the mark, a space, the title, a space and the title of the task list in parentheses; a change of a task list itself has the words task list in the parentheses. A title is never cut; a line break inside it becomes a space, and an empty title prints as (no title). A store with no change prints one line, No change since the last pull, and a store never pulled prints one line, Nothing to compare with: no pull is recorded in this store, both with the exit status 0. A store file that is missing reads as the empty store, prints the line of a store never pulled and is not created. A store that cannot be read gives the line of its cause that the overview gives, with the exit status 1. The entry module gains the command status with no option, wired to the loading of the store alone, and its help lists it; the docstring of its main function says so.\nFiles it changes:\nsrc/punchlist/status.py\nsrc/punchlist/cli.py\ntests/status/test_status.py\ntests/cli/test_status_command.py\nRead only: src/punchlist/store.py, src/punchlist/overview.py, src/punchlist/console.py, tests/overview/test_unreadable_store.py\nOut of bounds: the pull, the view, the functional tests and the README, which the last Task changes."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/status/test_status.py tests/cli/test_status_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/status.py, the module that prints the changes of the store as lines"
 created = 2026-12-28 13:16:16+00:00
 started = 2026-12-28 13:22:22+00:00
+completed = 2026-12-28 13:26:17+00:00
+commit = "a0cf993ae9f8dc976d57de7418d49871788c7df6"
 
 [[tasks]]
 id = "T-0223"
