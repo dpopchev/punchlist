@@ -54,3 +54,14 @@ about = [
 supersedes = [
     "S-0045#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task T-0212 of S-0045 was filed from the draft of the drafter haiku-s0045, made in a clone of main at e556c0c and agreed by the coordinator on 2026-12-28, for the review of the developer; the coordinator read its patch whole. Today the steps are six short lines of the client module, printed by the login with the exit status 1 when the client file is missing or cannot be read; the README held no setup steps. Choices of the draft: the texts are two public tuples of the client module, read by the function that prints and by the test of the README, so the README cannot drift from what is printed; each text is wrapped to 100 characters; the sixth step ends \"save it at the path of the client file,\" and the path, in the developer's words with the path of the settings added; one Task, since the README shows the printed text and changes with it, and no guard Task, the functional test being red at the commit before. The two facts about Google in the closing lines, access denied for an account that is no test user and the login asked again after seven days, are checked as text alone: the first the developer met himself on 2026-12-28, the second is from the page of Google on the audience of an app read that day. The drafter's runs, not repeated: the check exits 4 on main, the new functional file not being there; with the new tests and the old source 9 failed and 25 passed, the test of the README not collecting; with the new source and the old README its 8 cases fail; after the change the five files print 42 passed; the full suite with the source changed and the old tests prints 3 failed, the three tests the Task re-aims; make check 3401 passed. The lines as printed are kept in the scratchpad of the session, not in the record."
+noted = 2026-12-28 09:19:27+00:00
+mark = "open"
+side = "project"
+about = [
+    "login",
+    "client",
+]
