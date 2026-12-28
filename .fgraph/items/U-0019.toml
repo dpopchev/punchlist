@@ -14,6 +14,11 @@ agent = "haiku-u0019"
 commit = "9d9821f"
 filed_during = "U-0012"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0019 on 2026-12-29 with the real punch in tmux on its own socket at 80x24, in a clone of main at 9d9821f and in a clone of its parent c24fd08, in the safe environment, the variable EDITOR set before punch started to a script of the run that appends one line to the file it is given, on an invented store of one task list and one task with one line of notes; the same keys in both: l, l, j, i, then q; class CONFIRMS for both. At 9d9821f: before i the detail shows the one line of notes; i runs the script once, by its own count; the detail then shows the line and the appended line; after q the store file holds both lines as the notes; exit 0, no Traceback. At the parent the frames, the count of one run of the script and the notes in the store file are the same. The docstring of the function that gives the command of the editor at 9d9821f says the entry point calls it when it wires the view, at the start of a run, and no edit calls it again, so a run keeps the editor it started with, and holds no \"read at each call\"; at the parent it holds \"read at each call\". The landing changes the settings module, 8 lines, and the file of the tests of that function, 4 lines, and nothing else. The coordinator read the frames of both commits with the counts and the stored notes, the docstring at both commits and the stat of the landing. Limits: the docstring names the moment and no count, where the Then says once, the entry point calling the function twice on neighbouring lines at that moment; the run shows the editor named at the start is run, not that a change of the variable during a run is ignored, which no outside change of the environment of a running program can show and which rests on the reading of the code by the lane."
+on = 2026-12-28 23:16:32+00:00
+
 [criterion]
 given = "the variable EDITOR set to a script before punch starts, and a store with a task"
 when = "i is pressed in the view with the focus on the notes of the detail"
