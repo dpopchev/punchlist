@@ -86,16 +86,13 @@ commit = "a0cf993ae9f8dc976d57de7418d49871788c7df6"
 
 [[tasks]]
 id = "T-0223"
-state = "blocked"
+state = "started"
 title = "Remove the criterion mark of punch status and describe the command in the README"
 description = "Removes the strict xfail mark from the functional tests of the status command, so that they run as plain tests and the landing gate finds no criterion mark left. Adds to the README a section on the status of the changes made here: the form of a line, the three marks, the order of the lines, that a moved task prints as two changed tasks and a task marked done as one changed task with no word for what changed, the one line of a store with no change and the one line of a store never pulled, the exit status 0, and that the command reads the store file alone and reaches no address. The files of the earlier Tasks are listed here as well, so that a failure of the gate in any of them is fixed and committed in this Task.\nFiles it changes:\n./README.md\ntests/functional/test_status.py\nsrc/punchlist/store.py\nsrc/punchlist/task.py\nsrc/punchlist/status.py\nsrc/punchlist/cli.py\ntests/store/test_removed_titles.py\ntests/store/test_edit_lists.py\ntests/store/test_removed_lists.py\ntests/store/test_local_changes.py\ntests/view/test_edit_task_lists.py\ntests/task/test_task_changes.py\ntests/status/test_status.py\ntests/cli/test_status_command.py\nOut of bounds: the pull, the view, any change of what the command prints."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_status.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "README.md, the section on the status of the changes made here"
 created = 2026-12-28 13:16:25+00:00
 started = 2026-12-28 13:26:17+00:00
-since = 2026-12-28 13:44:10+00:00
-reason = "fgraph complete refuses T-0223 at e00e2f1: its red proof takes the test files of the commit onto the parent (a0cf993), where the check exits 0 because the sources already exist from T-0222; the real red (14 failed by the strict xfail mark) was seen at a0cf993 with the mark in place. Work and gate are committed; needs the coordinator to complete it (or refile as a guard)."
-waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"
