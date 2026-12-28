@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "S-0033"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0016 on 2026-12-28 in a clone of main at f74a88d, in the safe environment, each run once. make check exited 0: \"4160 passed in 170.26s (0:02:50)\", \"[DONE] tests passed\", \"[DONE] all checks passed\". The import lines of the view module name the module of the two words of after_done, the detail, the outline, the overview, the store and the task modules and the standard library, and none names the settings module; an import of the view module loads thirteen modules of the package, the settings module not among them, and no pydantic. The tests of the settings and of the package: \"173 passed in 3.43s\". The landing changes four files alone: the new module of the enum, the settings module, one line of the view module and the new test of the package; no line of what punch prints or reads. The coordinator read the kept end of make check, the import lines with the loaded modules and the stat of the landing. Wrong in the prediction of the coordinator, not in the program: it predicted 4039 tests, the count of the draft made before S-0057 landed; main at f74a88d holds 4160, the 4029 of U-0014 with 9 of S-0043, 121 of S-0057 and this one. The runner classed that count FALSIFIES and the three other runs CONFIRMS; the criterion names no count, and each part of its Then holds. Limit: that the behavior of punch is the same rests on the suite passing and on the four files of the landing; the real command was not run."
+on = 2026-12-28 22:03:06+00:00
+
 [criterion]
 given = "main with the setting after_done landed"
 when = "make check runs"
