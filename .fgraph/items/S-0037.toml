@@ -41,3 +41,15 @@ description = "Adds the step that presses u to the task list Full task of the de
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/demo/test_u_undo_step.py tests/demo/test_demo.py tests/demo/test_dd_delete_step.py tests/functional/test_undo_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/demo.py, the demo store with the step Press u: undo in Full task after the step that presses dd and before the step that leads to Empty"
 created = 2026-12-28 03:40:36+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-0206 and T-0207 of S-0037 were filed from the draft of the drafter haiku-s0037, made in a clone of main after 2ff9d72 and agreed by the coordinator on 2026-12-28, for the review of the developer. The step is titled \"Press u: undo\", stands in Full task after \"Press dd: delete\" and before \"Next: list Empty\", and its four note lines say: u takes back the last change made in the view with the focus on any column; each press takes back one change; nothing is kept after q; press x on this step, then u. What the drafter saw on the real punch of main, in tmux, not repeated by the coordinator: one u took back x, J and K on a task, dd on a task with its subtask, o, i, > and <, J and K on a task list, a task list added, a task list deleted with and without tasks, a title of a task list, a due date and the notes of the detail; u with nothing left did nothing; after q and a new run u took nothing back. No kind of change of the view was left that u does not take back, so no item was filed. The drafter's runs: the check of T-0206 exits 4 on main and prints 1 xfailed after it; the check of T-0207 printed 12 failed and 54 passed before the step and 67 passed after; make check 3343 passed and 1 xfailed at the first Task; make check landing 3355 passed at the second. Limit: the harness refused the drafter the check in its recorded form, a bash line that removes its temporary folder, so the drafter ran the same pytest line directly under the same environment; the recorded form itself was not run by the drafter, and the coordinator did not run it on the word of the drafter. The coordinator read the patch of the second Task and one kept frame, the step selected after x and u with its notes whole in the detail. Choices left to the developer: the title and the wording of the four lines, and that the functional test checks the drawn row alone while the model tests check the notes."
+noted = 2026-12-28 03:40:46+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task",
+]
