@@ -33,9 +33,9 @@ class TestTheIStep:
         titles = _titles()
         assert titles[titles.index(_I_TITLE) - 1] == "o and O: add a task"
 
-    def test_it_stands_just_before_the_step_that_says_list_empty(self) -> None:
+    def test_it_stands_just_before_the_step_that_presses_dd(self) -> None:
         titles = _titles()
-        assert titles[titles.index(_I_TITLE) + 1] == "Next: list Empty"
+        assert titles[titles.index(_I_TITLE) + 1] == "Press dd: delete"
 
     def test_its_notes_say_i_edits_the_title_of_the_selected_task(self) -> None:
         assert "i edits the title of the selected task." in _i_notes()

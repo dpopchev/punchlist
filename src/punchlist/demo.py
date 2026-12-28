@@ -208,6 +208,18 @@ def _full_task() -> StoredList:
             _step(
                 key,
                 7,
+                "Press dd: delete",
+                "Press l first, to put the focus on the tasks: dd deletes the selected task with "
+                "its subtasks.\n"
+                "The task that takes its row is selected, or the one above it when the last task "
+                "is deleted.\n"
+                "The first d shows nothing and arms the deletion; any other key ends it and does "
+                "nothing else.\n"
+                "Press dd on this step: it is deleted, and u brings it back.",
+            ),
+            _step(
+                key,
+                8,
                 "Next: list Empty",
                 "Press h, then j until Empty is selected.\n"
                 "A task list can hold no task. Press l there: it steps into the empty tasks, "
