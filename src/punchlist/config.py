@@ -34,6 +34,8 @@ from pydantic_settings import (
     TomlConfigSettingsSource,
 )
 
+from punchlist.after_done import AfterDone
+
 _SHIPPED_CONFIG = Path(__file__).resolve().with_name("config.toml")
 _LOCAL_CONFIG = Path("local/config.toml")
 _LOCAL_ENV = "local/.env"
@@ -51,17 +53,6 @@ class LogLevel(StrEnum):
     ERROR = "ERROR"
     FATAL = "FATAL"
     CRITICAL = "CRITICAL"
-
-
-class AfterDone(StrEnum):
-    """Where the selection stands after x moves a task between the open and the completed ones.
-
-    `stay` keeps it on the row, so the task that takes that row is selected; `follow` takes it
-    with the task. Any other word is no value of the setting `after_done`.
-    """
-
-    STAY = "stay"
-    FOLLOW = "follow"
 
 
 class ConfigError(Exception):
