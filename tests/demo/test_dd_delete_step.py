@@ -33,9 +33,9 @@ class TestTheDdStep:
         titles = _titles()
         assert titles[titles.index(_DD_TITLE) - 1] == "Press i: edit title"
 
-    def test_it_stands_just_before_the_step_that_says_list_empty(self) -> None:
+    def test_it_stands_just_before_the_step_that_presses_u(self) -> None:
         titles = _titles()
-        assert titles[titles.index(_DD_TITLE) + 1] == "Next: list Empty"
+        assert titles[titles.index(_DD_TITLE) + 1] == "Press u: undo"
 
     def test_its_notes_say_dd_deletes_the_selected_task_with_its_subtasks(self) -> None:
         assert "dd deletes the selected task with its subtasks." in _dd_notes()

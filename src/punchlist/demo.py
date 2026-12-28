@@ -220,6 +220,16 @@ def _full_task() -> StoredList:
             _step(
                 key,
                 8,
+                "Press u: undo",
+                "u takes back the last change made in the view, with the focus on any column.\n"
+                "Each press takes back one change: a second u takes back the change before it.\n"
+                "Nothing is kept after q: after you leave and run punch again, "
+                "u takes back nothing.\n"
+                "Press x on this step, then u: the step is open again.",
+            ),
+            _step(
+                key,
+                9,
                 "Next: list Empty",
                 "Press h, then j until Empty is selected.\n"
                 "A task list can hold no task. Press l there: it steps into the empty tasks, "
