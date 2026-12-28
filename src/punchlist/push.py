@@ -6,6 +6,8 @@ git refuses a push that is no fast-forward. This version sends nothing yet: it r
 whether a push would be refused and prints the lines of the changes it would send.
 """
 
+from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
 
 from punchlist.client import ClientError, parse_client
@@ -13,16 +15,20 @@ from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm
 from punchlist.overview import unread_store_line
 from punchlist.pull import PageError, read_account
-from punchlist.status import NO_CHANGE, status_lines
+from punchlist.status import NO_CHANGE, change_line, status_lines
 from punchlist.store import (
+    Change,
     Store,
+    StoredList,
     StoreError,
+    list_is_made_here,
+    list_is_renamed,
     load_store,
     local_changes,
     never_pulled,
     unpulled_change_count,
 )
-from punchlist.task import TaskError
+from punchlist.task import BaseTask, Mark, Task, TaskError, task_patch_json
 from punchlist.task_list import TaskListError
 from punchlist.text_file import ReadText
 from punchlist.token import (
@@ -42,6 +48,111 @@ NEVER_PULLED = (
     "Nothing pushed: no pull is recorded in this store to compare with. Run punch pull first."
 )
 NOT_SENT = "Nothing pushed: sending to Google is not built yet."
+
+
+class UnsentKind(StrEnum):
+    """The kinds of a change made here that this version cannot send, each as the push names it."""
+
+    TASK_ADDED = "a task added"
+    TASK_DELETED = "a task deleted"
+    TASK_MOVED = "a task moved"
+    TASK_NESTED = "a task made a subtask or a top-level task again"
+    LIST_ADDED = "a task list added"
+    LIST_RENAMED = "a task list renamed"
+    LIST_DELETED = "a task list deleted"
+
+
+@dataclass(frozen=True)
+class PatchTask:
+    """The sending of the title, the notes, the due date or the status of one task changed here:
+    the id and the title of its task list, the task as the store holds it and its base entry."""
+
+    list_id: str
+    list_title: str
+    task: Task
+    entry: BaseTask
+
+
+# The operations a push sends, one request each; the patch of a task alone so far.
+Operation = PatchTask
+
+
+@dataclass(frozen=True)
+class PushPlan:
+    """What a push of the store sends, in order, and the kinds of change it cannot send yet,
+    each once, in the order of `UnsentKind`."""
+
+    operations: tuple[Operation, ...]
+    unsent: tuple[UnsentKind, ...]
+
+
+def _planned_tasks(
+    stored: StoredList, base: tuple[BaseTask, ...]
+) -> tuple[list[Operation], set[UnsentKind]]:
+    """The patches of the tasks of a task list that holds a base, and the kinds it cannot send.
+
+    A task with no entry is added; an entry with no task is deleted; a task under another parent
+    than its entry is nested, one at another position moved, whatever else of it changed; one that
+    differs from its entry in its title, its notes, its due date or its status alone is a patch.
+    """
+    entries = {entry.id: entry for entry in base}
+    ids = {task.id for task in stored.tasks}
+    operations: list[Operation] = []
+    kinds: set[UnsentKind] = set()
+    for task in stored.tasks:
+        entry = entries.get(task.id)
+        if entry is None:
+            kinds.add(UnsentKind.TASK_ADDED)
+        elif task.parent != entry.parent:
+            kinds.add(UnsentKind.TASK_NESTED)
+        elif task.position != entry.position:
+            kinds.add(UnsentKind.TASK_MOVED)
+        elif task_patch_json(task, entry):
+            operations.append(PatchTask(stored.task_list.id, stored.task_list.title, task, entry))
+    if any(entry.id not in ids for entry in base):
+        kinds.add(UnsentKind.TASK_DELETED)
+    return operations, kinds
+
+
+def push_plan(store: Store) -> PushPlan:
+    """The plan of a push of the store: a reading of its changes against its base, with no effect.
+
+    The patches come in the order `punch status` lists the changes: by task list, in the order of
+    the store, and in each in the order of the tuple. A task list with no base holds none; one
+    made here is a kind not built yet, and so is one renamed and one removed here, with each kind
+    of change of a task `_planned_tasks` cannot send. A store with no change gives no operation
+    and no kind, and so does a store never pulled.
+    """
+    operations: list[Operation] = []
+    kinds: set[UnsentKind] = {UnsentKind.LIST_DELETED} if store.removed else set()
+    for stored in store.lists:
+        if stored.base is None:
+            continue
+        if list_is_made_here(stored):
+            kinds.add(UnsentKind.LIST_ADDED)
+        if list_is_renamed(stored):
+            kinds.add(UnsentKind.LIST_RENAMED)
+        planned, unsent = _planned_tasks(stored, stored.base)
+        operations.extend(planned)
+        kinds |= unsent
+    return PushPlan(tuple(operations), tuple(kind for kind in UnsentKind if kind in kinds))
+
+
+def operation_line(operation: Operation) -> str:
+    """The line `punch status` prints for the change the operation sends."""
+    return change_line(Change(Mark.CHANGED, operation.task.title, operation.list_title))
+
+
+def unsent_refusal(plan: PushPlan) -> str | None:
+    """The one line that refuses a push whose plan holds a kind not built yet, None when none.
+
+    It names each kind, the last after `and`.
+    """
+    if not plan.unsent:
+        return None
+    words = [kind.value for kind in plan.unsent]
+    named = words[0] if len(words) == 1 else f"{', '.join(words[:-1])} and {words[-1]}"
+    return f"Nothing pushed: sending {named} is not built yet."
 
 
 def push_refusal(store: Store, read: Store) -> str | None:
