@@ -1,0 +1,25 @@
+id = "S-0057"
+state = "backlog"
+title = "punch push sends a task moved here, made a subtask or made a top-level task again"
+description = "The fourth of the interim steps of S-0049, agreed by the developer on 2026-12-28. Google changes the parent and the position of a task by its move method alone, and a task both completed and hidden can only go to the first place and is never nested (S-0049#2), so the push refuses such a move before it sends anything. The order of the tasks made here is pushed, as the developer agreed for F-0005. Every test and every run of an agent writes to a stand-in on the loopback, never to Google. Left out: any change of a task list, which S-0049 itself adds as the last step, and a move of a task to another task list."
+parent = "F-0005"
+about = [
+    "push",
+    "change",
+    "store",
+    "account",
+]
+complexity = "medium"
+created = 2026-12-28 16:19:58+00:00
+depends_on = [
+    "S-0056",
+]
+
+[criterion]
+given = "a store pulled from an account, with a task then moved among its siblings, another made a subtask and another made a top-level task again, Google holding what the last pull stored, and a stored token"
+when = "punch push runs"
+invariants = [
+    "each such task is moved at Google to the parent and the place it has here, the store takes the position Google gives it, and punch status then says there is no change",
+    "a task both completed and marked hidden by Google that was moved or made a subtask here is refused before anything is sent, in one line that names it, with the exit status 1",
+    "while the store holds a task list added, renamed or deleted, it sends nothing, says in one line that this kind is not built yet and ends with the exit status 1",
+]
