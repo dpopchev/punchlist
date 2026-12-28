@@ -1,0 +1,16 @@
+id = "B-0020"
+state = "backlog"
+title = "The cause of an error that Google answers as JSON is the message of that error, not its raw JSON"
+description = "Filed during S-0055 by the coordinator on 2026-12-28, from the criterion run of the runner opus-s0055 on main at 0ab6adf, whose stand-in answered a failing write as Google answers one, with the JSON of an error; the stand-ins of the lane and of the tests answer a plain text, so no test shows it. The function of the HTTP module that reads the answer of a request gives the whole text of the answer as the cause, so the login, the pull and the push all print the raw JSON of an error of Google. It meets B-0019, the cause of an empty answer, in the same function: the two may be drafted together and stay two items. Left out: any change of the status in the cause, of the lines around it, and of the answer of the token endpoint, whose errors have another shape."
+about = [
+    "sync",
+]
+complexity = "low"
+created = 2026-12-28 18:57:42+00:00
+filed_during = "S-0055"
+
+[criterion]
+observed = "A write that the server answers with the status 500 and the JSON body of an error, as Google answers one, ends the push with the one line \"Push stopped: 2 changes sent, 3 not sent, the first of them ~ File taxes (Inbox): HTTP 500: {\"error\": {\"code\": 500, \"message\": \"Backend Error\"}}. Run punch push again to send the rest.\"; exit status 1."
+expected = "The same write ends the push with the one line \"Push stopped: 2 changes sent, 3 not sent, the first of them ~ File taxes (Inbox): HTTP 500: Backend Error. Run punch push again to send the rest.\"; exit status 1. An answer that is no JSON of an error keeps its text as the cause, as today."
+steps = "The steps cannot be written as commands from an empty repository: the defect shows only against a server that answers a request with an error status and the JSON body of an error, and no command of punch makes one. A test reproduces it: a server on the loopback that answers 500 with the body {\"error\": {\"code\": 500, \"message\": \"Backend Error\"}}, and the effect of the HTTP module that sends JSON called on its address; the text of the error it raises is the cause observed."
+seen_on = "0ab6adf"
