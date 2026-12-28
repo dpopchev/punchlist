@@ -114,3 +114,15 @@ about = [
 kind = "deviation"
 text = "T-0223 gains tests of the README in the functional tests of the status. Why: its check as filed runs the functional tests alone, and those pass on the commit before it once their mark is gone, since the command exists from T-0222; so the check did not observe the expected output of the Task, the section of the README, and fgraph complete refused the Task at e00e2f1 for a check that exits 0 before its first work commit. The check itself is not changed, and the work of e00e2f1 stays. Not taken: a change of the check of a started Task, which is a halt for the developer; marking the Task a guard, which fgraph takes in Backlog alone; completing it with no red. The slip is the coordinator's, who filed the check on 2026-12-28 from the draft without seeing that it named no test of the README."
 noted = 2026-12-28 13:45:59+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0048 handed S-0048 back on 2026-12-28 with its six Tasks completed at seven commits, 8f72fb1, 178d517, 7a0be99, 556fa14, a0cf993, e00e2f1 and 89bdc54, none with an attribution line, and it landed at e988e2e. Checked by the coordinator: the log of the branch, the whole diff of the source and the README, and the kept output of the lane's run on a changed store, the five lines of the draft with the exit status 0 and the store unchanged; the tests were not read. The lane's own runs, not repeated: each check red then green (14 xfailed; 111 passed; 31 passed; 26 passed; 20 passed; 20 passed for the last Task), and the real command on a store with no change and with no store file, each one line and the exit status 0, no file created. T-0223 took two commits: fgraph complete refused it at e00e2f1 because its check passed before its first work commit, the deviation on S-0048 says why, and the six tests of the README added at 89bdc54 gave it its red. The landing printed that S-0047#3 governs the task module: it is kept, since the list of the changes reads the tasks as stored and touches no rule of what the view shows. For the review of the developer, beside the choices S-0048#1 lists: the README says \"in brackets\" for the parentheses of a line; the docstring of the function that says a store was never pulled names a store \"that only holds task lists made here\" among them, which the function does not hold once such a task list has its empty base, a wording S-0041 settles with the case itself; the wrapper of the old counter is filed as U-0022. Differences from the draft: one loop variable renamed in the store module."
+noted = 2026-12-28 14:20:18+00:00
+mark = "open"
+side = "project"
+about = [
+    "change",
+    "store",
+    "sync",
+]
