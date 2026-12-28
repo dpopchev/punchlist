@@ -15,6 +15,11 @@ agent = "haiku-s0045"
 commit = "2128429"
 amends = "S-0002"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-s0045 with the real `uv run punch login` in a fresh clone of main at 674d39b, which holds the landing 2128429, the home folder, the XDG folders and the paths of punchlist inside one temporary folder per run, with no client file and no token file. A, the path of the client given by its variable, and B, no such variable and the config folder of the user in the run folder: each prints the six steps numbered 1. to 6. in the order of the criterion, the console of Google Cloud by its address, the Google Tasks API, Google Auth Platform with the app name punchlist, the audience External and the publishing status left at Testing, the test users, a client of the type Desktop app, and the JSON downloaded at once and saved at the path of the client file, which the sixth step names, in B the client file under the punchlist folder of its config folder; then an empty line and the two closing lines, that while the status is Testing only the listed test users can sign in and Google answers any other account with \"access denied\", and that Google asks for the login again after seven days; exit status 1, no Traceback, no browser, no address of a person, every character ASCII. C: the lines 321 to 337 of the README of the clone equal the printed steps and closing lines, the path of the sixth step left out, words joined by single spaces, 168 words. The coordinator read the kept output of B and the kept line of C. Limits: the two facts about Google are checked as text alone; in A the error stream held the lines of uv building the environment of the clone, none of punch; that the steps lead to a working client is the word of the developer, whose own client was made by them on 2026-12-28."
+on = 2026-12-28 09:59:17+00:00
+
 [criterion]
 given = "no client file at the path of the client"
 when = "punch login runs"
