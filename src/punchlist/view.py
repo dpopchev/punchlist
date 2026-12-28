@@ -14,7 +14,7 @@ from datetime import date
 from enum import Enum
 from typing import Protocol, assert_never
 
-from punchlist.config import AfterDone
+from punchlist.after_done import AfterDone
 from punchlist.detail import DetailField, detail_lines, due_day, field_line
 from punchlist.outline import (
     Outline,
