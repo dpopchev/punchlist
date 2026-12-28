@@ -19,13 +19,14 @@ then = "it passes with as many tests as before, and the list of the slowest dura
 
 [[tasks]]
 id = "T-0251"
-state = "backlog"
+state = "started"
 title = "Paste the long title of the cut test into its row"
 description = "The functional test that a title typed in the row of the title of a new task list is cut to the limit of a title sends the first 1000 characters of its title to the row in one paste, as the view takes a paste, and types only the last 30 as keys, so the typed letters still cross the limit of 1024 characters and the cut is still what the test proves. The helper of the file that drives the view takes the paste as an optional argument and posts it after the key that opens the row. The test keeps its name, its place and its one assert, and the count of the tests of the suite stays as it is. No source module changes: the limit and the cut stay where they are. The Task is a guard, since its one changed file is a test file that passes once written; the limit of 80 seconds in its check is what tells the output from its absence, the file taking about 110 seconds before the change and about 47 after.\nFiles it changes:\ntests/functional/test_edit_task_lists.py\nRead only: src/punchlist/view.py, src/punchlist/view_app.py\nOut of bounds: every source module, the other tests of the suite, the tests of the install, the time of the suite as a whole, the row of a title that takes a paste longer than the limit."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && timeout 80 uv run --locked pytest tests/functional/test_edit_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_edit_task_lists.py, the test of the title cut to the limit sending its long title as one paste and typing the tail as keys"
 created = 2026-12-28 20:21:33+00:00
+started = 2026-12-28 20:22:17+00:00
 
 [[knowledge]]
 kind = "finding"
