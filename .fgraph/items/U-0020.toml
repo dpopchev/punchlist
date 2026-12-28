@@ -14,13 +14,15 @@ then = "it ends with all checks passed in under 5 minutes of wall time for its t
 
 [[tasks]]
 id = "T-0229"
-state = "started"
+state = "completed"
 title = "Add parallel workers to the test target of make"
 description = "The development dependencies gain the plugin that runs pytest across several processes, at the version the lock file pins. The Python layer of the Makefile gains a variable for the number of workers, one per core by default and named so that no common variable of the environment sets it by accident, and the pytest line of the test target passes it, so make check and the landing gate, which both run that target, run the tests in parallel; the value 1 gives a serial run. The option stays out of the pytest options of the project file, so a run of single test files and the check of a Task stay in one process. A new package test, seen failing first, reads the project file for the plugin and the dry run of the test target for the option. No test is dropped, skipped or deselected, and no existing test file changes.\nFiles it changes:\nmk/python.mk\n./pyproject.toml\n./uv.lock\ntests/package/test_tests_run_in_parallel.py\nRead only: ./Makefile, mk/aggregates.mk, ./conftest.py\nOut of bounds: every other test file, the quick and the integration test targets, the marker and one-assert rules of the test configuration, the long title test of U-0014."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_tests_run_in_parallel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "mk/python.mk, the test target that runs pytest across the cores"
 created = 2026-12-28 17:03:23+00:00
 started = 2026-12-28 17:04:02+00:00
+completed = 2026-12-28 17:11:04+00:00
+commit = "7aee43f8a2d5cc642eeca05f8a8c9d1271f614d5"
 
 [[knowledge]]
 kind = "finding"
