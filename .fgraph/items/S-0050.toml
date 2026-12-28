@@ -24,3 +24,16 @@ invariants = [
     "with no change at Google it stores nothing new, says so in one line and ends with the exit status 0",
     "with the option --force it replaces the store with what Google holds and drops the changes made here, as today",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A push can leave Google holding a change of a task that the store still counts as made here and not sent, and the pull of S-0050 is what must take it without loss: a task changed on both sides to the same title, notes, due date and status is no conflict and no change left to send. Three ways there, the first two seen on main at 0ab6adf in runs against a stand-in and the third read from the code: the store cannot be saved after Google took a change (the line then says the next push will ask for a pull first); Google takes a write and its answer cannot be read, where the line says the change was not sent and to run the push again, which the next push refuses since Google then holds a change not yet pulled; a write whose answer is lost on the way, a timeout, which reads as a request that failed. Until S-0050 lands the only way on from any of them is punch pull --force, which drops the changes not yet sent. For the drafter of S-0050 and of S-0051: hold this case in the criterion or its tests, and say whether the line of a stop should stop telling to run the push again where Google may have taken the write. Seen by the lane opus-s0055 in unit tests and by the runner opus-s0055 with the real command on 2026-12-28."
+noted = 2026-12-28 18:57:49+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "push",
+    "change",
+    "conflict",
+]
