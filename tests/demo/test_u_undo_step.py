@@ -43,9 +43,9 @@ class TestTheUStep:
         titles = _titles()
         assert titles[titles.index(_U_TITLE) - 1] == "Press dd: delete"
 
-    def test_it_stands_just_before_the_step_that_says_list_empty(self) -> None:
+    def test_it_stands_just_before_the_step_that_edits_the_detail(self) -> None:
         titles = _titles()
-        assert titles[titles.index(_U_TITLE) + 1] == "Next: list Empty"
+        assert titles[titles.index(_U_TITLE) + 1] == "Press i: edit detail"
 
     def test_its_notes_say_u_takes_back_the_last_change_made_in_the_view(self) -> None:
         assert "u takes back the last change made in the view" in _u_notes()
