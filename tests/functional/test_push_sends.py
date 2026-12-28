@@ -3,10 +3,11 @@ task changed here.
 
 The real command runs in a subprocess with HOME and every path inside a temporary folder, over an
 invented store, a token and a client file; the address of the tasks and the address of the renewal
-point at a stand-in on the loopback. The stand-in holds the task lists and tasks of an invented
-account, answers a read with what it holds, answers a PATCH of a task by changing that task and
-giving it back whole, as Google answers, and records the method, the path and the body of every
-request. Each scenario runs the command once per class. No test reaches Google or opens a browser.
+point at the stand-in on the loopback of `google_standin`, which holds the task lists and tasks of
+an invented account, answers a read with what it holds, answers a PATCH of a task by changing that
+task and giving it back whole, as Google answers, and records the method, the path and the body of
+every request. Each scenario runs the command once per class. No test reaches Google or opens a
+browser.
 """
 
 import subprocess
@@ -301,7 +302,7 @@ class TestTheReadmeSaysWhatAPushSends:
         assert f"`{_STOPPED.strip()}`" in _README
 
     def test_the_line_of_a_kind_not_built_yet(self) -> None:
-        assert "`Nothing pushed: sending a task added is not built yet.`" in _README
+        assert "`Nothing pushed: sending a task moved is not built yet.`" in _README
 
     def test_a_task_opened_again_is_sent_with_no_completed_time(self) -> None:
         assert "a task opened again is sent open with no completed time" in _README

@@ -156,8 +156,8 @@ column. With the focus on the detail `o` and `O` do nothing, and with the focus 
 they add a task list. The position of the new task sorts it just next to the selected one, and no
 other task changes its position; the new task is open, so beside a completed task it stands among
 the open ones, at the place its position gives, and is selected there. A task added has no notes and
-no due date, and no sync pushes it yet. If the store cannot be saved, the line under the columns
-says that the change could not be saved and no task is added.
+no due date, and `punch push` makes it at Google. If the store cannot be saved, the line under the
+columns says that the change could not be saved and no task is added.
 
 ## Editing a title
 
@@ -212,10 +212,11 @@ then `l` moves no focus, and the next `d` starts again. No question is asked bef
 deleted, since `u` takes the deletion back. While the row of the title is open, from `o`, `O` or
 `i`, `d` types its letter and arms nothing. With the focus on the detail, on a task list that shows
 no task and in a store with no task list `dd` does nothing and saves nothing; with the focus on the
-task lists it deletes a task list. No sync pushes the change yet, so `punch pull` refuses first,
-while the store holds a task deleted since the last pull; asked to go on with `punch pull --force`,
-it brings the task back as Google has it. If the store cannot be saved, the line under the columns
-says that the change could not be saved and the tasks stay as they were.
+task lists it deletes a task list. `punch push` deletes a task deleted here at Google; until it
+does, `punch pull` refuses first, while the store holds a task deleted since the last pull; asked to
+go on with `punch pull --force`, it brings the task back as Google has it. If the store cannot be
+saved, the line under the columns says that the change could not be saved and the tasks stay as
+they were.
 
 ## Undoing a change
 
@@ -268,11 +269,11 @@ lists. A task marked and marked back, moved and moved back, or given its title b
 added counts one however it is changed after, and none once it is deleted, a task list added and
 then deleted is none, and a task list moved is not one, since a pull keeps its place. `punch pull
 --force` pulls anyway and replaces the changes by the account, a task added included, which is gone
-after it, as no sync pushes it, a task list added, which is gone too, a title, notes or due date
-changed, which is Google's again, and a task or a task list deleted, which is back, a task list last
-among those the store holds; the next `punch pull` then runs with no refusal. A change taken back
-with `u` counts none, as the store comes back whole, so a task deleted and brought back leaves the
-next `punch pull` free to run. A store that was never pulled, the demo and a store written before
+after it while no push has sent it, a task list added, which is gone too, a title, notes or due
+date changed, which is Google's again, and a task or a task list deleted, which is back, a task
+list last among those the store holds; the next `punch pull` then runs with no refusal. A change
+taken back with `u` counts none, as the store comes back whole, so a task deleted and brought back
+leaves the next `punch pull` free to run. A store that was never pulled, the demo and a store written before
 this one count no change, so the first `punch pull` replaces it with no question, as it replaces
 the demo. A store pulled before the titles, the notes or the due dates were kept reads each of them
 as it stands, so a change made from then on is counted.
@@ -313,30 +314,47 @@ and reaches no address, with a token stored or without.
 `punch push` sends to Google the changes made on this machine since the last pull. It reads the
 task lists and tasks of the account, holds them against what the last pull stored, and while Google
 holds just that it prints the lines `punch status` prints for the same store, sends each task
-changed here in the order of those lines, and ends with the line `Sent 5 changes to Google.`, with
-the count, and the status 0; `punch status` then prints `No change since the last pull.`. A task is
-sent with what changed here alone: its title, its notes, its due date, taken away when the row was
-emptied, or its status. A task marked done is sent with its status alone, and a task opened again
-is sent open with no completed time, so Google keeps none on an open task. The hidden flag is never
-sent, since Google alone sets it. After each task sent the store takes the task as Google answers
-it, the completed time Google sets included, and is saved at once.
+changed here, made here or deleted here in the order of those lines, and ends with the line
+`Sent 5 changes to Google.`, with the count, and the status 0; `punch status` then prints
+`No change since the last pull.`, and a push run again sends nothing and makes no second task. A
+task is sent with what changed here alone: its title, its notes, its due date, taken away when the
+row was emptied, or its status. A task marked done is sent with its status alone, and a task opened
+again is sent open with no completed time, so Google keeps none on an open task. The hidden flag is
+never sent, since Google alone sets it. After each task sent the store takes the task as Google
+answers it, the completed time Google sets included, and is saved at once.
+
+A task added here is made at Google in its task list, under its parent and right after the task
+above it that the view shows, so Google draws it where the view does: it is sent with its title,
+its notes when it has some, its due date when it has one and its status when it was marked done,
+and the store takes the id Google gives it, with its position and its times, in the place of the id
+made on this machine. A subtask added under a task added here is sent after its parent, under the id
+Google gave the parent, and a task added just after another follows the id Google gave that one. A
+task deleted here is deleted at Google, with one delete for each, the subtasks before their task,
+since the reference of Google does not say whether a delete takes the subtasks with it; the store
+then drops the base entry of each. A task Google says is already gone, 404 or 410, is taken as
+deleted. The tasks come task list by task list, each with the tasks added first, then those
+changed, then those deleted, as `punch status` lists them.
+
 `punch push --dry-run` shows what a push would send to Google and sends nothing: it reads Google
 the same way, prints the same lines, exits with the status 0 and changes no byte of the store file.
 
 A push that fails midway prints one line, as `Push stopped: 2 changes sent, 3 not sent, the first
 of them ~ Charlie (Errands): HTTP 500: Backend Error. Run punch push again to send the rest.`, with
-the counts, the line of the first change not sent and the cause, and exits with the status 1.
+the counts, the line of the first change not sent, with its mark as `punch status` prints it, and
+the cause, and exits with the status 1; for a task added at the first request it is
+`Push stopped: 0 changes sent, 2 not sent, the first of them + Golf (Errands): HTTP 500: Backend
+Error. Run punch push again to send the rest.`, and a task deleted is named by the mark -.
 What was sent stays sent: the store holds it as sent, so `punch status` lists the rest alone and
 `punch push` run again sends the rest. When the store cannot be written after Google took a change,
 the one line says that Google took it, that the store could not be written and why, and that the
 next push will ask for a pull first, since Google then holds a change the store does not, with the
 status 1.
 
-This version sends no other kind of change yet. While the store holds a task added, deleted or
-moved, a task made a subtask or a top-level task again, or a task list added, renamed or deleted,
-`punch push` prints the lines and then one line that names each such kind, as
-`Nothing pushed: sending a task added is not built yet.`, sends nothing and exits with the status
-1; a dry run prints the lines alone and exits 0.
+This version sends no other kind of change yet. While the store holds a task moved, a task made a
+subtask or a top-level task again, or a task list added, renamed or deleted, `punch push` prints the
+lines and then one line that names each such kind, as
+`Nothing pushed: sending a task moved is not built yet.`, sends nothing, makes no task and deletes
+none, and exits with the status 1; a dry run prints the lines alone and exits 0.
 
 While Google holds a change the last pull did not bring, both print the one line
 `Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.`, with the count of the

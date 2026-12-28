@@ -12,6 +12,7 @@ No test reaches Google or opens a browser.
 import subprocess
 from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
 from google_standin import Google, Punch, machine, serving, task_path, tasks_path
@@ -29,10 +30,7 @@ from punchlist.store import (
 from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="S-0056: punch push sends no task added or deleted yet"),
-]
+pytestmark = pytest.mark.functional
 
 
 def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
@@ -91,6 +89,10 @@ _LINES = (
 _NO_CHANGE = "No change since the last pull.\n"
 _STOPPED = (
     "Push stopped: 2 changes sent, 6 not sent, the first of them ~ Charlie now (Errands): "
+    "HTTP 500: Backend Error. Run punch push again to send the rest.\n"
+)
+_STOPPED_AT_AN_ADD = (
+    "Push stopped: 0 changes sent, 2 not sent, the first of them + Golf (Errands): "
     "HTTP 500: Backend Error. Run punch push again to send the rest.\n"
 )
 
@@ -308,3 +310,77 @@ class TestAStoreThatAlsoHoldsATaskMoved:
         self, refused: _Refused
     ) -> None:
         assert refused.refused_with_one_and_no_write()
+
+
+@dataclass
+class _StoppedAtATaskAdded:
+    """A push of Golf and a subtask Hotel added, whose first write fails, with its stand-in."""
+
+    google: Google
+    push: subprocess.CompletedProcess[str]
+
+
+@pytest.fixture(scope="class")
+def stopped_at_a_task_added(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> Iterator[_StoppedAtATaskAdded]:
+    """A push of two tasks added whose first request fails."""
+    for google in _account(failing_write=1):
+        store = with_added_task(
+            _pulled_store(), 0, 0, title="Golf", task_id="local-golf", below=True
+        )
+        store = with_added_task(store, 0, 1, title="Hotel", task_id="local-hotel", below=True)
+        punch = machine(google, tmp_path_factory.mktemp("push"), with_indented_task(store, 0, 2))
+        yield _StoppedAtATaskAdded(google, punch("push"))
+
+
+class TestAPushThatFailsAtATaskAdded:
+    def test_it_names_the_task_added_with_its_mark_as_the_first_not_sent(
+        self, stopped_at_a_task_added: _StoppedAtATaskAdded
+    ) -> None:
+        assert stopped_at_a_task_added.push.stdout.splitlines()[-1] == _STOPPED_AT_AN_ADD.strip()
+
+    def test_it_ends_with_the_status_one(
+        self, stopped_at_a_task_added: _StoppedAtATaskAdded
+    ) -> None:
+        assert stopped_at_a_task_added.push.returncode == 1
+
+
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeSaysWhatAPushSendsOfTasksAddedAndDeleted:
+    def test_that_a_task_added_here_is_made_at_google_in_its_task_list(self) -> None:
+        assert "A task added here is made at Google in its task list" in _README
+
+    def test_that_the_store_takes_the_id_google_gives_the_task(self) -> None:
+        assert "the store takes the id Google gives it" in _README
+
+    def test_that_a_subtask_is_sent_after_its_parent(self) -> None:
+        assert "A subtask added under a task added here is sent after its parent" in _README
+
+    def test_that_a_task_deleted_here_is_deleted_at_google(self) -> None:
+        assert "A task deleted here is deleted at Google" in _README
+
+    def test_that_a_task_deleted_with_its_subtasks_is_one_delete_each(self) -> None:
+        assert "one delete for each, the subtasks before their task" in _README
+
+    def test_that_a_task_gone_at_google_is_taken_as_deleted(self) -> None:
+        assert "is already gone, 404 or 410, is taken as deleted" in _README
+
+    def test_that_a_push_run_again_makes_no_second_task(self) -> None:
+        assert "a push run again sends nothing and makes no second task" in _README
+
+    def test_the_line_of_a_kind_not_built_yet_names_a_task_moved(self) -> None:
+        assert "`Nothing pushed: sending a task moved is not built yet.`" in _README
+
+    def test_the_line_of_a_push_stopped_at_a_task_added(self) -> None:
+        assert f"`{_STOPPED_AT_AN_ADD.strip()}`" in _README
+
+    def test_that_a_task_added_is_made_at_google_by_punch_push(self) -> None:
+        assert "and `punch push` makes it at Google" in _README
+
+    def test_that_a_task_deleted_is_deleted_by_punch_push(self) -> None:
+        assert "`punch push` deletes a task deleted here at Google" in _README
