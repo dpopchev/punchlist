@@ -113,10 +113,12 @@ def _user_config() -> Path:
 
 
 def editor_command() -> str:
-    """The command of the editor of the notes: the variable EDITOR as it is set, read at each call.
+    """The command of the editor of the notes: the variable EDITOR as it is set, or empty.
 
-    It is empty when the variable is not set. The variable VISUAL is not read, and the editor is
-    no setting of punch: it is the one of the shell, as the criterion of the notes names it.
+    The entry point calls it when it wires the view, at the start of a run, and no edit calls it
+    again, so a run keeps the editor it started with. The variable VISUAL is not read, and the
+    editor is no setting of punch: it is the one of the shell, as the criterion of the notes
+    names it.
     """
     return os.environ.get("EDITOR", "")
 

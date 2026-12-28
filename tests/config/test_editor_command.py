@@ -28,3 +28,7 @@ def test_it_is_read_at_each_call(monkeypatch: pytest.MonkeyPatch) -> None:
     editor_command()
     monkeypatch.setenv("EDITOR", "second")
     assert editor_command() == "second"
+
+
+def test_the_docstring_does_not_say_it_is_read_at_each_call() -> None:
+    assert "read at each call" not in (editor_command.__doc__ or "")
