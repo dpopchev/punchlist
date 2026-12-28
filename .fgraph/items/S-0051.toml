@@ -1,0 +1,26 @@
+id = "S-0051"
+state = "backlog"
+title = "punch pull shows a task changed on both sides as a conflict and overwrites nothing until one side is chosen"
+description = "Agreed by the developer on 2026-12-28 as the fourth step of F-0005: he asked for a resolution of conflicts with the marks +, - and ~. The first form settles every conflict one way, by an option of the pull; the choice per conflict is the last step, in the view. The exact lines of a conflict are the draft's to propose and the developer's to review. Left out: a choice per conflict on the command line, a merge inside the notes of one task, and a forced push."
+parent = "F-0005"
+realizes = 4
+about = [
+    "conflict",
+    "pull",
+    "change",
+]
+complexity = "high"
+created = 2026-12-28 08:48:52+00:00
+depends_on = [
+    "S-0050",
+]
+
+[criterion]
+given = "a store pulled from an account, with a task whose title was then edited here and edited at Google"
+when = "punch pull runs"
+invariants = [
+    "it prints each conflict with the version of this machine and the version of Google, the differences marked with +, - and ~, changes no task and no task list of the store and ends with the exit status 1",
+    "with the option --mine it keeps the version of this machine for every conflict, stores the other changes of Google and ends with the exit status 0",
+    "with the option --theirs it takes the version of Google for every conflict, keeps the other changes made here and ends with the exit status 0",
+    "a task deleted on one side and edited on the other is a conflict too, shown and settled the same way",
+]
