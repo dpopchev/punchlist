@@ -25,13 +25,14 @@ invariants = [
 
 [[tasks]]
 id = "T-0218"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of punch status"
 description = "Adds the criterion of S-0048 as functional tests of the real command, run in a subprocess over invented stores, all under one strict xfail mark that the last Task removes. The stores are built with the functions of the store module that the view calls: one store pulled and then changed by an added task, a deleted task, a retitled task, a task marked done and an added task list; one pulled store with no change; and the demo, never pulled. The changed store is run with a token file and a client file in place and with none. A loopback stand-in records every path asked of it, with the address setting of the tasks pointed at it. The tests ask for the exact lines printed, a store file with no byte changed and no request recorded, each test also asking for the exit status 0, so that each fails before the command exists. The lines of the changed store, in this order: + Echo (Errands), then ~ Alpha now (Errands), then ~ Bravo (Errands), then - Charlie (Errands), then + Fresh (task list). The store with no change prints the one line: No change since the last pull. The store never pulled prints the one line: Nothing to compare with: no pull is recorded in this store.\nFiles it changes:\ntests/functional/test_status.py\nRead only: tests/cli/test_pull_force.py, src/punchlist/cli.py\nOut of bounds: every source file and the README, which the later Tasks change."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_status.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_status.py, the criterion of S-0048 as functional tests under one strict xfail mark"
 created = 2026-12-28 13:15:40+00:00
+started = 2026-12-28 13:17:09+00:00
 
 [[tasks]]
 id = "T-0219"
