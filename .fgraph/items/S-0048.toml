@@ -38,13 +38,15 @@ commit = "8f72fb1936b9a66e08a6d8d8866490cce508e2ae"
 
 [[tasks]]
 id = "T-0219"
-state = "started"
+state = "completed"
 title = "Keep the titles of a removed task list in the store"
 description = "The store module makes a removed task list keep the title it held when it was removed and the titles of the tasks its base held, in the order of the base, so that a later listing of the changes can name them. In the text of the store file the entry of a removed task list gains two keys, one for the title and one for the titles of the tasks, beside the count of the tasks, which stays a whole number. An entry with neither key still reads, as an empty title and no titles, so a store file written before this Task loads as before. A title that is no text, and titles that are no list of texts, are refused as the store refuses any other ill-typed value. The count of the changes, the refusal of the pull and every printed line stay as they are. Three existing test files change only because the value of a removed task list and its entry gained those two parts.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_removed_titles.py\ntests/store/test_edit_lists.py\ntests/store/test_removed_lists.py\ntests/view/test_edit_task_lists.py\nRead only: src/punchlist/pull.py\nOut of bounds: the pull, the view, the entry module, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_removed_titles.py tests/store/test_edit_lists.py tests/store/test_removed_lists.py tests/view/test_edit_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the removed task list that keeps its title and the titles of its tasks"
 created = 2026-12-28 13:15:48+00:00
 started = 2026-12-28 13:18:41+00:00
+completed = 2026-12-28 13:20:19+00:00
+commit = "178d517cc5d3ce7ae2645fbcf4d50bb73b23ee89"
 
 [[tasks]]
 id = "T-0220"
