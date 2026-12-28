@@ -1,0 +1,17 @@
+id = "R-0004"
+state = "backlog"
+title = "A push with a fault changes or deletes tasks of the real account"
+parent = "F-0005"
+about = [
+    "push",
+    "account",
+]
+created = 2026-12-28 08:49:03+00:00
+depends_on = [
+    "S-0049",
+]
+
+[criterion]
+trigger = "after a punch push to the real account, a task or a task list at Google is gone, doubled or changed in a way punch status did not list"
+impact = "tasks of the developer at Google are lost or spoiled, and Google keeps no way back that punch knows"
+response = "the push prints what it will send and takes --dry-run, which sends nothing; every test and every run of an agent pushes to a stand-in on this machine alone; the first push of the developer to the real account is made on a task list made for it, after a dry run"
