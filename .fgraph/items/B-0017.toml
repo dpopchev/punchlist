@@ -25,3 +25,14 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/test_keys_after_d.py, five tests of the keys sent in one burst with a first d on the tasks"
 created = 2026-12-28 02:06:26+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "B-0017 no longer shows on main since B-0015 landed at 0d3a193, so its one Task T-0205 is a guard that adds its functional test and changes no behavior. Seen by the drafter sonnet-b0017 on 2026-12-28 in a clone of main at 05d8124 with the real punch in tmux, on an invented store of three open tasks: after l, then d and j in one send, the first task is still selected; after a single d the frame is the same and the store file is identical to before; it kept no frame. The runner of B-0015 saw the same. The cause of the cure: the first d now arms the deletion as it is read, so the event handler of the app sees the armed d when it reads the j, takes the d back and uses the j up. The Task was filed from its draft and agreed by the coordinator; the developer reviews the choice. Its runs, not repeated by the coordinator: the five tests pass on main; with the app of the view of the commit before 0d3a193 put back in the clone, 4 failed and 1 passed: the selection moved to Bravo, the single d deleted Bravo, the selection ended on Charlie, and d, j, d, d left Alpha and Charlie; the test of the burst d and d passed there too, so it guards nothing of this Bug and is kept as a behavior of the criterion; make check exit 0 with 3343 passed and make check landing exit 0 with 3343 passed at its one sample commit. Read by the coordinator: the test file. Said by the drafter: the harness refused it the check in its literal form, an inline script that removes its temporary folder, and it ran the same pytest line through a script of its own that sets the same variables and removes its own folder; the coordinator did not run the literal form in its place. Not taken: a test of d followed by a key other than j; a removal of the item."
+noted = 2026-12-28 02:06:34+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+]
