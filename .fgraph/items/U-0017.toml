@@ -1,5 +1,5 @@
 id = "U-0017"
-state = "backlog"
+state = "started"
 title = "The docstring of the panel of the keys says how the keys of the view are kept from acting behind it"
 description = "Found by the lane sonnet-b0015 on 2026-12-27: the docstring of the screen of the keys in the app of the view says that the bindings of the view, those of the app, are not looked up while it is on top; since B-0015 the keys of the view are priority bindings, looked up first and refused by the check of the actions while a screen stands over the view. A drifted docstring and no change of behavior. Left out: any change of the keys or of the panel."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-27 21:24:50+00:00
+started = 2026-12-28 22:09:55+00:00
+agent = "haiku-u0017"
 depends_on = [
     "B-0015",
 ]
