@@ -1,0 +1,21 @@
+id = "U-0021"
+state = "backlog"
+title = "The README, the example environment file and the docstrings of the changes of a task say what holds for a task not shown since the setting show_completed"
+description = "Found at the hand-back of S-0047 on 2026-12-28, by the lane sonnet-s0047 and by the coordinator reading its diff. Three leftovers, none a change of behavior: the sections of the README on dd and on > still say \"the hidden ones too\" where since S-0047 the tasks not shown are the open hidden ones and, with show_completed at false, every completed one; several docstrings of the task module still say \"so a hidden task is never reached\", which no longer holds for a completed task that Google marks hidden; and the example environment file has no line for PUNCHLIST_AFTER_DONE, a gap older than S-0047. The README and the docstring of the toggle also say that a task opened again is no longer hidden \"as at Google\", a fact about Google nobody has checked: it is settled with S-0049#1, and this item corrects the wording only if that line is settled first. Left out: any change of what dd, > or x do."
+about = [
+    "view",
+    "task",
+    "setting",
+]
+complexity = "low"
+created = 2026-12-28 12:13:45+00:00
+filed_during = "S-0047"
+
+[criterion]
+given = "a store whose open parent holds a completed subtask, and the setting show_completed at false"
+when = "punch runs and dd is pressed on the parent"
+invariants = [
+    "the parent goes with its completed subtask that the column does not show, as today, and the store file holds neither after q",
+    "the README says for dd and for > that the tasks not shown go or count with the task, the completed ones while show_completed is false included, and no docstring of the changes of a task says that a hidden task is never reached",
+    "the example environment file names PUNCHLIST_AFTER_DONE with its two values, as it names PUNCHLIST_SHOW_COMPLETED",
+]
