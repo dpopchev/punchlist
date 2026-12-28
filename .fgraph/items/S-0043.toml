@@ -19,3 +19,13 @@ amends = "S-0018"
 given = "a home folder with no store file, on a punch that draws the completed tasks below the open ones"
 when = "punch runs and the tasks of the demo task list Full task are stepped through with j"
 then = "each step of that task list leads on to the row drawn below it, and its last row, the done task, leads on to the next task list instead of to a next task"
+
+[[tasks]]
+id = "T-0252"
+state = "backlog"
+title = "Add the functional tests of the steps of Full task that lead on"
+description = "Adds the functional tests of the criterion of S-0043. They open the view on the demo store that a first run writes, through the view app and the test driver of Textual in a terminal of 80 columns and 24 rows, press j twice and l to step into the tasks of the task list Full task, then j as many times as the row needs, and read the notes of the selected row. Four tests, one assert each: the row above the done task says that j leads on to the done task below; the done task, the last row, says that h and then j lead to the task list Empty; the done task names no next task; the step that leads to the task list Empty no longer says to press h and then j. The class carries one strict mark of an expected failure, since the notes are not changed yet; the Task that changes the notes removes it, and until then the landing gate refuses the work item. Every line of the new file is within 100 columns from its first commit, its docstrings included.\nFiles it changes:\ntests/functional/test_full_task_steps.py\nRead only: src/punchlist/demo.py, src/punchlist/view_app.py, tests/functional/test_completed_below.py\nOut of bounds: the demo module, every other test file, the README."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_full_task_steps.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_full_task_steps.py, the criterion of S-0043 as four functional tests under one strict mark of an expected failure"
+created = 2026-12-28 20:45:04+00:00
