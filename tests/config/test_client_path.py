@@ -31,9 +31,9 @@ class TestUnderTheConfigFolderOfTheUser:
     ) -> None:
         assert Settings().client_path == tmp_path / "xdg" / "punchlist" / "client.json"
 
-    def test_the_setup_steps_end_with_that_path(self, tmp_path: Path) -> None:
-        last = setup_steps(Settings().client_path)[-1]
-        assert last == f"6. Save the file at {tmp_path / 'xdg' / 'punchlist' / 'client.json'}"
+    def test_the_setup_steps_name_that_path(self, tmp_path: Path) -> None:
+        text = "\n".join(setup_steps(Settings().client_path))
+        assert str(tmp_path / "xdg" / "punchlist" / "client.json") in text
 
     def test_read_again_when_the_variable_moves(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch

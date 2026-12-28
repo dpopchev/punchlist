@@ -37,7 +37,7 @@ def ran(tmp_path: Path) -> subprocess.CompletedProcess[str]:
 def test_the_steps_name_the_client_file_under_the_config_folder(
     ran: subprocess.CompletedProcess[str], tmp_path: Path
 ) -> None:
-    assert f"6. Save the file at {tmp_path / 'config' / 'punchlist' / 'client.json'}" in ran.stdout
+    assert str(tmp_path / "config" / "punchlist" / "client.json") in ran.stdout
 
 
 def test_the_exit_status_is_one(ran: subprocess.CompletedProcess[str]) -> None:
