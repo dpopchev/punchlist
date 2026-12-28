@@ -23,13 +23,11 @@ from punchlist.store import (
     StoredList,
     pulled_store,
     with_added_list,
-    with_added_task,
     with_dated_task,
     with_indented_task,
     with_moved_down_task,
     with_noted_task,
     with_removed_list,
-    with_removed_task,
     with_retitled_list,
     with_retitled_task,
     with_toggled_task,
@@ -255,10 +253,6 @@ class _Refused:
 
 
 _OTHER_KINDS: dict[str, Callable[[Store], Store]] = {
-    "a task added": lambda store: with_added_task(
-        store, 0, 0, title="Golf", task_id="local-golf", below=True
-    ),
-    "a task deleted": lambda store: with_removed_task(store, 1, 0),
     "a task moved": lambda store: with_moved_down_task(store, 0, 0),
     "a task made a subtask or a top-level task again": lambda store: with_indented_task(
         store, 0, 1

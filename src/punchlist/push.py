@@ -3,17 +3,19 @@ what Google lists now, shown as `punch status` shows them, and sent to Google.
 
 A push is refused, with nothing sent, while Google holds a change the last pull did not bring, as
 git refuses a push that is no fast-forward. Its plan is a reading of the store against its base,
-with no effect: it sends the title, the notes, the due date and the status of a task changed here,
-one task at a time, and refuses before it sends anything a store that holds a change of a kind it
-cannot send yet. After each task sent the store takes the task as Google answered it and is saved,
-so a push that stops midway keeps what was sent as sent and a push run again sends the rest.
+with no effect: it makes at Google each task added here, sends the title, the notes, the due date
+and the status of each task changed here, and deletes each task deleted here, one request at a
+time, and refuses before it sends anything a store that holds a change of a kind it cannot send
+yet. After each request the store takes what Google answered and is saved, so a push that stops
+midway keeps what was sent as sent and a push run again sends the rest.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from pathlib import Path
-from urllib.parse import quote
+from typing import assert_never
+from urllib.parse import quote, urlencode
 
 from punchlist.client import ClientError, parse_client
 from punchlist.console import Out
@@ -33,9 +35,19 @@ from punchlist.store import (
     local_changes,
     never_pulled,
     unpulled_change_count,
+    with_deleted_task,
+    with_inserted_task,
     with_sent_task,
 )
-from punchlist.task import BaseTask, Mark, Task, TaskError, task_from_json, task_patch_json
+from punchlist.task import (
+    BaseTask,
+    Mark,
+    Task,
+    TaskError,
+    task_from_json,
+    task_insert_json,
+    task_patch_json,
+)
 from punchlist.task_list import TaskListError
 from punchlist.text_file import ReadText
 from punchlist.token import (
@@ -59,8 +71,6 @@ NEVER_PULLED = (
 class UnsentKind(StrEnum):
     """The kinds of a change made here that this version cannot send, each as the push names it."""
 
-    TASK_ADDED = "a task added"
-    TASK_DELETED = "a task deleted"
     TASK_MOVED = "a task moved"
     TASK_NESTED = "a task made a subtask or a top-level task again"
     LIST_ADDED = "a task list added"
@@ -79,8 +89,35 @@ class PatchTask:
     entry: BaseTask
 
 
-# The operations a push sends, one request each; the patch of a task alone so far.
-Operation = PatchTask
+@dataclass(frozen=True)
+class InsertTask:
+    """The making at Google of one task added here: the id and the title of its task list, the
+    task as the store holds it, with the id made on this machine and the parent it names, and the
+    id of the sibling just before it under that parent, None for the first place.
+
+    The parent and the previous sibling are the ids the store holds, a task added here under a
+    task added here naming the id made on this machine, until `with_given_id` gives each the id
+    Google made for it.
+    """
+
+    list_id: str
+    list_title: str
+    task: Task
+    previous: str | None
+
+
+@dataclass(frozen=True)
+class DeleteTask:
+    """The deletion at Google of one task deleted here: the id and the title of its task list and
+    the entry the base holds of it."""
+
+    list_id: str
+    list_title: str
+    entry: BaseTask
+
+
+# The operations a push sends, one request each.
+Operation = PatchTask | InsertTask | DeleteTask
 
 
 @dataclass(frozen=True)
@@ -92,42 +129,115 @@ class PushPlan:
     unsent: tuple[UnsentKind, ...]
 
 
+def _depth(task: Task, tasks: dict[str, Task]) -> int:
+    """How many tasks stand above the task by the parent each names, among those given."""
+    depth = 0
+    while task.parent in tasks and depth < len(tasks):
+        task = tasks[task.parent]
+        depth += 1
+    return depth
+
+
+def _previous_sibling(task: Task, tasks: Sequence[Task]) -> str | None:
+    """The id of the shown sibling of the task, under its parent, whose position sorts just
+    before its own, None when there is none: where Google places a task made after it.
+
+    A hidden task is passed: it is drawn nowhere, so the place that follows the one before it is
+    the place the view shows.
+    """
+    before = [
+        each
+        for each in tasks
+        if each.parent == task.parent
+        and each.id != task.id
+        and not each.hidden
+        and each.position < task.position
+    ]
+    return max(before, key=lambda each: each.position).id if before else None
+
+
+def _inserts(stored: StoredList, entries: dict[str, BaseTask]) -> list[Operation]:
+    """The insert of each task of the task list with no entry, in the order they must be sent.
+
+    A task goes after the task it names as its parent, so the tasks come by how many tasks stand
+    above them, and in each level by position, so each follows the sibling it names as previous.
+    """
+    held = {task.id: task for task in stored.tasks}
+    added = [task for task in stored.tasks if task.id not in entries]
+    added.sort(key=lambda task: (_depth(task, held), task.position))
+    return [
+        InsertTask(
+            stored.task_list.id,
+            stored.task_list.title,
+            task,
+            _previous_sibling(task, stored.tasks),
+        )
+        for task in added
+    ]
+
+
+def _subtasks_first(entry: BaseTask, below: dict[str | None, list[BaseTask]]) -> list[BaseTask]:
+    """The entries below the entry, each after its own, then the entry itself."""
+    return [each for child in below.get(entry.id, []) for each in _subtasks_first(child, below)] + [
+        entry
+    ]
+
+
+def _deletes(stored: StoredList, base: tuple[BaseTask, ...]) -> list[Operation]:
+    """The deletion of each entry of the base that has no task, in the order of the base, with
+    the subtasks of a task right before it: Google deletes a task with its subtasks or not, which
+    the reference does not tell, and a task is deleted whichever it does."""
+    ids = {task.id for task in stored.tasks}
+    gone = [entry for entry in base if entry.id not in ids]
+    below: dict[str | None, list[BaseTask]] = {}
+    for entry in gone:
+        below.setdefault(entry.parent, []).append(entry)
+    gone_ids = {entry.id for entry in gone}
+    ordered = [
+        each
+        for entry in gone
+        if entry.parent not in gone_ids
+        for each in _subtasks_first(entry, below)
+    ]
+    return [DeleteTask(stored.task_list.id, stored.task_list.title, entry) for entry in ordered]
+
+
 def _planned_tasks(
     stored: StoredList, base: tuple[BaseTask, ...]
 ) -> tuple[list[Operation], set[UnsentKind]]:
-    """The patches of the tasks of a task list that holds a base, and the kinds it cannot send.
+    """The operations for the tasks of a task list that holds a base, and the kinds it cannot send.
 
-    A task with no entry is added; an entry with no task is deleted; a task under another parent
-    than its entry is nested, one at another position moved, whatever else of it changed; one that
-    differs from its entry in its title, its notes, its due date or its status alone is a patch.
+    A task with no entry is made (`_inserts`); an entry with no task is deleted (`_deletes`); a
+    task under another parent than its entry is nested, one at another position moved, whatever
+    else of it changed; one that differs from its entry in its title, its notes, its due date or
+    its status alone is a patch. They come as `punch status` lists the changes of the task list:
+    the inserts, the patches in the order of the tuple, the deletes.
     """
     entries = {entry.id: entry for entry in base}
-    ids = {task.id for task in stored.tasks}
-    operations: list[Operation] = []
+    patches: list[Operation] = []
     kinds: set[UnsentKind] = set()
     for task in stored.tasks:
         entry = entries.get(task.id)
         if entry is None:
-            kinds.add(UnsentKind.TASK_ADDED)
-        elif task.parent != entry.parent:
+            continue
+        if task.parent != entry.parent:
             kinds.add(UnsentKind.TASK_NESTED)
         elif task.position != entry.position:
             kinds.add(UnsentKind.TASK_MOVED)
         elif task_patch_json(task, entry):
-            operations.append(PatchTask(stored.task_list.id, stored.task_list.title, task, entry))
-    if any(entry.id not in ids for entry in base):
-        kinds.add(UnsentKind.TASK_DELETED)
-    return operations, kinds
+            patches.append(PatchTask(stored.task_list.id, stored.task_list.title, task, entry))
+    return [*_inserts(stored, entries), *patches, *_deletes(stored, base)], kinds
 
 
 def push_plan(store: Store) -> PushPlan:
     """The plan of a push of the store: a reading of its changes against its base, with no effect.
 
-    The patches come in the order `punch status` lists the changes: by task list, in the order of
-    the store, and in each in the order of the tuple. A task list with no base holds none; one
-    made here is a kind not built yet, and so is one renamed and one removed here, with each kind
-    of change of a task `_planned_tasks` cannot send. A store with no change gives no operation
-    and no kind, and so does a store never pulled.
+    The operations come task list by task list, in the order of the store, and in each as
+    `_planned_tasks` gives them, the order of the added, changed and deleted lines of `punch
+    status`. A task list with no base holds none; one made here is a kind not built yet, its tasks
+    with it, and so is one renamed and one removed here, with each kind of change of a task
+    `_planned_tasks` cannot send. A store with no change gives no operation and no kind, and so
+    does a store never pulled.
     """
     operations: list[Operation] = []
     kinds: set[UnsentKind] = {UnsentKind.LIST_DELETED} if store.removed else set()
@@ -136,6 +246,7 @@ def push_plan(store: Store) -> PushPlan:
             continue
         if list_is_made_here(stored):
             kinds.add(UnsentKind.LIST_ADDED)
+            continue
         if list_is_renamed(stored):
             kinds.add(UnsentKind.LIST_RENAMED)
         planned, unsent = _planned_tasks(stored, stored.base)
@@ -145,8 +256,41 @@ def push_plan(store: Store) -> PushPlan:
 
 
 def operation_line(operation: Operation) -> str:
-    """The line `punch status` prints for the change the operation sends."""
-    return change_line(Change(Mark.CHANGED, operation.task.title, operation.list_title))
+    """The line `punch status` prints for the change the operation sends: + for a task made, ~
+    for one patched and - for one deleted."""
+    match operation:
+        case PatchTask():
+            return change_line(Change(Mark.CHANGED, operation.task.title, operation.list_title))
+        case InsertTask():
+            return change_line(Change(Mark.ADDED, operation.task.title, operation.list_title))
+        case DeleteTask():
+            return change_line(Change(Mark.DELETED, operation.entry.title, operation.list_title))
+        case _:
+            assert_never(operation)
+
+
+def with_given_id(
+    operations: Sequence[Operation], local_id: str, made_id: str
+) -> tuple[Operation, ...]:
+    """The operations with each id `local_id`, made on this machine, as the id `made_id` Google
+    made for that task: the parent and the previous sibling of an insert.
+
+    The operations after an insert are given it, so a task added under a task added here, and one
+    added just after it, are sent naming the task Google made.
+    """
+    return tuple(
+        replace(
+            operation,
+            task=replace(
+                operation.task,
+                parent=made_id if operation.task.parent == local_id else operation.task.parent,
+            ),
+            previous=made_id if operation.previous == local_id else operation.previous,
+        )
+        if isinstance(operation, InsertTask)
+        else operation
+        for operation in operations
+    )
 
 
 def unsent_refusal(plan: PushPlan) -> str | None:
@@ -213,22 +357,80 @@ def task_url(api_url: str, list_id: str, task_id: str) -> str:
     return f"{api_url}/lists/{quote(list_id, safe='')}/tasks/{quote(task_id, safe='')}"
 
 
-def _answered_task(operation: Operation, *, api_url: str, bearer: str, send: SendJson) -> Task:
-    """Send the patch of the operation; return the task Google answered.
+def insert_url(api_url: str, operation: InsertTask) -> str:
+    """The address the POST that makes the task goes to: the tasks of its task list, with the
+    query that names its parent and the sibling it follows, each only where there is one."""
+    query = {
+        key: value
+        for key, value in (("parent", operation.task.parent), ("previous", operation.previous))
+        if value is not None
+    }
+    address = f"{api_url}/lists/{quote(operation.list_id, safe='')}/tasks"
+    return f"{address}?{urlencode(query)}" if query else address
 
-    Raises HttpError for a request that failed, and TaskError for an answer that holds no task
-    or another task than the one sent.
+
+# The statuses of a DELETE that say the task is gone, as the push meant it to be.
+_GONE = (404, 410)
+
+
+def _answered_task(answer: Mapping[str, object]) -> Task:
+    """The task Google answered; raises TaskError for an answer that holds no task."""
+    return task_from_json(dict(answer))
+
+
+def _sent_operation(
+    store: Store, operation: Operation, *, api_url: str, bearer: str, send: SendJson
+) -> tuple[Store, str | None]:
+    """Send the operation; return the store that holds its answer and, for an insert, the id
+    Google made for the task, None for any other.
+
+    A patch takes the task Google answers in its place, in the store and in its base
+    (`with_sent_task`); an insert takes the task Google made in the place of the task made here,
+    with its entry (`with_inserted_task`); a delete takes the entry of the task away
+    (`with_deleted_task`), and a task Google says is gone already (404 or 410) is a task deleted.
+    Raises HttpError for a request that failed, and TaskError for an answer that holds no task,
+    another task than the one patched, or the id of a task the task list holds already.
     """
-    answer = send(
-        WriteMethod.PATCH,
-        task_url(api_url, operation.list_id, operation.task.id),
-        bearer,
-        task_patch_json(operation.task, operation.entry),
-    )
-    answered = task_from_json(dict(answer))
-    if answered.id != operation.task.id:
-        raise TaskError("the answer is of another task")
-    return answered
+    match operation:
+        case PatchTask():
+            answered = _answered_task(
+                send(
+                    WriteMethod.PATCH,
+                    task_url(api_url, operation.list_id, operation.task.id),
+                    bearer,
+                    task_patch_json(operation.task, operation.entry),
+                )
+            )
+            if answered.id != operation.task.id:
+                raise TaskError("the answer is of another task")
+            return with_sent_task(store, operation.list_id, answered), None
+        case InsertTask():
+            made = _answered_task(
+                send(
+                    WriteMethod.POST,
+                    insert_url(api_url, operation),
+                    bearer,
+                    task_insert_json(operation.task),
+                )
+            )
+            inserted = with_inserted_task(store, operation.list_id, operation.task.id, made)
+            if inserted is store:
+                raise TaskError("the answer is of a task the task list holds already")
+            return inserted, made.id
+        case DeleteTask():
+            try:
+                send(
+                    WriteMethod.DELETE,
+                    task_url(api_url, operation.list_id, operation.entry.id),
+                    bearer,
+                    {},
+                )
+            except HttpError as error:
+                if error.status not in _GONE:
+                    raise
+            return with_deleted_task(store, operation.list_id, operation.entry.id), None
+        case _:
+            assert_never(operation)
 
 
 def _sent_plan(
@@ -236,33 +438,36 @@ def _sent_plan(
 ) -> int:
     """Send the plan of the store one operation at a time: return 0 once all are sent, else 1.
 
-    The first operation is sent, the task Google answers takes its place in the store and in its
-    base (`with_sent_task`), the store is saved and the plan read again, until none is left; then
-    the line `sent_line`. A request that fails and an answer that holds no task or another task
-    stop the push with the line `stopped_line`, and a store that cannot be saved with the line
-    `unsaved_line`.
+    The plan is read once. Each operation is sent in order, what Google answered takes its place
+    in the store (`_sent_operation`), the store is saved, and the id Google made for a task added
+    is given to the operations after it (`with_given_id`), so a subtask added under it and a task
+    added just after it name the task Google made; then the line `sent_line`. A request that
+    fails and an answer that holds no task or another task stop the push with the line
+    `stopped_line`, and a store that cannot be saved with the line `unsaved_line`.
     """
-    plan = push_plan(store)
+    left = push_plan(store).operations
     sent = 0
-    while plan.operations:
-        operation = plan.operations[0]
+    while left:
+        operation = left[0]
         try:
-            answered = _answered_task(operation, api_url=api_url, bearer=bearer, send=send)
+            store, made_id = _sent_operation(
+                store, operation, api_url=api_url, bearer=bearer, send=send
+            )
         except HttpError as error:
-            out(stopped_line(sent, plan.operations, str(error)))
+            out(stopped_line(sent, left, str(error)))
             return 1
         except TaskError as error:
-            cause = f"the answer of Google could not be read: {error}"
-            out(stopped_line(sent, plan.operations, cause))
+            out(stopped_line(sent, left, f"the answer of Google could not be read: {error}"))
             return 1
-        store = with_sent_task(store, operation.list_id, answered)
         try:
             save(store)
         except (OSError, StoreError) as error:
-            out(unsaved_line(sent, plan.operations, str(error)))
+            out(unsaved_line(sent, left, str(error)))
             return 1
         sent += 1
-        plan = push_plan(store)
+        left = left[1:]
+        if isinstance(operation, InsertTask) and made_id is not None:
+            left = with_given_id(left, operation.task.id, made_id)
     out(sent_line(sent))
     return 0
 
