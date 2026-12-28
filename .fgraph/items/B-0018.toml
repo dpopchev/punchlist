@@ -43,3 +43,14 @@ about = [
     "view",
     "detail",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0018 handed B-0018 back on 2026-12-28 with its one Task completed at one commit, a44f363, with no attribution line, and it landed at 044d71d. Checked by the coordinator: the log of the branch, one commit of four files, and the diff of the source and of the new test file, which are the draft with the edge marker on the tests of the pure function. The lane's runs, not repeated: the check as recorded stops at the collection of the new test file with the source unchanged, exit 2, and the two other files alone print 2 failed and 64 passed; after the change 72 passed; ruff and pyright clean on the four files. Its run of the real punch at 80 by 24 with EDITOR a missing file named nonexistent-editor-s0027: the row under the columns reads \"The editor nonexistent-edito... could not be started: No such file or directory.\" with the one-character mark, 78 characters, the store file identical before and after, exit 0. Differences from the draft: the marker; the text of the error taken with str, the same text. The lane ran the check with TMPDIR set to a folder on disk, the text of the check unchanged. No finding, no term."
+noted = 2026-12-28 09:09:02+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "detail",
+]
