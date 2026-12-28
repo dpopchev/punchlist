@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "B-0015"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0017 on 2026-12-28 with the real punch in tmux on its own socket at 80x24, in a clone of main at 2f290b5 and in a clone of its parent f64de1f, in the safe environment on an invented store of one task list and three tasks, the same keys in both: l, j, ?, j, Esc, then q; class CONFIRMS for both. At 2f290b5: after l and j the second task is selected; ? draws the panel of the keys with \"Moving\" as its first row; j in the panel scrolls it one row, its first row then the line of j and k; Esc closes it and the frame is the one before ?, the second task selected and the focus on the tasks; the store file has the same checksum as before the run; exit 0, no Traceback. At the parent the six frames are the same, by the diff of the runner, the store file unchanged, exit 0. The docstring of the screen of the panel at 2f290b5 says the keys of the view, all but q, are priority bindings of the app that the check of the actions refuses while the panel is on top, and holds no \"not looked up\"; at the parent it holds \"are not looked up while it is on top\". The landing changes the app of the view, 9 lines, and one new test file, 15 lines, and nothing else. The coordinator read the six frames of 2f290b5, the docstring at both commits and the stat of the landing; that the frames of the parent are the same rests on the diff of the runner. One rerun for a fault of the harness: the first invented store held numbers for ids and the view said the store could not be read. Limits: the docstring says all but q, more exact than the Then; that priority bindings are looked up before those of the panel is the rule of Textual 8.2.8 as the drafter read it, and no run can show the order of a lookup, only that j moved nothing behind the panel."
+on = 2026-12-28 22:23:48+00:00
+
 [criterion]
 given = "a store with a task list and a task, and the panel of the keys open in the view"
 when = "j is pressed, then the panel is closed"
