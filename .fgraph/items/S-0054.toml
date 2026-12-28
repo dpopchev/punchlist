@@ -1,5 +1,5 @@
 id = "S-0054"
-state = "started"
+state = "completed"
 title = "punch push --dry-run shows what a push would send and is refused while Google holds changes not yet pulled"
 description = "The first of the interim steps S-0049 is broken down into, agreed by the developer on 2026-12-28 with the word go to the tree the coordinator showed, after the draft of S-0049#3 found the whole push too big for one iteration. It only reads Google, so the developer can run it on his own account with no risk: it tries the refusal of a push on real data before any code can write there. The refusal is a comparison of what Google lists now with what the last pull stored, since S-0049#2 found no documented conditional request; it sees no change of the hidden flag nor of the completed time at Google, and none made between the reading and a later sending. Every test and every run of an agent reads a stand-in on the loopback, never Google. The line of a plain push is a stub that warns: the command runs end to end and says what is not built. Left out: sending anything to Google, which the next steps add, and the merge of the changes of Google, which is S-0050."
 parent = "F-0005"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-28 16:19:35+00:00
 started = 2026-12-28 16:21:32+00:00
+completed = 2026-12-28 17:26:22+00:00
 agent = "sonnet-s0054"
+commit = "d311f15"
 depends_on = [
     "S-0048",
 ]
