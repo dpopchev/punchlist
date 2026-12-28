@@ -44,3 +44,14 @@ about = [
     "view",
     "setting",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0016 handed U-0016 back on 2026-12-28 with its one Task completed at one commit, 869f7f7, by the developer's name and with no attribution; it landed at f74a88d. The coordinator read the log of the branch and its whole change: a new module that holds the enum of the two words of after_done and nothing else, moved as it was; the settings module importing it from there; one import line of the view module; and a new test of the package that reads the imports of the view module and asserts the settings module is not among them. The lane's check: 1 failed before the change, 1 passed after; ruff, the format check and pyright clean; the tests of the package, the settings, the view, the app of the view and the entry module together 1304 passed. Two differences from the draft, both of the test: it uses the helper its sibling tests use, and a shorter name. The landing printed no governed line. An incident with no lasting effect: the lane ran its first check once from the checkout of main in place of its worktree, in the safe environment; uv rebuilt the ignored environment folder of the checkout, the run found no test file and ended with the status 4, and the checkout held no uncommitted change when the coordinator read its status after. Seen by the lane and not filed, a matter of how the checks are written and of no file of an item: the recorded check lines make their temporary folder where TMPDIR points, which is the memory-backed folder when it is unset. Filed from the hand-back: U-0027, the app of the view and nine test files still taking the enum through the settings module. The lane named no word that is no term. The choices of U-0016#1 stay for the developer to review."
+noted = 2026-12-28 21:58:13+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "setting",
+]
