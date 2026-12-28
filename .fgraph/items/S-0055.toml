@@ -102,13 +102,15 @@ commit = "a81323be7a9f020cdd71864e048e7514039cd8d2"
 
 [[tasks]]
 id = "T-0238"
-state = "started"
+state = "completed"
 title = "Document the sending push in the README and remove the mark of its functional tests"
 description = "The README section on the push of the changes made here says what a push does now: it sends the title, the notes, the due date and the status of each task changed here, with only what changed; a task marked done goes with its status alone, a task opened again goes open with no completed time, and the hidden flag is never sent; it ends with the line of the count sent, and the status then says there is no change; the store takes each task as Google answers it and is saved after each; a push stopped midway says so in one line and keeps what was sent, and a push run again sends the rest; a store that holds a task added, deleted, moved or made a subtask or a top-level task again, or a task list added, renamed or deleted, is refused in one line that names the kind, and nothing is sent; the dry run keeps what it did. The sections on done and open and on editing a title, which said that no sync pushes yet, now say that the push sends the status and the title of a task and that the title of a task list is not sent yet. The lines that say no sync pushes a task added, deleted, moved or made a subtask, a task list added or deleted, or the order of the task lists stay as they are. The functional tests of S-0055 lose their mark of an expected failure and gain a class of tests that read the README and fail while these lines are missing, so the check of this Task fails before its own change; the README test of S-0054 on the line of the sending not built now holds that the line is gone. A fault of an earlier Task that the criterion shows is fixed here, in the file that holds it.\nFiles it changes:\n./README.md\ntests/functional/test_push_sends.py\ntests/functional/test_push.py\nsrc/punchlist/http_json.py\ntests/http_json/test_send_json.py\ntests/package/test_one_home.py\nsrc/punchlist/task.py\ntests/task/test_task_patch.py\nsrc/punchlist/store.py\ntests/store/test_sent_task.py\nsrc/punchlist/push.py\ntests/push/test_plan.py\nsrc/punchlist/cli.py\ntests/push/test_run.py\ntests/cli/test_push_wired.py\nRead only: tests/functional/test_status.py\nOut of bounds: the other sections of the README, the pull module, the status module, every test not named."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_sends.py tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section on the push of the changes made here, with the sending"
 created = 2026-12-28 18:12:29+00:00
 started = 2026-12-28 18:32:53+00:00
+completed = 2026-12-28 18:46:40+00:00
+commit = "23de38f25ea6668513c4919e162a05a4d451073b"
 
 [[knowledge]]
 kind = "finding"
