@@ -19,12 +19,13 @@ then = "the editor the variable named when punch started is run and its notes ar
 
 [[tasks]]
 id = "T-0267"
-state = "backlog"
+state = "started"
 title = "Correct the docstring of the editor command about when EDITOR is read"
 description = "The docstring of the function that gives the command of the editor in the settings module says when the entry point reads the variable EDITOR. It is corrected to say that the entry point calls the function when it wires the view, at the start of a run, and that no edit calls it again, so a run keeps the editor it started with; the words that say the variable is read at each call are gone. The sentence that the variable VISUAL is not read stays. The test file of that function gains one test in its existing category: it reads the docstring of the function and asserts that the words read at each call are not in it. That test guards words and no behavior; the existing tests of the function and of the editor keep the behavior, among them the one that the function reads the variable at each call of it, which stays true and stays as it is.\nFiles it changes:\nsrc/punchlist/config.py\ntests/config/test_editor_command.py\nRead only: src/punchlist/cli.py, src/punchlist/overview.py, src/punchlist/view_app.py, src/punchlist/editor.py\nOut of bounds: the behavior of every call, the reading of the variable at each edit, the variable VISUAL, the rest of the settings module, the entry module, the editor module, the view, the README and the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/config/test_editor_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/config.py, the docstring of the function that gives the command of the editor saying that the entry point reads the variable when it wires the view at the start of a run and that no edit reads it again, and no longer that it is read at each call"
 created = 2026-12-28 23:02:13+00:00
+started = 2026-12-28 23:03:07+00:00
 
 [[knowledge]]
 kind = "finding"
