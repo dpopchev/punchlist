@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from punchlist.text_file import read_text_file
+from punchlist.view import ELLIPSIS, cut_row
 
 
 class EditorError(Exception):
@@ -24,6 +25,29 @@ class EditorError(Exception):
 EditText = Callable[[str], str]
 
 NO_EDITOR_LINE = "No editor is set: set the variable EDITOR to edit the notes."
+
+# The cells of the row under the columns of a terminal 80 wide: the 80 less a cell of padding on
+# each side. The words around the name and the reason of a line that cannot start an editor.
+_LINE_CELLS = 78
+_BEFORE_NAME = "The editor "
+_BEFORE_REASON = " could not be started: "
+
+
+def not_started_line(name: str, reason: str) -> str:
+    """The line that says the editor `name` could not be started for `reason`, within 78 characters.
+
+    The name is cut first, with the mark of a cut that a title too long for its column takes; the
+    words around it and the reason stay whole. Only when no room is left for the name is the
+    reason cut too, and the name is then shown as the mark alone.
+    """
+    said = f"{reason}."
+    room = _LINE_CELLS - len(_BEFORE_NAME) - len(_BEFORE_REASON) - len(said)
+    if room >= len(name):
+        return f"{_BEFORE_NAME}{name}{_BEFORE_REASON}{said}"
+    if room >= 1:
+        return f"{_BEFORE_NAME}{cut_row(name, room)}{_BEFORE_REASON}{said}"
+    room_for_reason = _LINE_CELLS - len(_BEFORE_NAME) - len(_BEFORE_REASON) - len(ELLIPSIS)
+    return f"{_BEFORE_NAME}{ELLIPSIS}{_BEFORE_REASON}{cut_row(said, room_for_reason)}"
 
 
 def no_editor(text: str) -> str:
@@ -80,14 +104,14 @@ def _staged(text: str, folder: Path | None) -> Iterator[Path]:
 def _run(words: list[str], path: Path) -> None:
     """Run the editor on the file, the terminal its own; raises EditorError when it fails.
 
-    The editor that cannot be started is named by its file name, so the line stays short.
+    The editor that cannot be started is named by its file name, and its line is `not_started_line`,
+    so it fits the row under the columns.
     """
     try:
         ended = subprocess.run([*words, str(path)], check=False)
     except OSError as error:
-        name = Path(words[0]).name
         raise EditorError(
-            f"The editor {name} could not be started: {error.strerror or error}."
+            not_started_line(Path(words[0]).name, error.strerror or str(error))
         ) from error
     if ended.returncode != 0:
         raise EditorError(

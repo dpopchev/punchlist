@@ -5,11 +5,13 @@ import asyncio
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import pytest
+from textual.geometry import Region
 from textual.widgets import Static
 
-from punchlist.editor import NO_EDITOR_LINE, EditorError, EditText, no_editor
+from punchlist.editor import NO_EDITOR_LINE, EditorError, EditText, edit_in_editor, no_editor
 from punchlist.store import Store, StoredList
 from punchlist.sync import Sync
 from punchlist.task import Task, TaskStatus
@@ -311,3 +313,29 @@ class TestARefusalHoldsTheTerminal:
 
     def test_with_an_editor_that_cannot_be_split_the_line_says_so(self) -> None:
         assert _drive(_Editor(), lambda: _UNSPLITTABLE_LINE)[1] == _UNSPLITTABLE_LINE
+
+
+def _drawn_line(editor: EditText) -> str:
+    """The row under the columns as the terminal draws it at 80 wide, after i on the notes."""
+
+    async def drive() -> str:
+        app = _Suspending(editor)
+        async with app.run_test(size=(80, 24)) as pilot:
+            await pilot.pause()
+            await pilot.press(*_NOTES, "i")
+            await pilot.pause()
+            line = app.query_one("#sync", Static)
+            outer = line.outer_size
+            strips = line.render_lines(Region(0, 0, outer.width, outer.height))
+            return strips[0].text[1:-1].rstrip()
+
+    return asyncio.run(drive())
+
+
+class TestTheLineUnderTheColumnsIsDrawnWhole:
+    def test_the_line_of_an_editor_that_cannot_be_started_ends_with_its_reason(
+        self, tmp_path: Path
+    ) -> None:
+        missing = tmp_path / "nonexistent-editor-s0027"
+        drawn = _drawn_line(lambda text: edit_in_editor(str(missing), text))
+        assert drawn.endswith("No such file or directory.")

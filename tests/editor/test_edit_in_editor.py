@@ -111,6 +111,13 @@ class TestAnEditorThatCannotBeStarted:
             edit_in_editor(str(missing), "Old", folder=_folder(tmp_path))
         assert len(str(raised.value)) <= 78
 
+    def test_the_line_of_a_long_name_fits_under_the_columns_of_80(self, tmp_path: Path) -> None:
+        with pytest.raises(EditorError) as raised:
+            edit_in_editor(
+                str(tmp_path / "nonexistent-editor-s0027"), "Old", folder=_folder(tmp_path)
+            )
+        assert len(str(raised.value)) <= 78
+
     def test_a_file_that_may_not_be_run_is_said(self, tmp_path: Path) -> None:
         plain = tmp_path / "plain"
         plain.write_text("not a program\n", encoding="utf-8")
