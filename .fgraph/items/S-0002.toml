@@ -21,6 +21,11 @@ depends_on = [
     "S-0001",
 ]
 
+[verified]
+answer = "yes"
+text = "Answered on 2026-12-28 from the run of the developer against his own Google account, as F-0001#1 decides, with the command as it is named since the later items: punch login. First invariant, as S-0005 amends it: with his client file in place and no stored token, punch login printed the consent link, opened no browser by itself, and after he approved in a browser he opened it printed the titles of his task lists; his word, yes to the question of the coordinator, no output shown since the link and the titles are his. The token was stored: a second punch login printed the titles at once with no link, and punch pull stored his task lists. The exit status of that first login was not asked and is not known. Before it, the same day, Google refused him twice with access denied, his account not yet a test user of the app, which is no fault of punch and is what S-0045 now prints. Second invariant: run by the runner haiku-s0045 with the real punch login on main at 674d39b with no client file: the steps to make one and the path to put it at, no browser, exit status 1. No agent saw his client file, his token or his task lists."
+on = 2026-12-28 10:24:19+00:00
+
 [criterion]
 given = "no stored token"
 when = "gtasks runs"
