@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "S-0033"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0015 on 2026-12-28 in a clone of main at 220baf3, in the safe environment, each run once, class CONFIRMS. make check exited 0: \"4038 passed in 159.92s (0:02:39)\", \"[DONE] tests passed\", \"[DONE] all checks passed\". The landing changes the two test files of the view app alone, 6 lines in and 6 out, and no file under the source, so the behavior of punch is the same. Each sample edit of the view module was made in the clone alone and taken back before the next. With u taking back every change at once, and with two per press, the undo file gave \"2 failed, 15 passed\", the tests that u takes back one change per press and that the second press takes back the change before. With the selection after x one row down, and with it on the first row, the after-done file gave \"3 failed, 4 passed\", the two tests of x with stay and the one with no setting. With a move of a first-row selection alone it gave \"1 failed, 6 passed\", the test of the second x. With u keeping the selection of the view it gave \"1 failed, 6 passed\", the stay case of the test of u after x. So each of the six tests fails when the behavior its name says is taken away. The coordinator read the kept end of make check, the failed ids under each edit and the stat of the landing. Limit: the sample edits are the six the drafter wrote, and another way of breaking the same behavior was not tried."
+on = 2026-12-28 21:43:40+00:00
+
 [criterion]
 given = "main with the completed tasks drawn below the open ones"
 when = "make check runs"
