@@ -33,3 +33,12 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/test_push_adds_deletes.py, the criterion of S-0056 as functional tests under one strict mark of an expected failure"
 created = 2026-12-28 19:28:35+00:00
+
+[[tasks]]
+id = "T-0244"
+state = "backlog"
+title = "Add POST and DELETE to the effect that sends a JSON body"
+description = "The closed set of the methods of a write, in the module of the HTTP JSON calls, gains POST and DELETE. A POST sends its JSON body and keeps the query of its address. A DELETE sends no body and no word that a body is JSON, and its empty answer is an empty object. A status outside success still raises the error of the module, with its status readable by the caller as today and no bearer in its text. Tests first, against a local server on the loopback, seen failing on the missing members.\nFiles it changes:\nsrc/punchlist/http_json.py\ntests/http_json/test_send_post_and_delete.py\nRead only: tests/http_json/test_send_json.py, tests/package/test_one_home.py\nOut of bounds: the push module, the entry module, the functional tests, the README."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/http_json/test_send_post_and_delete.py tests/http_json/test_send_json.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/http_json.py, the write methods POST and DELETE, a DELETE sent with no body"
+created = 2026-12-28 19:28:43+00:00
