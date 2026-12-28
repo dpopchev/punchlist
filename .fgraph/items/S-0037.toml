@@ -63,3 +63,15 @@ about = [
     "view",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0037 handed S-0037 back on 2026-12-28 with its two Tasks completed at two commits, none with an attribution line, and it landed at e314e3a. The coordinator checked the two commits and their author, the changed lines of the demo module and of the two changed model tests, which match the draft word for word, and the state of the last Task; it did not read the two new test files again after the patch of the draft. The lane's runs, not repeated by the coordinator: the check of T-0206 printed 1 xfailed; the check of T-0207 printed 12 failed and 54 passed before the step and 67 passed after; on the real punch in tmux, x on the step that presses u marked it done and moved it below the open tasks with the selection on the step that leads to Empty, u opened it again and selected it, and q exited with status 0. The recorded check ran for the lane with no refusal; the lane set TMPDIR to the scratch folder on disk in front of the call, the text of the check unchanged. The commit of the last Task printed no line of the gate to the lane, so the gate seen run is that of the landing. No finding, no term and no module were reported."
+noted = 2026-12-28 04:14:36+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "view",
+    "task",
+]
