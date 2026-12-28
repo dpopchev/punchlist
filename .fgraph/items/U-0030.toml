@@ -1,0 +1,16 @@
+id = "U-0030"
+state = "backlog"
+title = "A test holds that the entry point gives the view the editor the variable EDITOR names"
+description = "Found by the drafter haiku-u0019 on 2026-12-28 from a reading of the tests on main at d1a2e85: the tests of the notes in the editor give the view a fake editor, and by its reading no test sets the variable EDITOR and goes through the entry point, so the two lines of the entry point that read the variable and hand it to the view are held by no test. The drafter of this item first confirms that no test of the entry module or of the functional tests holds it; if one does, the item has nothing to do and says so. A test alone, with no change of behavior; the variable is set to a small script of the test's own, never to an editor of the machine. Left out: the variable VISUAL, and reading the variable again at each edit."
+about = [
+    "view",
+    "detail",
+]
+complexity = "low"
+created = 2026-12-28 23:02:22+00:00
+filed_during = "U-0019"
+
+[criterion]
+given = "the variable EDITOR set to a script before punch starts, and a store with a task"
+when = "i is pressed in the view with the focus on the notes of the detail"
+then = "the script is run and what it saves becomes the notes, as today, and a test that sets the variable and goes through the entry point fails when the entry point stops giving the view the editor the variable names"
