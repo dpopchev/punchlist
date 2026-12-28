@@ -41,3 +41,14 @@ about = [
     "view",
     "detail",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0019 handed U-0019 back on 2026-12-29 with its one Task completed at one commit, b9ac3e3, by the developer's name and with no attribution; it landed at 9d9821f. The coordinator read the log of the branch and its whole change: the docstring of the function of the settings module that gives the command of the editor, word for word the draft but for its wrap, and one new test in the file of the tests of that function asserting the words \"read at each call\" are gone; the body of the function and the four tests before it as they were. The lane's check: 1 failed, 4 passed before the change and 5 passed after; ruff, the format check and pyright clean; the tests of the settings, of the notes in the editor, of the field edited and of the entry module together 487 passed. The lane confirmed each sentence against the code: the body of the function; its two calls on neighbouring lines of the entry function, where the view is wired before the overview runs, and no other call under the source; the app of the view holding no call of it at an edit. At the start of the Task fgraph warned that its check already passed, the new test not yet written; the completion took the commit, the test file failing on the commit before. The landing printed no governed line. No finding beyond U-0030, no word that is no term."
+noted = 2026-12-28 23:14:59+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "detail",
+]
