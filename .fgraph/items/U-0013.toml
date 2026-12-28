@@ -28,6 +28,15 @@ guard = true
 expected_output = "tests/functional/test_nest_task.py, the functional tests of the angle keys with no constant that no test reads"
 created = 2026-12-28 18:28:59+00:00
 
+[[tasks]]
+id = "T-0240"
+state = "backlog"
+title = "Correct the README sentence on the angle keys for a task under a hidden parent"
+description = "The section Subtasks of the README says what the two angle keys do to a task drawn at the top level only because its parent is hidden. Its sentence wrongly says that such a task takes the key that makes a subtask as any top-level task does; it is corrected to say that the task keeps its parent in the store, so both keys leave it as it is, which is what the task module does and its tests hold. The sentence after the change reads: A task drawn at the top level only because its parent is hidden keeps its parent in the store, so the two keys, each written in the README as code, both leave it as it is. No test is added, since the criterion keeps the count of the tests: the check reads the README with its white space joined and fails while the corrected words are missing or the wrong ones are still there.\nFiles it changes:\n./README.md\nOut of bounds: every other section of the README, the sentence on the two keys pressed one after the other that the open finding of U-0013 is about, the code of the view and of the task module and their docstrings, every test."
+check = "bash -c 'T=$(tr -s \"[:space:]\" \" \" < README.md) && case \"$T\" in *\"is hidden keeps its parent in the store\"*) ;; *) exit 1 ;; esac && case \"$T\" in *\"is hidden takes\"*) exit 1 ;; esac'"
+expected_output = "./README.md, the sentence of the section Subtasks that says a task under a hidden parent keeps its parent and both angle keys leave it as it is"
+created = 2026-12-28 18:29:07+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The README says that > then < always leaves one change for a pull, since the position the task takes is not the one it had, and the run of S-0028 on main showed a store where that is untrue: with the three tasks at the positions 1, 2 and 3, > then < on the middle one left the store file equal to the one before, by its sha256, so the task took its old position back and counts none. Seen by the runner sonnet-s0028 on 2026-12-27 on a store never pulled, so the count of the guard itself was not read. Open: whether the sentence of the README is reworded here to say that the two keys may leave one change, or the behavior is changed so they always leave none. Not taken: a change of the criterion of U-0013 without the word of the developer."
