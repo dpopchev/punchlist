@@ -132,13 +132,13 @@ the task that takes its row is selected, or the last one when it stood on the la
 Google marks hidden is opened by `x` like any other and stays shown: it is no longer marked hidden
 in the store, as at Google once a task is open again. A task made open again keeps the completed
 time it had, so marked done again it gets that time back; one marked done here holds none, since
-the time is not read on this machine and no sync pushes it yet.
+the time is not read on this machine, until `punch push` sends it and takes the time Google sets.
 The subtasks and the parent of the task keep their status. With
 the focus on the task lists or on the detail, and on a task list that shows no task, `x` does
-nothing and saves nothing. No sync pushes the change yet, so `punch pull` refuses first, while the
-store holds a task marked since the last pull; asked to go on, it puts the status back as Google has
-it. If the store cannot be saved, the line under the columns says that the change could not be saved
-and the task stays as it was.
+nothing and saves nothing. `punch push` sends the status of a task; until it is sent `punch pull`
+refuses first, while the store holds a task marked since the last pull, and asked to go on it puts
+the status back as Google has it. If the store cannot be saved, the line under the columns says
+that the change could not be saved and the task stays as it was.
 
 ## Adding a task
 
@@ -171,10 +171,11 @@ row and changes nothing, and so do `Enter` on a title that is empty or only spac
 the title as it was, which save nothing. The spaces around the title are dropped, and the row takes
 no more than the 1024 characters of a title at Google. With the focus on the detail and its title
 selected, `i` and `Enter` open the same row for the title of the task the detail shows. On a task
-list that shows no task and in a store with no task list `i` does nothing. No sync pushes the change
-yet, so `punch pull` refuses first, while the store holds a title changed since the last pull; asked
-to go on, it puts the title back as Google has it. If the store cannot be saved, the line under the
-columns says that the change could not be saved and the title stays as it was.
+list that shows no task and in a store with no task list `i` does nothing. `punch push` sends the
+title of a task and no title of a task list yet; until a title is sent `punch pull` refuses first,
+while the store holds a title changed since the last pull, and asked to go on it puts the title back
+as Google has it. If the store cannot be saved, the line under the columns says that the change
+could not be saved and the title stays as it was.
 
 ## Editing the detail
 
@@ -309,11 +310,33 @@ and reaches no address, with a token stored or without.
 
 ## The push of the changes made here
 
-`punch push --dry-run` shows what a push would send to Google and sends nothing. It reads the task
-lists and tasks of the account, holds them against what the last pull stored, and while Google
-holds just that it prints the lines `punch status` prints for the same store and exits with the
-status 0. This version sends nothing yet: `punch push` runs the same way, prints the same lines and
-then the line `Nothing pushed: sending to Google is not built yet.`, with the status 1.
+`punch push` sends to Google the changes made on this machine since the last pull. It reads the
+task lists and tasks of the account, holds them against what the last pull stored, and while Google
+holds just that it prints the lines `punch status` prints for the same store, sends each task
+changed here in the order of those lines, and ends with the line `Sent 5 changes to Google.`, with
+the count, and the status 0; `punch status` then prints `No change since the last pull.`. A task is
+sent with what changed here alone: its title, its notes, its due date, taken away when the row was
+emptied, or its status. A task marked done is sent with its status alone, and a task opened again
+is sent open with no completed time, so Google keeps none on an open task. The hidden flag is never
+sent, since Google alone sets it. After each task sent the store takes the task as Google answers
+it, the completed time Google sets included, and is saved at once.
+`punch push --dry-run` shows what a push would send to Google and sends nothing: it reads Google
+the same way, prints the same lines, exits with the status 0 and changes no byte of the store file.
+
+A push that fails midway prints one line, as `Push stopped: 2 changes sent, 3 not sent, the first
+of them ~ Charlie (Errands): HTTP 500: Backend Error. Run punch push again to send the rest.`, with
+the counts, the line of the first change not sent and the cause, and exits with the status 1.
+What was sent stays sent: the store holds it as sent, so `punch status` lists the rest alone and
+`punch push` run again sends the rest. When the store cannot be written after Google took a change,
+the one line says that Google took it, that the store could not be written and why, and that the
+next push will ask for a pull first, since Google then holds a change the store does not, with the
+status 1.
+
+This version sends no other kind of change yet. While the store holds a task added, deleted or
+moved, a task made a subtask or a top-level task again, or a task list added, renamed or deleted,
+`punch push` prints the lines and then one line that names each such kind, as
+`Nothing pushed: sending a task added is not built yet.`, sends nothing and exits with the status
+1; a dry run prints the lines alone and exits 0.
 
 While Google holds a change the last pull did not bring, both print the one line
 `Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.`, with the count of the
@@ -334,8 +357,8 @@ no pull, as the demo, `Nothing pushed: no pull is recorded in this store to comp
 pull first.`, each with the status 1 and no request sent; with no change since the last pull it
 prints `No change since the last pull.`, exits 0 and sends no request. A read of Google that fails
 says so in one line, `Nothing pushed: the task lists and tasks of Google could not be read:` and its
-cause, with the status 1. The push renews an expired login as the pull does, and changes no byte of
-the store file.
+cause, with the status 1. The push renews an expired login as the pull does; a dry run and a push
+refused change no byte of the store file.
 
 ## Install
 

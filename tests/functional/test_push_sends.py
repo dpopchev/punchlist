@@ -44,10 +44,7 @@ from punchlist.task import Task, TaskStatus, due_of_day, task_to_json
 from punchlist.task_list import TaskList
 from punchlist.token import Token, token_to_text
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="S-0055: punch push sends nothing yet"),
-]
+pytestmark = pytest.mark.functional
 
 _SET_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
 _DONE_BEFORE = "2026-12-01T09:00:00.000Z"
@@ -478,3 +475,40 @@ class TestAStoreThatAlsoHoldsAChangeOfAnotherKind:
 
     def test_it_sends_nothing_and_ends_with_the_status_one(self, refused: _Refused) -> None:
         assert refused.refused_with_one_and_no_write()
+
+
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeSaysWhatAPushSends:
+    def test_that_punch_push_sends_the_changes_made_here(self) -> None:
+        assert "`punch push` sends to Google the changes made on this machine" in _README
+
+    def test_the_line_of_a_push_that_sent_every_change(self) -> None:
+        assert "`Sent 5 changes to Google.`" in _README
+
+    def test_the_line_of_a_push_stopped_midway(self) -> None:
+        assert f"`{_STOPPED.strip()}`" in _README
+
+    def test_the_line_of_a_kind_not_built_yet(self) -> None:
+        assert "`Nothing pushed: sending a task added is not built yet.`" in _README
+
+    def test_a_task_opened_again_is_sent_with_no_completed_time(self) -> None:
+        assert "a task opened again is sent open with no completed time" in _README
+
+    def test_the_hidden_flag_is_never_sent(self) -> None:
+        assert "The hidden flag is never sent" in _README
+
+    def test_a_store_not_saved_after_a_send_asks_for_a_pull(self) -> None:
+        assert "the next push will ask for a pull first" in _README
+
+    def test_a_task_marked_done_here_takes_the_time_google_sets(self) -> None:
+        assert "until `punch push` sends it and takes the time Google sets" in _README
+
+    def test_a_task_marked_here_is_sent_by_punch_push(self) -> None:
+        assert "`punch push` sends the status of a task" in _README
+
+    def test_the_title_of_a_task_list_is_not_sent_yet(self) -> None:
+        assert "`punch push` sends the title of a task and no title of a task list yet" in _README

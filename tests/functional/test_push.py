@@ -383,8 +383,8 @@ class TestTheReadmeHoldsTheSectionOnThePush:
     def test_the_option_that_sends_nothing(self) -> None:
         assert "`punch push --dry-run` shows what a push would send" in _README
 
-    def test_the_line_of_a_push_while_sending_is_not_built(self) -> None:
-        assert _NOT_SENT.strip() in _README
+    def test_the_line_of_a_push_while_sending_is_not_built_is_gone(self) -> None:
+        assert _NOT_SENT.strip() not in _README
 
     def test_the_line_of_the_refusal(self) -> None:
         assert _PULL_FIRST.strip() in _README
