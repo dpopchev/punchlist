@@ -58,3 +58,14 @@ about = [
     "view",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0015 handed U-0015 back on 2026-12-28 with its two Tasks completed at two commits, 6ca8d47 and 46deff3, by the developer's name and with no attribution; it landed at 220baf3. The coordinator read the log of the branch, its whole change, six lines of the two test files equal to the draft, and the kept proof of the lane; no line of the source changed. The lane repeated every sample edit of the view module in its worktree and took each back before the next: with u taking back every change at once and with two per press the undo file gave 2 failed and 15 passed, the two tests of one change per press; with the selection after x one row down and with it on the first row the after-done file gave 3 failed and 4 passed, the two tests of x with stay and the one with no setting; with a move of a first-row selection alone 1 failed and 6 passed, the test of the second x; with u keeping the selection of the view 1 failed and 6 passed, the stay case of the test of u after x. On the real source the checks gave 17 passed and 7 passed, the tests of the view app 441 passed, and the suite collects 4038 as before. The landing printed no governed line. One refusal met by the lane and rightly so: a restore of the source file typed against the checkout of main was refused by the guard of the developer before it ran, and was run again in the worktree. The lane named no finding and no word that is no term. The choices of U-0015#1 stay for the developer to review."
+noted = 2026-12-28 21:34:50+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+]
