@@ -43,3 +43,14 @@ about = [
     "view",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0017 handed B-0017 back on 2026-12-28 with its one Task completed at one commit, with no attribution line, and it landed at 2ff9d72. Its runs, not repeated by the coordinator: the check of T-0205 in its literal form, not refused, 5 passed; in a clone of the branch with the app of the view of the commit before 0d3a193 put back, 4 failed and 1 passed, the test of the burst d and d passing, as the drafter saw, the clone removed after; the commit printed no line of the gate, so the gate seen run is that of the landing, which passed. Its run of the real punch at 80 by 24 on an invented store of three open tasks: after l the first task is selected; after d and j in one send the frame is the same; after a single d the frame is the same and the store file is identical byte for byte to its copy; two q, the first taking back the pending d, and the exit status 0. Checked by the coordinator: the one commit and its author, the test file of the worktree identical to the drafted file read, the Task completed at its commit. No difference from the draft. A fault of the brief of the coordinator: it told the lane to write its throwaway script of the store in the scratch folder beside the repository, where the write guard refuses a lane; the lane wrote it with the file tool in the scratch folder of its worktree, which the guard admits, and removed it."
+noted = 2026-12-28 02:39:53+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+]
