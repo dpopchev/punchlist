@@ -48,7 +48,9 @@ _CHANGES = (
     "~ Foxtrot (Later)\n"
 )
 _NOT_SENT = "Nothing pushed: sending to Google is not built yet.\n"
-_KINDS_NOT_BUILT = "Nothing pushed: sending a task list added is not built yet.\n"
+_STOPPED_AT_THE_FIRST = (
+    "Push stopped: 0 changes sent, 6 not sent, the first of them + Echo (Errands): HTTP 500"
+)
 _PULL_FIRST = "Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.\n"
 _NEVER_PULLED = (
     "Nothing pushed: no pull is recorded in this store to compare with. Run punch pull first.\n"
@@ -269,20 +271,24 @@ class TestADryRunWhileGoogleHoldsWhatTheLastPullStored:
         assert ran.left_the_store_as_it_was(0)
 
 
-class TestAPushOfAStoreThatHoldsChangesItCannotSendYet:
+class TestAPushWhoseFirstWriteIsRefused:
+    """The stand-in answers every write with 500, so a push stops at its first request."""
+
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
         for server in _serving(_pages()):
             yield _push(server, tmp_path, _changed_store())
 
-    def test_it_prints_the_lines_and_names_the_kinds_not_built_yet(self, ran: _Run) -> None:
-        assert ran.result.stdout == _CHANGES + _KINDS_NOT_BUILT
+    def test_it_prints_the_lines_and_the_line_of_a_push_stopped_at_the_first(
+        self, ran: _Run
+    ) -> None:
+        assert ran.result.stdout.startswith(_CHANGES + _STOPPED_AT_THE_FIRST)
 
     def test_the_exit_status_is_one(self, ran: _Run) -> None:
         assert ran.ended_with(1)
 
-    def test_it_sends_nothing(self, ran: _Run) -> None:
-        assert ran.sent_no_write(1)
+    def test_it_sends_one_write_alone(self, ran: _Run) -> None:
+        assert [method for method, _ in ran.server.requests if method != "GET"] == ["POST"]
 
     def test_no_byte_of_the_store_file_is_changed(self, ran: _Run) -> None:
         assert ran.left_the_store_as_it_was(1)

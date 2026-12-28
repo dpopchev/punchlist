@@ -9,8 +9,14 @@ updated time becomes `SET_AT_GOOGLE`. A POST to the tasks of a task list makes a
 `made-N`, N counted from 1 over the life of the stand-in, under the parent its query names and
 right after the sibling its query names, with a position between that sibling's and the next one's,
 and answers it whole. A DELETE deletes the task and its subtasks and answers no body, and a task it
-holds none of is answered 404. The write numbered `failing_write`, counted from 1, is answered 500
-and changes nothing. No test reaches Google or opens a browser.
+holds none of is answered 404. The first task list it holds is the default one, answered to a read
+of `@default`. A POST to the task lists makes an empty task list of the id `list-made-N`, N counted
+from 1, with the title of its body, a PATCH of a task list gives it the title of its body, and a
+DELETE of a task list deletes it with its tasks; each is answered with the task list, the DELETE
+with no body, a task list it holds none of with 404 and the default task list with 400, which is
+an assumption, since the reference does not say what Google answers. The write numbered
+`failing_write`, counted from 1, is answered 500 and changes nothing. No test reaches Google or
+opens a browser.
 """
 
 import json
@@ -31,6 +37,7 @@ from punchlist.token import Token, token_to_text
 
 SET_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
 TASKS = "/tasks/v1/lists"
+LISTS = "/tasks/v1/users/@me/lists"
 
 
 @dataclass
@@ -46,6 +53,7 @@ class Google:
     queries: list[dict[str, list[str]]] = field(default_factory=list)
     writes: int = 0
     made: int = 0
+    made_lists: int = 0
     port: int = 0
 
     def of_method(self, method: str, since: int = 0) -> list[str]:
@@ -71,8 +79,9 @@ class Google:
         return [request for request in self.requests if request[0] != "GET"]
 
     def titles_under(self, list_id: str, parent: str | None) -> list[str]:
-        """The titles of the tasks of a task list under a parent, by position, as Google draws."""
-        under = [task for task in self.tasks[list_id] if task.get("parent") == parent]
+        """The titles of the tasks of a task list under a parent, by position, as Google draws;
+        none for a task list the stand-in does not hold."""
+        under = [task for task in self.tasks.get(list_id, []) if task.get("parent") == parent]
         return [
             str(task["title"]) for task in sorted(under, key=lambda task: str(task["position"]))
         ]
@@ -88,10 +97,18 @@ def tasks_path(list_id: str) -> str:
     return f"{TASKS}/{list_id}/tasks"
 
 
+def list_path(list_id: str) -> str:
+    """The path of one task list of the user at the stand-in."""
+    return f"{LISTS}/{list_id}"
+
+
 def _page(google: Google, path: str) -> dict[str, object] | None:
     """The answer to a read of that path, None for a path the stand-in holds nothing at."""
-    if path == "/tasks/v1/users/@me/lists":
+    if path == LISTS:
         return {"items": [{"id": key, "title": title} for key, title in google.lists.items()]}
+    if path == list_path("@default"):
+        first = next(iter(google.lists), None)
+        return None if first is None else {"id": first, "title": google.lists[first]}
     parts = path.split("/")
     if len(parts) == 6 and path.startswith(TASKS) and parts[5] == "tasks":
         return {"items": google.tasks.get(parts[4], [])}
@@ -216,6 +233,49 @@ def _deleted(google: Google, path: str) -> bool:
     return True
 
 
+def _list_of(path: str) -> str | None:
+    """The id of the task list a path of one task list names, None for any other path."""
+    head, _, list_id = path.rpartition("/")
+    return list_id if head == LISTS and list_id else None
+
+
+def _list_answer(google: Google, list_id: str) -> dict[str, object]:
+    """The task list of that id as the stand-in answers it."""
+    return {"id": list_id, "title": google.lists[list_id], "updated": SET_AT_GOOGLE}
+
+
+def _list_made(google: Google, body: dict[str, object]) -> dict[str, object]:
+    """The empty task list made by a POST to the task lists, with the title of the body."""
+    google.made_lists += 1
+    list_id = f"list-made-{google.made_lists}"
+    google.lists[list_id] = str(body.get("title", ""))
+    google.tasks[list_id] = []
+    return _list_answer(google, list_id)
+
+
+def _list_patched(
+    google: Google, list_id: str, body: dict[str, object]
+) -> dict[str, object] | None:
+    """The task list of that id given the title of the body, None for one the stand-in holds
+    none of."""
+    if list_id not in google.lists:
+        return None
+    google.lists[list_id] = str(body.get("title", google.lists[list_id]))
+    return _list_answer(google, list_id)
+
+
+def _list_deleted(google: Google, list_id: str) -> int:
+    """Delete the task list with its tasks; the status of the answer: 204, 404 for a task list
+    not held and 400 for the default task list, which the stand-in keeps."""
+    if list_id not in google.lists:
+        return 404
+    if list_id == next(iter(google.lists)):
+        return 400
+    del google.lists[list_id]
+    google.tasks.pop(list_id, None)
+    return 204
+
+
 def _renumbered(google: Google, list_id: str, parent: object) -> None:
     """Give the tasks of a task list under a parent evenly spaced positions in their order, as
     Google may after a write, which the reference does not say; the answer of the task already
@@ -269,6 +329,11 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
             path, _ = self._record(body)
             if self._writes() or not isinstance(body, dict):
                 return
+            list_id = _list_of(path)
+            if list_id is not None:
+                answer = _list_patched(google, list_id, body)
+                self._send(200, answer) if answer is not None else self._send(404, "Not Found")
+                return
             task = _patched(google, path, body)
             self._send(200, task) if task is not None else self._send(404, "Not Found")
 
@@ -276,6 +341,9 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
             body = self._body()
             path, query = self._record(body)
             if self._writes() or not isinstance(body, dict):
+                return
+            if path == LISTS:
+                self._send(200, _list_made(google, body))
                 return
             if path.endswith("/move"):
                 status, moved = _moved(google, path, query)
@@ -291,6 +359,11 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
         def do_DELETE(self) -> None:
             path, _ = self._record(self._body())
             if self._writes():
+                return
+            list_id = _list_of(path)
+            if list_id is not None:
+                status = _list_deleted(google, list_id)
+                self._send(status, None if status == 204 else "Not Deleted")
                 return
             self._send(204, None) if _deleted(google, path) else self._send(404, "Not Found")
 
@@ -311,9 +384,13 @@ def serving(
     failing_write: int | None = None,
     renumbering: bool = False,
 ) -> Iterator[Google]:
-    """The stand-in holding the account given, served on the loopback until the iterator ends."""
+    """The stand-in holding the account given, served on the loopback until the iterator ends.
+
+    It holds a copy of the task lists given, so a task list it makes, renames or deletes leaves the
+    account of the next stand-in as it was given.
+    """
     google = Google(
-        lists,
+        dict(lists),
         {key: [task_to_json(task) for task in held] for key, held in tasks.items()},
         failing_write,
         renumbering,

@@ -11,7 +11,7 @@ browser.
 """
 
 import subprocess
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -23,11 +23,8 @@ from punchlist.store import (
     Store,
     StoredList,
     pulled_store,
-    with_added_list,
     with_dated_task,
     with_noted_task,
-    with_removed_list,
-    with_retitled_list,
     with_retitled_task,
     with_toggled_task,
 )
@@ -230,56 +227,6 @@ class TestAPushThatFailsMidway:
         assert pushed_twice.after.stdout == _NO_CHANGE
 
 
-@dataclass
-class _Refused:
-    """A push over a store that holds a change of a kind it cannot send yet, by that kind."""
-
-    kind: str
-    google: Google
-    push: subprocess.CompletedProcess[str]
-
-    @property
-    def line(self) -> str:
-        """The one line that names the kind as not built yet."""
-        return f"Nothing pushed: sending {self.kind} is not built yet."
-
-    def refused_with_one_and_no_write(self) -> bool:
-        """Whether the push ended on its line with the status 1 and asked the stand-in nothing but
-        reads; a push refused for another reason, as the sending not built, is not this refusal."""
-        reads_alone = all(method == "GET" for method, _, _ in self.google.requests)
-        last = self.push.stdout.splitlines()[-1:]
-        return last == [self.line] and self.push.returncode == 1 and reads_alone
-
-
-_OTHER_KINDS: dict[str, Callable[[Store], Store]] = {
-    "a task list added": lambda store: with_added_list(
-        store, 1, title="Fresh", list_id="local-fresh", below=True
-    ),
-    "a task list renamed": lambda store: with_retitled_list(store, 1, "Later on"),
-    "a task list deleted": lambda store: with_removed_list(store, 1),
-}
-
-
-@pytest.fixture(scope="class", params=list(_OTHER_KINDS))
-def refused(
-    request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
-) -> Iterator[_Refused]:
-    """A push of the changed store with one change of another kind made too, by its kind."""
-    kind: str = request.param
-    for google in _serving():
-        store = _OTHER_KINDS[kind](_changed_store())
-        punch = machine(google, tmp_path_factory.mktemp("push"), store)
-        yield _Refused(kind, google, punch("push"))
-
-
-class TestAStoreThatAlsoHoldsAChangeOfAnotherKind:
-    def test_its_last_line_says_which_kind_is_not_built_yet(self, refused: _Refused) -> None:
-        assert refused.push.stdout.splitlines()[-1:] == [refused.line]
-
-    def test_it_sends_nothing_and_ends_with_the_status_one(self, refused: _Refused) -> None:
-        assert refused.refused_with_one_and_no_write()
-
-
 _README = " ".join(
     (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
 )
@@ -295,9 +242,6 @@ class TestTheReadmeSaysWhatAPushSends:
     def test_the_line_of_a_push_stopped_midway(self) -> None:
         assert f"`{_STOPPED.strip()}`" in _README
 
-    def test_the_line_of_a_kind_not_built_yet(self) -> None:
-        assert "`Nothing pushed: sending a task list renamed is not built yet.`" in _README
-
     def test_a_task_opened_again_is_sent_with_no_completed_time(self) -> None:
         assert "a task opened again is sent open with no completed time" in _README
 
@@ -312,6 +256,3 @@ class TestTheReadmeSaysWhatAPushSends:
 
     def test_a_task_marked_here_is_sent_by_punch_push(self) -> None:
         assert "`punch push` sends the status of a task" in _README
-
-    def test_the_title_of_a_task_list_is_not_sent_yet(self) -> None:
-        assert "`punch push` sends the title of a task and no title of a task list yet" in _README

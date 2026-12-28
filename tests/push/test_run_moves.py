@@ -23,7 +23,6 @@ from punchlist.store import (
     local_change_count,
     pulled_store,
     store_to_text,
-    with_added_list,
     with_added_task,
     with_indented_task,
     with_moved_down_task,
@@ -416,16 +415,3 @@ class TestADryRunOverATaskBothCompletedAndHiddenThatWasMoved:
     def test_it_prints_the_lines_alone_and_ends_with_zero(self) -> None:
         push = Push(_down(_pulled(_HIDDEN), "b"), google=_HIDDEN, dry_run=True)
         assert (push.lines, push.status) == (["~ Bravo (One)", "~ Charlie (One)"], 0)
-
-
-class TestAMoveWhileAKindIsNotBuiltYet:
-    @pytest.fixture
-    def push(self) -> Push:
-        added = with_added_list(_down(_pulled(), "a"), 0, title="Fresh", list_id="x", below=True)
-        return Push(added)
-
-    def test_the_line_names_the_task_list_added_alone(self, push: Push) -> None:
-        assert push.lines[-1] == "Nothing pushed: sending a task list added is not built yet."
-
-    def test_it_sends_nothing(self, push: Push) -> None:
-        assert push.sent == []

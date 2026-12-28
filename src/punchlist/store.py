@@ -3,7 +3,8 @@
 Its changes are the toggling, the moving, the retitling, the change of the notes and of the due
 date, the making of a task a subtask or a top-level task again, the adding and the removing of a
 task, and the adding and the removing of a task list; a pull writes its base, and a push writes
-the base entry of each task it sent or made and takes away that of each task it deleted.
+the base entry of each task it sent or made and takes away that of each task it deleted, the base
+title of each task list it made or renamed, and forgets each task list removed that it deleted.
 """
 
 import json
@@ -731,6 +732,55 @@ def with_deleted_task(store: Store, list_id: str, task_id: str) -> Store:
         return store
     changed = replace(stored, base=tuple(entry for entry in stored.base if entry.id != task_id))
     return replace(store, lists=(*store.lists[:index], changed, *store.lists[index + 1 :]))
+
+
+def with_inserted_list(store: Store, local_id: str, made: TaskList) -> Store:
+    """The store with the task list Google made for a task list made here in the place of it.
+
+    The task list of the id `local_id`, made on this machine, becomes `made`, as Google answered
+    the insert, its id, its title and its updated time included, and keeps its place in the order
+    of the store and its tasks; its base stays empty and its base title is the title of `made`, so
+    it is no longer made here and each of its tasks, which have no entry, is a task added to it.
+    Every other task list and the task lists removed stay as they were. A task list that is not
+    there or was not made here, and an answer whose id is that of another task list, held or
+    removed, give the store as it is, the very same object.
+    """
+    index = next((i for i, s in enumerate(store.lists) if s.task_list.id == local_id), None)
+    if index is None or not list_is_made_here(store.lists[index]):
+        return store
+    others = {s.task_list.id for s in store.lists} | {gone.id for gone in store.removed}
+    if made.id != local_id and made.id in others:
+        return store
+    changed = replace(store.lists[index], task_list=made, base_title=made.title)
+    return replace(store, lists=(*store.lists[:index], changed, *store.lists[index + 1 :]))
+
+
+def with_sent_list(store: Store, sent: TaskList) -> Store:
+    """The store with the task list Google answered to the patch of its title in its place.
+
+    The task list of the id of `sent` takes its title and its updated time, and its base title
+    becomes that title, so the store holds no change of the title even where Google keeps another
+    text than the one sent. Its tasks, its base and every other task list stay as they were. A task
+    list that is not there and one that holds no base title, as one made here, give the store as
+    it is, the very same object.
+    """
+    index = next((i for i, s in enumerate(store.lists) if s.task_list.id == sent.id), None)
+    if index is None or store.lists[index].base_title is None:
+        return store
+    changed = replace(store.lists[index], task_list=sent, base_title=sent.title)
+    return replace(store, lists=(*store.lists[:index], changed, *store.lists[index + 1 :]))
+
+
+def with_deleted_list(store: Store, list_id: str) -> Store:
+    """The store with a task list removed here, and deleted at Google, no longer kept as removed.
+
+    With it gone from the task lists removed the store holds no change of it nor of its tasks.
+    The task lists held and every other one removed stay as they were. An id no task list removed
+    holds gives the store as it is, the very same object.
+    """
+    if not any(gone.id == list_id for gone in store.removed):
+        return store
+    return replace(store, removed=tuple(gone for gone in store.removed if gone.id != list_id))
 
 
 def store_to_text(store: Store) -> str:

@@ -98,9 +98,6 @@ class TestATaskMovedDown:
     def test_the_line_is_the_line_of_punch_status(self, plan: PushPlan) -> None:
         assert operation_line(plan.operations[0]) == "~ Alpha (Errands)"
 
-    def test_no_kind_is_left_not_built_yet(self, plan: PushPlan) -> None:
-        assert plan.unsent == ()
-
     def test_no_move_is_refused(self, plan: PushPlan) -> None:
         assert plan.refused == ()
 
