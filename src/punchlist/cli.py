@@ -20,6 +20,7 @@ from punchlist.login import run
 from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
 from punchlist.pull import run as run_pull
+from punchlist.status import run as run_status
 from punchlist.store import load_store, save_store, store_file_exists, write_store_text
 from punchlist.text_file import read_text_file
 from punchlist.token import remove_token, token_is_stored, write_token
@@ -80,6 +81,10 @@ def build_parser(open_browser: bool, version: str = "punch") -> argparse.Argumen
         action="store_true",
         help="pull even when that replaces a change made on this machine since the last pull",
     )
+    commands.add_parser(
+        "status",
+        help="list the changes made on this machine since the last pull, one line each",
+    )
     return parser
 
 
@@ -97,7 +102,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     disconnects the account; `punch pull` stores the task lists and tasks of the account, the task
     lists in the order the store holds, and replaces the demo by them; it refuses, with the status
     1, to replace a change made on this machine since the last pull, a task added, a task list added
-    or deleted included, unless `--force` is given. `punch --version` prints the version of the
+    or deleted included, unless `--force` is given. `punch status` prints one line for each of
+    those changes, marked + for an added task or task list, ~ for a changed one and - for a deleted
+    one, or one line that says there is none or no pull to compare with, and exits 0; it reads the
+    store alone, writes nothing and sends nothing. `punch --version` prints the version of the
     installed package. Any other argument is a usage error (exit 2).
     """
     out = partial(print, flush=True)
@@ -123,6 +131,13 @@ def main(argv: Sequence[str] | None = None) -> None:
                 now=time.time,
                 out=out,
                 force=args.force,
+            )
+        )
+    if command == "status":
+        sys.exit(
+            run_status(
+                lambda: load_store(settings.store_path, read_text=read_text_file),
+                out=out,
             )
         )
     if command == "logout":
