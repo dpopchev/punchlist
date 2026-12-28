@@ -24,3 +24,13 @@ invariants = [
     "with no stored token it says to run punch login, and with a store never pulled it says to pull first, each with the exit status 1 and reaching no address",
     "without the option --dry-run the command does the same and then says in one line that sending to Google is not built yet, with the exit status 1",
 ]
+
+[[tasks]]
+id = "T-0224"
+state = "backlog"
+title = "Add the functional tests of punch push with its dry-run option"
+description = "Writes the criterion of S-0054 as functional tests that run the real command against a stand-in server on the loopback, with an invented token, an invented client file and an invented store, all under one strict mark of an expected failure that the last Task removes. They hold: the lines of the status and the exit status 0 of a dry run while Google holds what the last pull stored, with no write request and the store file unchanged; the one line and the exit status 1 while Google holds a change not yet pulled; the line of no login and the line of a store never pulled, each with the exit status 1 and no request; the line of a plain push that says sending to Google is not built yet, with the exit status 1. No test reaches an address other than the loopback, and none opens a browser.\nFiles it changes:\ntests/functional/test_push.py\nRead only: tests/functional/test_status.py, tests/cli/test_pull_command.py, src/punchlist/cli.py\nOut of bounds: every source module, the README, the tests of the status and of the pull."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_push.py, the criterion of S-0054 as functional tests under one strict mark of an expected failure"
+created = 2026-12-28 16:20:45+00:00
