@@ -1,0 +1,22 @@
+id = "S-0047"
+state = "backlog"
+title = "A setting decides whether completed tasks are shown in the view, those Google marks hidden included"
+description = "Asked by the developer on 2026-12-28 after his first pull from his own account: a task list of completed tasks showed none of them, and he wants to browse the completed tasks that come with a pull; punch should have a configuration that says whether the completed tasks are hidden or not. The tree was shown and agreed the same day. The cause: Google marks hidden the tasks completed in its own clients, the pull stores them, and the view leaves out every hidden task since S-0020 (S-0020#2), a rule he agreed on 2026-12-25 without knowing what Google marks hidden. That Google marks them so is from the memory of the coordinator and from F-0002#2 (completed tasks of the Google clients come only with showHidden), not from a count of his store. The setting is show_completed in the config file of the user, PUNCHLIST_SHOW_COMPLETED in the environment, true as shipped. This replaces the part of S-0020#2 that shows no hidden task at all; the place of the completed tasks below the open ones (S-0033) and the setting after_done stay. Left out: a key that shows and hides the completed tasks for one run, a heading over the completed tasks, any change of what the pull stores, and the tour of the demo."
+about = [
+    "view",
+    "column",
+    "task",
+    "setting",
+]
+complexity = "medium"
+created = 2026-12-28 08:47:46+00:00
+amends = "S-0020"
+
+[criterion]
+given = "a store pulled from an account, with a task list that holds open tasks and completed tasks, some of the completed ones marked hidden by Google"
+when = "punch runs"
+invariants = [
+    "with the shipped default of the setting show_completed, true, every completed task is shown marked as done below the open ones, those Google marks hidden too, in the column of the tasks, in the detail and on the bottom edge of the frame",
+    "with the setting at false no completed task is shown; x on an open task takes it out of the column of the tasks and u brings it back, and the store keeps every task",
+    "x on a completed task that Google marked hidden opens it and it stays shown; a hidden task that is not completed stays hidden; any other value of the setting is refused in one line that names it, before the view opens, with the exit status 1",
+]
