@@ -27,7 +27,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0230"
-state = "started"
+state = "completed"
 title = "Add the functional guard of the tour step that nests a task"
 description = "Adds the functional test of the criterion of S-0039: the first run of punch with no store file, the keys pressed in the view, and the tasks the view draws, which must hold the step that nests a task on its row in the task list Full task, the ninth row, selected with j eight times. The test carries one strict mark of an expected failure, so it passes as an expected failure while the demo has no such step; the Task that adds the step removes the mark, and until then the landing gate refuses the work item. Every line of the new file is within 100 columns from the start, its docstring included.\nFiles it changes:\ntests/functional/test_nest_tour.py\nRead only: tests/functional/test_detail_edit_tour.py\nOut of bounds: the step and its notes, the demo module, the model tests of the demo, the keys of the other steps, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_nest_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -35,6 +35,8 @@ guard = true
 expected_output = "tests/functional/test_nest_tour.py, the functional test of the criterion of S-0039 under one strict mark of an expected failure"
 created = 2026-12-28 18:03:45+00:00
 started = 2026-12-28 18:04:34+00:00
+completed = 2026-12-28 18:06:20+00:00
+commit = "37a93999e9446a869af3539ae53fc41f0309ac45"
 
 [[tasks]]
 id = "T-0231"
