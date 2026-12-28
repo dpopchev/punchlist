@@ -19,10 +19,7 @@ from punchlist.sync import Sync
 from punchlist.view_app import ViewApp
 
 _STORE_PATH = Path("/fake/data/store.json")
-# The step that edits the detail is not in the demo yet: the Task that adds it removes this mark.
-_NOT_YET = pytest.mark.xfail(strict=True, reason="the demo holds no step that edits the detail")
-
-pytestmark = [pytest.mark.functional, _NOT_YET]
+pytestmark = pytest.mark.functional
 
 
 def _first_run_tasks(keys: Sequence[str]) -> str:

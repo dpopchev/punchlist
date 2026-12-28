@@ -71,7 +71,8 @@ def _start_here() -> StoredList:
                 4,
                 "Press Enter: detail",
                 "Enter, like l, moves the focus one column to the right: onto the detail.\n"
-                "A long detail scrolls with j and k.\n"
+                "With the focus on the detail, j and k move between its title, notes and due "
+                "date.\n"
                 "Press h to leave it.",
             ),
             _step(
@@ -230,6 +231,17 @@ def _full_task() -> StoredList:
             _step(
                 key,
                 9,
+                "Press i: edit detail",
+                "From the tasks, l moves onto the detail; j and k move between its title, notes "
+                "and due date.\n"
+                "With the focus on a field, i or Enter edits it: the title and the due date are "
+                "typed on the row at the bottom.\n"
+                "The notes open in the editor the variable EDITOR names.\n"
+                "Enter saves the day typed, and Esc leaves the row.",
+            ),
+            _step(
+                key,
+                10,
                 "Next: list Empty",
                 "Press h, then j until Empty is selected.\n"
                 "A task list can hold no task. Press l there: it steps into the empty tasks, "
