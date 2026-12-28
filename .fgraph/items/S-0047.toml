@@ -62,13 +62,15 @@ commit = "2cdf463993eca2c92778295fb82d4d0d76ea2ad0"
 
 [[tasks]]
 id = "T-0216"
-state = "started"
+state = "completed"
 title = "Keep the rows and the selection of the view by the setting"
 description = "The model of the view holds a field that says whether completed tasks are shown, true where it is not given, and passes it to every function that takes a row: the column of the tasks, the selected task, the detail, the title on the bottom edge, and x, dd, o and O, the angle keys, the moves by J and K and the undo. With the field false, x on an open task takes it out of the column: the task that took its row is selected, the last row when it stood last, the first when none is left, with the title of the detail selected; what follows a done task has nothing to follow then and behaves as stay; u restores the view and the store as before. Tests first, each seen failing: the rows, the selection, the detail and the bottom edge under true and under false, x on an open task under false at the first, a middle and the last row, x on a completed hidden task under true, and u after each. One helper of the tests of the fields of the detail takes two named numbers where it took loose keywords, since the type checker refuses a number for the new boolean field. Each docstring the change makes untrue is corrected. One assert per test, the marker of the neighbours.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_show_completed.py\ntests/view/test_detail_fields.py\nRead only: src/punchlist/task.py, src/punchlist/store.py\nOut of bounds: the app, the entry module, the settings, the demo, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_show_completed.py tests/view/test_detail_fields.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the field of the view that says whether completed tasks are shown, read by every row it takes"
 created = 2026-12-28 10:25:45+00:00
 started = 2026-12-28 11:23:20+00:00
+completed = 2026-12-28 11:30:21+00:00
+commit = "0066ea28ea08cbe02584180477b237245a1f2fb2"
 
 [[tasks]]
 id = "T-0217"
