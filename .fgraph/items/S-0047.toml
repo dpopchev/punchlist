@@ -25,13 +25,14 @@ invariants = [
 
 [[tasks]]
 id = "T-0213"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of the setting show_completed"
 description = "Add the criterion of this work item as functional tests, through the app of the view with the test driver of Textual in a terminal of 80 by 24 and a fake save that keeps what is saved, and through the real command in a subprocess in a throwaway folder for the refusal. The invented store: two open tasks, a completed task, two tasks completed and marked hidden, and an open task marked hidden. One class per fact: with no value and with true every completed task has a row marked as done below the open ones, the hidden completed ones too, the detail says done and the bottom edge names the selected one, and the open hidden task has no row; with false no completed task has a row, x on an open task takes it out and selects the task that took its row, u brings it back, and what is saved keeps every task; x on a completed hidden task opens it and it keeps a row; a value that is no boolean ends the command with one line that names the setting and the exit status 1 before the view opens. Each scenario passes the value to the app as loose keywords, since the app takes no such keyword yet and the type checker must pass at this commit. Every test carries the one strict xfail mark of this work item, its definition line naming the Story. One assert per test, the marker functional. A guard Task: its one output is a test file whose marked tests count as passing.\nFiles it changes:\ntests/functional/test_show_completed.py\nRead only: tests/functional/conftest.py\nOut of bounds: every file of the source, the demo and its tests, every other test, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_show_completed.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_show_completed.py, the tests of the criterion through the app of the view and the real command, under one strict xfail mark of this work item"
 created = 2026-12-28 10:25:13+00:00
+started = 2026-12-28 10:26:46+00:00
 
 [[tasks]]
 id = "T-0214"
