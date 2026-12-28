@@ -1,5 +1,5 @@
 id = "S-0057"
-state = "backlog"
+state = "started"
 title = "punch push sends a task moved here, made a subtask or made a top-level task again"
 description = "The fourth of the interim steps of S-0049, agreed by the developer on 2026-12-28. Google changes the parent and the position of a task by its move method alone, and a task both completed and hidden can only go to the first place and is never nested (S-0049#2), so the push refuses such a move before it sends anything. The order of the tasks made here is pushed, as the developer agreed for F-0005. Every test and every run of an agent writes to a stand-in on the loopback, never to Google. Left out: any change of a task list, which S-0049 itself adds as the last step, and a move of a task to another task list."
 parent = "F-0005"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-28 16:19:58+00:00
+started = 2026-12-28 21:07:44+00:00
+agent = "sonnet-s0057"
 depends_on = [
     "S-0056",
 ]
