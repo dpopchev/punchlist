@@ -36,3 +36,19 @@ about = [
     "push",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the reference of the Google Tasks API says a push can send, read on 2026-12-28 by a fetch agent from the pages of the Task and TaskList resources and of their insert, patch, update, delete, move and list methods under developers.google.com/workspace/tasks/reference/rest/v1, quoted by it in short pieces and not read by the coordinator. A task: title, notes, status, due and completed are writable; hidden is read-only, set by Google for a task that \"had been marked completed when the task list was last cleared\", so a push sends no hidden flag and the clearing of it on this machine by S-0047 is of the view alone until the next pull; parent and position are output only and changed by the move method alone, with the new parent and the previous sibling, and a task both completed and hidden can only be moved to the first place and never nested; updated is output only; etag carries no mark. Methods: insert is a POST to the tasks of a list with the optional parent and previous, and returns the new task with the id Google gives it; patch is a PATCH of one task with patch semantics; delete is a DELETE with an empty answer; a task list is inserted, patched in its title alone and deleted, and the default task list cannot be deleted. Limits: 20,000 tasks not hidden per list, 100,000 in all, 2,000 subtasks per task, 2,000 lists; a listing gives 20 tasks a page, 100 at most. Every write takes the scope the login asks. Not on any page read, so open until a run against a real account, the developer's on a throwaway task list: what Google does with hidden and with the completed time when a completed task is set open again, the question of R-0003; what it sets when a task is marked completed with no completed time; what becomes of the subtasks of a deleted task and of the tasks of a deleted task list; whether the Tasks API takes If-Match and answers 412; any quota of requests. The guard of a push is therefore a comparison of what Google lists with the base before anything is sent, not a conditional request."
+noted = 2026-12-28 14:22:43+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "task",
+    "task-list",
+    "account",
+]
+supersedes = [
+    "S-0049#1",
+]
