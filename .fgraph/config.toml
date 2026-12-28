@@ -6,7 +6,7 @@
 # Turn the development on: a branch and a worktree per work item.
 enabled = true
 # The most work items started at once; none until set with fgraph config set.
-parallel = 1
+parallel = 3
 # How a landing merges: merge-commit, squash, fast-forward, pull-request.
 # merge = "merge-commit"
 # The command line a landing runs before main moves; none until set with fgraph config set.
