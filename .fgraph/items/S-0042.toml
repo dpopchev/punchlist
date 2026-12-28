@@ -19,6 +19,11 @@ depends_on = [
 filed_during = "S-0030"
 amends = "S-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0042 on 2026-12-28 in a clone of main at ed8bee0, the real punch in tmux on its own socket at 80 by 24 on a home folder with no store file, each sequence once, class CONFIRMS. Invariant 1: after l and j five times the step \"Press ?: the keys\" is selected, sixth of eight in Start here, its four lines of notes, Due and Status all drawn with three rows to spare; tried on fresh demos, ? opened the panel titled Keys from the task lists, from the tasks and from the detail; j reached its last line, \"j k  Scroll this list down or up\", and k came back to a frame identical to the first; closing with ?, with Esc and with q each gave the frame from before the panel, punch still running after q; with the panel open x, dd, J, o, i and l changed nothing, the store file byte for byte the fresh demo; a q with no panel open left with exit 0. Invariant 2: the demo store written at ed8bee0 against the one its first parent 2e73e0c writes differs in Start here alone, 8 tasks against 7: the new task under the id and position Press q: leave had, and that step and Get your own tasks under the next ids and positions with their titles and notes unchanged; Arrange, Full task and Empty are identical, every title and the whole notes read. No Traceback. The coordinator read the kept frame of the step, the frame of the end of the panel and the comparison of the two stores. Limits: a first try with 40 quick presses of j stopped short of the end of the panel and 60 presses with a longer wait reached it, read by the runner as its own key timing; the panel itself says that j and k scroll it, where the step says they go down and up through it; a demo store that already exists is not rewritten, so the step shows on a first run alone."
+on = 2026-12-28 20:06:23+00:00
+
 [criterion]
 given = "a home folder with no store file"
 when = "punch runs"
