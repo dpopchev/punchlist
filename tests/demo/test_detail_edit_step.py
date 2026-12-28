@@ -49,9 +49,9 @@ class TestTheDetailStep:
         titles = _titles()
         assert titles[titles.index(_DETAIL_TITLE) - 1] == "Press u: undo"
 
-    def test_it_stands_just_before_the_step_that_leads_to_empty(self) -> None:
+    def test_it_stands_just_before_the_step_that_nests_a_task(self) -> None:
         titles = _titles()
-        assert titles[titles.index(_DETAIL_TITLE) + 1] == "Next: list Empty"
+        assert titles[titles.index(_DETAIL_TITLE) + 1] == "> and <: subtask"
 
     def test_its_notes_say_l_from_the_tasks_moves_onto_the_detail(self) -> None:
         assert "From the tasks, l moves onto the detail;" in _detail_notes()
