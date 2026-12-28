@@ -1,5 +1,5 @@
 id = "U-0019"
-state = "backlog"
+state = "started"
 title = "The docstring of the editor command says when the variable EDITOR is read as the entry point reads it"
 description = "Filed during U-0012 by the coordinator on 2026-12-28 from the report of the drafter haiku-u0012, a reading of the code at e42bfe3 and no run: the docstring of the function of the settings module that gives the command of the editor says the variable is read at each call, while the entry point calls it once when it wires the view, and after U-0012 a second time at the same moment for the refusal. The behavior is as wanted; the wording is off. Left out: reading the variable again at each edit, and the variable VISUAL."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 07:22:23+00:00
+started = 2026-12-28 23:02:34+00:00
+agent = "haiku-u0019"
 filed_during = "U-0012"
 
 [criterion]
