@@ -307,6 +307,36 @@ with no question. A store that cannot be read gives the line `punch` gives for i
 It reads the store file and nothing else: it changes no byte of it, creates none, asks for no login
 and reaches no address, with a token stored or without.
 
+## The push of the changes made here
+
+`punch push --dry-run` shows what a push would send to Google and sends nothing. It reads the task
+lists and tasks of the account, holds them against what the last pull stored, and while Google
+holds just that it prints the lines `punch status` prints for the same store and exits with the
+status 0. This version sends nothing yet: `punch push` runs the same way, prints the same lines and
+then the line `Nothing pushed: sending to Google is not built yet.`, with the status 1.
+
+While Google holds a change the last pull did not bring, both print the one line
+`Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.`, with the count of the
+changes and `changes` for more than one, and exit with the status 1, as git refuses a push that is
+no fast-forward. A change at Google is a task given another title, other notes, another due date,
+another status, another parent or another position there, a task added or deleted there, a task
+list given another title there, and a task list added or deleted there with one more for each of
+its tasks; it counts whatever was done on this machine, so a task deleted on both sides counts one.
+A task Google hid when its completed tasks were cleared, and a completed time Google set, count
+none. `punch pull` still refuses to replace a change made on this machine, so with changes on both
+sides the one way on today is `punch pull --force`, which drops the changes made here, or else to
+undo the changes at Google there. Google is read once, before anything is sent: a change made at
+Google between that reading and the sending is not seen, since Google Tasks takes no condition on a
+write that the push could use.
+
+With no login stored it prints `No login is stored. Run punch login first.`, for a store that holds
+no pull, as the demo, `Nothing pushed: no pull is recorded in this store to compare with. Run punch
+pull first.`, each with the status 1 and no request sent; with no change since the last pull it
+prints `No change since the last pull.`, exits 0 and sends no request. A read of Google that fails
+says so in one line, `Nothing pushed: the task lists and tasks of Google could not be read:` and its
+cause, with the status 1. The push renews an expired login as the pull does, and changes no byte of
+the store file.
+
 ## Install
 
 `make install` builds the wheel of this checkout and installs it with `uv tool install`, so `punch`

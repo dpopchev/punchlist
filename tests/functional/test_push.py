@@ -36,10 +36,7 @@ from punchlist.task import Task, TaskStatus, based_tasks, task_to_json
 from punchlist.task_list import TaskList
 from punchlist.token import Token, token_to_text
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="S-0054: punch push is not there yet"),
-]
+pytestmark = pytest.mark.functional
 
 _CHANGES = (
     "+ Echo (Errands)\n"
@@ -368,3 +365,31 @@ class TestAReadOfGoogleThatFails:
 
     def test_no_byte_of_the_store_file_is_changed(self, ran: _Run) -> None:
         assert ran.left_the_store_as_it_was(1)
+
+
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeHoldsTheSectionOnThePush:
+    def test_its_heading(self) -> None:
+        assert " ## The push of the changes made here " in _README
+
+    def test_the_option_that_sends_nothing(self) -> None:
+        assert "`punch push --dry-run` shows what a push would send" in _README
+
+    def test_the_line_of_a_push_while_sending_is_not_built(self) -> None:
+        assert _NOT_SENT.strip() in _README
+
+    def test_the_line_of_the_refusal(self) -> None:
+        assert _PULL_FIRST.strip() in _README
+
+    def test_the_line_of_a_store_never_pulled(self) -> None:
+        assert _NEVER_PULLED.strip() in _README
+
+    def test_the_way_on_with_changes_on_both_sides(self) -> None:
+        assert "the one way on today is `punch pull --force`" in _README
+
+    def test_the_change_at_google_that_is_not_seen(self) -> None:
+        assert "a change made at Google between that reading and the sending is not seen" in _README
