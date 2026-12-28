@@ -28,7 +28,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0208"
-state = "started"
+state = "completed"
 title = "Add the functional guard of the tour step that edits the detail"
 description = "Adds the functional test of the criterion of S-0038, in the functional layer: the first run of punch with no store file, the keys pressed in the view, and the tasks the view draws, which must hold the step that edits the detail on its row in Full task, the eighth row, selected with j seven times. The test carries one strict xfail mark, so it passes as xfailed while the demo has no such step; the Task that adds the step removes the mark, and until then the landing gate refuses the work item.\nFiles it changes:\ntests/functional/test_detail_edit_tour.py\nOut of bounds: the step and its notes, the demo module, the model tests of the demo, the keys of the other steps, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_detail_edit_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -36,6 +36,8 @@ guard = true
 expected_output = "tests/functional/test_detail_edit_tour.py, the functional test of the criterion of S-0038 under one strict xfail mark"
 created = 2026-12-28 06:01:23+00:00
 started = 2026-12-28 06:02:15+00:00
+completed = 2026-12-28 06:03:00+00:00
+commit = "459642fac6e54cbb53aa9c32bbda996336b4d868"
 
 [[tasks]]
 id = "T-0209"
