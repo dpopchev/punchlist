@@ -303,21 +303,17 @@ class TestAnyOtherValueOfTheSetting:
     def ran(self, tmp_path: Path) -> subprocess.CompletedProcess[str]:
         return _punch(tmp_path, PUNCHLIST_SHOW_COMPLETED="maybe")
 
-    @_NOT_YET
     def test_it_is_refused_with_a_line_that_names_the_variable(
         self, ran: subprocess.CompletedProcess[str]
     ) -> None:
         assert ran.stdout.startswith(_BAD_VALUE)
 
-    @_NOT_YET
     def test_the_refusal_is_one_line(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert ran.stdout.count("\n") == 1
 
-    @_NOT_YET
     def test_the_exit_status_is_1(self, ran: subprocess.CompletedProcess[str]) -> None:
         assert ran.returncode == 1
 
-    @_NOT_YET
     def test_the_view_does_not_open_so_no_store_file_is_written(
         self, tmp_path: Path, ran: subprocess.CompletedProcess[str]
     ) -> None:

@@ -17,3 +17,7 @@ login_wait_seconds = 300.0
 # after_done is stay or follow: after x moves a task between the open and the completed ones,
 # the selection stays on the row (the next task is selected) or goes with the task.
 after_done = "stay"
+# show_completed is true or false: whether the completed tasks are shown, those Google marks
+# hidden included (it marks hidden what its own clients complete). With false none is shown, and x
+# on an open task takes it out of the column; u brings it back.
+show_completed = true
