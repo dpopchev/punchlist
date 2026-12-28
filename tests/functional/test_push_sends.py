@@ -25,8 +25,6 @@ from punchlist.store import (
     pulled_store,
     with_added_list,
     with_dated_task,
-    with_indented_task,
-    with_moved_down_task,
     with_noted_task,
     with_removed_list,
     with_retitled_list,
@@ -254,10 +252,6 @@ class _Refused:
 
 
 _OTHER_KINDS: dict[str, Callable[[Store], Store]] = {
-    "a task moved": lambda store: with_moved_down_task(store, 0, 0),
-    "a task made a subtask or a top-level task again": lambda store: with_indented_task(
-        store, 0, 1
-    ),
     "a task list added": lambda store: with_added_list(
         store, 1, title="Fresh", list_id="local-fresh", below=True
     ),
@@ -302,7 +296,7 @@ class TestTheReadmeSaysWhatAPushSends:
         assert f"`{_STOPPED.strip()}`" in _README
 
     def test_the_line_of_a_kind_not_built_yet(self) -> None:
-        assert "`Nothing pushed: sending a task moved is not built yet.`" in _README
+        assert "`Nothing pushed: sending a task list renamed is not built yet.`" in _README
 
     def test_a_task_opened_again_is_sent_with_no_completed_time(self) -> None:
         assert "a task opened again is sent open with no completed time" in _README

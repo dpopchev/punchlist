@@ -11,6 +11,7 @@ Each scenario runs the command once per class. No test reaches Google or opens a
 import subprocess
 from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
 from google_standin import Google, Punch, machine, serving, task_path, tasks_path
@@ -29,10 +30,7 @@ from punchlist.store import (
 from punchlist.task import Task, TaskStatus, arranged_tasks
 from punchlist.task_list import TaskList
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="S-0057: punch push sends no task moved yet"),
-]
+pytestmark = pytest.mark.functional
 
 
 def _task(
@@ -349,3 +347,49 @@ class TestAStoreThatAlsoHoldsATaskListRenamed:
             [],
             1,
         )
+
+
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeSaysWhatAPushSendsOfTasksMoved:
+    def test_that_a_task_moved_is_moved_at_google_by_its_move_method(self) -> None:
+        assert "is moved at Google by its move method" in _README
+
+    def test_that_a_task_moved_past_several_siblings_is_one_request(self) -> None:
+        assert "a task moved past several siblings is one request" in _README
+
+    def test_that_two_tasks_that_exchanged_places_are_one_request(self) -> None:
+        assert "two tasks that exchanged places are one request" in _README
+
+    def test_that_a_task_made_a_subtask_is_always_moved(self) -> None:
+        assert "A task made a subtask or a top-level task again is always moved" in _README
+
+    def test_that_a_task_moved_and_changed_is_moved_first(self) -> None:
+        assert "a task both moved and changed is moved first and patched after" in _README
+
+    def test_that_the_count_is_the_count_of_requests(self) -> None:
+        assert "is the count of requests, not of the lines of `punch status`" in _README
+
+    def test_the_line_that_refuses_a_task_completed_and_hidden(self) -> None:
+        assert f"`{_REFUSED.strip()}`" in _README
+
+    def test_that_google_may_give_other_siblings_new_positions(self) -> None:
+        assert "Google may give other siblings new positions" in _README
+
+    def test_that_the_tasks_kept_in_place_take_the_position_google_holds(self) -> None:
+        assert "the tasks that stayed in place take the position Google holds them at" in _README
+
+    def test_the_line_of_a_push_with_no_request_to_send(self) -> None:
+        assert "prints `Sent 0 changes to Google.`" in _README
+
+    def test_that_a_push_stopped_midway_may_leave_a_task_at_another_place(self) -> None:
+        assert "at another place than the view drew it" in _README
+
+    def test_the_line_of_a_kind_not_built_yet_names_a_task_list_renamed(self) -> None:
+        assert "`Nothing pushed: sending a task list renamed is not built yet.`" in _README
+
+    def test_that_the_view_says_punch_push_sends_a_task_made_a_subtask(self) -> None:
+        assert "`punch push` sends the change, and `punch pull` refuses first" in _README

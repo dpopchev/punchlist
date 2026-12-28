@@ -23,8 +23,8 @@ from punchlist.store import (
     pulled_store,
     with_added_task,
     with_indented_task,
-    with_moved_down_task,
     with_removed_task,
+    with_retitled_list,
     with_retitled_task,
 )
 from punchlist.task import Task, TaskStatus
@@ -275,15 +275,15 @@ class TestAPushThatFailsMidway:
 
 @dataclass
 class _Refused:
-    """A push over a store that holds a task moved too, with the stand-in it ran against."""
+    """A push over a store that holds a task list renamed too, with the stand-in it ran against."""
 
     google: Google
     push: subprocess.CompletedProcess[str]
 
     def line_is_the_kind_not_built_yet(self) -> bool:
-        """Whether the last line of the push names a task moved as not built yet."""
+        """Whether the last line of the push names a task list renamed as not built yet."""
         last = self.push.stdout.splitlines()[-1:]
-        return last == ["Nothing pushed: sending a task moved is not built yet."]
+        return last == ["Nothing pushed: sending a task list renamed is not built yet."]
 
     def refused_with_one_and_no_write(self) -> bool:
         """Whether the push ended on that line with the status 1 and asked the stand-in nothing
@@ -294,16 +294,18 @@ class _Refused:
 
 @pytest.fixture(scope="class")
 def refused(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Refused]:
-    """A push of the changed store with a task moved made too."""
+    """A push of the changed store with a task list renamed made too."""
     for google in _account():
         punch = machine(
-            google, tmp_path_factory.mktemp("push"), with_moved_down_task(_changed_store(), 1, 0)
+            google, tmp_path_factory.mktemp("push"), with_retitled_list(_changed_store(), 1, "Now")
         )
         yield _Refused(google, punch("push"))
 
 
-class TestAStoreThatAlsoHoldsATaskMoved:
-    def test_its_last_line_says_a_task_moved_is_not_built_yet(self, refused: _Refused) -> None:
+class TestAStoreThatAlsoHoldsATaskListRenamed:
+    def test_its_last_line_says_a_task_list_renamed_is_not_built_yet(
+        self, refused: _Refused
+    ) -> None:
         assert refused.line_is_the_kind_not_built_yet()
 
     def test_it_sends_nothing_and_makes_no_task_and_ends_with_the_status_one(
@@ -373,8 +375,8 @@ class TestTheReadmeSaysWhatAPushSendsOfTasksAddedAndDeleted:
     def test_that_a_push_run_again_makes_no_second_task(self) -> None:
         assert "a push run again sends nothing and makes no second task" in _README
 
-    def test_the_line_of_a_kind_not_built_yet_names_a_task_moved(self) -> None:
-        assert "`Nothing pushed: sending a task moved is not built yet.`" in _README
+    def test_the_line_of_a_kind_not_built_yet_names_a_task_list_renamed(self) -> None:
+        assert "`Nothing pushed: sending a task list renamed is not built yet.`" in _README
 
     def test_the_line_of_a_push_stopped_at_a_task_added(self) -> None:
         assert f"`{_STOPPED_AT_AN_ADD.strip()}`" in _README
