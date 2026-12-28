@@ -1,6 +1,6 @@
-"""The plan of a push: the operations it sends in order, and the kinds of change it cannot send."""
+"""The plan of a push: the operations it sends for the tasks changed here, in order."""
 
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from dataclasses import replace
 
 import pytest
@@ -8,27 +8,23 @@ import pytest
 from punchlist.push import (
     DeleteTask,
     InsertTask,
+    MoveTask,
     Operation,
     PatchTask,
     PushPlan,
-    UnsentKind,
     operation_line,
     push_plan,
-    unsent_refusal,
     with_given_id,
 )
 from punchlist.store import (
     Store,
     StoredList,
     pulled_store,
-    with_added_list,
     with_added_task,
     with_dated_task,
     with_inserted_task,
     with_noted_task,
-    with_removed_list,
     with_removed_task,
-    with_retitled_list,
     with_retitled_task,
     with_toggled_task,
 )
@@ -70,6 +66,7 @@ def _ids(plan: PushPlan) -> list[str]:
     return [
         operation.entry.id if isinstance(operation, DeleteTask) else operation.task.id
         for operation in plan.operations
+        if isinstance(operation, PatchTask | InsertTask | MoveTask | DeleteTask)
     ]
 
 
@@ -91,11 +88,8 @@ class TestAStoreOfTasksChangedInTheirFields:
     ) -> None:
         assert _ids(plan) == ["a", "b", "c", "f", "e"]
 
-    def test_no_kind_is_left_unsent(self, plan: PushPlan) -> None:
-        assert plan.unsent == ()
-
     def test_a_patch_names_its_task_list(self, plan: PushPlan) -> None:
-        assert [operation.list_id for operation in plan.operations] == [
+        assert [_patch(plan, index).list_id for index in range(len(plan.operations))] == [
             "l1",
             "l1",
             "l1",
@@ -112,77 +106,15 @@ class TestAStoreOfTasksChangedInTheirFields:
 
 class TestAStoreWithNothingToSend:
     def test_a_pulled_store_gives_an_empty_plan(self) -> None:
-        assert push_plan(_PULLED) == PushPlan((), ())
+        assert push_plan(_PULLED) == PushPlan(())
 
     def test_a_store_never_pulled_gives_an_empty_plan(self) -> None:
         store = Store((StoredList(TaskList("l1", "Errands", ""), _ERRANDS),))
-        assert push_plan(store) == PushPlan((), ())
+        assert push_plan(store) == PushPlan(())
 
     def test_a_change_given_back_gives_an_empty_plan(self) -> None:
         store = with_retitled_task(with_retitled_task(_PULLED, 0, 0, "Alpha now"), 0, 0, "Alpha")
-        assert push_plan(store) == PushPlan((), ())
-
-
-_KINDS: dict[UnsentKind, Callable[[Store], Store]] = {
-    UnsentKind.LIST_ADDED: lambda store: with_added_list(
-        store, 0, title="Fresh", list_id="local-fresh", below=True
-    ),
-    UnsentKind.LIST_RENAMED: lambda store: with_retitled_list(store, 0, "Errands now"),
-    UnsentKind.LIST_DELETED: lambda store: with_removed_list(store, 1),
-}
-
-
-class TestAChangeOfAKindNotBuiltYet:
-    @pytest.mark.parametrize("kind", list(_KINDS))
-    def test_it_is_named_as_its_kind(self, kind: UnsentKind) -> None:
-        assert push_plan(_KINDS[kind](_PULLED)).unsent == (kind,)
-
-    def test_a_task_list_made_here_with_a_task_is_that_kind_alone_and_sends_no_insert(self) -> None:
-        store = with_added_list(_PULLED, 0, title="Fresh", list_id="local-fresh", below=True)
-        store = with_added_task(store, 1, 0, title="Golf", task_id="local-golf", below=True)
-        assert push_plan(store) == PushPlan((), (UnsentKind.LIST_ADDED,))
-
-    def test_the_kinds_come_once_each_in_their_order(self) -> None:
-        store = with_added_list(_PULLED, 0, title="Fresh", list_id="local-fresh", below=True)
-        store = with_removed_list(with_retitled_list(store, 0, "Errands now"), 2)
-        assert push_plan(store).unsent == (
-            UnsentKind.LIST_ADDED,
-            UnsentKind.LIST_RENAMED,
-            UnsentKind.LIST_DELETED,
-        )
-
-    def test_a_task_added_and_a_task_deleted_are_no_kind_not_built_yet(self) -> None:
-        store = with_added_task(
-            with_removed_task(_PULLED, 0, 2), 0, 0, title="Golf", task_id="local-golf", below=True
-        )
-        assert push_plan(store).unsent == ()
-
-
-def _plan(*kinds: UnsentKind) -> PushPlan:
-    """A plan with no operation that holds those kinds."""
-    return PushPlan((), kinds)
-
-
-class TestTheRefusalOfTheKindsNotBuiltYet:
-    def test_a_plan_with_none_is_not_refused(self) -> None:
-        assert unsent_refusal(push_plan(_sendable())) is None
-
-    def test_one_kind_is_named_alone(self) -> None:
-        assert unsent_refusal(_plan(UnsentKind.LIST_ADDED)) == (
-            "Nothing pushed: sending a task list added is not built yet."
-        )
-
-    def test_two_kinds_are_named_with_and(self) -> None:
-        assert unsent_refusal(_plan(UnsentKind.LIST_ADDED, UnsentKind.LIST_RENAMED)) == (
-            "Nothing pushed: sending a task list added and a task list renamed is not built yet."
-        )
-
-    def test_three_kinds_are_named_with_commas_and_and(self) -> None:
-        plan = _plan(UnsentKind.LIST_ADDED, UnsentKind.LIST_RENAMED, UnsentKind.LIST_DELETED)
-        assert unsent_refusal(plan) == (
-            "Nothing pushed: sending a task list added, a task list renamed and a task list "
-            "deleted is not built yet."
-        )
+        assert push_plan(store) == PushPlan(())
 
 
 class TestThePatchOfOneTask:
@@ -230,9 +162,6 @@ class TestATaskAddedHere:
 
     def test_it_is_one_insert(self, plan: PushPlan) -> None:
         assert _ids(plan) == ["local-golf"]
-
-    def test_no_kind_is_left_unsent(self, plan: PushPlan) -> None:
-        assert plan.unsent == ()
 
     def test_it_follows_the_sibling_above_it(self, plan: PushPlan) -> None:
         assert _insert(plan, 0).previous == "b"
@@ -307,9 +236,6 @@ class TestATaskDeletedHere:
     def test_it_is_one_delete(self, plan: PushPlan) -> None:
         assert _ids(plan) == ["b"]
 
-    def test_no_kind_is_left_unsent(self, plan: PushPlan) -> None:
-        assert plan.unsent == ()
-
     def test_its_line_is_the_line_of_a_task_deleted(self, plan: PushPlan) -> None:
         assert operation_line(plan.operations[0]) == "- Bravo (Errands)"
 
@@ -333,9 +259,6 @@ class TestATaskDeletedWithItsSubtasks:
         self, plan: PushPlan
     ) -> None:
         assert _ids(plan) == ["s1", "s2", "a"]
-
-    def test_no_kind_is_left_unsent(self, plan: PushPlan) -> None:
-        assert plan.unsent == ()
 
 
 class TestTasksAddedChangedAndDeletedInTwoTaskLists:

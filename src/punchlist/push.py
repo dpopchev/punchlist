@@ -3,17 +3,18 @@ what Google lists now, shown as `punch status` shows them, and sent to Google.
 
 A push is refused, with nothing sent, while Google holds a change the last pull did not bring, as
 git refuses a push that is no fast-forward. Its plan is a reading of the store against its base,
-with no effect: it makes at Google each task added here, moves each task moved here or made a
-subtask or a top-level task again, sends the title, the notes, the due date and the status of each
-task changed here, and deletes each task deleted here, one request at a time, and refuses before
-it sends anything a store that holds a change of a kind it cannot send yet, or a move Google
-refuses. After each request the store takes what Google answered and is saved, so a push that stops
-midway keeps what was sent as sent and a push run again sends the rest.
+with no effect: task list by task list, it makes at Google each task list made here or sends the
+title of each task list renamed here, then makes each task added here, moves each task moved here
+or made a subtask or a top-level task again, sends the title, the notes, the due date and the
+status of each task changed here, and deletes each task deleted here; last it deletes each task
+list deleted here, one request at a time. It refuses before it sends anything a move Google
+refuses and the deletion of the default task list of Google. After each request the store takes
+what Google answered and is saved, so a push that stops midway keeps what was sent as sent and a
+push run again sends the rest.
 """
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
-from enum import StrEnum
 from pathlib import Path
 from typing import assert_never
 from urllib.parse import quote, urlencode
@@ -26,6 +27,7 @@ from punchlist.pull import PageError, read_account
 from punchlist.status import NO_CHANGE, change_line, status_lines
 from punchlist.store import (
     Change,
+    RemovedList,
     SaveStore,
     Store,
     StoredList,
@@ -36,10 +38,13 @@ from punchlist.store import (
     local_changes,
     never_pulled,
     unpulled_change_count,
+    with_deleted_list,
     with_deleted_task,
+    with_inserted_list,
     with_inserted_task,
     with_kept_positions,
     with_moved_task,
+    with_sent_list,
     with_sent_task,
 )
 from punchlist.task import (
@@ -52,7 +57,7 @@ from punchlist.task import (
     task_insert_json,
     task_patch_json,
 )
-from punchlist.task_list import TaskListError
+from punchlist.task_list import TaskList, TaskListError, task_list_from_json
 from punchlist.text_file import ReadText
 from punchlist.token import (
     REFUSAL_CAUSES,
@@ -72,12 +77,30 @@ NEVER_PULLED = (
 )
 
 
-class UnsentKind(StrEnum):
-    """The kinds of a change made here that this version cannot send, each as the push names it."""
+@dataclass(frozen=True)
+class InsertList:
+    """The making at Google of one task list made here: the task list as the store holds it, with
+    the id made on this machine, which the tasks added to it are planned under until
+    `with_given_list_id` gives them the id Google made."""
 
-    LIST_ADDED = "a task list added"
-    LIST_RENAMED = "a task list renamed"
-    LIST_DELETED = "a task list deleted"
+    task_list: TaskList
+
+
+@dataclass(frozen=True)
+class PatchList:
+    """The sending of the title of one task list renamed here: its id, its title here and the
+    title the last pull brought."""
+
+    list_id: str
+    list_title: str
+    base_title: str
+
+
+@dataclass(frozen=True)
+class DeleteList:
+    """The deletion at Google of one task list removed here, as the store remembers it."""
+
+    removed: RemovedList
 
 
 @dataclass(frozen=True)
@@ -138,17 +161,16 @@ class DeleteTask:
 
 
 # The operations a push sends, one request each.
-Operation = PatchTask | InsertTask | MoveTask | DeleteTask
+Operation = InsertList | PatchList | DeleteList | PatchTask | InsertTask | MoveTask | DeleteTask
 
 
 @dataclass(frozen=True)
 class PushPlan:
-    """What a push of the store sends, in order, the kinds of change it cannot send yet, each once,
-    in the order of `UnsentKind`, and the moves Google refuses, each as the change `punch status`
-    lists: a task both completed and hidden by Google that was moved or made a subtask here."""
+    """What a push of the store sends, in order, and the moves Google refuses, each as the change
+    `punch status` lists: a task both completed and hidden by Google that was moved or made a
+    subtask here."""
 
     operations: tuple[Operation, ...]
-    unsent: tuple[UnsentKind, ...]
     refused: tuple[Change, ...] = ()
 
 
@@ -322,38 +344,52 @@ def _planned_tasks(
     return [*placed, *patches, *_deletes(stored, base)], refused
 
 
+def _own_operation(stored: StoredList) -> list[Operation]:
+    """The operation of the task list itself: its insert when it was made here, the patch of its
+    title when it was renamed here, else none."""
+    if list_is_made_here(stored):
+        return [InsertList(stored.task_list)]
+    if list_is_renamed(stored) and stored.base_title is not None:
+        return [PatchList(stored.task_list.id, stored.task_list.title, stored.base_title)]
+    return []
+
+
 def push_plan(store: Store) -> PushPlan:
     """The plan of a push of the store: a reading of its changes against its base, with no effect.
 
-    The operations come task list by task list, in the order of the store, and in each as
+    The operations come task list by task list, in the order of the store, each with the operation
+    of the task list itself first (`_own_operation`) and then those of its tasks as
     `_planned_tasks` gives them, the order of the added, changed and deleted lines of `punch
-    status`. A task list with no base holds none; one made here is a kind not built yet, its tasks
-    with it, and so is one renamed and one removed here. A store with no change gives no operation,
-    no kind and no refused move, and so does a store never pulled.
+    status`; a task list made here holds an empty base, so each of its tasks is an insert after
+    the insert of the task list. The task lists removed here come last, one delete each in the
+    order they were removed, so a push stopped midway has deleted no task list while anything
+    else is left to send. A task list with no base holds none, and one made here and then removed
+    left nothing to send. A store with no change gives no operation and no refused move, and so
+    does a store never pulled.
     """
     operations: list[Operation] = []
     refused: list[Change] = []
-    kinds: set[UnsentKind] = {UnsentKind.LIST_DELETED} if store.removed else set()
     for stored in store.lists:
         if stored.base is None:
             continue
-        if list_is_made_here(stored):
-            kinds.add(UnsentKind.LIST_ADDED)
-            continue
-        if list_is_renamed(stored):
-            kinds.add(UnsentKind.LIST_RENAMED)
+        operations.extend(_own_operation(stored))
         planned, held = _planned_tasks(stored, stored.base)
         operations.extend(planned)
         refused.extend(held)
-    return PushPlan(
-        tuple(operations), tuple(kind for kind in UnsentKind if kind in kinds), tuple(refused)
-    )
+    operations.extend(DeleteList(gone) for gone in store.removed)
+    return PushPlan(tuple(operations), tuple(refused))
 
 
 def operation_line(operation: Operation) -> str:
-    """The line `punch status` prints for the change the operation sends: + for a task made, ~
-    for one patched or moved and - for one deleted."""
+    """The line `punch status` prints for the change the operation sends: + for a task or a task
+    list made, ~ for one patched or moved and - for one deleted."""
     match operation:
+        case InsertList():
+            return change_line(Change(Mark.ADDED, operation.task_list.title, None))
+        case PatchList():
+            return change_line(Change(Mark.CHANGED, operation.list_title, None))
+        case DeleteList():
+            return change_line(Change(Mark.DELETED, operation.removed.title, None))
         case PatchTask() | MoveTask():
             return change_line(Change(Mark.CHANGED, operation.task.title, operation.list_title))
         case InsertTask():
@@ -388,6 +424,39 @@ def with_given_id(
     )
 
 
+def with_given_list_id(
+    operations: Sequence[Operation], local_id: str, made_id: str
+) -> tuple[Operation, ...]:
+    """The operations of the tasks of the task list `local_id`, made on this machine, as naming
+    the id `made_id` Google made for it, so its tasks are made in the task list Google made.
+
+    The operations of every other task list, and those of the task lists themselves, are as they
+    were.
+    """
+    return tuple(
+        replace(operation, list_id=made_id)
+        if isinstance(operation, PatchTask | InsertTask | MoveTask | DeleteTask)
+        and operation.list_id == local_id
+        else operation
+        for operation in operations
+    )
+
+
+def default_list_refusal(store: Store, default_id: str) -> str | None:
+    """The one line that refuses a push that would delete the default task list of Google, the
+    task list of the id `default_id`, None when no task list removed here is it.
+
+    Google keeps the default task list of a user and its reference says it cannot be deleted, so
+    the push sends nothing rather than a delete whose answer the reference does not give. The line
+    names the task list as `punch status` lists it without its mark.
+    """
+    gone = next((each for each in store.removed if each.id == default_id), None)
+    if gone is None:
+        return None
+    named = change_line(Change(Mark.DELETED, gone.title, None)).removeprefix(f"{Mark.DELETED} ")
+    return f"Nothing pushed: the default task list of Google cannot be deleted: {named}."
+
+
 def refused_line(plan: PushPlan) -> str | None:
     """The one line that refuses a push whose plan holds a move Google refuses, None when none.
 
@@ -401,18 +470,6 @@ def refused_line(plan: PushPlan) -> str | None:
         "Nothing pushed: a task both completed and hidden by Google cannot be moved or made a "
         f"subtask: {named}."
     )
-
-
-def unsent_refusal(plan: PushPlan) -> str | None:
-    """The one line that refuses a push whose plan holds a kind not built yet, None when none.
-
-    It names each kind, the last after `and`.
-    """
-    if not plan.unsent:
-        return None
-    words = [kind.value for kind in plan.unsent]
-    named = words[0] if len(words) == 1 else f"{', '.join(words[:-1])} and {words[-1]}"
-    return f"Nothing pushed: sending {named} is not built yet."
 
 
 def _changes(count: int) -> str:
@@ -462,6 +519,22 @@ def unsaved_line(sent: int, left: Sequence[Operation], cause: str) -> str:
     )
 
 
+def lists_url(api_url: str) -> str:
+    """The address of the task lists of the user, which the POST that makes a task list goes to."""
+    return f"{api_url}/users/@me/lists"
+
+
+def list_url(api_url: str, list_id: str) -> str:
+    """The address of one task list of the user, which its PATCH and its DELETE go to."""
+    return f"{lists_url(api_url)}/{quote(list_id, safe='')}"
+
+
+def default_list_url(api_url: str) -> str:
+    """The address of the default task list of the user, which a GET reads: `@default` names it
+    in a request, as the reference of Google says."""
+    return f"{lists_url(api_url)}/@default"
+
+
 def task_url(api_url: str, list_id: str, task_id: str) -> str:
     """The address of one task of a task list."""
     return f"{api_url}/lists/{quote(list_id, safe='')}/tasks/{quote(task_id, safe='')}"
@@ -499,22 +572,81 @@ def _answered_task(answer: Mapping[str, object]) -> Task:
     return task_from_json(dict(answer))
 
 
+def _deleted(send: SendJson, url: str, bearer: str) -> None:
+    """Send the DELETE of the address; a status that says it is gone already (404 or 410) is a
+    deletion. Raises HttpError for any other failure."""
+    try:
+        send(WriteMethod.DELETE, url, bearer, {})
+    except HttpError as error:
+        if error.status not in _GONE:
+            raise
+
+
+def _sent_list_operation(
+    store: Store,
+    operation: InsertList | PatchList | DeleteList,
+    *,
+    api_url: str,
+    bearer: str,
+    send: SendJson,
+) -> tuple[Store, str | None]:
+    """Send the operation of a task list; return the store that holds its answer and, for an
+    insert, the id Google made for the task list, None for any other.
+
+    An insert sends the title alone and takes the task list Google made in the place of the one
+    made here (`with_inserted_list`); a patch sends the title alone and takes the task list Google
+    answers (`with_sent_list`); a delete forgets the task list removed (`with_deleted_list`), and
+    a task list Google says is gone already (404 or 410) is a task list deleted. Raises HttpError
+    for a request that failed, and TaskListError for an answer that holds no task list, as one
+    with no id, another task list than the one patched, or the id of a task list the store holds.
+    """
+    match operation:
+        case InsertList():
+            answer = send(
+                WriteMethod.POST, lists_url(api_url), bearer, {"title": operation.task_list.title}
+            )
+            made = task_list_from_json(dict(answer))
+            inserted = with_inserted_list(store, operation.task_list.id, made)
+            if inserted is store:
+                raise TaskListError("the answer is of a task list the store holds already")
+            return inserted, made.id
+        case PatchList():
+            answer = send(
+                WriteMethod.PATCH,
+                list_url(api_url, operation.list_id),
+                bearer,
+                {"title": operation.list_title},
+            )
+            answered = task_list_from_json(dict(answer))
+            if answered.id != operation.list_id:
+                raise TaskListError("the answer is of another task list")
+            return with_sent_list(store, answered), None
+        case DeleteList():
+            _deleted(send, list_url(api_url, operation.removed.id), bearer)
+            return with_deleted_list(store, operation.removed.id), None
+        case _:
+            assert_never(operation)
+
+
 def _sent_operation(
     store: Store, operation: Operation, *, api_url: str, bearer: str, send: SendJson
 ) -> tuple[Store, str | None]:
     """Send the operation; return the store that holds its answer and, for an insert, the id
-    Google made for the task, None for any other.
+    Google made for the task or the task list, None for any other.
 
-    A patch takes the task Google answers in its place, in the store and in its base
-    (`with_sent_task`); an insert takes the task Google made in the place of the task made here,
-    with its entry (`with_inserted_task`); a move takes the parent and the position Google
-    answers, in the task and in its entry (`with_moved_task`); a delete takes the entry of the task
-    away (`with_deleted_task`), and a task Google says is gone already (404 or 410) is a task
-    deleted. Raises HttpError for a request that failed, and TaskError for an answer that holds no
-    task, another task than the one patched or moved, or the id of a task the task list holds
-    already.
+    The operation of a task list is sent by `_sent_list_operation`. A patch takes the task Google
+    answers in its place, in the store and in its base (`with_sent_task`); an insert takes the
+    task Google made in the place of the task made here, with its entry (`with_inserted_task`); a
+    move takes the parent and the position Google answers, in the task and in its entry
+    (`with_moved_task`); a delete takes the entry of the task away (`with_deleted_task`), and a
+    task Google says is gone already (404 or 410) is a task deleted. Raises HttpError for a
+    request that failed, TaskError for an answer that holds no task, another task than the one
+    patched or moved, or the id of a task the task list holds already, and TaskListError as
+    `_sent_list_operation` raises it.
     """
     match operation:
+        case InsertList() | PatchList() | DeleteList():
+            return _sent_list_operation(store, operation, api_url=api_url, bearer=bearer, send=send)
         case PatchTask():
             answered = _answered_task(
                 send(
@@ -551,16 +683,7 @@ def _sent_operation(
                 raise TaskError("the answer is of a task the task list does not hold as moved")
             return moved, None
         case DeleteTask():
-            try:
-                send(
-                    WriteMethod.DELETE,
-                    task_url(api_url, operation.list_id, operation.entry.id),
-                    bearer,
-                    {},
-                )
-            except HttpError as error:
-                if error.status not in _GONE:
-                    raise
+            _deleted(send, task_url(api_url, operation.list_id, operation.entry.id), bearer)
             return with_deleted_task(store, operation.list_id, operation.entry.id), None
         case _:
             assert_never(operation)
@@ -590,10 +713,12 @@ def _sent_plan(
     The plan is read once. Each operation is sent in order, what Google answered takes its place
     in the store (`_sent_operation`), the store is saved, and the id Google made for a task added
     is given to the operations after it (`with_given_id`), so a subtask added under it and a task
-    added or moved just after it name the task Google made. With the last operation the tasks kept
-    in place, which only exchanged their position here with a task moved, take the position Google
-    holds them at (`with_kept_positions`), so the store then holds no change; then the line
-    `sent_line`. A request that fails and an answer that holds no task or another task stop the
+    added or moved just after it name the task Google made; the id Google made for a task list
+    made here is given to them too (`with_given_list_id`), so its tasks are made in the task list
+    Google made. With the last operation the tasks kept in place, which only exchanged their
+    position here with a task moved, take the position Google holds them at
+    (`with_kept_positions`), so the store then holds no change; then the line `sent_line`. A
+    request that fails and an answer that holds no task or task list, or another one, stop the
     push with the line `stopped_line`, and a store that cannot be saved with the line
     `unsaved_line`.
     """
@@ -610,7 +735,7 @@ def _sent_plan(
         except HttpError as error:
             out(stopped_line(sent, left, str(error)))
             return 1
-        except TaskError as error:
+        except (TaskError, TaskListError) as error:
             out(stopped_line(sent, left, f"the answer of Google could not be read: {error}"))
             return 1
         if len(left) == 1:
@@ -624,8 +749,24 @@ def _sent_plan(
         left = left[1:]
         if isinstance(operation, InsertTask) and made_id is not None:
             left = with_given_id(left, operation.task.id, made_id)
+        if isinstance(operation, InsertList) and made_id is not None:
+            left = with_given_list_id(left, operation.task_list.id, made_id)
     out(sent_line(sent))
     return 0
+
+
+def _default_list_id(api_url: str, bearer: str, get_json: GetJson) -> str:
+    """The id of the default task list of the user, read from Google; raises HttpError for a read
+    that failed and TaskListError for an answer that holds no task list."""
+    return task_list_from_json(dict(get_json(default_list_url(api_url), bearer))).id
+
+
+def _read_failure_line(error: Exception) -> str:
+    """The one line of a push that sent nothing because a read of Google failed: HttpError for a
+    request that failed, any other for an answer that cannot be read."""
+    if isinstance(error, HttpError):
+        return f"Nothing pushed: the task lists and tasks of Google could not be read: {error}."
+    return f"Nothing pushed: the answer of Google could not be read: {error}."
 
 
 def run(
@@ -654,11 +795,13 @@ def run(
     it has expired, as the pull renews it, and the task lists and tasks of Google are read; a
     read that fails gives one line and the status 1, and so does a Google that holds a change
     not yet pulled, the line of `push_refusal`. Else it prints the lines of `punch status`; a dry
-    run ends there with the status 0, sending and saving nothing. A push whose plan holds a kind
-    of change not built yet ends with the line of `unsent_refusal` and the status 1, sending
-    nothing; else each operation is sent with the access part of the token and the store saved
-    after each (`_sent_plan`). Nothing of the token, the client secret or a task but the lines of
-    the changes and the causes is given to `out`.
+    run ends there with the status 0, sending and saving nothing. A push whose plan holds a move
+    Google refuses ends with the line of `refused_line` and the status 1, sending nothing; a store
+    that holds a task list removed here then has the default task list of Google read, and one of
+    them being it ends with the line of `default_list_refusal` and the status 1, sending nothing,
+    a read that fails ending as the reading of Google does. Else each operation is sent with the
+    access part of the token and the store saved after each (`_sent_plan`). Nothing of the token,
+    the client secret or a task but the lines of the changes and the causes is given to `out`.
     """
     try:
         stored = token_from_text(read_text(token_path))
@@ -704,11 +847,8 @@ def run(
         return 1
     try:
         read = read_account(api_url=api_url, access_token=token.access_token, get_json=get_json)
-    except HttpError as error:
-        out(f"Nothing pushed: the task lists and tasks of Google could not be read: {error}.")
-        return 1
-    except (TaskListError, TaskError, PageError) as error:
-        out(f"Nothing pushed: the answer of Google could not be read: {error}.")
+    except (HttpError, TaskListError, TaskError, PageError) as error:
+        out(_read_failure_line(error))
         return 1
     refusal = push_refusal(store, read)
     if refusal is not None:
@@ -718,15 +858,20 @@ def run(
         out(line)
     if dry_run:
         return 0
-    plan = push_plan(store)
-    unsent = unsent_refusal(plan)
-    if unsent is not None:
-        out(unsent)
-        return 1
-    refused = refused_line(plan)
+    refused = refused_line(push_plan(store))
     if refused is not None:
         out(refused)
         return 1
+    if store.removed:
+        try:
+            default_id = _default_list_id(api_url, token.access_token, get_json)
+        except (HttpError, TaskListError) as error:
+            out(_read_failure_line(error))
+            return 1
+        default = default_list_refusal(store, default_id)
+        if default is not None:
+            out(default)
+            return 1
     return _sent_plan(
         store, api_url=api_url, bearer=token.access_token, send=send_json, save=save, out=out
     )
