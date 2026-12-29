@@ -57,3 +57,15 @@ about = [
     "task-list",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0022 handed B-0022 back on 2026-12-29 with its two Tasks completed at two commits, 54dbdb0 and 5fe03c0, by the developer's name and with no attribution; it landed at b8712b0. The coordinator read the log of the branch, the whole change of the view app and of the readme, and one kept frame of the lane's run, and not the two new test files. The change: the row class of a title handles the Paste event itself, stops it before the handler of the input of Textual, and replaces the selection by the first line of the paste cut to the room left, the limit less the text the row keeps; the limit stays on the input for typed keys. The readme now says a paste that does not fit is cut to the room left at the cursor, so the text up to the limit stays. The lane's checks: the guard 1 passed and 2 under the mark, both failing with the mark off on their assertion, 0 against 1024; the second Task 6 failed then 10 passed; ruff, the format check and pyright clean; the folders of the view app, the view, the functional tests and the package 2453 passed. Its run of the real punch in tmux at 80 by 24 on the demo: o, a bracketed paste of 1030 characters, Enter; the new task list is saved with a title 1024 characters long, exit status 0. Differences from the draft: the second criterion test asserts the longest title saved, so on main it fails on its assertion and not on an index error; the readme paragraph reflowed to stay within 100 columns. For the developer to review: one new test of the row, that a selection is replaced and its room counted, passed before the fix, so it guards a rule that held and was seen failing by no run; the cut says nothing; a long paste into the row of a due date leaves 1024 characters that Enter refuses as no day; the row overrides a handler of Textual by its private name. The landing printed no governed line. Words that are no term: title, row, paste, limit, room. Slip of the lane: its first check run had no TMPDIR of its own."
+noted = 2026-12-29 04:28:25+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task-list",
+    "task",
+]
