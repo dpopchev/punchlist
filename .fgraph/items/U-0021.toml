@@ -19,3 +19,14 @@ invariants = [
     "the README says for dd and for > that the tasks not shown go or count with the task, the completed ones while show_completed is false included, and no docstring of the changes of a task says that a hidden task is never reached",
     "the example environment file names PUNCHLIST_AFTER_DONE with its two values, as it names PUNCHLIST_SHOW_COMPLETED",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two things for the drafter of U-0021 to read since S-0053 landed at d89f315 on 2026-12-29. The sentences U-0021 was filed over changed: a subtask whose parent is not shown no longer stands alone at the top level, the subtasks of such a parent stand together at its place (S-0053#2), and the README and the docstrings of the outline and of the module of the task already say so; the draft starts from main as it is and says what is left of U-0021. And the docstring of the tests of the model that S-0053 added names parents a, b and c where the file holds one parent, seen by the lane sonnet-s0053 and not changed: the drafter says whether U-0021 takes it or it is filed apart."
+noted = 2026-12-29 02:05:28+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "view",
+]
