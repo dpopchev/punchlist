@@ -19,13 +19,16 @@ then = "the script is run and what it saves becomes the notes, as today, and a t
 
 [[tasks]]
 id = "T-0303"
-state = "backlog"
+state = "completed"
 title = "Add a test that punch gives the view the editor the variable EDITOR names"
 description = "A test of the entry point of punch, run as the real command in a subprocess the way the neighbouring tests of the command run it, with no address to reach and no browser. The variable EDITOR is set to a shell script the test writes in its own folder; the script writes a marker file and saves a fixed text into the file it is given, and no editor of the machine is started. The keys open the notes of one stored task and press i, so the view gives the notes to the editor the entry point wired. Two tests of one run, one assert each: the script ran, and the notes of the task in the store are the text the script saved. The entry point already wires the variable into the view, so both pass on main and the Task is a guard; the test fails when the entry point gives the view an empty editor command.\nFiles it changes:\ntests/cli/test_editor_view_command.py\nOut of bounds: the entry module, the editor module, the view and every other test stay as they are; no source line changes, and the variable VISUAL is neither set nor read."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/cli/test_editor_view_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/cli/test_editor_view_command.py, two tests that run the real punch command with EDITOR set to a script of the test, which pass on main"
 created = 2026-12-29 06:01:39+00:00
+started = 2026-12-29 06:02:41+00:00
+completed = 2026-12-29 06:15:30+00:00
+commit = "af32f27ffc5a86c92b0331f2506629d938134d30"
 
 [[knowledge]]
 kind = "finding"
