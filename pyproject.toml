@@ -66,8 +66,9 @@ markers = [
   "slow: runs make over a copy of the repository, building or installing the wheel into temporary folders; leave out with -m \"not slow\"",
 ]
 # Helpers import by module name from scripts/utils; the package is installed. The throwaway
-# machine of the functional tests (tests/functional/throwaway_machine.py) imports by name too.
-pythonpath = ["scripts/utils", "tests/functional"]
+# machine of the functional tests (tests/functional/throwaway_machine.py) imports by name too,
+# and so does the fake of the push of the unit tests of the run (tests/push/push_fake.py).
+pythonpath = ["scripts/utils", "tests/functional", "tests/push"]
 # Tool residuals (caches, bytecode) live in local/ (rules/python.md -> Directories);
 # tools without a pyproject key are pointed there by the Makefile's exports.
 cache_dir = "local/.pytest_cache"
