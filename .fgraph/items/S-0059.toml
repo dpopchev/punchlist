@@ -18,6 +18,11 @@ depends_on = [
 filed_during = "S-0046"
 amends = "S-0021"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0059 on 2026-12-29 in a clone of main at 3a7b471, with the real command in a terminal on an invented store of two tasks; the coordinator read two kept files and the runner's report. At 80 by 24, with a folder made at the name of the staged file after the view opened and the keys l and x, the row under the columns read \" Change not saved, the store is as it was: [Errno 21] Is a directory: '/home/d\" and the mark of a cut, 80 columns wide; at 160 columns the same words were followed by the whole cause, its path and its period, with no mark of a cut; at 80 columns with the folder of the store made read-only in place of the staged folder the row read the same words and \"[Errno 13] Permission denied:\" with its path cut. In each run both tasks were still drawn open, the store file held them open and kept its checksum, and the command ended with the exit status 0 after q with no traceback. make check ended with \"4789 passed in 285.31s\" and \"[DONE] all checks passed\". The row says the change was not saved where the criterion says could not be saved, the wording the draft chose and the developer reviews (S-0059#1). Limits: the one kind of change run was a task marked done; no terminal narrower than 80 columns."
+on = 2026-12-29 08:09:55+00:00
+
 [criterion]
 given = "a store with a task, in a terminal 80 columns wide, and a folder named as the store file with .tmp added lying beside the store file, so that a save of the store fails"
 when = "punch runs and the keys l and x are pressed"
