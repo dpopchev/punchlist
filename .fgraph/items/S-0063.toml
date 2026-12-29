@@ -45,3 +45,12 @@ description = "Add a module named after the word reading: the task lists and tas
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/reading/test_reading_file.py tests/reading/test_waiting_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/reading.py, the reading of Google a pull keeps beside the store and the conflicts that wait between the two"
 created = 2026-12-29 17:20:27+00:00
+
+[[tasks]]
+id = "T-0332"
+state = "backlog"
+title = "Add the block of one conflict with its values whole"
+description = "Give the module of the lines of a conflict a block as data: the name of the task or the task list, the way of the conflict in words, and the rows, each a head with the mark, the name of the field and the side in columns of one width, and the value whole. A public function gives the block of one conflict. The lines a pull prints are made from the blocks and cut to 80 columns as before, so no printed line changes: the tests of those lines are run and not changed. The tests of the block are written first and seen failing.\nFiles it changes:\nsrc/punchlist/conflict.py\ntests/conflict/test_conflict_block.py\nRead only: tests/conflict/test_conflict_lines.py, src/punchlist/view.py, src/punchlist/side.py\nOut of bounds: the printed form of a conflict, the merge, the pull and the view."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict/test_conflict_block.py tests/conflict/test_conflict_lines.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/conflict.py, the block of one conflict as its name, its way and its rows, nothing of it cut"
+created = 2026-12-29 17:20:39+00:00
