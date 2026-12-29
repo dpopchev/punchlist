@@ -1,0 +1,15 @@
+id = "U-0039"
+state = "backlog"
+title = "The docstring and the tests of the setting of the editor say the same of when the variable EDITOR is read"
+description = "Filed during U-0030 by the coordinator on 2026-12-29 from the reading of the drafter haiku-u0030 on main at 70df7b9, never from a run that shows a wrong behavior: a test of the settings, named for the variable being read at each call, asserts that the function reads the environment each time it is called, while the docstring of that function says the entry point reads it once at the start of a run and no edit calls it again. Both can be true at once, the function reading at each call and the entry point calling it once, in which case the two texts only read as a contradiction and one sentence settles it; the drafter of this item shows first which it is, by a run. No behavior changes. Left out: any change of when the variable is read, and the variable VISUAL."
+about = [
+    "setting",
+]
+complexity = "low"
+created = 2026-12-29 06:01:54+00:00
+filed_during = "U-0030"
+
+[criterion]
+given = "a clone of main after make sync"
+when = "make check runs"
+then = "it ends with all checks passed, and the docstring of the function of the settings that reads the variable EDITOR and the names of its tests say the same thing of when the variable is read, which is what a run of punch does: EDITOR changed during a run changes nothing of that run"
