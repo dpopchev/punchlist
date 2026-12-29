@@ -1,0 +1,19 @@
+id = "U-0035"
+state = "backlog"
+title = "The docstrings of the view and the README sections on J and K and on the count of a pull say task not shown where they mean it"
+description = "Filed during U-0021 by the coordinator on 2026-12-29 from the report of the drafter haiku-u0021, which named each place and touched none, U-0021 naming dd, the angle key and the docstrings of the changes of a task alone: two docstrings of the view and one of its app that say \"the hidden ones too\" for dd; the docstrings of the module of the task on the tasks below a task; the README section on J and K (\"a hidden task, or a task of the other group\") and the README sentence on the count of a pull (\"each of its subtasks, the hidden ones too\"); and the docstring of the tests of the model that S-0053 added, which names parents a, b and c where the file holds one. None is a change of behavior. Read by the drafter and not by the coordinator: its own drafter reads main first and says which still stand. Left out: the sentence that a task opened again is as at Google, which waits for R-0003."
+about = [
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-29 02:24:31+00:00
+depends_on = [
+    "U-0021",
+]
+filed_during = "U-0021"
+
+[criterion]
+given = "a clone of main after make sync, with U-0021 landed"
+when = "make check runs"
+then = "it passes, and the docstrings of the view and of its app on dd, the docstrings of the module of the task on the tasks below a task, the README section on J and K and the README sentence on the count of a pull say the tasks not shown where they said the hidden ones for a task the view leaves out, the word hidden kept where it means the mark Google sets; and the docstring of the tests of the model of the subtasks of a parent not shown names the one parent its file holds"
