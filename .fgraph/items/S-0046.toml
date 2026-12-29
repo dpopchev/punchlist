@@ -13,6 +13,11 @@ agent = "haiku-s0046"
 commit = "23d6b00"
 filed_during = "B-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0046 on 2026-12-29 with the real punch in tmux on its own socket at 80 by 24, in a clone of main at 23d6b00 and a clone of its first parent 3fc8845, in the safe environment, on an invented store of one task list with one task whose title is longer than its column, a folder lying at the name of the store file with .tmp added; class CONFIRMS. At 23d6b00: at the start the row under the columns reads \"Local only: no sync is set up.\" whole; after l and x it reads \"The change could not be saved: [Errno 21] Is a directory: '\" followed by the start of the path of the run and the mark, 78 cells after its one cell of padding; the mark is the one the row of the long title and the lower edge of the frame end with; the task is still drawn open and the detail says \"Status: open\"; the checksum of the store file is the same before and after; exit 0 after q; no Traceback. At the parent, the same store and keys: the row after l and x reads \"The change could not be saved: [Errno 21] Is a directory:\" and ends there, 58 cells, with no mark and the rest lost; the line of the sync whole; checksum the same; exit 0. The coordinator read the two kept frames of each commit and the kept facts whole. Limits: one width of terminal and one line were run, the line of a change that could not be saved, the one line found to pass the width (S-0046#1); the closing words of that line, the store is as it was, are still not shown, which is S-0059; the first run at 23d6b00 drew no frame because the runner had sent the error stream to a file, and was run once more."
+on = 2026-12-29 00:19:16+00:00
+
 [criterion]
 given = "a store with a task, in a terminal 80 columns wide, and a folder named as the store file with .tmp added lying beside the store file, so that a save of the store fails"
 when = "punch runs and the keys l and x are pressed"
