@@ -599,12 +599,15 @@ def pulled_store(held: Store, read: Store) -> Store:
 @dataclass(frozen=True)
 class MergeConflict:
     """One task or task list changed on both sides since the last pull: the way, its title, as
-    `TaskConflict` gives it for a task, and `task_list` the title its task list holds here, None
-    when the conflict is of the task list itself."""
+    `TaskConflict` gives it for a task, `task_list` the title its task list holds here, None when
+    the conflict is of the task list itself, the id of the task list and the id of the task, None
+    too for a conflict of the task list."""
 
     conflict: Conflict
     title: str
     task_list: str | None
+    list_id: str
+    task_id: str | None
 
 
 @dataclass(frozen=True)
@@ -648,18 +651,20 @@ def _merged_list(
 ) -> _MergedList:
     """What a merge keeps of a task list a pull wrote, `base` its base and `now` the one Google
     lists of its id, None for one Google deleted."""
-    title = stored.task_list.title
+    title, list_id = stored.task_list.title, stored.task_list.id
     if now is None:
         changed = list_is_renamed(stored) or bool(task_changes(stored.tasks, base))
-        return _MergedList(
-            None, (MergeConflict(Conflict.DELETED_AT_GOOGLE, title, None),) if changed else ()
-        )
+        deleted = MergeConflict(Conflict.DELETED_AT_GOOGLE, title, None, list_id, None)
+        return _MergedList(None, (deleted,) if changed else ())
     titled = _titled_list(stored, now)
     tasks = merged_tasks(stored.tasks, base, now.tasks)
-    renamed = MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, title, None)
+    renamed = MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, title, None, list_id, None)
     conflicts = (
         *(() if titled is not None else (renamed,)),
-        *(MergeConflict(each.conflict, each.title, title) for each in tasks.conflicts),
+        *(
+            MergeConflict(each.conflict, each.title, title, list_id, each.task_id)
+            for each in tasks.conflicts
+        ),
     )
     if titled is None:
         return _MergedList(None, conflicts)
@@ -684,7 +689,8 @@ def merged_store(held: Store, read: Store) -> MergedStore:
     other task or task list changed on both sides is a conflict: a task list renamed here and at
     Google to two titles, one changed here and deleted at Google, one removed here while Google
     holds another title or other task titles of it, and each conflict of its tasks, named with the
-    title of the task list here; they come in the order of the store, the task lists removed last.
+    title of the task list here; each names the id of its task list and that of its task, none for
+    a conflict of a task list. They come in the order of the store, the task lists removed last.
     """
     listed = {stored.task_list.id: stored for stored in read.lists}
     lists: list[StoredList] = []
@@ -703,7 +709,7 @@ def merged_store(held: Store, read: Store) -> MergedStore:
     for gone in held.removed:
         now = listed.get(gone.id)
         if now is not None and _unpulled_in_removed(gone, now):
-            conflicts.append(MergeConflict(Conflict.DELETED_HERE, gone.title, None))
+            conflicts.append(MergeConflict(Conflict.DELETED_HERE, gone.title, None, gone.id, None))
         elif now is not None:
             removed.append(gone)
     known = {stored.task_list.id for stored in held.lists} | {gone.id for gone in held.removed}
