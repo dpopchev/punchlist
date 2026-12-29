@@ -1,0 +1,14 @@
+id = "U-0044"
+state = "backlog"
+title = "Cut the runs of the real command in the tests from 157 to 68"
+description = "The third of four items the developer agreed on 2026-12-29 with the words keep all, to the tree shown after the review of the tests for their time; no behavior of punch changes. The review counted 89 runs of the real command in a subprocess that repeat one scenario once per assert, about 50 seconds of the suite in one process, and took one class of 5 tests from 5.8 to 1.9 seconds by running its scenario once; about 22 test files are touched. The command stays run as a subprocess: running it in the process of the tests would save more and stop testing its real exit, its flush and its terminal, which the developer was told and the coordinator advised against. Its drafter counts again on main as it is, the suite having grown since the review, and brings numbers that moved to the developer. No term of the record names the tests. Left out: dropping a test that holds one behavior at two levels."
+complexity = "medium"
+created = 2026-12-29 08:23:03+00:00
+depends_on = [
+    "U-0042",
+]
+
+[criterion]
+given = "a clone of main after make sync, with the tests of one class kept on one worker"
+when = "make check runs"
+then = "it ends with all checks passed and as many tests as before, each still of one assert, a class whose tests read one run of the real command running it once and each test reading its result, so that the command is started about 68 times where it was started 157"
