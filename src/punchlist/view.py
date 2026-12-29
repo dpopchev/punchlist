@@ -744,6 +744,39 @@ def without_last_change(past: Past) -> Past:
     return past[:-1]
 
 
+def followed_view(view: View, before: Store, after: Store) -> View:
+    """The view over the store `after` with what it had selected over `before` still selected.
+
+    For a change that can add, move and take away task lists and tasks anywhere, as the choice of a
+    version for a conflict. The selected task list and the selected task are followed by their ids
+    to the rows where they stand; one that is gone leaves its row to the one that took it, or to
+    the last one there is, a task list then with its first task, and another task with the title of
+    its detail selected. The focus is kept, but it goes left where its column has nothing left to
+    select: from the detail to the tasks with no task, and to the task lists with no task list.
+    """
+    held, task = _stored_list(view, before), _selected_task(view, before)
+    ids = [stored.task_list.id for stored in after.lists]
+    if held is None or held.task_list.id not in ids:
+        moved = replace(
+            view,
+            list_selected=min(view.list_selected, max(len(ids) - 1, 0)),
+            task_selected=0,
+            field_selected=DetailField.TITLE,
+        )
+    else:
+        moved = replace(view, list_selected=ids.index(held.task_list.id))
+        row = 0 if task is None else _row_of(moved, after, task.id)
+        moved = replace(moved, task_selected=row)
+        now = _selected_task(moved, after)
+        if task is None or now is None or now.id != task.id:
+            moved = replace(moved, field_selected=DetailField.TITLE)
+    if not after.lists:
+        return replace(moved, focus=Column.LISTS)
+    if moved.focus is Column.DETAIL and _selected_task(moved, after) is None:
+        return replace(moved, focus=Column.TASKS)
+    return moved
+
+
 def unsaved_line(error: OSError | StoreError) -> str:
     """The line that says the change was not saved and the store is as it was, and then why.
 
