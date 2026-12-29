@@ -95,3 +95,15 @@ about = [
     "task",
     "setting",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0021 handed U-0021 back on 2026-12-29 with its four Tasks completed at four commits, 5a84b32, fca156a, 193c446 and d42bc99, by the developer's name and with no attribution; it landed at b1cb10f. The coordinator read the log of the branch and the whole change of the source, the README, the example environment file and the guard test, and not the three other test files. The change: one guard test of the model of the removal with the setting show_completed false; in the README the sentences on dd for a task list, on dd for a task and on the angle key say the tasks not shown, the completed ones while the setting is false included, and the sentence on a subtask whose parent is not shown says it stands with the other subtasks of that parent at its place and keeps its parent; two lines of the example environment file name PUNCHLIST_AFTER_DONE with stay, follow and its shipped value; seven docstrings of the module of the task say a task not shown where they said a hidden task; no line of code changed. The lane's checks: the guard 1 passed; the README 10 failed then 10 passed; the example file 4 failed then 4 passed; the docstrings 8 failed then 8 passed; ruff, the format check and pyright clean; the folders of the package, the task and the settings 657 passed. Differences from the draft: the README paragraphs set again within 100 columns, the guard written from the Task and not from the patch. The landing printed the governed line S-0053#2: kept, docstrings alone changed in the file it governs. Seen and left: one comment line of the example file of 103 columns beside longer ones the file held, no gate on its width; one README line over 100 columns in the section on the count of a pull, which U-0035 holds. A slip of the lane: ruff and pyright run once on one test file without the safe variables, reading files alone, and run again with them before the commit."
+noted = 2026-12-29 02:40:42+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "setting",
+]
