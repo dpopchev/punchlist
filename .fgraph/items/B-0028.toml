@@ -23,7 +23,7 @@ seen_on = "ddda1cc"
 
 [[tasks]]
 id = "T-0349"
-state = "started"
+state = "completed"
 title = "Add the functional tests of a change at Google in a task list deleted here"
 description = "Add the functional tests of the expected of the Bug. They run the real command against the shared stand-in of Google: a pull, a task list deleted here, then a status, a due date, notes, a move or a new parent given at the stand-in to a task of that task list. For each of the five the pull names the task list as deleted on this machine and changed at Google with the row of the task, stores nothing and ends with the status 1, and a push before it is refused and writes nothing. They also cover the choice of a side for all with each option of the pull, the panel of the view that shows the conflict and settles it with each key, and a store written by the first released version, whose removed task list holds no base and is read and compared as before. The tests that fail today stand under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes; those that pass today stand outside it. One assert per test.\nFiles it changes:\ntests/functional/test_pull_deleted_list_changed.py\nRead only: tests/functional/google_standin.py, tests/functional/piped_view.py, src/punchlist/store.py\nOut of bounds: the source of the command, the stand-in, the other functional tests and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_deleted_list_changed.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -31,6 +31,8 @@ guard = true
 expected_output = "tests/functional/test_pull_deleted_list_changed.py, the functional tests of the expected of the Bug, those that fail today under one strict mark of an expected failure"
 created = 2026-12-29 23:30:21+00:00
 started = 2026-12-29 23:32:49+00:00
+completed = 2026-12-29 23:43:23+00:00
+commit = "519c87e376857d4f95405055bbfee9d81cb3a05d"
 
 [[tasks]]
 id = "T-0350"
