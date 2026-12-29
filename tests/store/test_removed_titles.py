@@ -1,6 +1,7 @@
 """The titles a removed task list keeps: its own and those of the tasks its base held."""
 
 import json
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -46,9 +47,19 @@ class TestTheTitlesOfATaskListRemoved:
     def test_it_keeps_the_titles_of_the_tasks_of_its_base_in_their_order(self) -> None:
         assert with_removed_list(_PULLED, 0).removed[0].task_titles == ("Alpha", "Bravo")
 
-    def test_it_keeps_the_title_the_task_list_held_when_it_was_removed(self) -> None:
+    def test_it_keeps_the_title_of_the_last_pull_when_it_was_renamed_here_before(self) -> None:
         store = with_retitled_list(_PULLED, 0, "Zed")
-        assert with_removed_list(store, 0).removed[0].title == "Zed"
+        assert with_removed_list(store, 0).removed[0].title == "Errands"
+
+    def test_it_keeps_the_task_titles_of_the_last_pull_when_it_was_renamed_here_before(
+        self,
+    ) -> None:
+        store = with_retitled_list(_PULLED, 0, "Zed")
+        assert with_removed_list(store, 0).removed[0].task_titles == ("Alpha", "Bravo")
+
+    def test_it_keeps_the_title_it_holds_when_the_pull_kept_no_base_title(self) -> None:
+        pulled = replace(_PULLED.lists[0], base_title=None, task_list=TaskList("l1", "Zed", ""))
+        assert with_removed_list(Store((pulled,)), 0).removed[0].title == "Zed"
 
 
 class TestTheTextOfTheTitles:

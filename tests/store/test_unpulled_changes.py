@@ -149,6 +149,15 @@ class TestATaskListChangedAtGoogle:
         google = _google(_errands(*_ERRANDS, title="Chores"), _LATER_AT_GOOGLE)
         assert unpulled_change_count(with_removed_list(_PULLED, 0), google) == 1
 
+    def test_one_renamed_and_deleted_here_with_nothing_changed_there_is_none(self) -> None:
+        store = with_removed_list(with_retitled_list(_PULLED, 0, "Chores"), 0)
+        assert unpulled_change_count(store, _GOOGLE) == 0
+
+    def test_one_renamed_and_deleted_here_and_retitled_there_is_one(self) -> None:
+        google = _google(_errands(*_ERRANDS, title="Other"), _LATER_AT_GOOGLE)
+        store = with_removed_list(with_retitled_list(_PULLED, 0, "Chores"), 0)
+        assert unpulled_change_count(store, google) == 1
+
     def test_one_deleted_here_with_a_task_added_there_is_one(self) -> None:
         google = _google(_errands(*_ERRANDS, _task("n", "New", "30")), _LATER_AT_GOOGLE)
         assert unpulled_change_count(with_removed_list(_PULLED, 0), google) == 1

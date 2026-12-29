@@ -548,8 +548,10 @@ def with_removed_list(store: Store, list_index: int) -> Store:
     A task list a pull wrote is remembered as removed, with the number of tasks its base held, its
     title and their titles, so the guard of the pull counts it and each task of it and the list of
     the changes names them; one made on this machine and one a pull never wrote leave no trace. The
-    order of the other task lists is kept. An index that is not there gives the store as it is, the
-    very same object.
+    title kept is the base title, the one of the last pull, whatever the task list was renamed to
+    here since, so a task list renamed and removed here is not read as one Google renamed; where no
+    base title is stored it is the title the task list holds. The order of the other task lists is
+    kept. An index that is not there gives the store as it is, the very same object.
     """
     if not 0 <= list_index < store.list_count:
         return store
@@ -561,7 +563,7 @@ def with_removed_list(store: Store, list_index: int) -> Store:
             RemovedList(
                 stored.task_list.id,
                 len(stored.base),
-                stored.task_list.title,
+                stored.task_list.title if stored.base_title is None else stored.base_title,
                 tuple(entry.title for entry in stored.base),
             ),
         )
