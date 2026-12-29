@@ -92,12 +92,13 @@ commit = "f032455d81da96c27c029f8ad67a78b568a9f438"
 
 [[tasks]]
 id = "T-0335"
-state = "backlog"
+state = "started"
 title = "Add the panel of the conflicts as a pure model"
 description = "Add a module of pure functions for the panel: the blocks of the conflicts that wait and the index of the one shown, none where none waits; the panel with the next one or the one before shown, kept on the last and on the first; its title, as Conflict 1 of 3; the rows of the one shown at a width, where a value longer than its row is wrapped under itself and never cut; and the words for the line under the columns, 1 conflict with Google waits: c shows it, or 3 conflicts with Google wait: c shows them, each with a full stop, empty for none. The tests are written first and seen failing.\nFiles it changes:\nsrc/punchlist/conflict_panel.py\ntests/conflict_panel/test_conflict_panel.py\nRead only: src/punchlist/store.py, src/punchlist/view.py\nOut of bounds: the app of the view, the keys and the module of the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict_panel/test_conflict_panel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/conflict_panel.py, the conflicts that wait shown one at a time, their rows at a width and the words that count them"
 created = 2026-12-29 17:21:13+00:00
+started = 2026-12-29 18:09:56+00:00
 
 [[tasks]]
 id = "T-0336"
