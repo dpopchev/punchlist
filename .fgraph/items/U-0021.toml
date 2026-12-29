@@ -61,13 +61,15 @@ commit = "193c446ca1830c69c6cf8a18521b53b7e836565e"
 
 [[tasks]]
 id = "T-0286"
-state = "started"
+state = "completed"
 title = "Say in the docstrings of the task module that a task not shown is never reached"
 description = "Changes the docstrings of the functions that change a task by its row, in the module of the task, so that each says a task not shown is never reached, is never a sibling in a move, or is never the task above, as the function means it. Seven sentences change, one per function: the move of a task among its siblings, the status, the title, the notes, the due date, the removal, and the making of a subtask. The word hidden stays where it means the mark Google sets, and the sentences on the tasks below a task stay as they are. No code, name or behavior changes. The new test file reads the docstrings of the module from its source text, the private functions included, with the words of each joined, since a test imports no private name of a module; it holds seven tests that each name the phrase their function must say, and one that no docstring says a hidden task is never reached; all eight fail before the change. No earlier test fails under the change.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_docstring_not_shown.py\nOut of bounds: every function body, the docstrings on the tasks below a task, the sentence that says a task opened again is as at Google, the rest of the module, every other module, the readme and the example environment file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_docstring_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the docstrings of the changes of a task say that a task not shown is never reached, and none says that of a hidden task"
 created = 2026-12-29 02:24:10+00:00
 started = 2026-12-29 02:29:22+00:00
+completed = 2026-12-29 02:35:04+00:00
+commit = "d42bc998d1152ae558ece67899727fc2e2e1c3e0"
 
 [[knowledge]]
 kind = "finding"
