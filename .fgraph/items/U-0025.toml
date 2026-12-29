@@ -53,3 +53,13 @@ side = "project"
 about = [
     "push",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0025 handed U-0025 back on 2026-12-29 with its two Tasks completed at two commits, fd84e3b and 3be7366, by the developer's name and with no attribution; it landed at e136da1. The coordinator read the log of the branch and the whole change of the stand-in module, and not the rewritten file of the dry run, 161 lines shorter. The change: the functional tests of the dry run run against the shared stand-in and define no server class, handler or serving function of their own; the stand-in gains the option of a read that fails, counted over the reads and answered as a write that fails is; the listing of the requests of one method is folded into its one caller, the listing of the PATCH requests. The lane's checks: each Task 255 passed; the count of tests collected 4617 before and after, 35 in the file of the dry run before and after; ruff, the format check and pyright clean; the folders of the functional tests, the push, the pull and the status 1759 passed. Differences from the draft: the second Task changed the stand-in alone, the file of the dry run needing nothing more. The landing printed no governed line. Seen by the lane and left: four test files of the entry also serve a loopback server of their own, not read as fakes of the push; noted on U-0036 for its drafter."
+noted = 2026-12-29 04:23:40+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+]
