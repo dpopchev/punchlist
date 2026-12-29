@@ -281,7 +281,10 @@ class TestTheReadmeHoldsTheSectionOnThePush:
         assert _NEVER_PULLED.strip() in _README
 
     def test_the_way_on_with_changes_on_both_sides(self) -> None:
-        assert "the one way on today is `punch pull --force`" in _README
+        assert (
+            "the way on is `punch pull --mine`, after which the push sends the versions of this "
+            "machine, or `punch pull --theirs`, which takes those of Google"
+        ) in _README
 
     def test_the_change_at_google_that_is_not_seen(self) -> None:
         assert "a change made at Google between that reading and the sending is not seen" in _README

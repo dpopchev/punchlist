@@ -18,6 +18,7 @@ from enum import Enum
 from typing import assert_never
 
 from punchlist.detail import due_day
+from punchlist.side import Side
 from punchlist.store import MergeConflict, RemovedList, Store, StoredList, list_is_renamed
 from punchlist.task import (
     BaseTask,
@@ -55,19 +56,12 @@ class _Whole(Enum):
     TASK_LIST = "task list"
 
 
-class _Side(Enum):
-    """The two sides of a conflict, each as its rows name it."""
-
-    HERE = "this machine"
-    GOOGLE = "Google"
-
-
 @dataclass(frozen=True)
 class _Version:
     """A task as one side holds it, with every task of its task list there, and whether its parent
     is a task the other side deleted."""
 
-    side: _Side
+    side: Side
     task: Task
     tasks: Sequence[Task]
     parent_is_deleted: bool
@@ -89,12 +83,12 @@ def _header(name: str, way: str) -> str:
     return cut_row(name, _WIDTH - len(tail)) + tail
 
 
-def _row(mark: Mark, name: ConflictField | _Whole, side: _Side, value: str) -> str:
+def _row(mark: Mark, name: ConflictField | _Whole, side: Side, value: str) -> str:
     """One row of a block, cut to the width."""
     return cut_row(f"  {mark} {name.value:<9}  {side.value:<12}  {value}", _WIDTH)
 
 
-def _second_row(side: _Side, value: str) -> str:
+def _second_row(side: Side, value: str) -> str:
     """The second row of a field: its mark and its name blank, its value below the first one."""
     return cut_row(f"{'':<15}{side.value:<12}  {value}", _WIDTH)
 
@@ -161,7 +155,7 @@ def _value(field: ConflictField, version: _Version) -> str:
             assert_never(field)
 
 
-def _changed_rows(field: ConflictField, values: Sequence[tuple[_Side, str]]) -> list[str]:
+def _changed_rows(field: ConflictField, values: Sequence[tuple[Side, str]]) -> list[str]:
     """The rows of a field that differs, one for each side that holds a version, the first with the
     mark and the name of the field."""
     return [
@@ -170,13 +164,13 @@ def _changed_rows(field: ConflictField, values: Sequence[tuple[_Side, str]]) -> 
     ]
 
 
-def _other_side(side: _Side) -> _Side:
+def _other_side(side: Side) -> Side:
     """The side across from the one given."""
     match side:
-        case _Side.HERE:
-            return _Side.GOOGLE
-        case _Side.GOOGLE:
-            return _Side.HERE
+        case Side.HERE:
+            return Side.GOOGLE
+        case Side.GOOGLE:
+            return Side.HERE
         case _:
             assert_never(side)
 
@@ -227,7 +221,7 @@ def _task_way(way: Conflict, versions: Sequence[_Version]) -> str:
         case Conflict.CHANGED_ON_BOTH_SIDES | Conflict.DELETED_AT_GOOGLE | Conflict.DELETED_HERE:
             return way.value
         case Conflict.PARENT_DELETED:
-            held_here = any(v.side is _Side.HERE and v.parent_is_deleted for v in versions)
+            held_here = any(v.side is Side.HERE and v.parent_is_deleted for v in versions)
             return f"under a task deleted {'at Google' if held_here else 'on this machine'}"
         case _:
             assert_never(way)
@@ -236,7 +230,7 @@ def _task_way(way: Conflict, versions: Sequence[_Version]) -> str:
 def _versions(stored: StoredList, now: StoredList, task_id: str) -> list[_Version]:
     """The task as each side that holds it does, that of this machine first."""
     base_ids = {entry.id for entry in stored.base or ()}
-    sides = ((_Side.HERE, stored.tasks, now.tasks), (_Side.GOOGLE, now.tasks, stored.tasks))
+    sides = ((Side.HERE, stored.tasks, now.tasks), (Side.GOOGLE, now.tasks, stored.tasks))
     return [
         _Version(
             side,
@@ -260,11 +254,11 @@ def _task_block(held: Store, read: Store, conflict: MergeConflict, task_id: str)
     name = _title(conflict.title if entry is None else entry.title)
     lines = [_header(f"{name} ({_title(conflict.task_list or '')})", _task_way(way, versions))]
     if way is Conflict.DELETED_HERE:
-        lines.append(_row(Mark.DELETED, _Whole.TASK, _Side.HERE, _DELETED))
+        lines.append(_row(Mark.DELETED, _Whole.TASK, Side.HERE, _DELETED))
     for field in _shown_fields(way, versions, entry):
         lines.extend(_field_rows(field, versions))
     if way is Conflict.DELETED_AT_GOOGLE:
-        lines.append(_row(Mark.DELETED, _Whole.TASK, _Side.GOOGLE, _DELETED))
+        lines.append(_row(Mark.DELETED, _Whole.TASK, Side.GOOGLE, _DELETED))
     return lines
 
 
@@ -275,20 +269,20 @@ def _held_list_block(stored: StoredList, now: StoredList | None, way: Conflict) 
     name = f"{_title(title)} (task list)"
     here = _title(stored.task_list.title)
     if now is not None:
-        values = ((_Side.HERE, here), (_Side.GOOGLE, _title(now.task_list.title)))
+        values = ((Side.HERE, here), (Side.GOOGLE, _title(now.task_list.title)))
         return [
             _header(name, "renamed on this machine and at Google"),
             *_changed_rows(ConflictField.TITLE, values),
         ]
-    renamed = ((_Side.HERE, here),) if list_is_renamed(stored) else ()
+    renamed = ((Side.HERE, here),) if list_is_renamed(stored) else ()
     return [
         _header(name, way.value),
         *_changed_rows(ConflictField.TITLE, renamed),
         *(
-            _row(change.mark, _Whole.TASK, _Side.HERE, _title(change.title))
+            _row(change.mark, _Whole.TASK, Side.HERE, _title(change.title))
             for change in task_changes(stored.tasks, stored.base)
         ),
-        _row(Mark.DELETED, _Whole.TASK_LIST, _Side.GOOGLE, _DELETED),
+        _row(Mark.DELETED, _Whole.TASK_LIST, Side.GOOGLE, _DELETED),
     ]
 
 
@@ -296,14 +290,14 @@ def _removed_list_block(gone: RemovedList, now: StoredList, way: Conflict) -> li
     """The block of a task list removed here: the title Google holds where it is another, then the
     task titles Google holds that the last pull did not bring and those it no longer holds."""
     title = now.task_list.title
-    renamed = ((_Side.GOOGLE, _title(title)),) if gone.title and title != gone.title else ()
+    renamed = ((Side.GOOGLE, _title(title)),) if gone.title and title != gone.title else ()
     titles, kept = Counter(task.title for task in now.tasks), Counter(gone.task_titles)
     return [
         _header(f"{_title(gone.title)} (task list)", way.value),
-        _row(Mark.DELETED, _Whole.TASK_LIST, _Side.HERE, _DELETED),
+        _row(Mark.DELETED, _Whole.TASK_LIST, Side.HERE, _DELETED),
         *_changed_rows(ConflictField.TITLE, renamed),
         *(
-            _row(mark, _Whole.TASK, _Side.GOOGLE, _title(each))
+            _row(mark, _Whole.TASK, Side.GOOGLE, _title(each))
             for mark, left in ((Mark.ADDED, titles - kept), (Mark.DELETED, kept - titles))
             for each in left.elements()
         ),

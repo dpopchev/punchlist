@@ -7,8 +7,8 @@ point at the stand-in on the loopback of `google_standin`, which records every r
 here is made the way the view makes it, with the functions of the store, and a change at Google is
 made in what the stand-in holds before the command runs. Each scenario runs once per class. With a
 task or a task list changed on both sides a pull stores nothing and ends with the line that says
-so; how it shows each one before that line is in `test_pull_shows_conflicts`. No test reaches
-Google or opens a browser.
+so; how it shows each one before that line is in `test_pull_shows_conflicts` and how a side is
+chosen in `test_pull_takes_a_side`. No test reaches Google or opens a browser.
 """
 
 import subprocess
@@ -108,8 +108,8 @@ _LINES_HERE = (
 _NO_CHANGE = "No change since the last pull.\n"
 _CONFLICT = (
     "Nothing pulled: 1 task or task list was changed both on this machine and at Google since "
-    "the last pull. Run punch pull --force to pull anyway and drop the changes made on this "
-    "machine.\n"
+    "the last pull. Run punch pull --mine to keep the version of this machine, or punch pull "
+    "--theirs to take the version of Google.\n"
 )
 _REFUSED_BEFORE = (
     "Nothing pulled: 1 change made on this machine since the last pull would be replaced. "
@@ -590,8 +590,8 @@ class TestTheReadmeSaysWhatAPullDoesWithTheChangesMadeHere:
     def test_the_line_of_a_pull_that_meets_a_task_changed_on_both_sides(self) -> None:
         assert f"`{_CONFLICT.strip()}`" in _README
 
-    def test_that_this_version_lets_no_side_be_chosen(self) -> None:
-        assert "this version lets no side be chosen yet" in _README
+    def test_that_no_section_says_no_side_can_be_chosen(self) -> None:
+        assert "lets no side be chosen" not in _README
 
     def test_that_the_same_change_on_both_sides_is_no_conflict(self) -> None:
         assert "is no conflict: the pull takes it, and it is no change left to send" in _README

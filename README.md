@@ -294,9 +294,9 @@ position included, is changed on both sides, and so are a task changed here and 
 a task deleted here and changed at Google, a task changed here in a task list deleted at Google, a
 task added or made a subtask here under a task deleted at Google, a task added at Google under a
 task deleted here, a task list renamed here and at Google to two titles, and a task list deleted
-here whose title or task titles Google changed. A pull that meets one stores nothing, no task and no
-task list, and shows each of them, a conflict, with the version of this machine above the version of
-Google, as in
+here whose title or task titles Google changed. A pull that meets one, with no side chosen, stores
+nothing, no task and no task list, and shows each of them, a conflict, with the version of this
+machine above the version of Google, as in
 
 ```text
 Alpha (Errands): changed on this machine and at Google
@@ -313,9 +313,40 @@ Later (task list): renamed on this machine and at Google
 ```
 
 It then ends with one line, `Nothing pulled: 1 task or task list was changed both on this machine
-and at Google since the last pull. Run punch pull --force to pull anyway and drop the changes made
-on this machine.`, with the count and `tasks or task lists were` for more than one, and exits with
-the status 1; this version lets no side be chosen yet.
+and at Google since the last pull. Run punch pull --mine to keep the version of this machine, or
+punch pull --theirs to take the version of Google.`, with the count and `tasks or task lists were`
+for more than one, and exits with the status 1.
+
+`punch pull --mine` keeps the version of this machine for every conflict and `punch pull --theirs`
+takes the version of Google for every conflict. Both show the same blocks, merge the other changes
+of both sides as a pull with no conflict does, print one line that says which version was kept and
+for how many, and then the line of what was stored, with the status 0, as in
+
+```text
+Kept the version of this machine for 3 tasks or task lists changed on both sides.
+Stored 5 task lists and 9 tasks, keeping 4 changes made on this machine.
+```
+
+or `Took the version of Google for 3 tasks or task lists changed on both sides.` A version is kept
+or taken whole, never field by field: with `--mine` a task retitled here that Google gave notes
+loses those notes at the next push, as the block showed.
+
+After `--mine` each version kept is a change made here that `punch status` lists and `punch push`
+sends. A task changed here and deleted at Google is listed as added, and the push makes it again
+there under a new id, with its subtasks; so is the parent of a task kept here when Google deleted
+that parent, and so is a task list deleted at Google, with every task it holds here. A task or a
+task list deleted here and changed at Google stays deleted, listed by the title Google gave it, and
+the push deletes it there, with a subtask added there under it.
+
+After `--theirs` no change made here is left for the tasks and task lists taken: one deleted here
+comes back with its subtasks, a task changed here that Google holds no more is gone from the store,
+and so are a task added here under a task Google deleted and a task list Google deleted, with its
+tasks.
+
+A task under a task that was a conflict itself can become one once a side is chosen, so the count
+can be higher than that of the pull before; its block is shown too. With no conflict the two options
+change nothing of what a pull does. One of `--mine`, `--theirs` and `--force` is given at a time:
+two of them are a usage error, with the status 2, and nothing is read or stored.
 
 A conflict is named by the title the last pull brought, a task added since by the title it has, with
 its task list in brackets, or the words `task list` for a task list itself, and then the way it was
@@ -485,10 +516,10 @@ its tasks; it counts whatever was done on this machine, so a task deleted on bot
 A task Google hid when its completed tasks were cleared, and a completed time Google set, count
 none. `punch pull` then takes the changes of Google and keeps those made here, and the push after
 it sends them; where a task or a task list was changed on both sides the pull stores nothing and
-shows each conflict with both versions, and the one way on today is `punch pull --force`, which
-drops the changes made here, or else to undo the changes at Google there. Google is read once,
-before anything is sent: a change made at Google between that reading and the sending is not seen,
-since Google Tasks takes no condition on a write that the push could use.
+shows each conflict with both versions, and the way on is `punch pull --mine`, after which the push
+sends the versions of this machine, or `punch pull --theirs`, which takes those of Google. Google is
+read once, before anything is sent: a change made at Google between that reading and the sending is
+not seen, since Google Tasks takes no condition on a write that the push could use.
 
 With no login stored it prints `No login is stored. Run punch login first.`, for a store that holds
 no pull, as the demo, `Nothing pushed: no pull is recorded in this store to compare with. Run punch
