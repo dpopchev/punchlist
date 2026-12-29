@@ -62,3 +62,15 @@ about = [
     "detail",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0058 handed S-0058 back on 2026-12-29 with its two Tasks completed at two commits, 26f628d and 8207524, by the developer's identity and with no attribution; the coordinator read the log of the branch and the change of the demo module, of the shared helper of the first run, of the package guard and of two of the rewritten tests, and landed it at 6299c03. The demo holds the new step in the task list Full task as number 10, its title and its ten lines of notes word for word as the Task gives them, the two steps after it numbered 11 and 12. The shared helper of the first run gained a record of what one run drew and a function that returns it for one or more runs on the same store, the function the other tour tests import kept by its name and its result; it now names the size of the terminal, 80 by 24, where it took the default before. Its runs: the guard 2 passed and 13 under the mark, the 13 failing with the mark lifted; the tour tests 11 passed; the unit tests of the step 12 failed, then the check of the second Task 72 passed; ruff, the format check and pyright clean; the whole suite 4714 passed; the gate passed at the landing. With the real command at 80 by 24 on a fresh home the step is drawn selected as the ninth row of Full task with its detail cut at the frame, Ctrl+d moves the detail by 10 rows and Ctrl+u back, and a second run draws the same first frame. A slip of the coordinator: its brief said j nine times where eight select the step, and the lane pressed eight. For the developer to review beside S-0058#1: the helper reads the rows a column paints through the lines the widget renders and its border, which leans on how the library draws; the record of what a run drew is frozen and holds lists. The landing printed no governed line. Words the lane proposed, none a term: scroll -- the four keys moving the rows a detail paints; window -- the rows of a detail a column paints from its first row; tour step -- one task of a task list of the demo, its title the key it names and its notes what the key does."
+noted = 2026-12-29 07:18:57+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "detail",
+    "view",
+]
