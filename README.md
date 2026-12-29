@@ -154,7 +154,8 @@ which sync is set up, and takes the title. While it is open the keys of the view
 once and closes the row; the task is open, selected, and holds after `q` and a new run. `Esc` closes
 the row and adds nothing, and so does `Enter` on a title that is empty or only spaces, which saves
 nothing. The spaces around the title are dropped, and the row takes no more than the 1024 characters
-of a title at Google: a letter typed past them, or a paste that does not fit, is not taken. A task
+of a title at Google: a letter typed past them is not taken, and a paste that does not fit is
+cut to the room left at the cursor, so the text up to the limit stays. A task
 list that shows no task takes its first task the same way, after `l` puts the focus on its empty
 column. With the focus on the detail `o` and `O` do nothing, and with the focus on the task lists
 they add a task list. The position of the new task sorts it just next to the selected one, and no
