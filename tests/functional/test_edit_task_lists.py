@@ -17,7 +17,7 @@ import pytest
 from textual import events
 from textual.widgets import Input, Static
 
-from punchlist.pull import pull_refusal, unchanged_line
+from punchlist.pull import unchanged_line
 from punchlist.store import (
     Store,
     StoredList,
@@ -454,9 +454,8 @@ class TestTheGuardOfThePull:
             "Nothing new at Google since the last pull; 3 changes made on this machine"
         )
 
-    def test_the_pull_is_not_refused_after_the_undo(self) -> None:
-        saved = _last_saved(_scenario([*_DD, "y", *_U]))
-        assert pull_refusal(saved, force=False) is None
+    def test_the_undo_leaves_no_change_for_the_pull(self) -> None:
+        assert local_change_count(_last_saved(_scenario([*_DD, "y", *_U]))) == 0
 
     def test_the_count_holds_in_a_new_run(self) -> None:
         assert local_change_count(_kept(_scenario([*_DD, "y"]))) == 3

@@ -16,7 +16,7 @@ from itertools import count
 import pytest
 from textual.widgets import Input, Static
 
-from punchlist.pull import pull_refusal, unchanged_line
+from punchlist.pull import unchanged_line
 from punchlist.store import (
     SaveStore,
     Store,
@@ -417,9 +417,8 @@ class TestTheGuardOfThePull:
     def test_a_task_deleted_and_brought_back_counts_none(self) -> None:
         assert local_change_count(_last_saved(_scenario([*_TO_ALPHA, *_DD, *_U]))) == 0
 
-    def test_the_pull_is_not_refused_after_the_undo(self) -> None:
-        saved = _last_saved(_scenario([*_TO_ALPHA, *_DD, *_U]))
-        assert pull_refusal(saved, force=False) is None
+    def test_the_undo_leaves_no_change_for_the_pull(self) -> None:
+        assert local_change_count(_last_saved(_scenario([*_TO_ALPHA, *_DD, *_U]))) == 0
 
     def test_a_pull_with_nothing_new_at_google_keeps_the_deletion(self) -> None:
         saved = _last_saved(_scenario([*_TO_ALPHA, *_DD]))
