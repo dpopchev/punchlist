@@ -72,3 +72,15 @@ about = [
     "change",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0032 handed U-0032 back on 2026-12-29 with its three Tasks completed at three commits, 97729bb, 52ab83e and 286bc8c, by the developer's identity and with no attribution; the coordinator read the log of the branch and the whole change of the three test files, saw that no source file changed, and landed it at 7c578ff. In each of the functional test files of the undo, of the task lists and of the subtasks, the test that read the refusal of the pull now asserts that the count of the changes made here in the store last saved is 0 after the undo, is named for it, and the import of the refusal is gone. Its runs: each check passed, 85, 90 and 43 tests; with the undo of the model of the view made to save nothing in its worktree the rewritten test of the undo file failed, 4 changes counted where 0 were asserted, and the break was taken back before any commit; the proof was run for the first file alone, the two others resting on the same assert; 218 tests collected before and after; ruff, the format check and pyright clean; the functional tests and those of the pull and of the view 2137 passed; the gate passed at the landing. For the developer to review: in the file of the undo the rewritten test now has the very scenario and assert of the test above it in its class, so one of the two is a double; kept, no test being removed by this item. The landing printed no governed line. The lane proposed no term and reported no finding."
+noted = 2026-12-29 09:12:56+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "change",
+    "view",
+]
