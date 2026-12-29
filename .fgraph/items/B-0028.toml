@@ -1,0 +1,19 @@
+id = "B-0028"
+state = "backlog"
+title = "A status or a place that Google changed in a task list deleted here is shown as a conflict before a push deletes the task list"
+description = "Filed during S-0051 by the coordinator on 2026-12-29 from the report of the drafter opus-s0051, which ran it with the real punch against the stand-in at ddda1cc and kept the output in the scratch folder of the session; the coordinator did not repeat the run. It goes against the title of F-0005, none overwritten unseen. The cause as the drafter read it, a theory: the store keeps of a task list removed here its title and the titles of its tasks alone, so a pull and a push compare nothing else of it, and a status, a due date, notes or a place changed at Google pass for no change; the fix may need more kept of a removed task list, a change of the store file. Whether it joins F-0005 is the developer's to say; it is filed outside it. Left out: a title changed at Google in such a task list, which is a conflict already."
+about = [
+    "pull",
+    "push",
+    "conflict",
+    "change",
+]
+complexity = "medium"
+created = 2026-12-29 02:37:16+00:00
+filed_during = "S-0051"
+
+[criterion]
+observed = "With a task list deleted on this machine and a task of it marked done at Google since the last pull, punch pull prints the one line \"Nothing new at Google since the last pull; 2 changes made on this machine are kept.\" and ends with the exit status 0; punch push then prints \"- Old (task list)\" and \"- Foxtrot (Old)\", sends one DELETE and ends with the exit status 0. The change made at Google is gone and no line named it."
+expected = "punch pull names the task list as deleted on this machine and changed at Google, stores nothing and ends with the exit status 1, as it does today when Google gives a task of that task list another title; punch push is refused while Google holds that change not yet pulled."
+steps = "The steps cannot be written as commands from an empty repository: they need a stand-in for Google Tasks on the loopback, which only the test helpers of the repository hold. In words: pull an account that holds a task list with one task from the stand-in; delete that task list in the view with dd and y; mark its task done at the stand-in; run punch pull and read its line and its exit status; run punch push and read the requests the stand-in received."
+seen_on = "ddda1cc"
