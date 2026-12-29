@@ -1,5 +1,5 @@
 id = "U-0032"
-state = "backlog"
+state = "started"
 title = "The tests of an undo that read the refusal of the pull prove that the change is gone"
 description = "Filed during S-0050 by the coordinator on 2026-12-29 from the report of the drafter opus-s0050: three functional test files of the edit keys, those of the task lists, of the subtasks and of the undo, assert after an undo that the refusal of the pull is none. Once S-0050 lands a pulled store is never refused there, so the assert holds for any pulled store and proves nothing of the undo; the tests still pass. The drafter names each such test by its id and shows it passing with the undo taken out before it rewrites it. Left out: any change of the source, and the tests of the refusal that S-0050 itself rewrites."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-29 00:43:14+00:00
+started = 2026-12-29 08:36:06+00:00
+agent = "haiku-u0032"
 depends_on = [
     "S-0050",
 ]
