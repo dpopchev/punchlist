@@ -53,13 +53,15 @@ commit = "0070ed858883f3df48766d6a698b4dbb9a043969"
 
 [[tasks]]
 id = "T-0342"
-state = "started"
+state = "completed"
 title = "Build each column once for a key"
 description = "A column asks for its rows twice at each key, once to move its window when it is shown them and once when it is painted. It now keeps the rows it was given for the same source of rows and the same width, which holds because a source of rows draws from a view and a store that never change. A new key gives a new source and a resize gives a new width, so both build again. The test is written first and seen failing. No doc shows any of this. The files of the earlier Tasks are listed so that a failure of the gate in one of them is fixed within this Task.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_rows_built_once.py\nscripts/utils/key_times.py\nscripts/utils/test_key_times.py\nsrc/punchlist/view.py\ntests/view/test_cut_plain_rows.py\ntests/view_app/test_freeze_at_ready.py\ntests/cli/test_view_freezes_its_start.py\nRead only: tests/view_app/test_column_text.py\nOut of bounds: the pure view beyond the cut of a row, the save before the draw, the start of the program and the redraw of the frame."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_rows_built_once.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, a column asking for its rows once for each key and width"
 created = 2026-12-29 18:11:32+00:00
 started = 2026-12-29 19:34:18+00:00
+completed = 2026-12-29 19:47:42+00:00
+commit = "adbac07faabedf2bb298c9d7d3923a0817dfc55a"
 
 [[knowledge]]
 kind = "finding"
