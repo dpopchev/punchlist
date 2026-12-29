@@ -70,3 +70,14 @@ about = [
     "view",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0059 handed S-0059 back on 2026-12-29 with its three Tasks completed at three commits, c863f59, 09b3588 and e9566ed, by the developer's identity and with no attribution; the coordinator read the log of the branch, the change of the model of the view and of the readme, the new test of the readme and two of the rewritten tests, saw the branch merge with main with no conflict, and landed it at 3a7b471. The one function that builds the line of a failed save now gives \"Change not saved, the store is as it was: \" then the cause and a period, its docstring saying why the two facts stand first; the readme says it in one sentence of the section on the view, held by three tests; 17 earlier tests of 12 files and the full line of the test of the cut hold the new words, none removed or renamed. Its runs: the guard 3 passed and 3 under the mark, the 3 failing with the mark lifted; the second Task 4 failed then 4 passed; the last 23 failed and 285 passed, then 308 passed; ruff, the format check and pyright clean; the gate passed at the landing. With the real command at 80 by 24, a folder at the name of the staged file and the keys l and x, the last row read \" Change not saved, the store is as it was: [Errno 21] Is a directory: '/home/d\" and the mark of a cut, and the store file kept its checksum. Its one run of the whole suite in parallel ended with 1 failed and 4726 passed, the functional test that the command is gone after the uninstall, which passed alone: filed as U-0041 before the landing. The lane set the mark of the guard as one named constant at the top of the file, as the Task says, where the patch set it on the class. Two earlier sentences of the readme paraphrase the line and stay true. The landing printed no governed line. Words the lane proposed, none a term: staged file -- the temporary copy of the store file a save writes beside it before the rename; cut -- the end of a row cut to its width with its mark; cell -- one column of a row of the terminal."
+noted = 2026-12-29 08:02:28+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "store",
+]
