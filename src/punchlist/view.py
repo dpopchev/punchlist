@@ -919,8 +919,13 @@ def cut_row(row: str, width: int) -> str:
     """The row as it is when it fits `width` cells, else cut to `width` cells ending in the mark.
 
     The mark is the one character U+2026, the one Textual draws on the edge of a frame. A wide
-    character that would cross the end is dropped. A width of 0 or less leaves nothing.
+    character that would cross the end is dropped. A width of 0 or less leaves nothing. Each
+    character of ASCII takes one cell, so a row of them alone is cut by its length, unmeasured.
     """
+    if row.isascii():
+        if len(row) <= width:
+            return row
+        return row[: width - 1] + ELLIPSIS if width > 0 else ""
     if sum(_cells(char) for char in row) <= width:
         return row
     kept, used = "", 0
