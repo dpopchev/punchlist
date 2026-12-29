@@ -80,12 +80,13 @@ commit = "d37f5eb7e4cefdc7eed12d62153f022e3d59f48e"
 
 [[tasks]]
 id = "T-0334"
-state = "backlog"
+state = "started"
 title = "Drop the reading in the run of the push"
 description = "Give the run of the push the effect that keeps a reading, and have it drop the one kept right before the first request that writes: Google then holds again just what the last pull stored, so a reading that differs is out of date and would show conflicts that are none once the push has moved the base. A push refused, a dry run and a push with no change leave it. One that cannot be removed ends the push with nothing sent, one line that says so and the exit status 1. The entry binds the effect. The shared fake of the push records what it was given to keep, with the count of the requests sent before. The docstring of the run says so. The tests are written first and seen failing. No doc shows the new line yet; the last Task writes it in the readme.\nFiles it changes:\nsrc/punchlist/push.py\nsrc/punchlist/cli.py\ntests/push/push_fake.py\ntests/push/test_drops_reading.py\ntests/functional/test_push_drops_reading.py\nRead only: tests/push/test_run.py, tests/functional/google_standin.py, src/punchlist/pull.py\nOut of bounds: the plan of the push, its refusals and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_drops_reading.py tests/functional/test_push_drops_reading.py tests/push/test_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, a push that drops the reading a pull kept before it sends anything"
 created = 2026-12-29 17:21:02+00:00
+started = 2026-12-29 17:58:55+00:00
 
 [[tasks]]
 id = "T-0335"
