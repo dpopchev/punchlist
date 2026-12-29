@@ -161,3 +161,16 @@ about = [
     "change",
     "push",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane opus-s0051 handed S-0051 back on 2026-12-29 with its five Tasks completed at five commits, 7b47c91, a665c3d, 3fdf31d, a1d1f8c and f95f1af, by the developer's identity and with no attribution; the coordinator read the log of the branch and the whole change of the new module of the sides, of the pull, of the entry, of the task module and of the readme, and no test file, and landed it at a4d9a43. The module of the sides holds the two sides as a closed set, the settling of one conflict in the store held and the settling of all of them by the merge made again until it finds none; the pull takes a side, prints the blocks, the line of the version kept and the line of what was stored, exit status 0; the entry gives the options --mine and --theirs in one group with --force; the last line of a pull with no side names the two options; the readme says what each does. Its runs: the guard 14 passed and 81 under the mark, the 81 failing with the mark lifted; the four other Tasks each red on their asserts then green, 75, 46, 48 and 261 passed; ruff, the format check and pyright clean; the whole suite 4997 passed; the gate passed at the landing. With the real command against the stand-in, on the three conflicts of S-0061 and one task marked done here alone: the pull with no side ends with the new last line and the exit status 1; with --mine it prints the three blocks, \"Kept the version of this machine for 3 tasks or task lists changed on both sides.\" and that it stored and kept 4 changes, exit status 0, three reads and no write, the status then lists four changes and the push sends four writes, the task Google deleted made again, the title kept with empty notes, the task marked done and the title of the task list, after which the status lists none; with --theirs it prints \"Took the version of Google for 3\", keeps 1 change, and the push sends that one; the two options together end with a usage error and the exit status 2, no request, the store as it was. Beyond its brief the lane settled 20000 made stores, 12087 with a conflict, with both sides on the functions alone, each ending with no conflict left. Departures from the draft, each kept: a helper of the functional tests raises on an exit status other than 0; two more unit tests of the pull, for no change made here and for a store never pulled; three more tests of the readme; one sentence of the readme corrected, a task only moved here under a parent Google deleted coming back as Google has it with --theirs, where the draft said it goes. Found and filed before the landing: the settling loops until the merge finds no conflict and nothing holds that it ends (U-0048). The landing printed the governed line S-0053#2 for the task module: kept, one function of it made public by its name alone. The choices of S-0051#6 stand for the review of the developer. The word the lane proposed, no term: side -- the version of this machine or the version of Google that a pull keeps for every conflict. Slips of the lane: outputs and diffs read with tail, grep and awk in a pipe."
+noted = 2026-12-29 15:25:02+00:00
+mark = "open"
+side = "project"
+about = [
+    "conflict",
+    "pull",
+    "change",
+    "push",
+]
