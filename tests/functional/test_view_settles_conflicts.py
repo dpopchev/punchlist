@@ -30,9 +30,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-# The criterion does not hold yet; the last Task of the item takes the mark away.
-_not_yet = pytest.mark.xfail(strict=True, reason="no key of the view settles a conflict yet")
-
 
 def _task(task_id: str, title: str, position: str) -> Task:
     """An invented open task."""
@@ -117,7 +114,6 @@ def given(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Machine]:
     yield from _pulled(tmp_path_factory, _store_changed_here(), 1)
 
 
-@_not_yet
 class TestAChoiceForOneConflict:
     @pytest.mark.parametrize("key", ["m", "t"])
     def test_it_leaves_the_list_and_the_next_is_shown(self, given: _Machine, key: str) -> None:
@@ -158,7 +154,6 @@ class TestAChoiceForOneConflict:
         )
 
 
-@_not_yet
 class TestAChoiceTakenBack:
     def test_u_in_the_panel_shows_the_conflict_again(self, given: _Machine) -> None:
         assert given.view((_TWO_WAIT, "c"), (_FIRST, "m"), (_LEFT, "u"), (_FIRST, "qq"))
@@ -255,7 +250,6 @@ def settled(
         )
 
 
-@_not_yet
 class TestWithTheLastConflictSettled:
     def test_the_panel_closes_and_the_line_names_the_sync_alone(self, settled: _Settled) -> None:
         assert settled.drawn

@@ -46,13 +46,6 @@ def test_it_says_every_way_of_a_conflict_is_shown() -> None:
     assert "Every conflict a pull can meet is shown there" in _README
 
 
-def test_it_says_the_panel_changes_nothing() -> None:
-    assert (
-        "The panel changes nothing: this version settles the conflicts with `punch pull --mine` "
-        "or `punch pull --theirs` alone."
-    ) in _README
-
-
 def test_it_says_the_view_reaches_no_network_and_where_the_reading_is_kept() -> None:
     assert (
         "The view reaches no network. What Google lists is kept by the pull in the file "
