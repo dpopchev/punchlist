@@ -1,5 +1,5 @@
 id = "U-0029"
-state = "backlog"
+state = "started"
 title = "The functional tests of the five later tour steps drive the first run through the shared helper"
 description = "Found by the drafter haiku-u0018 on 2026-12-28 on main at 36bd8b0: nine functional tests of tour steps hold the same helper, byte for byte, and U-0018 names four of them in its Given and its Then; the five added since it was filed are left by its one Task, the scope of U-0018 being the four. A cleanup of the tests with no change of behavior: the five import the shared helper and the test of the package that guards the four is widened to the nine. Left out: the test of the steps of Full task, which holds another helper, and any change of what the tests assert."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 22:33:33+00:00
+started = 2026-12-29 05:42:10+00:00
+agent = "haiku-u0029"
 depends_on = [
     "U-0018",
 ]
