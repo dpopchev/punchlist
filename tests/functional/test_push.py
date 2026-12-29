@@ -2,23 +2,18 @@
 
 The real command runs in a subprocess with HOME and every path inside tmp_path over an invented
 store, a token and a client file; the address of the tasks and the address of the renewal point
-at a stand-in on the loopback that answers the task lists and tasks of an invented account and
-records the method and the path of every request. It answers no request that writes. No test
-reaches Google or opens a browser.
+at the stand-in of `google_standin` on the loopback, which answers the task lists and tasks of an
+invented account and records the method, the path and the body of every request. It answers no
+request that writes. No test reaches Google or opens a browser.
 """
 
-import json
-import os
 import subprocess
-import sys
-import threading
-import time
-from collections.abc import Iterator, Mapping
-from dataclasses import dataclass, field, replace
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from collections.abc import Iterator
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import pytest
+from google_standin import LISTS, Google, machine, serving
 
 from punchlist.demo import demo_store
 from punchlist.store import (
@@ -32,9 +27,8 @@ from punchlist.store import (
     with_retitled_task,
     with_toggled_task,
 )
-from punchlist.task import Task, TaskStatus, based_tasks, task_to_json
+from punchlist.task import Task, TaskStatus, based_tasks
 from punchlist.task_list import TaskList
-from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.functional
 
@@ -58,7 +52,6 @@ _NEVER_PULLED = (
 _NO_LOGIN = "No login is stored. Run punch login first.\n"
 _NO_CHANGE = "No change since the last pull.\n"
 _NOT_READ = "Nothing pushed: the task lists and tasks of Google could not be read: HTTP 500"
-_LISTS = "/tasks/v1/users/@me/lists"
 
 
 def _task(id: str, title: str, position: str) -> Task:
@@ -68,6 +61,12 @@ def _task(id: str, title: str, position: str) -> Task:
 
 _ERRANDS = (_task("a", "Alpha", "10"), _task("b", "Bravo", "20"), _task("c", "Charlie", "30"))
 _LATER = (_task("e", "Delta", "10"), _task("f", "Foxtrot", "20"))
+_ACCOUNT = {"l1": "Errands", "l2": "Later"}
+_TASKS = {"l1": _ERRANDS, "l2": _LATER}
+_CHANGED_AT_GOOGLE = {
+    "l1": (replace(_ERRANDS[0], title="Alpha at Google"), *_ERRANDS[1:]),
+    "l2": _LATER,
+}
 
 
 def _pulled_store() -> Store:
@@ -91,90 +90,9 @@ def _changed_store() -> Store:
     return with_added_list(store, 0, title="Fresh", list_id="local-fresh", below=True)
 
 
-def _pages(errands: tuple[Task, ...] = _ERRANDS) -> dict[str, dict[str, object]]:
-    """The answers of the stand-in by path: the account as the last pull stored it."""
-    return {
-        _LISTS: {"items": [{"id": "l1", "title": "Errands"}, {"id": "l2", "title": "Later"}]},
-        "/tasks/v1/lists/l1/tasks": {"items": [task_to_json(task) for task in errands]},
-        "/tasks/v1/lists/l2/tasks": {"items": [task_to_json(task) for task in _LATER]},
-    }
-
-
-_CHANGED_AT_GOOGLE = _pages((replace(_ERRANDS[0], title="Alpha at Google"), *_ERRANDS[1:]))
-
-
-@dataclass
-class _Server:
-    """A loopback stand-in that answers the pages it holds and records each method and path.
-
-    A request that writes, a path it holds no page for and the request numbered `failing_at`,
-    counted from 1, are answered 500.
-    """
-
-    pages: Mapping[str, dict[str, object]]
-    failing_at: int | None = None
-    requests: list[tuple[str, str]] = field(default_factory=list)
-    port: int = 0
-
-
-def _handler(server: _Server) -> type[BaseHTTPRequestHandler]:
-    class Handler(BaseHTTPRequestHandler):
-        def _answer(self) -> None:
-            path = self.path.split("?")[0]
-            server.requests.append((self.command, path))
-            page = server.pages.get(path)
-            failing = server.failing_at == len(server.requests)
-            if self.command != "GET" or page is None or failing:
-                self.send_response(500)
-                self.end_headers()
-                return
-            body = json.dumps(page).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-
-        def do_GET(self) -> None:
-            self._answer()
-
-        def do_POST(self) -> None:
-            self._answer()
-
-        def do_PATCH(self) -> None:
-            self._answer()
-
-        def do_PUT(self) -> None:
-            self._answer()
-
-        def do_DELETE(self) -> None:
-            self._answer()
-
-        def log_message(self, format: str, *args: object) -> None:
-            return
-
-    return Handler
-
-
-def _serving(
-    pages: Mapping[str, dict[str, object]], failing_at: int | None = None
-) -> Iterator[_Server]:
-    server = _Server(pages, failing_at)
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), _handler(server))
-    server.port = httpd.server_address[1]
-    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
-    thread.start()
-    try:
-        yield server
-    finally:
-        httpd.shutdown()
-        httpd.server_close()
-        thread.join()
-
-
 @dataclass
 class _Run:
-    server: _Server
+    google: Google
     store_path: Path
     before: str
     result: subprocess.CompletedProcess[str]
@@ -190,70 +108,37 @@ class _Run:
 
     def sent_no_write(self, status: int) -> bool:
         """Whether the command ended with that status and asked the stand-in nothing but reads."""
-        return self.ended_with(status) and all(m == "GET" for m, _ in self.server.requests)
+        return self.ended_with(status) and not self.google.writes_made()
 
     def sent_no_request(self, status: int) -> bool:
         """Whether the command ended with that status and the stand-in was asked nothing."""
-        return self.ended_with(status) and self.server.requests == []
+        return self.ended_with(status) and self.google.requests == []
 
     def read_the_task_lists(self, status: int) -> bool:
         """Whether the command ended with that status and read the task lists of the stand-in."""
-        return self.ended_with(status) and ("GET", _LISTS) in self.server.requests
+        read = [(method, path) for method, path, _ in self.google.requests]
+        return self.ended_with(status) and ("GET", LISTS) in read
 
 
 def _push(
-    server: _Server, folder: Path, store: Store, *arguments: str, with_token: bool = True
+    google: Google, folder: Path, store: Store, *arguments: str, with_token: bool = True
 ) -> _Run:
-    """Run `punch push` with the arguments over the store, with a token and a client file or
-    with none, the addresses of the tasks and of the renewal pointed at the stand-in."""
-    client = folder / "config" / "client.json"
-    token = folder / "state" / "token.json"
-    path = folder / "state" / "store.json"
-    path.parent.mkdir()
-    base = f"http://127.0.0.1:{server.port}"
-    if with_token:
-        client.parent.mkdir()
-        client.write_text(
-            json.dumps(
-                {
-                    "installed": {
-                        "client_id": "id-1",
-                        "client_secret": "secret-1",
-                        "auth_uri": f"{base}/auth",
-                        "token_uri": f"{base}/token",
-                    }
-                }
-            ),
-            encoding="utf-8",
-        )
-        token.write_text(token_to_text(Token("access-1", "refresh-1", time.time() + 3600)))
+    """Run `punch push` with the arguments over the store, the addresses of the tasks and of the
+    renewal pointed at the stand-in of `google`, with a token and a client file or with none."""
+    punch = machine(google, folder, store)
+    if not with_token:
+        (folder / "config" / "client.json").unlink()
+        (folder / "state" / "token.json").unlink()
     before = store_to_text(store)
-    path.write_text(before, encoding="utf-8")
-    env = {
-        "PATH": os.environ.get("PATH", ""),
-        "HOME": str(folder),
-        "PUNCHLIST_CLIENT_PATH": str(client),
-        "PUNCHLIST_TOKEN_PATH": str(token),
-        "PUNCHLIST_STORE_PATH": str(path),
-        "PUNCHLIST_TASKS_API_URL": f"{base}/tasks/v1",
-    }
-    result = subprocess.run(
-        [sys.executable, "-c", f"from punchlist.cli import main; main({['push', *arguments]!r})"],
-        cwd=folder,
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=60,
-        check=False,
-    )
-    return _Run(server, path, before, result)
+    result = punch("push", *arguments)
+    return _Run(google, folder / "state" / "store.json", before, result)
 
 
 class TestADryRunWhileGoogleHoldsWhatTheLastPullStored:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving(_pages()):
-            yield _push(server, tmp_path, _changed_store(), "--dry-run")
+        for google in serving(_ACCOUNT, _TASKS):
+            yield _push(google, tmp_path, _changed_store(), "--dry-run")
 
     def test_it_prints_the_lines_of_punch_status(self, ran: _Run) -> None:
         assert ran.result.stdout == _CHANGES
@@ -272,12 +157,12 @@ class TestADryRunWhileGoogleHoldsWhatTheLastPullStored:
 
 
 class TestAPushWhoseFirstWriteIsRefused:
-    """The stand-in answers every write with 500, so a push stops at its first request."""
+    """The stand-in answers the first write with 500, so a push stops at its first request."""
 
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving(_pages()):
-            yield _push(server, tmp_path, _changed_store())
+        for google in serving(_ACCOUNT, _TASKS, failing_write=1, failing_answer=None):
+            yield _push(google, tmp_path, _changed_store())
 
     def test_it_prints_the_lines_and_the_line_of_a_push_stopped_at_the_first(
         self, ran: _Run
@@ -288,7 +173,7 @@ class TestAPushWhoseFirstWriteIsRefused:
         assert ran.ended_with(1)
 
     def test_it_sends_one_write_alone(self, ran: _Run) -> None:
-        assert [method for method, _ in ran.server.requests if method != "GET"] == ["POST"]
+        assert [method for method, _, _ in ran.google.writes_made()] == ["POST"]
 
     def test_no_byte_of_the_store_file_is_changed(self, ran: _Run) -> None:
         assert ran.left_the_store_as_it_was(1)
@@ -297,8 +182,8 @@ class TestAPushWhoseFirstWriteIsRefused:
 class TestWhileGoogleHoldsAChangeNotYetPulled:
     @pytest.fixture(params=[("--dry-run",), ()], ids=["a dry run", "a push"])
     def ran(self, request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving(_CHANGED_AT_GOOGLE):
-            yield _push(server, tmp_path, _changed_store(), *request.param)
+        for google in serving(_ACCOUNT, _CHANGED_AT_GOOGLE):
+            yield _push(google, tmp_path, _changed_store(), *request.param)
 
     def test_it_says_in_one_line_to_pull_first(self, ran: _Run) -> None:
         assert ran.result.stdout == _PULL_FIRST
@@ -316,8 +201,8 @@ class TestWhileGoogleHoldsAChangeNotYetPulled:
 class TestWithNoStoredToken:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving(_pages()):
-            yield _push(server, tmp_path, _changed_store(), "--dry-run", with_token=False)
+        for google in serving(_ACCOUNT, _TASKS):
+            yield _push(google, tmp_path, _changed_store(), "--dry-run", with_token=False)
 
     def test_it_says_to_run_punch_login(self, ran: _Run) -> None:
         assert ran.result.stdout == _NO_LOGIN
@@ -332,8 +217,8 @@ class TestWithNoStoredToken:
 class TestAStoreNeverPulled:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving(_pages()):
-            yield _push(server, tmp_path, demo_store(), "--dry-run")
+        for google in serving(_ACCOUNT, _TASKS):
+            yield _push(google, tmp_path, demo_store(), "--dry-run")
 
     def test_it_says_in_one_line_to_pull_first(self, ran: _Run) -> None:
         assert ran.result.stdout == _NEVER_PULLED
@@ -348,8 +233,8 @@ class TestAStoreNeverPulled:
 class TestAStoreWithNoChange:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving(_pages()):
-            yield _push(server, tmp_path, _pulled_store(), "--dry-run")
+        for google in serving(_ACCOUNT, _TASKS):
+            yield _push(google, tmp_path, _pulled_store(), "--dry-run")
 
     def test_it_says_so_in_one_line(self, ran: _Run) -> None:
         assert ran.result.stdout == _NO_CHANGE
@@ -361,8 +246,8 @@ class TestAStoreWithNoChange:
 class TestAReadOfGoogleThatFails:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving(_pages(), failing_at=3):
-            yield _push(server, tmp_path, _changed_store(), "--dry-run")
+        for google in serving(_ACCOUNT, _TASKS, failing_answer=None, failing_read=3):
+            yield _push(google, tmp_path, _changed_store(), "--dry-run")
 
     def test_it_says_in_one_line_that_google_could_not_be_read(self, ran: _Run) -> None:
         assert ran.result.stdout.startswith(_NOT_READ)
