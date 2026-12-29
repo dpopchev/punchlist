@@ -1,5 +1,5 @@
 id = "U-0025"
-state = "started"
+state = "completed"
 title = "The functional tests of the push run against one stand-in for Google Tasks"
 description = "Seen by the drafter and the lane of S-0056 on 2026-12-28: S-0056 moves the stand-in of the functional tests of S-0055 into one helper module that two functional files share, while the functional tests of S-0054, the dry run, keep a second small server of their own, and the shared helper holds a few methods that one of its two users does not call. A fake of the push is also repeated in small form in two unit test files of the run. No behavior changes. Left out: the tests of the pull, which have their own stand-in, and the time the functional files take, which the review of the tests on U-0020 holds."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-28 20:02:32+00:00
 started = 2026-12-29 03:51:03+00:00
+completed = 2026-12-29 04:23:31+00:00
 agent = "haiku-u0025"
+commit = "e136da1"
 filed_during = "S-0056"
 
 [criterion]
