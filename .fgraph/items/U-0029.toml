@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "U-0018"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0029 on 2026-12-29 in a clone of b7e4d6c and of its first parent 8476609, each after make sync; the coordinator read two kept files whole and the runner's report, and not the nine test files. make check at b7e4d6c ended with \"4683 passed in 550.38s\", \"[DONE] tests passed\" and \"[DONE] all checks passed\", exit status 0, the run sharing the machine with five other agents. The five files of the item hold the same five test ids at both commits, one each, the two lists equal; the whole suite collects 4683 tests at both commits, so their count is unchanged. Read in the clone of b7e4d6c: each of the nine functional tests of a tour step imports the shared helper of the first run on its line 10 and defines one function, its test, none a helper of its own. The brief of the run predicted 4639 passed and the run printed 4683: the number of the coordinator was stale, the 44 tests of B-0024 having landed before this item; the run classed that line as falsified for the number alone, and no condition that falsifies the criterion held. Limit: the criterion is test code alone and was not run with the real command."
+on = 2026-12-29 06:16:31+00:00
+
 [criterion]
 given = "the functional tests of the tour steps of the demo for the detail, for the angle keys, for the task lists, for the panel of the keys and for u, each holding its own copy of the helper that runs the first run of punch and reads the tasks the view draws, beside the helper the tests of the steps for x, for o and O, for i and for dd share"
 when = "make check runs"
