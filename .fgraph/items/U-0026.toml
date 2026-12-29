@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "S-0057"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0026 on 2026-12-29 in a clone of 688bb0b and of its first parent e708c0a, each after make sync; the coordinator read two kept files and the runner's report, and not the whole output of make check nor the two lists of ids, which the runner removed with its folder. make check at 688bb0b ended with \"4628 passed in 230.29s\", \"[DONE] tests passed\" and \"[DONE] all checks passed\", exit status 0. The test ids collected with the marker of the suite, sorted and compared: 4628 at 688bb0b and 4628 at e708c0a, the comparison empty, so no test was added, removed or renamed. Read in the clone: the helper module of the folder of the unit tests of the push defines the record of one write at its line 36 and the base class of the fake at its line 45, each once; each of the four test files of the run imports from the helper and defines its fake as a subclass of that base, each quoted with its line; none of the four defines a record of its own, and the run of the push is called in the helper alone. The criterion counts three files where main holds four: it holds for the four. Limit: the criterion is test code alone and was not run with the real command."
+on = 2026-12-29 05:24:40+00:00
+
 [criterion]
 given = "main with the tests of the run of the push in three files, each holding its own copy of the fake that stands in for the requests and the saves of a push"
 when = "make check runs"
