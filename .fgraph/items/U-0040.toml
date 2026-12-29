@@ -1,0 +1,16 @@
+id = "U-0040"
+state = "backlog"
+title = "The README says of a scroll of the detail what the view does when a key with no action is pressed"
+description = "Seen by the drafter sonnet-s0058 on 2026-12-29 on its sample build over main at 899b257, the code of the view unchanged, and not run on main as it is: the README says that a scroll holds until another key is pressed, and with the focus on a detail longer than its column, after Ctrl+d, the key z, a lone d and Escape each left the rows where they were, while x and J ended the scroll by acting. No detail of the demo on main is long enough to show it without notes edited first, so the drafter of this item builds its own long detail and confirms the observed on main before any Task; if the README is right there, the item has nothing to do and says so. A text alone, with no change of behavior. Whether the view should instead end a scroll at any key is the developer's to say, and is left out. Left out: the scroll keys themselves and the tour of the demo."
+about = [
+    "detail",
+    "view",
+]
+complexity = "low"
+created = 2026-12-29 06:59:06+00:00
+filed_during = "S-0058"
+
+[criterion]
+given = "a clone of main after make sync"
+when = "make check runs"
+then = "it ends with all checks passed, and the README says how long a scroll of a detail longer than its column holds as the view shows it: it holds while keys that do nothing are pressed and ends with the first key that acts, a test of the README holding the sentence"
