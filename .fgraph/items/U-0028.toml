@@ -67,3 +67,13 @@ side = "project"
 about = [
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0028 handed U-0028 back on 2026-12-29 with its three Tasks completed at three commits, 537cf6f, f972f16 and 7dfce02, by the developer's identity and with no attribution line, and it landed at 0b94a35. The coordinator read the log of the branch with the files of each commit and the whole diff of the readme, of the module of the app of the view and of the two tests that read the texts; the seven tests of the quit keys it did not read. Each commit holds only files its Task names. The docstring of the app of the view now reads \"no other key acts on the view behind it, but ctrl+q still leaves the app\", the paragraph rewrapped and no other word changed. The readme passage on the panel of the keys now reads \"No other key of the view does anything while it is open, but `Ctrl+q` still leaves the app and `Ctrl+p` opens the command palette of Textual\", the rest of the sentence as it was. Reported by the lane: the guard 7 passed; the test of the docstring 2 failed then 2 passed; the test of the readme 2 failed then 2 passed; 2465 passed in the folders of the view app, the view, the package and the functional tests; ruff, the format check and pyright clean. The landing gate passed. The docstring of the check of the actions is unchanged, being true as it stands (U-0028#1), where the Then of the item names it among the texts. One difference from the draft: the readme says \"the command palette of Textual\", the words of the Task, where the patch said it with a possessive. The landing printed no governed line. Words the lane proposes, none added: panel, row, command palette. The behavior itself, the palette and ctrl+q from behind the panel, is S-0060."
+noted = 2026-12-29 05:42:07+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+]
