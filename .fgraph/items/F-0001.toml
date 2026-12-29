@@ -40,3 +40,14 @@ about = [
     "token",
     "account",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The stories S-0003 and S-0005 are answered by the word of the developer on his own use of punch login against his Google account since 2026-12-28, given on 2026-12-29 as \"I am happy with punch login and browser behaviour\", and no longer wait for what each command printed. Why: the coordinator had asked him twice what punch login with the option browser printed and whether a later run had renewed the token with no link, and he answered with that sentence, which the coordinator reads as his acceptance of both; the two other stories of the Feature, S-0002 and S-0004, were answered by what he said each command printed. What the answer does not hold, said so in each verdict: no line of what a command printed was given, whether a browser opened by itself with the option was not said in words, and whether an access part had expired between two of his runs was not said. The second invariant of S-0003, a refresh Google refuses, stays answered from the tests, as F-0001#2 decides. Not taken: keeping the two stories open for a run reported line by line, as F-0001#1 asked; an answer from the tests alone. If a run of his shows otherwise, it is filed as a Bug on the story. Decided by the developer on 2026-12-29."
+noted = 2026-12-29 08:21:04+00:00
+side = "project"
+about = [
+    "login",
+    "token",
+    "account",
+]
