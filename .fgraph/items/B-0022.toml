@@ -16,3 +16,13 @@ observed = "In the view app driven by the test driver of Textual, with the focus
 expected = "A paste that passes the limit of a title leaves in the row the text up to the limit, 1024 characters, as typed keys do, and Enter saves a task list under that title; a paste within the limit is taken whole as today."
 steps = "On a home folder with no store file run punch; the focus is on the task lists. Press o, paste a text of 1030 characters into the row of the title, press Enter, and read the task lists the view draws. A terminal that pastes with a bracketed paste gives the view the paste as one event, which is the case seen; the steps were run through the test driver of Textual with one paste event, and not in a real terminal."
 seen_on = "5a3abec"
+
+[[tasks]]
+id = "T-0292"
+state = "backlog"
+title = "Add the criterion of the paste past the limit under strict xfail"
+description = "Adds the criterion of B-0022 to the functional tests: the view app is driven through the test driver of Textual in a terminal of 80 by 24, with a fake save that keeps what was saved, and each test gives the view one Paste event, as a bracketed paste does. The two tests of a paste past the limit of a title, that the row holds the text up to the limit and that Enter saves a task list of the limit, stand under one strict mark of an expected failure defined once at the top of the file, which the last Task of the item takes off; the test of a paste within the limit is a plain test that holds on main. The data is invented: one task list with no task, and the focus on the task lists. One assert per test.\nFiles it changes:\ntests/functional/test_paste_past_limit.py\nRead only: src/punchlist/view.py, src/punchlist/view_app.py\nOut of bounds: the row and the other modules of the view app, the readme, the notes, and the limit of a title."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_paste_past_limit.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_paste_past_limit.py, the criterion of B-0022 as two tests under one strict mark of an expected failure and one plain test of a paste within the limit"
+created = 2026-12-29 04:05:36+00:00
