@@ -1,0 +1,14 @@
+id = "U-0045"
+state = "backlog"
+title = "Cut the starts of the view app in the tests from 1354 to about 880"
+description = "The fourth of four items the developer agreed on 2026-12-29 with the words keep all, to the tree shown after the review of the tests for their time; no behavior of punch changes. The review counted 164 of 227 classes of the tests of the app that replay one scenario once per assert, 477 repeated runs and about 205 seconds of the suite in one process, and took one class of 6 tests from 4.9 to 0.84 seconds by driving its scenario once; about 37 test files are touched. Its drafter counts again on main as it is, the suite having grown since the review, says whether the item is better cut into steps by folder so that each landing stays small, and brings numbers that moved to the developer. No term of the record names the tests. Left out: dropping a test that holds one behavior at two levels, and the wait per pressed key, which is another item."
+complexity = "medium"
+created = 2026-12-29 08:23:12+00:00
+depends_on = [
+    "U-0042",
+]
+
+[criterion]
+given = "a clone of main after make sync, with the tests of one class kept on one worker"
+when = "make check runs"
+then = "it ends with all checks passed and as many tests as before, each still of one assert, a class whose tests read one scenario of the app of the view driving it once and each test reading its result, so that the app is started about 880 times where it was started 1354"
