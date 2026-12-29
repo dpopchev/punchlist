@@ -42,13 +42,15 @@ commit = "4780769eda02b3b1eb534652893b00a33b72550a"
 
 [[tasks]]
 id = "T-0274"
-state = "started"
+state = "completed"
 title = "Add the merge of the tasks of a task list"
 description = "The module of the task gains the merge of the tasks of one task list by a pull: a closed set, as an Enum, of the ways a task is changed on both sides (changed here and at Google, changed here and deleted at Google, deleted here and changed at Google, under a parent deleted on the other side); a frozen type of one conflict, its way and its title; a frozen type of the tasks, the base and the conflicts a merge leaves; and a pure function of the tasks held, the base of the last pull and the tasks Google lists now. A task is the same task by its id and is changed on a side when it differs from its entry in a field the base keeps. A task changed on neither side or at Google alone is Google's with its entry; one Google deleted is gone with its entry; one Google added comes after the tasks held, in the order Google lists them, with its entry. A task changed, added or deleted here is kept with the entry it had while Google holds that entry unchanged; where Google holds the task as it stands here, its title, notes, due date, status, parent and position, Google's is taken with its entry, so it is no change left (S-0050#1), and a task deleted on both sides is gone with its entry. Every other task changed on both sides is a conflict, and so is a task that would stand under a parent the merge does not hold where the task is kept from here or its parent was deleted here, its parent not a conflict itself; a task Google alone lists under a parent Google deleted is none. The tasks keep the order they are held in, so the changes they hold come in the same order, and a task taken is Google's whole, its hidden flag, times and links included. The docstring of the module names the merge. Nothing reads it yet. Tests first, seen failing on the missing names. One assert per test, the marker model.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_merged_tasks.py\nRead only: tests/task/test_task_changes.py, tests/task/test_changed_tasks.py\nOut of bounds: the modules of the store, of the pull and of the entry, the README, the functional tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_merged_tasks.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the closed set Conflict, the types TaskConflict and MergedTasks and the pure function merged_tasks"
 created = 2026-12-29 00:42:13+00:00
 started = 2026-12-29 00:50:41+00:00
+completed = 2026-12-29 00:53:37+00:00
+commit = "504d6d0cb6e239cb44852a79ef89ce5c4e5224d0"
 
 [[tasks]]
 id = "T-0275"
