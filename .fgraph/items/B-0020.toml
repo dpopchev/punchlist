@@ -19,13 +19,15 @@ seen_on = "0ab6adf"
 
 [[tasks]]
 id = "T-0282"
-state = "started"
+state = "completed"
 title = "Give the message of a Google error as the cause of a refused answer"
 description = "The HTTP module gives the cause of a refused answer as the message of the Google error that the JSON body of the answer holds, so the login, the pull, the push and the renewal of the token all show that message in place of the raw JSON. An error object with no message, or an empty or blank one, gives the status alone, with no colon after it. An answer that is no Google error object keeps its cause as it is: an error given as a plain text, as the token endpoint answers it, a JSON body with no error, a JSON body that is no object, a body that is no JSON, and an empty body. Tests first, seen failing, one assert each. The unit tests of the module are a new file that starts its own server on the loopback, with the category marker of the neighbouring tests of the module. The functional test is a new file that runs the push command against the shared stand-in with its one write refused with the JSON of a Google error, and reads the line printed and the exit status; the stand-in already takes the text of a failing answer as a parameter, so it is read and not changed. The readme of the repository shows the push line with the text Backend Error, which this change leaves as it is, so it is read and not changed. No earlier test asserts the raw JSON as a cause, so none is rewritten.\nFiles it changes:\nsrc/punchlist/http_json.py\ntests/http_json/test_error_object.py\ntests/functional/test_push_error_object.py\nRead only: tests/functional/google_standin.py, README.md\nOut of bounds: the status in the cause, the lines around the cause, the answers with a status of success, the wording of the callers, the answers of the token endpoint that are plain text errors, and the failures that are no HTTP error, which is B-0027."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/http_json/test_error_object.py tests/functional/test_push_error_object.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/http_json.py, the cause of a refused answer given as the message of the Google error its JSON holds"
 created = 2026-12-29 01:54:03+00:00
 started = 2026-12-29 01:55:04+00:00
+completed = 2026-12-29 02:04:39+00:00
+commit = "2e2cd2102333b9fe55dc200544c1f6c1b9bf933b"
 
 [[knowledge]]
 kind = "finding"
