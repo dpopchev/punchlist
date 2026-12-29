@@ -60,12 +60,13 @@ commit = "9cfde7caea0309612d93d0609a6b07b7fa85936a"
 
 [[tasks]]
 id = "T-0352"
-state = "backlog"
+state = "started"
 title = "Mark each task changed in a task list deleted here"
 description = "The block of a task list removed here and changed at Google gains one row for each task that keeps its title and has another status, due date, notes, parent or position at Google: the row is marked with the tilde, names the word task and the side of Google, and gives the title of the task, in the printed form the record keeps for a conflict, with no field and no value named. A task added at Google and a task deleted there are marked as before, now told apart by the task and not by its title; a task both retitled and changed otherwise shows its two rows of the title alone. The panel of the view draws the same block and needs no change. The tests are written first and seen failing. The readme shows this block, and the last Task changes it.\nFiles it changes:\nsrc/punchlist/conflict.py\ntests/conflict/test_removed_rows.py\nRead only: src/punchlist/conflict_panel.py, src/punchlist/store.py\nOut of bounds: the blocks of the other conflicts, the cut of a row, the panel of the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict/test_removed_rows.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/conflict.py, the row of each task Google changed in a removed task list"
 created = 2026-12-29 23:30:28+00:00
+started = 2026-12-29 23:47:17+00:00
 
 [[tasks]]
 id = "T-0353"
