@@ -26,3 +26,13 @@ invariants = [
     "the view changes no byte of the store, and with no conflict waiting it opens as today and c does nothing",
     "a pull that leaves no conflict and a push that sends leave none waiting",
 ]
+
+[[tasks]]
+id = "T-0330"
+state = "backlog"
+title = "Add the functional tests of the view that shows the conflicts"
+description = "Add the functional tests of the criterion. They run the real command against the shared stand-in of Google: a pull that meets the conflicts, then the view, its keys sent through a pipe one write at a time, each once the text the one before brings is drawn, and what it drew read from its standard error with the escape sequences taken out. A wait ends when nothing more is drawn for two seconds, so a text that is missing fails soon. The tests that fail today stand under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes: the line under the columns says that three conflicts wait and names the key; the key shows the first with the version of this machine and with that of Google; j shows the next ones and k the one before; the view changes no byte of the store; after a pull with a side none waits; and for each of the eight ways of a conflict the panel shows its name with its way, and its last row. The tests that pass today stand outside the mark: the pull ends with the status 1 and leaves the store as it was, a push is refused while they wait, the view leaves with the status 0, and with no conflict the line names the sync alone and the key opens nothing. One assert per test.\nFiles it changes:\ntests/functional/test_view_shows_conflicts.py\nRead only: tests/functional/google_standin.py, tests/functional/test_pull_shows_conflicts.py, src/punchlist/pull.py, src/punchlist/store.py\nOut of bounds: the source of the command, the other functional tests and the readme."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_view_shows_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_view_shows_conflicts.py, the functional tests of the conflicts the view shows, those that fail today under one strict mark of an expected failure"
+created = 2026-12-29 17:20:16+00:00
