@@ -1,11 +1,12 @@
 id = "R-0002"
-state = "backlog"
+state = "completed"
 title = "The browser on Windows cannot finish the login started from WSL2"
 parent = "F-0001"
 about = [
     "login",
 ]
 created = 2026-12-23 19:48:37+00:00
+completed = 2026-12-29 08:22:28+00:00
 depends_on = [
     "S-0002",
 ]
@@ -14,3 +15,13 @@ depends_on = [
 trigger = "gtasks starts the login and no browser opens, or the consent page ends on a connection error at the loopback address"
 impact = "the login never finishes and no token is stored"
 response = "S-0002 prints the consent URL beside opening the browser, and its run on this machine shows whether the Windows browser reaches the loopback port"
+decision = "The Risk R-0002 is closed as resolved: the login started from Linux under Windows ends in a browser on Windows. The developer logged in against his Google account from that machine on 2026-12-28 and said that the link was printed, that he approved in his browser and that his list titles were printed, so the browser reached the port of the login on 127.0.0.1; he said on 2026-12-29 that he is happy with the login and the browser behaviour. Nothing was changed for it: the link is printed whether or not a browser opens, which was the response planned. Closed on the word of the developer on 2026-12-29, keep all, to the lean the coordinator showed."
+answer = "resolved"
+
+[[knowledge]]
+kind = "decision"
+text = "The Risk R-0002 is closed as resolved: the login started from Linux under Windows ends in a browser on Windows. The developer logged in against his Google account from that machine on 2026-12-28 and said that the link was printed, that he approved in his browser and that his list titles were printed, so the browser reached the port of the login on 127.0.0.1; he said on 2026-12-29 that he is happy with the login and the browser behaviour. Nothing was changed for it: the link is printed whether or not a browser opens, which was the response planned. Closed on the word of the developer on 2026-12-29, keep all, to the lean the coordinator showed. (answer resolved)"
+noted = 2026-12-29 08:22:28+00:00
+about = [
+    "login",
+]
