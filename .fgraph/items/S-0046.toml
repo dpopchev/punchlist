@@ -39,3 +39,13 @@ side = "project"
 about = [
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0046 handed S-0046 back on 2026-12-29 with its one Task completed at one commit, 1162072, by the developer's name and with no attribution; it landed at 23d6b00. The coordinator read the log of the branch, its whole change and the kept frame of the real run. In the source: a subclass of the static text widget draws the line under the columns and cuts its text at each paint to the width of its content with the cut of rows the model of the view holds, the text kept whole while no width is known; the app yields it in the place of the plain widget; nothing else. The new test file holds five tests under the marker of the view: the line after l and x with a save that raises the error of a folder at the staged name holds at most 78 characters, starts with the words of the change that could not be saved, ends with the mark and equals the whole line cut to 78; the line of the sync at the start is shown whole. The lane's check: 3 failed, 2 passed before the change and 5 passed after; ruff, the format check and pyright clean; the tests of the view, of its app and of three functional files 1198 passed. Its run of the real punch at 80 by 24 on an invented store with a folder at the name of the staged file: at the start the line of the sync whole; after l and x the row \"The change could not be saved: [Errno 21] Is a directory: '\" followed by the start of the path and the mark, 78 cells; the checksum of the store file the same before and after. One difference from the draft: the test of a line that fits reads the line of the sync at the start, as the Task says, where the draft read a short line of a failed save. The tests count characters, which are cells for plain letters; a line of wide characters was not tried. The landing printed no governed line. No finding beyond S-0059, no word that is no term."
+noted = 2026-12-29 00:15:56+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+]
