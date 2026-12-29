@@ -13,3 +13,13 @@ filed_during = "S-0052"
 given = "a clone of main after make sync, on a machine whose load average stands above its count of cores, two other runs of the whole suite going beside it"
 when = "make check runs three times"
 then = "each of the three runs ends with all checks passed, no test of the view read through a pipe failing for a text not drawn in time, where one run of three failed in two of them at 2c9538b; no test is skipped, deselected or removed for it, and a view that never draws the text still fails its test"
+
+[[knowledge]]
+kind = "finding"
+text = "A second run under load failed in three other tests, two of them outside the view, so the cause of U-0052 may not be the helper of the piped view alone. Seen by the drafter sonnet-b0028 on 2026-12-30 on clean main, make check landing run beside another suite: 2 failed, 1 error, 5324 passed, the rerun 5327 passed. The three: a test of the command with the wait written in the file of the user, an error; a test of the command with a setting that cannot be read in the local file of the working folder; and a functional test of the view that settles the conflicts, u in the view taking back the last choice with its merge. The output showed a subprocess of the login stopped at its limit of 15 seconds and a text of the view not drawn in time. The Then of U-0052 covers them by its first clause, all checks passed in each run; its drafter looks at both limits. Not checked by the coordinator."
+noted = 2026-12-29 23:29:39+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+]
