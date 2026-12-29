@@ -13,6 +13,11 @@ agent = "haiku-b0019"
 commit = "f94ccc6"
 filed_during = "S-0055"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0019 on 2026-12-29 with the real punch push in a clone of f94ccc6 and, for the before, a clone of its parent d26d5a9, against a server on 127.0.0.1 whose first write is answered with the status 500, over an invented store of one task list with one task retitled here; the coordinator read the kept outputs of the run with the empty answer and of the before. At f94ccc6, the write answered with an empty body: the line of the change, then \"Push stopped: 0 changes sent, 1 not sent, the first of them ~ Alpha now (Errands): HTTP 500. Run punch push again to send the rest.\", exit 1, the store file byte for byte. At f94ccc6, the write answered with the text Backend Error: the same line with \"HTTP 500: Backend Error. Run\", exit 1, the store file byte for byte. At d26d5a9, the empty answer given by a small server of the runner, since the stand-in had no way to answer with no body: \"HTTP 500: . Run\", exit 1. Nothing on the error stream and no Traceback in any run. One fault of the harness, a server script that did not start, was rerun once within the budget. Limit: the runs are of the push alone; the pull, the login and the renewal read the same text of the error and were not run."
+on = 2026-12-29 01:46:09+00:00
+
 [criterion]
 observed = "A request that the server answers with the status 500 and an empty body gives the cause \"HTTP 500: \", the status, a colon and a space with no text after them, and the command that made it adds its own dot, as in \"Push stopped: 2 changes sent, 3 not sent, the first of them ~ Charlie (Errands): HTTP 500: . Run punch push again to send the rest.\"; exit status 1, no file changed. Seen on 2026-12-29 by the drafter haiku-b0019 with a test of the HTTP module against a server on the loopback and with the real punch push against the stand-in of the functional tests; a line with no dot of its own, as that of a renewal of the login that failed, ends with the colon and the space."
 expected = "The same request gives the cause \"HTTP 500\", with nothing after the status, in the same one line; exit status 1, no file changed. An answer with a text keeps the cause as today, \"HTTP 500: Backend Error\"."
