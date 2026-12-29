@@ -49,6 +49,21 @@ def _object_of(body: bytes, status: int) -> dict[str, object]:
     return parsed
 
 
+def _cause_of(body: bytes) -> str:
+    """The text a refused answer gives as its cause: the message of the Google error that its JSON
+    holds, empty when that error has no message, and the text of the body otherwise."""
+    text = body.decode("utf-8", "replace")
+    try:
+        parsed = json.loads(text)
+    except ValueError:
+        return text
+    error = parsed.get("error") if isinstance(parsed, dict) else None
+    if not isinstance(error, dict):
+        return text
+    message = error.get("message")
+    return message if isinstance(message, str) else ""
+
+
 def _json_of(request: urllib.request.Request) -> dict[str, object]:
     """Send the request; return the JSON object of the answer or raise HttpError."""
     try:
@@ -56,7 +71,7 @@ def _json_of(request: urllib.request.Request) -> dict[str, object]:
             status = answer.status
             body = answer.read()
     except urllib.error.HTTPError as error:
-        raise HttpError(error.code, error.read().decode("utf-8", "replace")) from None
+        raise HttpError(error.code, _cause_of(error.read())) from None
     except urllib.error.URLError as error:
         raise HttpError(0, str(error.reason)) from None
     if not body.strip():
