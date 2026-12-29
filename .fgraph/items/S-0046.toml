@@ -1,5 +1,5 @@
 id = "S-0046"
-state = "started"
+state = "completed"
 title = "A line too long for the row under the columns ends with the mark of a cut"
 description = "Filed during B-0018 by the coordinator on 2026-12-28 from the report of the drafter haiku-b0018, which read the style of the row under the columns and saw one case on the real punch: the row is one row high with a cell of padding on each side, so the text of a line longer than 78 cells wraps and its second row is clipped with no mark. B-0018 shortens the one line of an editor that cannot be started, where it is built; the other lines the view says there (the sync, a failed save, the refusals of a day and of the editor) were not run at their longest, and which of them can pass 78 characters is not known. The drafter that takes this item first finds a line that can pass the width and a cause a person can bring about, and the Given and the When are rewritten to it before the start. Left out: a second row under the columns, a terminal narrower than 80, and the cut of the name inside the line of the editor, which is B-0018."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-28 08:23:11+00:00
 started = 2026-12-29 00:01:02+00:00
+completed = 2026-12-29 00:15:35+00:00
 agent = "haiku-s0046"
+commit = "23d6b00"
 filed_during = "B-0018"
 
 [criterion]
