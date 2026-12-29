@@ -14,3 +14,13 @@ filed_during = "S-0058"
 given = "a clone of main after make sync"
 when = "make check runs"
 then = "it ends with all checks passed, and the README says how long a scroll of a detail longer than its column holds as the view shows it: it holds while keys that do nothing are pressed and ends with the first key that acts, a test of the README holding the sentence"
+
+[[knowledge]]
+kind = "decision"
+text = "A scroll of a detail holds while keys that do nothing are pressed and ends with the first key that acts: the view stays as it is and the readme is brought to say so, as U-0040 is filed. Why: a key with no action has no reason to move what a person is reading. Not taken: changing the view so that any key ends a scroll, as the readme says today. Decided by the developer on 2026-12-29 with the words keep all, to the lean the coordinator showed."
+noted = 2026-12-29 08:22:21+00:00
+side = "project"
+about = [
+    "detail",
+    "view",
+]
