@@ -1,5 +1,5 @@
 id = "B-0024"
-state = "backlog"
+state = "started"
 title = "A task added below a task moved keeps its place when a push stops between them and is run again"
 description = "The same cause as B-0021, met with one task added and one moved in place of two added: a task whose position Google gave sorts as text against the positions made on this machine of its siblings not yet sent, so after a stop the store draws them in another order and the push run again sends that order. Read by the coordinator in the kept run of the lane. In the random runs of the drafter against a model of the reference, 118 of 1435 pushes stopped at a random write and run again ended in another order than the view drew, and none of the pushes that ran through. Only the order is touched: no title, note, date, status or deletion. The fix of B-0021 and of this item is likely one change, and the two may be drafted together and stay two items. Left out: a push that runs through, and what Google itself does with the positions of other siblings."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-28 21:35:07+00:00
+started = 2026-12-29 05:17:57+00:00
+agent = "sonnet-b0024"
 depends_on = [
     "S-0057",
 ]
