@@ -60,3 +60,15 @@ about = [
     "change",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0024 handed B-0024 back on 2026-12-29 with its two Tasks completed at two commits, c6e3f05 and 91d9969, by the developer's identity and with no attribution line, and it landed at f74efbc. The coordinator read the log of the branch with the files of each commit and the whole diff of the module of the store and of the readme, and ran a trial merge with main, which gave no conflict with the readme change of U-0028; the new tests it did not read. Each commit holds only files its Task names. The private step that places the tasks with no entry that directly follow is renamed for an insert or a move and is called from the change of the store after a move too, one function with two callers, nothing copied; the docstrings of the three say it. The readme sentence at the end of the section on the push now says that a push stopped midway may leave a task moved to follow a task moved at another place than the view drew it, and that a task added to follow a task moved stays where the view drew it. Reported by the lane: the guard 11 passed and 15 under the mark, each of the 15 failing on its own assertion with the mark off; the second Task 20 failed then 150 passed; 2855 passed in the folders of the store, the push, the pull, the status, the task, the functional and the package tests; ruff, the format check and pyright clean. Its run of the real command against the shared stand-in: the first push stops with 1 change sent and 5 not sent, exit status 1; the store then draws Bravo, Alpha, Golf, Charlie now; the second push prints Sent 5 changes to Google, exit status 0, its insert of Golf naming Alpha; the stand-in ends Bravo, Alpha, Golf, Charlie now; the status then says there is no change. The landing gate passed and the landing printed no governed line. For the developer to review: the new name of the private function; a store file already left in the wrong order by a push before the fix is not repaired. The case the readme keeps, a task moved to follow a task moved, is B-0029. Slips of the lane: one tee into its scratch folder refused by the hook and not retried; one call of the commit tool with an argument the tool does not take, called again without it."
+noted = 2026-12-29 05:53:05+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "change",
+    "store",
+]
