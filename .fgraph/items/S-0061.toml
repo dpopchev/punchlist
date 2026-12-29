@@ -29,7 +29,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0304"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the pull that shows the conflicts"
 description = "Add the functional tests of the criterion of this step. They run the real command against the shared stand-in of Google, over a store pulled from the account the functional tests of the merging pull use, with one more task retitled at Google in every scenario. These tests fail today and stand under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes: the three conflicts of the Given (a task retitled here to a long title and retitled with other notes at Google, a task retitled here and deleted at Google, a task list renamed on both sides) are shown as eleven exact lines, none wider than 80 columns, the long title ending in the mark of a cut; and each of the eight ways of a conflict is shown as its exact lines. The tests that pass today stand outside the mark: the last line counts the conflicts and names the option force; the exit status is 1; the store is byte for byte as it was; the pull makes six reads and no write; the status lists the same changes after the pull; a push while the conflicts stand is refused with the count of the changes Google holds; a pull with the option force replaces the store; a pull with no conflict merges as today. One assert per test; an exit status a fixture needs is checked by a raise in its helper.\nFiles it changes:\ntests/functional/test_pull_shows_conflicts.py\nRead only: tests/functional/google_standin.py, tests/functional/test_pull_merges.py, src/punchlist/pull.py, src/punchlist/store.py\nOut of bounds: the source of the command, the other functional tests and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_shows_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -37,6 +37,8 @@ guard = true
 expected_output = "tests/functional/test_pull_shows_conflicts.py, the functional tests of the conflicts a pull shows, those that fail today under one strict mark of an expected failure"
 created = 2026-12-29 06:08:11+00:00
 started = 2026-12-29 06:42:12+00:00
+completed = 2026-12-29 06:48:21+00:00
+commit = "7508a878d145dc1375c6b3a41e2dd453117c2103"
 
 [[tasks]]
 id = "T-0305"
