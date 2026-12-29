@@ -1,5 +1,5 @@
 id = "S-0050"
-state = "backlog"
+state = "started"
 title = "punch pull keeps the changes made on this machine and takes the changes of Google for everything else"
 description = "Agreed by the developer on 2026-12-28 as the third step of F-0005. It replaces what S-0022 landed, a pull refused whenever the store holds a change: the pull now merges, and refuses nothing where the two sides changed different things. A task or a task list changed on both sides is the next step; until that lands, such a pull stores nothing and says so, as S-0022 does today. Left out: the conflicts, and a pull that runs by itself."
 parent = "F-0005"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-28 08:48:45+00:00
+started = 2026-12-29 00:43:45+00:00
+agent = "opus-s0050"
 depends_on = [
     "S-0049",
 ]
