@@ -12,24 +12,30 @@ part and the version, when an upgrade takes one of them away.
 
 import asyncio
 import time
+from collections.abc import Awaitable, Callable
 from importlib.metadata import version
 from types import ModuleType
 
 import pytest
 from textual import app, pilot
 
-_STEP_S = 0.005
+STEP_S = 0.005
+
+# Waits that many seconds without blocking the event loop.
+Sleep = Callable[[float], Awaitable[None]]
 
 
-async def key_wait(min_sleep: float = 0, max_sleep: float = 1) -> None:
+async def key_wait(
+    min_sleep: float = 0, max_sleep: float = 1, sleep: Sleep = asyncio.sleep
+) -> None:
     """Sleep in steps of 5 ms until the process is idle, as `wait_for_idle` does in steps of 20."""
     start = time.monotonic()
     while True:
         busy_from = time.process_time()
-        await asyncio.sleep(_STEP_S)
+        await sleep(STEP_S)
         busy = time.process_time() - busy_from
         elapsed = time.monotonic() - start
-        if elapsed >= max_sleep or (elapsed > min_sleep and busy < _STEP_S / 20):
+        if elapsed >= max_sleep or (elapsed > min_sleep and busy < STEP_S / 20):
             return
 
 
