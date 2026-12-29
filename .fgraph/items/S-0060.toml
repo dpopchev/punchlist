@@ -1,0 +1,22 @@
+id = "S-0060"
+state = "backlog"
+title = "The view of punch opens no command palette, and Ctrl+q does what the README says from every screen"
+description = "Filed during U-0028 by the coordinator on 2026-12-29 from the runs of the drafter haiku-u0028 through the test driver of Textual and, for Ctrl+q behind the panel, with the real punch: Textual binds two keys by itself that no item of punch asked for. Ctrl+p opens its command palette in the columns, over the panel of the keys and over the row of a title; what the palette offers was not looked at. Ctrl+q leaves the app from behind the panel, where q first closes the panel, and is refused behind the row. U-0028 corrects the texts to say so; this Story is the behavior, and the invariants above are the leading option of the coordinator, not a decision: the palette off, Ctrl+q kept as it is and written down. The other options are the developer's when the item is ordered: keep the palette and document it, or refuse Ctrl+q behind the panel too so that one key leaves from one place. The readme sentence U-0028 writes on Ctrl+p and the test that reads it change with this Story. Left out: any other key of the view, and the keys of the editor of the notes."
+about = [
+    "view",
+]
+complexity = "low"
+created = 2026-12-29 05:23:07+00:00
+depends_on = [
+    "U-0028",
+]
+filed_during = "U-0028"
+amends = "S-0030"
+
+[criterion]
+given = "a store with a task list and a task"
+when = "punch runs and Ctrl+p or Ctrl+q is pressed in the columns, with the panel of the keys open and with the row of a title open"
+invariants = [
+    "Ctrl+p opens nothing in the columns, over the panel of the keys and over the row of a title: the view, the panel or the row stays as it was and nothing is saved",
+    "Ctrl+q leaves punch with the exit status 0 from the columns and from the panel of the keys, and is refused while the row of a title is open, the row keeping its text, as today, and the README says so where it lists the keys",
+]
