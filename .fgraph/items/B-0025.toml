@@ -38,13 +38,15 @@ commit = "6c582f87c32ccec9905c1e6ddce69fc222ffe5de"
 
 [[tasks]]
 id = "T-0311"
-state = "started"
+state = "completed"
 title = "Keep the title of the last pull for a removed task list"
 description = "Fix the bug where the store remembers a removed task list under the title given to it on this machine, so the count of the changes Google holds reads a task list renamed and then deleted here as one Google renamed, and both the push and the pull stop. The removal of a task list in the store keeps the title the last pull brought, and the title the task list holds only where the store was written before that title was kept. The format of the store file does not change. The lines of the status then name the deleted task list and its tasks by the title of the last pull. A store that already holds a renamed and removed task list stays as it was, since that title was never written. Write the unit tests first and see them fail: the title kept after a rename, the task titles kept, the title kept where no title of the last pull is stored, and the count of the changes Google holds with and without a rename at Google. The earlier test that says a removed task list keeps the title it held when removed states the fault and is rewritten. Remove the strict mark of an expected failure from the functional tests of this bug, and add their two tests of the readme, one phrase per test, written first and seen failing. The readme says in the part on the push that a task list renamed here and then deleted here is listed by the title it had at the last pull and is the same one deletion, not a rename Google is told of; its lines stay within 100 columns.\nFiles it changes:\n./README.md\nsrc/punchlist/store.py\ntests/functional/test_push_renamed_deleted.py\ntests/store/test_removed_titles.py\ntests/store/test_unpulled_changes.py\nRead only: tests/functional/google_standin.py\nOut of bounds: the merge of the store, the pull, the printing of a conflict and the format of the store file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_renamed_deleted.py tests/store/test_removed_titles.py tests/store/test_unpulled_changes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, a task list removed here remembered under the title the last pull brought"
 created = 2026-12-29 06:44:06+00:00
 started = 2026-12-29 07:48:55+00:00
+completed = 2026-12-29 07:59:37+00:00
+commit = "9700e213c2c8d6a18e869cec0ac2eaa669f5e91b"
 
 [[knowledge]]
 kind = "finding"
