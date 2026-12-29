@@ -1,5 +1,5 @@
 id = "S-0053"
-state = "started"
+state = "completed"
 title = "The open subtasks of a task that is not shown stand together in the column of the tasks"
 description = "Found by the lane sonnet-s0047 on 2026-12-28 in its run of the real punch at 80x24 on an invented store, with show_completed at false: x on an open parent took the parent out of the column, and its two open subtasks then stood at the top level with no indent, sorted by their own positions among the top-level tasks, so the column read \"Alpha open, Sub one, Bravo open, Sub two\". The cause is the rule S-0020 landed for a task whose parent is not shown: it stands at the top level by its position, though that position orders it among the subtasks of its parent and says nothing against a top-level task. The same holds for the subtask of an open task that Google marks hidden. Since S-0047 the case is reached by one key once completed tasks are not shown. Where the subtasks stand together, at the place their parent would take or after the other top-level tasks, and whether they are drawn with an indent, is for the draft to propose and the developer to review. Left out: showing a completed parent while it holds open subtasks, and any change of what the store keeps."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-28 12:13:35+00:00
 started = 2026-12-29 01:36:54+00:00
+completed = 2026-12-29 02:04:55+00:00
 agent = "sonnet-s0053"
+commit = "d89f315"
 filed_during = "S-0047"
 amends = "S-0020"
 
