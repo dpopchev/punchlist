@@ -79,3 +79,9 @@ text = "The four Tasks of S-0031 were filed from the draft of the drafter sonnet
 noted = 2026-12-25 09:05:39+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "The first release, v0.1.0, was made on 2026-12-29 and closes the limit the verdict of S-0031 left open, that nobody had seen the release run on main. The developer typed fgraph release --yes --approved; the tag names 0563723, the head of main that day, which holds every item landed up to S-0051; the coordinator read the tag and its commit and pushed main and the tag to the remote on his word. The developer then ran make install on his machine and reported that the installed command answers punch 0.1.0; no agent ran the installed command or read his folders. make release was not run before the tag, the gate of the last landing having passed an hour before. Still by hand: the push of the tag and the install, since delivery.push is false and delivery.install is not set, keys the developer sets. Known beside it and filed: make uninstall can leave the command installed about once in 150 runs on a loaded machine (B-0036)."
+noted = 2026-12-29 17:11:21+00:00
+side = "process"
