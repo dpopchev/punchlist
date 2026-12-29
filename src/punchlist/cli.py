@@ -125,7 +125,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     subtasks, adds a task list, naming it by `new_task_id` too, or deletes one with its tasks, and
     takes the last change of the run back with u; with no store file it first writes the demo, a
     tour of the view, and opens the view on it. While what a pull kept of Google beside the store
-    holds a conflict, it says how many wait and shows them with c, one at a time, changing nothing.
+    holds a conflict, it says how many wait and shows them with c, one at a time, each settled with
+    m, which keeps the version of this machine, or t, which takes that of Google; with the last one
+    settled the other changes of Google are stored from there too.
     `punch login` runs the login; `punch logout`
     disconnects the account; `punch pull` stores the task lists and tasks of the account, the task
     lists in the order the store holds, and replaces the demo by them; it keeps each change made on

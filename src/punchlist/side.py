@@ -1,5 +1,6 @@
-"""The side a pull keeps for every conflict -- the version of this machine or the version of Google,
-and the store the merge leaves once each conflict is settled with that version.
+"""The side kept for a conflict -- the version of this machine or the version of Google, and the
+store the merge leaves once each conflict is settled: by a pull with one side for all of them, by
+the view one at a time with a side for each.
 
 A conflict is settled in the store held, before the merge: with the version of this machine the
 base takes what Google holds, so the change made here stays a change, now against what Google
@@ -184,6 +185,21 @@ def settled_conflict(held: Store, read: Store, conflict: MergeConflict, side: Si
             continue
         removed.extend(_settled_removed(gone, listed[gone.id], side))
     return Store(tuple(lists), tuple(removed))
+
+
+def chosen_store(held: Store, read: Store, conflict: MergeConflict, side: Side) -> Store:
+    """The store after the version of the side is chosen for one conflict of its merge with what
+    Google lists, `read`, as the view settles them, one at a time and each with a side of its own.
+
+    While another conflict waits the store is the one `settled_conflict` leaves, and no other change
+    of Google is in it. With none left it is the one the merge leaves, so the other changes of
+    Google are in it and Google holds none it did not bring, as after `settled_store`. The merge is
+    made once and nothing is tried again, so a conflict that stayed one would be found again by the
+    next merge and wait on.
+    """
+    settled = settled_conflict(held, read, conflict, side)
+    merged = merged_store(settled, read)
+    return settled if merged.conflicts else merged.store
 
 
 def settled_store(held: Store, read: Store, side: Side) -> SettledStore:

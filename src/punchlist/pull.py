@@ -191,12 +191,12 @@ def unchanged_line(held: Store) -> str:
 
 def conflict_line(count: int) -> str:
     """The line of a pull that stored nothing since `count` tasks or task lists were changed both
-    here and at Google."""
+    here and at Google; it names the ways on, the view for one at a time and the two options."""
     things = "1 task or task list was" if count == 1 else f"{count} tasks or task lists were"
     return (
         f"Nothing pulled: {things} changed both on this machine and at Google since the last "
-        "pull. Run punch pull --mine to keep the version of this machine, or punch pull --theirs "
-        "to take the version of Google."
+        "pull. Run punch and press c to choose for each, punch pull --mine to keep the version of "
+        "this machine for all, or punch pull --theirs to take the version of Google for all."
     )
 
 

@@ -5,7 +5,7 @@ from textual.binding import Binding
 from textual.keys import key_to_character
 
 from punchlist.keys import KeyGroup, key_help, key_help_lines
-from punchlist.view_app import ViewApp
+from punchlist.view_app import ConflictsScreen, ViewApp
 
 pytestmark = pytest.mark.model
 
@@ -22,9 +22,9 @@ def _named_key(key: str) -> str:
     return key_to_character(key) or key
 
 
-def _bound() -> set[str]:
-    """The keys of the bindings of the app, as a user names them."""
-    return {_named_key(binding.key) for binding in ViewApp.BINDINGS if isinstance(binding, Binding)}
+def _bound(of: type[ViewApp | ConflictsScreen] = ViewApp) -> set[str]:
+    """The keys of the bindings of the app, or of the panel given, as a user names them."""
+    return {_named_key(binding.key) for binding in of.BINDINGS if isinstance(binding, Binding)}
 
 
 def _named(group: KeyGroup | None = None) -> set[str]:
@@ -37,9 +37,15 @@ class TestEveryKeyHasARow:
     def test_every_binding_of_the_app_has_a_row(self) -> None:
         assert sorted(_bound() - _named()) == []
 
-    def test_no_row_of_the_view_names_a_key_the_app_lacks(self) -> None:
+    def test_no_row_of_the_view_names_a_key_the_app_and_the_panel_of_the_conflicts_lack(
+        self,
+    ) -> None:
         shown = _named() - _named(KeyGroup.PANEL) - {"dd"}
-        assert sorted(shown - _bound()) == []
+        assert sorted(shown - _bound() - _bound(ConflictsScreen)) == []
+
+    def test_every_key_that_settles_a_conflict_has_a_row_of_the_conflicts(self) -> None:
+        settling = {"m", "t", "u"}
+        assert settling & _named(KeyGroup.CONFLICTS) & _bound(ConflictsScreen) == settling
 
 
 class TestTheRows:

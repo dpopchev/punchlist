@@ -108,8 +108,9 @@ _LINES_HERE = (
 _NO_CHANGE = "No change since the last pull.\n"
 _CONFLICT = (
     "Nothing pulled: 1 task or task list was changed both on this machine and at Google since "
-    "the last pull. Run punch pull --mine to keep the version of this machine, or punch pull "
-    "--theirs to take the version of Google.\n"
+    "the last pull. Run punch and press c to choose for each, punch pull --mine to keep the "
+    "version of this machine for all, or punch pull --theirs to take the version of Google for "
+    "all.\n"
 )
 _REFUSED_BEFORE = (
     "Nothing pulled: 1 change made on this machine since the last pull would be replaced. "

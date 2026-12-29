@@ -249,8 +249,8 @@ and the tasks stay as they were.
 
 `u` takes back the last change made in this run of the view, with the focus on any column: a task
 list or a task moved, a task made a subtask or a top-level task again, a task marked done or open
-again, a task added, a title, the notes or the due date edited, a task deleted with its subtasks and
-a task list added or deleted, with its tasks.
+again, a task added, a title, the notes or the due date edited, a task deleted with its subtasks, a
+task list added or deleted, with its tasks, and a version chosen for a conflict.
 Each press takes back one change, so a second `u` takes back the change before it, as far back as
 the store the view opened with and no further. The store as it was before the change is saved whole
 and at once, so it holds after `q` and a new run, and the view comes back as it was then, with the
@@ -315,10 +315,11 @@ Later (task list): renamed on this machine and at Google
 ```
 
 It then ends with one line, `Nothing pulled: 1 task or task list was changed both on this machine
-and at Google since the last pull. Run punch pull --mine to keep the version of this machine, or
-punch pull --theirs to take the version of Google.`, with the count and `tasks or task lists were`
-for more than one, and exits with the status 1. What Google lists is then kept in a file beside the
-store, so `punch` shows the same conflicts; see the conflicts in the view below.
+and at Google since the last pull. Run punch and press c to choose for each, punch pull --mine to
+keep the version of this machine for all, or punch pull --theirs to take the version of Google for
+all.`, with the count and `tasks or task lists were` for more than one, and exits with the status 1.
+What Google lists is then kept in a file beside the store, so `punch` shows the same conflicts and
+settles each by a key; see the conflicts in the view below.
 
 `punch pull --mine` keeps the version of this machine for every conflict and `punch pull --theirs`
 takes the version of Google for every conflict. Both show the same blocks, merge the other changes
@@ -408,8 +409,23 @@ the version of Google, in the rows the pull prints:
 │                Google        Alpha at Google                                 │
 │   ~ notes      this machine  (none)                                          │
 │                Google        Bring two bags                                  │
-╰─ j next, k previous, q closes ───────────────────────────────────────────────╯
+╰─ m keeps mine, t takes theirs, u undoes, j next, k previous, q closes ───────╯
 ```
+
+`m` keeps the version of this machine for the conflict shown and `t` takes the version of Google,
+each whole, as the options `--mine` and `--theirs` of the pull do for all of them. The conflict
+leaves the panel and the next is shown; a task under a task that was a conflict itself can become
+one then and is shown in its turn. Each choice is saved to the store at once, so it holds after `q`
+and a new run: a version kept is a change made here that `punch status` lists and `punch push`
+sends, and a version taken is none. While one is left a push is refused as before, and `punch pull`
+shows those left alone. With the last conflict settled the panel closes and the other changes of
+Google come into the store in the same save, so `punch push` sends at once, with no pull between; a
+task or a task list deleted here and taken from Google comes back with the last choice, not before.
+
+`u` in the panel takes back the last choice made since it was opened and shows that conflict again,
+and `u` in the view takes back a choice as any other change of the run; the last choice taken back
+takes the other changes of Google with it. If the store cannot be saved, the panel closes, the line
+under the columns says that the change was not saved, and the conflict still waits.
 
 `j` shows the next conflict and `k` the one before, as far as the last and the first. A value longer
 than its row is wrapped and never cut, and `Ctrl+d` and `Ctrl+u` scroll a conflict higher than the
@@ -417,16 +433,16 @@ terminal by half the panel, down and up. `c`, `Esc` and `q` close the panel; `q`
 leave the view, and no other key of the view acts while it is open. While the row at the bottom is
 open `c` types its letter; after a first `d`, and while the question of `dd` is open, it opens
 nothing. Every conflict a pull can meet is shown there, also those of a task or a task list deleted
-here, for which the columns have no row. The panel changes nothing: this version settles the
-conflicts with `punch pull --mine` or `punch pull --theirs` alone.
+here, for which the columns have no row.
 
 The view reaches no network. What Google lists is kept by the pull in the file `store.google.json`
 beside the store file, and the conflicts are found anew between it and the store: one more is
 counted at once when a task Google changed is changed in the view, and one less when that change is
 taken back. The next pull that meets a conflict writes the file again, and a pull that leaves none,
-or a push that sends, removes it; a push refused and a dry run leave it. With no such file, one that
-cannot be read or no conflict left, the line under the columns names the sync alone and `c` does
-nothing.
+or a push that sends, removes it; a push refused and a dry run leave it. The file is read as the
+view opens and the view never removes it, also with the last conflict settled. With no such file,
+one that cannot be read or no conflict left, the line under the columns names the sync alone and
+`c` does nothing.
 
 When the file cannot be written or removed, the pull does the rest as before, keeps its status and
 ends with one more line, `The version of Google kept for the view could not be written:` and the
@@ -559,8 +575,9 @@ A task Google hid when its completed tasks were cleared, and a completed time Go
 none. `punch pull` then takes the changes of Google and keeps those made here, and the push after
 it sends them; where a task or a task list was changed on both sides the pull stores nothing and
 shows each conflict with both versions, and the way on is `punch pull --mine`, after which the push
-sends the versions of this machine, or `punch pull --theirs`, which takes those of Google. Google is
-read once, before anything is sent: a change made at Google between that reading and the sending is
+sends the versions of this machine, or `punch pull --theirs`, which takes those of Google, or a
+choice for each in the view, by the keys `m` and `t` of the panel of the conflicts. Google is read
+once, before anything is sent: a change made at Google between that reading and the sending is
 not seen, since Google Tasks takes no condition on a write that the push could use.
 
 With no login stored it prints `No login is stored. Run punch login first.`, for a store that holds
