@@ -46,8 +46,9 @@ class FakePush:
     """One run of the push over fakes.
 
     The files are given; the write numbered `failing_write`, counted from 1, raises HttpError 500;
-    the saving keeps each store, or raises `save_error`. A subclass answers the reads and the
-    writes.
+    the saving keeps each store, or raises `save_error`; `kept` holds each reading given to be kept,
+    None for one to be dropped, with the count of the requests sent before it, unless `keep_error`
+    is raised. A subclass answers the reads and the writes.
     """
 
     def __init__(
@@ -57,13 +58,16 @@ class FakePush:
         failing_write: int | None = None,
         save_error: Exception | None = None,
         dry_run: bool = False,
+        keep_error: Exception | None = None,
     ) -> None:
         self.files = files
         self.failing_write = failing_write
         self.save_error = save_error
+        self.keep_error = keep_error
         self.lines: list[str] = []
         self.sent: list[Sent] = []
         self.saved: list[Store] = []
+        self.kept: list[tuple[Store | None, int]] = []
         self.status = run(
             client_path=CLIENT_PATH,
             token_path=TOKEN_PATH,
@@ -79,6 +83,7 @@ class FakePush:
             now=lambda: NOW,
             out=self.lines.append,
             dry_run=dry_run,
+            keep_reading=self._keep_reading,
         )
 
     @property
@@ -104,6 +109,11 @@ class FakePush:
 
     def _post_form(self, url: str, data: Mapping[str, str]) -> dict[str, object]:
         return {}
+
+    def _keep_reading(self, read: Store | None) -> None:
+        if self.keep_error is not None:
+            raise self.keep_error
+        self.kept.append((read, len(self.sent)))
 
     def _save(self, store: Store) -> None:
         if self.save_error is not None:

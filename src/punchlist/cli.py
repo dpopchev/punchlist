@@ -132,7 +132,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     stores nothing, and stores nothing, with the status 1, where a task or a task list was changed
     both here and at Google, each shown with the version of this machine and that of Google before
     the line that counts them; what Google lists is then kept in a file beside the store, for the
-    view, until a pull that leaves no conflict drops it.
+    view, until a pull that leaves no conflict or a push that sends drops it.
     `--mine` keeps the version of this machine of each of them and
     `--theirs` takes that of Google, the other changes merged and the status 0, and `--force`
     replaces the store by the account; no two of the three go together. A store never pulled that
@@ -201,6 +201,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 now=time.time,
                 out=out,
                 dry_run=args.dry_run,
+                keep_reading=keep_reading,
             )
         )
     if command == "status":
