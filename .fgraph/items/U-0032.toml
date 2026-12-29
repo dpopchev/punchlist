@@ -1,0 +1,19 @@
+id = "U-0032"
+state = "backlog"
+title = "The tests of an undo that read the refusal of the pull prove that the change is gone"
+description = "Filed during S-0050 by the coordinator on 2026-12-29 from the report of the drafter opus-s0050: three functional test files of the edit keys, those of the task lists, of the subtasks and of the undo, assert after an undo that the refusal of the pull is none. Once S-0050 lands a pulled store is never refused there, so the assert holds for any pulled store and proves nothing of the undo; the tests still pass. The drafter names each such test by its id and shows it passing with the undo taken out before it rewrites it. Left out: any change of the source, and the tests of the refusal that S-0050 itself rewrites."
+about = [
+    "pull",
+    "change",
+]
+complexity = "low"
+created = 2026-12-29 00:43:14+00:00
+depends_on = [
+    "S-0050",
+]
+filed_during = "S-0050"
+
+[criterion]
+given = "a clone of main after make sync, with S-0050 landed"
+when = "make check runs"
+then = "it passes, and each functional test of an undo that today asserts that the pull is not refused asserts instead a fact that fails when the undo leaves the change in the store, as the count of the changes made here being 0"
