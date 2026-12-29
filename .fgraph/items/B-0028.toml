@@ -48,12 +48,13 @@ commit = "6d5eca99cabea5aaf03a66521d297c44549b9d50"
 
 [[tasks]]
 id = "T-0351"
-state = "backlog"
+state = "started"
 title = "Compare the tasks of a removed task list field by field"
 description = "The tasks Google lists in a task list removed here are held against the base of that task list, field by field, as those of a task list held: a status, a due date, notes, a position or a parent changed at Google is a change not yet pulled, so the merge of the pull meets a conflict and the push is refused. A task is told apart by its id and no longer by its title, so two tasks that swap titles are seen, and a task retitled counts as one change. A removed task list with no base is compared by its title and the titles of its tasks, as before. The tests are written first and seen failing. The count the push prints is shown in the readme, which the last Task changes.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_removed_compared.py\nRead only: src/punchlist/pull.py, src/punchlist/push.py, src/punchlist/task.py\nOut of bounds: the lines of a conflict, the store file, the pull and the push themselves."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_removed_compared.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the count of the changes of Google in a removed task list, every field of its base compared"
 created = 2026-12-29 23:30:26+00:00
+started = 2026-12-29 23:46:05+00:00
 
 [[tasks]]
 id = "T-0352"
