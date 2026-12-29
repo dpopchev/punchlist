@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0049"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0025 on 2026-12-29 in clones of main at 3058a1e and at its first parent 0573f1f, with the real command against the stand-in on 127.0.0.1; the coordinator read two kept files whole and the runner's report. At 3058a1e, after a pull that stored 3 task lists and 4 tasks and the third task list renamed and then removed through the functions of the store: punch status printed \"- Old (task list)\", \"- Echo (Old)\" and \"- Foxtrot (Old)\"; punch push printed the same three lines and \"Sent 1 change to Google.\" with the exit status 0, the stand-in seeing five reads and one write, the DELETE of that task list, and holding two task lists after; punch status then printed \"No change since the last pull.\". At the commit before, the same steps: the status named the task list by the title given here, the push printed \"Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.\" with the exit status 1 and no write, and the stand-in still held the three task lists, which is the observed of the bug. In a fresh state at 3058a1e after the same rename and removal, punch pull printed \"Nothing new at Google since the last pull; 3 changes made on this machine are kept.\" with the exit status 0, no write and the store file of the same checksum. make check ended with \"4817 passed in 295.28s\" and \"[DONE] all checks passed\". Limits: the rename and the removal were made through the functions of the store and not by keys in the view; nothing was run against Google."
+on = 2026-12-29 08:18:16+00:00
+
 [criterion]
 observed = "punch push prints the lines of the status, a line of a task list deleted under the title it was renamed to and one line per task of it, then \"Nothing pushed: Google holds 1 change not yet pulled. Run punch pull first.\", and ends with the exit status 1 with no write, while Google holds exactly what the last pull stored; every later push ends the same way"
 expected = "punch push prints the same lines of the status, sends one DELETE of the task list, prints \"Sent 1 change to Google.\" and ends with the exit status 0, and punch status then prints \"No change since the last pull.\""
