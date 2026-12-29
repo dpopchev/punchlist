@@ -1,11 +1,13 @@
 id = "U-0042"
-state = "started"
+state = "completed"
 title = "make test keeps the tests of one class on one worker"
 description = "The first of four items the developer agreed on 2026-12-29 with the words keep all, to the tree the coordinator showed after the review of the tests for their time by the reviewer opus-u0020; no behavior of punch changes. The review inferred and did not count that the parallel run may split the tests of a class across workers, so that a setup shared by the class runs again on each: this item is one option of the run of the tests in the Makefile layer, and is needed before the two items that run a scenario once per class pay off under the parallel run. Its drafter says first, by a run, how the tests of a class are spread today and what the suite takes before and after, on a quiet machine. No term of the record names the tests. Left out: any change of a test, and the two small savings in the configuration of the tests the review named, which wait for a profile after the four items."
 complexity = "low"
 created = 2026-12-29 08:22:46+00:00
 started = 2026-12-29 09:13:37+00:00
+completed = 2026-12-29 14:43:58+00:00
 agent = "haiku-u0042"
+commit = "3248235"
 
 [criterion]
 given = "a clone of main after make sync"
