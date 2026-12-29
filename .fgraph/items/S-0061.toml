@@ -78,13 +78,15 @@ commit = "aa3f5d368a71d43c3866f62db1a0b359e3a441d0"
 
 [[tasks]]
 id = "T-0308"
-state = "started"
+state = "completed"
 title = "Show the conflicts in the run of the pull"
 description = "Give the outcome of a pull the lines of its conflicts, made by the module of the lines of a conflict that the Task before adds. They are empty for a pull that stores. The run of the pull prints them before its last line. The store is still not saved and the exit status is still 1. The docstrings of the outcome and of the run say so. The tests of the merging pull build the outcome with its lines, and add a pull of a task changed on both sides shown with both versions and a pull that stores with no conflict shown; they are written first and seen failing. After this Task and until the last one, the functional tests of the merging pull that read the one line of a conflict and the marked functional tests of this step fail in the whole suite, the output now holding the blocks before the line: the last Task rewrites the first and takes the mark off the second.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_merges.py\nRead only: src/punchlist/store.py, src/punchlist/console.py, src/punchlist/conflict.py\nOut of bounds: the entry, the readme and the functional tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the lines of the conflicts printed before the last line of a pull that stores nothing"
 created = 2026-12-29 06:09:02+00:00
 started = 2026-12-29 06:55:21+00:00
+completed = 2026-12-29 06:56:46+00:00
+commit = "d4919b2d742948dea7e776fbca66dc401fbb6ed3"
 
 [[tasks]]
 id = "T-0309"
