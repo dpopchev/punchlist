@@ -31,3 +31,17 @@ about = [
     "store",
     "demo",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A store never pulled is guarded: every change made in it counts, a task added, a task list added, a task marked done or deleted, so the first punch pull stores nothing and names the option force until that option is given, and a store never pulled that holds no change, as the demo of a first run left alone, is replaced with no question. Why: it protects the task lists and tasks of someone who worked on this machine before the first login, which fits a program that is local first, where the other way replaced them with no word. The title, the Given and the Then of S-0041 were rewritten to it in Backlog on 2026-12-29; before, they took the side of the README of that day, an added task list counting nothing as an added task did. Not taken: that way, the replacing with no word; leaving it until the sync was all planned; a merge of a store never pulled with the account, left out of this item. Decided by the developer on 2026-12-29 with the words keep all, to the lean the coordinator showed as guard."
+noted = 2026-12-29 08:21:57+00:00
+side = "project"
+about = [
+    "pull",
+    "store",
+    "demo",
+]
+supersedes = [
+    "S-0041#1",
+]
