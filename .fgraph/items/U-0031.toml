@@ -23,3 +23,14 @@ description = "Rewrites the docstring of the function of the store module that b
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_pulled_store_docstring.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the docstring of the function that builds the store a pull leaves naming the kinds of function that write the base and the base title after it"
 created = 2026-12-29 08:24:56+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0031 holds on main at f9fa50e and its one Task T-0318 was filed from the draft of the drafter haiku-u0031, built and run in a clone on 2026-12-29; the coordinator read its report and no patch. The docstring of the function that builds the store a pull leaves still names the function that takes a task Google answered as the one place an entry of the base is written. Read from the bodies of the store module: an entry of the base is written also by the functions that take a task Google made, moved and deleted, and the base title by those that take a task list Google made and renamed; the store of a pull and the store of a merge write both whole; the changes of a task by its row, the retitling and the removal of a task list and the order of the task lists write neither. The Task rewrites the docstring to name those kinds with their functions and no one place, held by five tests of one phrase each in a new test module of the store, 5 failed on the docstring as it is and 5 passed after; 4817 tests collected before and 4822 after; make check and the landing gate passed on the sample; ruff, the format check and pyright clean. No earlier test reads that docstring. The other half of the criterion, a push that sends a change after which the status lists none, has no code change and is held by the functional test of the push that sends the changes of tasks. The red and green lines were run with one more flag than the recorded check, which the full check then ran without. Found and filed in the same turn: the docstring of the store module itself leaves out the entry a push writes for a task moved. Words that are no term: base, base title, entry, merge. Slips of the drafter: one read-only command of uv before its home was moved; two rule files read after drafting."
+noted = 2026-12-29 08:25:05+00:00
+mark = "open"
+side = "project"
+about = [
+    "store",
+    "push",
+]
