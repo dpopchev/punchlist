@@ -86,3 +86,16 @@ about = [
     "store",
     "task-list",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0025 handed B-0025 back on 2026-12-29 with its two Tasks completed at two commits, 6c582f8 and 9700e21, by the developer's identity and with no attribution; the coordinator read the log of the branch, the whole change of the store module and of the readme and the two unit test files, saw the branch merge with main with no conflict, and landed it at 3058a1e. The removal of a task list in the store keeps the base title, the one of the last pull, and the title the task list holds only where no base title is stored; its docstring says so; the format of the store file is unchanged. The readme says in the part on the push that a task list renamed here and then deleted here is listed by the title it had at the last pull and is the same one deletion. Its runs: the guard 16 passed and 6 under the mark, the 6 failing with the mark lifted, each on its own assert; the second Task 4 failed and 52 passed with 6 under the mark, then 62 passed; ruff, the format check and pyright clean; the whole suite 4804 passed; the gate passed at the landing. With the real command against the stand-in, a task list renamed and then removed through the functions of the store: the status lists it and its two tasks by the title of the last pull; the push prints those lines and that it sent 1 change, exit status 0, one delete and no other write, and the status then lists no change; in a second state the pull says nothing is new at Google and 3 changes are kept, exit status 0, the store unchanged. Where Google renamed the same task list, the push is refused with the count of 1 change not yet pulled and no write, and the pull prints the block of S-0061 for a task list deleted on this machine and changed at Google, then the line of the count, exit status 1, the store unchanged. The draft was written before S-0061 landed and needed no change for it, its tests of a conflict reading the last line alone. For the developer to review, as B-0025#3 says: the lines name such a task list by the title of the last pull, and a store written before the fix that holds one stays refused until punch pull --force. fgraph warned at the start of the second Task that its check already passed, its new tests not yet written. The landing printed no governed line. The lane proposed no term. A slip of the lane: one idle command of its own left to end by its timeout."
+noted = 2026-12-29 08:10:04+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "pull",
+    "store",
+    "task-list",
+]
