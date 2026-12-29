@@ -1,0 +1,17 @@
+id = "B-0040"
+state = "backlog"
+title = "The header of a conflict tells apart two names that differ beyond its cut"
+description = "Named by the drafter haiku-b0032 on 2026-12-30 from a run in its clone at 2c9538b and from a test of the lines of a conflict that pins the cut of the header; the coordinator did not repeat it. The header of a block is no row, so B-0032 leaves it. Its drafter first shows it by a run and proposes how the names are told apart, the developer choosing; the way B-0032 takes for a long value is decided first and may serve here. The panel of the view draws the same header: its drafter says whether it shares the fault. Left out: the rows of a block, which B-0032 holds."
+about = [
+    "conflict",
+    "pull",
+]
+complexity = "low"
+created = 2026-12-29 23:44:38+00:00
+filed_during = "B-0032"
+
+[criterion]
+observed = "punch pull prints the header of each of two conflicts with the title of its task cut with the mark of a cut before the way of the conflict, so two tasks whose long titles share their first characters print the same header; exit status 1"
+expected = "punch pull prints two headers that differ, the part where the two titles differ printed in at least one of them; exit status 1"
+steps = "In words, since the state needs a stand-in for Google that the functional tests of the pull hold and no command of the program builds: pull a store from the stand-in that holds two tasks whose titles of 90 characters share their first 60; retitle each here and each at the stand-in; run punch pull against the stand-in and read the header of each of the two blocks."
+seen_on = "2c9538b"
