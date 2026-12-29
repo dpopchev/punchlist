@@ -404,10 +404,11 @@ holds them at, so `punch status` then says there is no change; a push that has n
 but tasks that hold another position than the last pull gave them, as a task made a subtask and a
 top-level task again leaves, sets them back and prints `Sent 0 changes to Google.`. A push stopped
 midway lists the task that exchanged places with a task moved as a change until the last request is
-sent, and may leave a task added or moved to follow a task moved before the stop at another place
-than the view drew it, which the push run again keeps. Google may give other siblings new positions
-after a move or a task made, which the reference does not say and the store cannot see: the next
-push then says that Google holds changes not yet pulled, and `punch pull` brings them.
+sent, and may leave a task moved to follow a task moved before the stop at another place than the
+view drew it, which the push run again keeps; a task added to follow a task moved stays where the
+view drew it. Google may give other siblings new positions after a move or a task made, which the
+reference does not say and the store cannot see: the next push then says that Google holds changes
+not yet pulled, and `punch pull` brings them.
 
 `punch push --dry-run` shows what a push would send to Google and sends nothing: it reads Google
 the same way, prints the same lines, exits with the status 0 and changes no byte of the store file.

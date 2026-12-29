@@ -738,23 +738,24 @@ def with_sent_task(store: Store, list_id: str, sent: Task) -> Store:
     return replace(store, lists=(*store.lists[:index], changed, *store.lists[index + 1 :]))
 
 
-def _positions_after_made(
-    tasks: Sequence[Task], local_id: str, made: Task, entries: set[str]
+def _positions_after_sent(
+    tasks: Sequence[Task], local_id: str, sent: Task, entries: set[str]
 ) -> dict[str, str]:
     """The new position of each task added here that stands right after the task `local_id` among
     its siblings and has no entry, by the id of the task; none where no position fits.
 
-    The position Google gave `made` is on another scale than the positions made here, so a task
-    added below the one just made would sort before it as text. Each of those, the run of tasks
-    with no entry that follows it among the siblings under its parent, takes a position made by
-    `position_between` after the one before it in the run, the first after that of `made`, and
-    before the position of the first sibling that follows the run, None for no bound when the run
-    ends the siblings. The run stops at a sibling that has an entry, held where Google holds it.
-    No position is given for an answer under another parent than the task had or for a position
-    of `made` that sorts at or after that bound.
+    `sent` is the task Google answered for the task `local_id`, an insert or a move. The position
+    Google gave it is on another scale than the positions made here, so a task added below it would
+    sort before it as text. Each of those, the run of tasks with no entry that follows it among the
+    siblings under its parent, takes a position made by `position_between` after the one before it
+    in the run, the first after that of `sent`, and before the position of the first sibling that
+    follows the run, None for no bound when the run ends the siblings. The run stops at a sibling
+    that has an entry, held where Google holds it or still to be moved. No position is given for an
+    answer under another parent than the task had or for a position of `sent` that sorts at or
+    after that bound.
     """
     local = next(task for task in tasks if task.id == local_id)
-    if made.parent != local.parent:
+    if sent.parent != local.parent:
         return {}
     after = sorted(
         (
@@ -769,7 +770,7 @@ def _positions_after_made(
     run = list(takewhile(lambda task: task.id not in entries, after))
     bound = after[len(run)].position if len(run) < len(after) else None
     placed: dict[str, str] = {}
-    lower = made.position
+    lower = sent.position
     for task in run:
         position = position_between(lower, bound)
         if position is None:
@@ -787,7 +788,7 @@ def with_inserted_task(store: Store, list_id: str, local_id: str, made: Task) ->
     base; every task that named `local_id` as its parent names the id of `made`, so a subtask added
     under it is then sent under the parent Google made. The tasks added here that follow it among
     its siblings, one after the other, take positions after that of `made` and before that of the
-    next sibling (`_positions_after_made`), so a push that stops here is drawn and run again in the
+    next sibling (`_positions_after_sent`), so a push that stops here is drawn and run again in the
     order the tasks were added. Every other task, entry and task list stays as it was. A task list
     that is not there or holds no base, a task it does not hold, a task with an entry, and an
     answer whose id is that of another task of the list give the store as it is, the very same
@@ -802,7 +803,7 @@ def with_inserted_task(store: Store, list_id: str, local_id: str, made: Task) ->
         return store
     if made.id != local_id and made.id in ids:
         return store
-    placed = _positions_after_made(stored.tasks, local_id, made, {e.id for e in stored.base})
+    placed = _positions_after_sent(stored.tasks, local_id, made, {e.id for e in stored.base})
     tasks = tuple(
         made
         if task.id == local_id
@@ -823,9 +824,12 @@ def with_moved_task(store: Store, list_id: str, moved: Task) -> Store:
     In the task list of that id the task of the id of `moved` takes its parent, its position and
     its updated time, and its entry in the base takes its parent and its position, so the store
     holds no change of that task in them; its title, its notes, its due date and its status, which
-    a patch not yet sent may hold, stay as they are in the task and in its entry. Every other task,
-    entry and task list stays as it was. A task list that is not there or holds no base, a task the
-    list does not hold and a task with no entry give the store as it is, the very same object.
+    a patch not yet sent may hold, stay as they are in the task and in its entry. The tasks added
+    here that follow it among its siblings, one after the other, take positions after that of
+    `moved` and before that of the next sibling (`_positions_after_sent`), so a push that stops here
+    is drawn and run again in the order the tasks were put. Every other task, entry and task list
+    stays as it was. A task list that is not there or holds no base, a task the list does not hold
+    and a task with no entry give the store as it is, the very same object.
     """
     index = next((i for i, s in enumerate(store.lists) if s.task_list.id == list_id), None)
     if index is None:
@@ -837,11 +841,14 @@ def with_moved_task(store: Store, list_id: str, moved: Task) -> Store:
         return store
     if moved.id not in {task.id for task in stored.tasks}:
         return store
+    placed = _positions_after_sent(stored.tasks, moved.id, moved, {e.id for e in stored.base})
     changed = replace(
         stored,
         tasks=tuple(
             replace(task, parent=moved.parent, position=moved.position, updated=moved.updated)
             if task.id == moved.id
+            else replace(task, position=placed[task.id])
+            if task.id in placed
             else task
             for task in stored.tasks
         ),
