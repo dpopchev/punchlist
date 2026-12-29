@@ -15,7 +15,7 @@ from textual.message import Message
 from textual.screen import ModalScreen
 from textual.widgets import Input, Static
 
-from punchlist.config import AfterDone
+from punchlist.after_done import AfterDone
 from punchlist.detail import DetailField
 from punchlist.editor import EditorError, EditText, no_editor
 from punchlist.keys import key_help_lines

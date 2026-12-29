@@ -2,7 +2,7 @@
 
 import pytest
 
-from punchlist.config import AfterDone
+from punchlist.after_done import AfterDone
 from punchlist.detail import DetailField
 from punchlist.outline import outline_tasks
 from punchlist.store import Store, StoredList
