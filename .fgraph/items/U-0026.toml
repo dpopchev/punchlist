@@ -65,3 +65,13 @@ side = "project"
 about = [
     "push",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-u0026 handed U-0026 back on 2026-12-29 with its two Tasks completed at two commits, 849a939 and 4d08211, by the developer's name and with no attribution; it landed at 688bb0b. The coordinator read the log of the branch, the change of the project file and the whole new helper module, 122 lines, and not the four rewritten test files. The change: the folder of the unit tests of the push joins the import paths of pytest in the project file, its comment naming the helper; the helper holds the record of one write with its bearer out of every comparison, a base class that runs the push over fakes with two hooks, the read and the answer to a write, and six constants, three of them paths; each of the four test files keeps a subclass that calls the start of the base last. The lane's checks: the first Task exit 1 before and 0 after; the second 170 passed after the helper alone and after each file; the 256 test ids of the folder equal before and after, compared without the timing line; the suite 4627 collected before and after; the four files 1745 lines before and 1522 after, 1644 with the helper; ruff, the format check and pyright clean; the folders of the push, the functional tests and the package 1697 passed. Differences from the draft: none in the code; the description says three constants where the helper holds six. What a fake does that it did not: an absent file raises the same error in the four files, and a write or a removal of the token now reaches the files of three fakes where it did nothing; no test meets either. For the developer to review, as U-0026#2 says: the bearer on every write, the start of the base called last, and the name of the helper on the import path of every test. The landing printed no governed line. A hook refused one redirect of the lane into its own scratch folder after the Tasks had started; it compared the lists without writing and retried nothing."
+noted = 2026-12-29 05:16:00+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+]
