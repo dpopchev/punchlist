@@ -14,3 +14,14 @@ filed_during = "S-0056"
 given = "a clone of main after make sync, with S-0056 landed"
 when = "make check runs"
 then = "it ends with all checks passed and as many tests as before, and the change of the store after a task sent, after a task made at Google and after a task deleted at Google each read the task list and its base through one shared step of the store module, each still giving back the very same store where the task list is not there or holds no base"
+
+[[knowledge]]
+kind = "finding"
+text = "The shared step U-0024 asks for saves no line and its criterion cannot hold as written, so no Task is filed and the item waits for the developer, to whom the coordinator proposes its removal. The draft is that of the drafter haiku-u0024, made in a clone of main at ef3413a on 2026-12-29; the coordinator read its report and no patch. Four changes of the store open the same way today, not three: after a task sent, after a task made at Google, after a task moved, which S-0057 added, and after a task deleted at Google; each finds the task list by its id and gives back the very same store where it is not there or holds no base, and tests hold that for each of the four by identity. The changes of a task list made, renamed or deleted and the positions kept at the end of a push only resemble it, each checking another thing, and are left. The step drafted is one private function that gives the place, the task list and its base, or none: the store module grows from 1193 to 1207 lines, since three of the four callers fold the check of the base into a line they keep and one alone loses two lines; the gain is one home for the rule and no shorter module. Its one Task was run on a sample: a new test that reads the source of the store module and asserts that each of the four calls the step, 1 failed and 59 passed before, 60 passed after, make check landing passing. Against the criterion: it names three changes where four share the opening, and it says as many tests as before where a Task that must fail first adds one. Not measured: another shape, one step that takes the change as a function, as the changes of a task by its row are built. Not taken: filing the Task under a criterion it does not meet; a rewrite of the criterion by the coordinator. The sizes the description gives the store and the push module are stale. Seen and left: one docstring of the store module wrapped in mid-phrase. Words that are no term: base, entry. Slips of the drafter: cat and grep on files it could read with the Read tool."
+noted = 2026-12-29 03:23:37+00:00
+mark = "open"
+side = "project"
+about = [
+    "store",
+    "push",
+]
