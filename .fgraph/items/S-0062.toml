@@ -19,3 +19,15 @@ invariants = [
     "on a task with no link the row under the columns says that the task has no link, and nothing is opened",
     "an address that is neither http nor https is not opened, and the row says so",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Three choices of S-0062 are open for the developer, each with the lean of the coordinator written into the item as filed on 2026-12-29 and none decided. The key: g then x, as vim opens the link under the cursor; another is a single free letter. What a link is: the links Google gives a task, which the store keeps and no screen shows by the coordinator's memory of the store file, and the web addresses found in the notes; another is the links of Google alone. Several links on one task: the first is opened and the others are shown numbered in the detail, a count before the key choosing one; another is a row that asks which. Also for its drafter to say by a run: whether the detail shows a link of Google today, and how the browser of the system is reached from Linux under Windows, where the login with the option browser is the one place the program opens one. An address is opened only when it is http or https, since it comes from the data of the account and is handed to another program: that one is not a choice but a guard, kept as an invariant. The word link is no term of the record."
+noted = 2026-12-29 08:44:31+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "detail",
+    "task",
+]
