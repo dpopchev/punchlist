@@ -68,12 +68,13 @@ commit = "81faff213db1defbf10f2bfa0a94c77e4b46453e"
 
 [[tasks]]
 id = "T-0333"
-state = "backlog"
+state = "started"
 title = "Keep the reading in the run of the pull"
 description = "Give the run of the pull the effect that keeps a reading. A pull that stores nothing for a conflict gives it what Google lists; every other pull that read Google, one that merges, takes a side, replaces the store or finds nothing new, has the reading dropped, before the store is saved, so no reading outlives the store it was read against. Where that fails the pull does the rest as before, keeps its exit status and ends with one more line that says the version of Google kept for the view could not be written, or removed, and why. No other printed line changes. The entry binds the effect to the file beside the store. The docstrings of the module, of the run and of the entry say so. The tests are written first and seen failing: the run over fakes, and the real command against the stand-in for the file itself. No doc shows the new line yet; the last Task writes it in the readme.\nFiles it changes:\nsrc/punchlist/pull.py\nsrc/punchlist/cli.py\ntests/pull/test_keeps_reading.py\ntests/functional/test_pull_keeps_reading.py\nRead only: tests/pull/test_merges.py, tests/functional/google_standin.py, src/punchlist/store.py\nOut of bounds: the last line of a pull that meets a conflict, the options of the pull, the push and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_keeps_reading.py tests/functional/test_pull_keeps_reading.py tests/pull/test_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, a pull that keeps what Google lists while a conflict waits and drops it otherwise"
 created = 2026-12-29 17:20:51+00:00
+started = 2026-12-29 17:44:06+00:00
 
 [[tasks]]
 id = "T-0334"
