@@ -147,3 +147,17 @@ about = [
     "push",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane opus-s0052 handed S-0052 back on 2026-12-30 with its six Tasks completed at six commits, d67e901, c218182, e8c6de0, ea74c1e, 6308a9c and 3c3b450, by the identity of the developer with no attribution line, and it landed at 2c9538b; the coordinator checked each Task against its commit in the record, read the whole diff of the seven source files and no test, and saw the trial merge into main give no conflict. The landing printed no governed line. What the lane reported and the coordinator did not run again: each Task red then green, the guard with 32 failing once its mark was lifted by hand; ruff, the format check and pyright clean; the whole suite 5327 passed in 358.66s. Its runs of the real command against the stand-in, at 80 by 24: after c, m, m and t the panel closed, the status listed two changes, the push sent two PATCH requests with exit 0 and the file of the reading was gone after it; with one choice made and the panel closed, the push was refused with exit 1 and no write and the pull showed the two blocks left; with a folder in the place of the temporary file of the store, m closed the panel and the line under the columns said the change was not saved, the store byte for byte as it was. Where the lane left the draft: three more tests of the panel, one more test of the undo in the panel, one more test of the readme, the new text of the readme in two paragraphs, and the words its count one lower dropped from the readme, since a subtask can become a conflict in the same step. For the developer to review, beside the choices S-0052#3 lists: none new. Smell seen and left: the function that chooses a version saves and yet is named by a participle, as its neighbours that add, delete and edit in the module of the view are. Not checked: a terminal narrower than 80 columns. Slips of the lane: one lookup of a process by a name, which matched nothing and stopped nothing, one evidence file written with tee into its own temporary folder, which it removed, and files read through grep and tail in a pipe. Six lock files of uv stand in the scratch folder beside the checkout; nobody checked who made them and they are left. Words the lane proposes again, none a term: reading, panel and side, as S-0052#2 and S-0051#6 give them."
+noted = 2026-12-29 22:19:22+00:00
+mark = "open"
+side = "project"
+about = [
+    "conflict",
+    "view",
+    "pull",
+    "push",
+    "store",
+]
