@@ -23,7 +23,7 @@ then = "the row under the columns says, before any cut, that the change could no
 
 [[tasks]]
 id = "T-0315"
-state = "started"
+state = "completed"
 title = "Add the criterion tests of the line of a failed save"
 description = "Adds the criterion as functional tests that drive the app with the real save of the store over a file in a temporary folder, with a folder lying at the name of the staged file, and press l and x. Under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes: at 80 columns the line under the columns starts with the words that say the change was not saved and the store is as it was; the cause of the system follows them; on a row wide enough the cause ends the line whole. Outside the mark, as they pass today: the line holds at most 78 cells, it ends with the mark of a cut, and the store file is byte for byte as it was. One assert per test.\nFiles it changes:\ntests/functional/test_unsaved_line_first.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, src/punchlist/store.py\nOut of bounds: every source module, the readme, the earlier tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_unsaved_line_first.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -31,6 +31,8 @@ guard = true
 expected_output = "tests/functional/test_unsaved_line_first.py, the criterion as functional tests under one strict mark of an expected failure"
 created = 2026-12-29 07:27:51+00:00
 started = 2026-12-29 07:29:11+00:00
+completed = 2026-12-29 07:31:34+00:00
+commit = "c863f594f2974e162b91f6239ef7b92d2680b357"
 
 [[tasks]]
 id = "T-0316"
