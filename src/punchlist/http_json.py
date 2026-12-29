@@ -34,7 +34,7 @@ class HttpError(RuntimeError):
     the error text, no secret."""
 
     def __init__(self, status: int, text: str) -> None:
-        super().__init__(f"HTTP {status}: {text}")
+        super().__init__(f"HTTP {status}: {text}" if text.strip() else f"HTTP {status}")
         self.status = status
 
 

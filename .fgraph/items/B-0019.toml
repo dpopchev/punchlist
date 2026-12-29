@@ -19,12 +19,15 @@ seen_on = "c3ea13d"
 
 [[tasks]]
 id = "T-0281"
-state = "backlog"
+state = "completed"
 title = "Drop the colon and the text from the cause of an answer with no text"
 description = "The HTTP module builds the cause of a refused request as the status, a colon and the text of the answer. An answer with no text, an empty body or one of white space alone, gives the cause as the status alone, with no colon after it. An answer with a text keeps its cause as it is, and so does an answer whose body is JSON. The change is made where the error is built, so the login, the pull, the push and the renewal of the token all show the new cause; their wording around it stays, so the dot after the cause still comes from the callers and the sentence keeps one dot. Tests first, seen failing, one assert each. The unit tests of the module are a new file that starts its own server on the loopback, with the category marker of the neighbouring tests of the module: an empty answer with the status 500 to each of the two ways of asking, a body of white space alone, an empty answer with the status 404, and an answer with the text Backend Error, which keeps its cause. A functional test in a new file runs the push command against the shared stand-in with its one write refused with no body, and reads the two lines printed, the second ending with the cause as the status alone before the words that say to run the push again, and the exit status 1; for it the shared stand-in takes the text of a failing answer as a parameter, the text of today by default and none for an empty body. No doc shows the text of an empty answer, so no doc changes, and no earlier test asserts the stray colon, so none is rewritten.\nFiles it changes:\nsrc/punchlist/http_json.py\ntests/http_json/test_error_without_text.py\ntests/functional/test_push_empty_failure.py\ntests/functional/google_standin.py\nRead only: tests/http_json/test_not_json_answer.py, tests/http_json/test_http_json.py\nOut of bounds: the cause of an answer that holds a text, the answers that are JSON, the status in the cause, the lines around the cause, the wording of the callers, and the answers of the token endpoint."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/http_json/test_error_without_text.py tests/functional/test_push_empty_failure.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/http_json.py, the cause of a refused answer with no text built as its status alone"
 created = 2026-12-29 01:26:45+00:00
+started = 2026-12-29 01:27:39+00:00
+completed = 2026-12-29 01:36:41+00:00
+commit = "9574a5478ddb1ee3612dc9181c77941d5b5a1d57"
 
 [[knowledge]]
 kind = "finding"

@@ -49,6 +49,7 @@ class Google:
     tasks: dict[str, list[dict[str, object]]]
     failing_write: int | None = None
     renumbering: bool = False
+    failing_answer: str | None = "Backend Error"
     requests: list[tuple[str, str, object]] = field(default_factory=list)
     queries: list[dict[str, list[str]]] = field(default_factory=list)
     writes: int = 0
@@ -315,7 +316,7 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
             """Count the write; whether it is the one that fails, answered 500."""
             google.writes += 1
             if google.writes == google.failing_write:
-                self._send(500, "Backend Error")
+                self._send(500, google.failing_answer)
                 return True
             return False
 
@@ -383,17 +384,20 @@ def serving(
     tasks: dict[str, tuple[Task, ...]],
     failing_write: int | None = None,
     renumbering: bool = False,
+    failing_answer: str | None = "Backend Error",
 ) -> Iterator[Google]:
     """The stand-in holding the account given, served on the loopback until the iterator ends.
 
     It holds a copy of the task lists given, so a task list it makes, renames or deletes leaves the
-    account of the next stand-in as it was given.
+    account of the next stand-in as it was given. The write that fails is answered with the text
+    `failing_answer`, and with an empty body for None.
     """
     google = Google(
         dict(lists),
         {key: [task_to_json(task) for task in held] for key, held in tasks.items()},
         failing_write,
         renumbering,
+        failing_answer,
     )
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), _handler(google))
     google.port = httpd.server_address[1]
