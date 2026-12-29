@@ -81,12 +81,13 @@ commit = "ea74c1eb1e4680b0ee6672c3a9577a19787185c6"
 
 [[tasks]]
 id = "T-0347"
-state = "backlog"
+state = "started"
 title = "Name the view in the last line of a pull that meets a conflict"
 description = "The last line of a pull that meets a conflict with no side chosen now ends with: Run punch and press c to choose for each, punch pull --mine to keep the version of this machine for all, or punch pull --theirs to take the version of Google for all. Its first sentence, with the count, does not change, nor does the exit status, nor the line that follows it where the file for the view could not be written. The new test is written first and seen failing. The earlier tests that quote the line are made false and rewritten: two unit tests of the merging pull, and the functional tests of the merging pull, of the pull that shows the conflicts, of the pull that takes a side and of the push of a renamed and deleted task list. The readme shows the line in its section on the pull and is changed with it.\nFiles it changes:\nsrc/punchlist/pull.py\n./README.md\ntests/pull/test_conflict_names_view.py\ntests/pull/test_merges.py\ntests/functional/test_pull_merges.py\ntests/functional/test_pull_shows_conflicts.py\ntests/functional/test_push_renamed_deleted.py\ntests/functional/test_pull_takes_a_side.py\nRead only: tests/functional/google_standin.py\nOut of bounds: the blocks of the conflicts, the options of the pull, the refusal of the push and every other line of the pull."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_conflict_names_view.py tests/pull/test_merges.py tests/functional/test_pull_merges.py tests/functional/test_pull_shows_conflicts.py tests/functional/test_push_renamed_deleted.py tests/functional/test_pull_takes_a_side.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the last line of a pull that meets a conflict, which names the view before the two options"
 created = 2026-12-29 20:41:07+00:00
+started = 2026-12-29 21:22:17+00:00
 
 [[tasks]]
 id = "T-0348"
