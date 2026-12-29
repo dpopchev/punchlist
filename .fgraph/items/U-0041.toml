@@ -10,3 +10,9 @@ filed_during = "S-0059"
 given = "a clone of main after make sync"
 when = "make check runs, its tests in parallel as today"
 then = "it ends with all checks passed at each of ten runs in a row, the test that the command is gone after make uninstall among them, with as many tests as before"
+
+[[knowledge]]
+kind = "finding"
+text = "The cause U-0041 asks for is found and is a fault of the recipe of make uninstall, not of the test: its check of whether the package is installed pipes a printf into grep -q under pipefail, grep can end before printf has written its second line, and the recipe then takes the branch of nothing installed and leaves the tool in place, about once in 150 runs on a loaded machine. Found by the drafter sonnet-u0043 on 2026-12-29, who saw the test of the uninstall fail in 2 of 3 runs of the whole suite and reproduced the check alone in a shell, 20 misses of 3000; filed as the Bug B-0036 in the same turn. Once B-0036 lands, U-0041 has what it asks for, ten runs of the suite in a row to show it, and likely no change of its own."
+noted = 2026-12-29 16:42:51+00:00
+side = "process"
