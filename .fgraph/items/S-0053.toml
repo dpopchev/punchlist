@@ -70,3 +70,22 @@ about = [
     "column",
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The subtasks of a task that the store holds and the view does not show stand together at the top level of the column of the tasks, not indented, among the open tasks at the position of that task whatever its status, in their own order, and J and K move one of them among them alone, never past a top-level task; a task whose parent the store does not hold stands at the top level by its own position, so no shown task is dropped. What S-0047#3 ruled beside that stays: a completed task is shown while the setting show_completed is true, its shipped value, whether Google marks it hidden or not, and no completed task is shown while it is false; an open task that Google marks hidden is never shown. A task not shown is not in the column of the tasks, not in the detail, not on the bottom edge of the frame, and never a sibling in a move by J or K. Under each parent the tasks stand by position compared as text, a tie settled by id, the open ones first and the completed ones below them since S-0033, each subtask under its shown parent and indented, a completed task marked [x] and the others [ ]; the store keeps every task not shown as it was, its parent and its position included; x on a completed task that Google marks hidden opens it and clears that mark, so it stays shown. Why: with the completed tasks not shown, x on a parent left its open subtasks apart among the top-level tasks, each by its own position, and J on one exchanged its position with that of a top-level task, a move no push sends rightly; S-0053 landed the change at d89f315 in the one arrangement of the shown tasks and the set of siblings beside it. This replaces the clause of S-0047#3 that a task whose parent is not shown stands at the top level, for a parent the store holds. Not taken: the same place drawn with the indent, which reads as subtasks of the task above; the end of the open tasks, where they jump when the parent is marked done. The design was proposed by the drafter sonnet-s0053 and taken by the coordinator on 2026-12-29 under the developer's word to continue with the Backlog; the developer reviews it with the open finding S-0053#1."
+noted = 2026-12-29 02:05:13+00:00
+mark = "standing"
+side = "project"
+about = [
+    "task",
+    "view",
+    "setting",
+    "column",
+]
+governs = [
+    "src/punchlist/task.py",
+]
+supersedes = [
+    "S-0047#3",
+]
