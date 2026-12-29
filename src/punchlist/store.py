@@ -587,9 +587,12 @@ def pulled_store(held: Store, read: Store) -> Store:
     the held ones; one it has not, new at Google, goes after them in the order Google gave; one
     held and not read, deleted at Google, is gone. A task list is whole as Google gave it, its
     title and its tasks included, and holds the base of those tasks and the base title, so the
-    store holds no change made on this machine; it and `merged_store` are the places a whole base
-    is written, and `with_sent_task` the one place an entry of it is. The held store is the order
-    alone.
+    store holds no change made on this machine. After a pull the functions that write an entry of
+    the base are those that take a task Google answered, made, moved or deleted, as
+    `with_sent_task`, `with_inserted_task`, `with_moved_task` and `with_deleted_task` do; those that
+    write the base title are those that take a task list Google made or renamed, as
+    `with_inserted_list` and `with_sent_list` do; `pulled_store` and `merged_store` write both
+    whole. The held store is the order alone.
     """
     place: dict[str, int] = {}
     for stored in held.lists:
