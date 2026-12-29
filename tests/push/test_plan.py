@@ -275,13 +275,12 @@ class TestTasksAddedChangedAndDeletedInTwoTaskLists:
 
 
 class TestAnAddedTaskThatFollowsAnAddedTaskAlreadySent:
-    """The limit of a push that stopped between two tasks added one after the other, as it is.
+    """The plan of a push that stopped between two tasks added one after the other (B-0021).
 
     Golf and Hotel are added with positions of the kind the view makes, then Golf is sent and the
     store holds the task as Google made it, with the position Google gave and an entry. Hotel
-    still holds its position made here, which sorts below that of Golf as text, so the plan names
-    as the sibling Hotel follows the task above Golf, not Golf: Google would place Hotel before
-    Golf. The test records what the plan gives, to show the limit; it is no wish.
+    takes a position after that of Golf, so the plan names Golf, by the id Google gave it, as the
+    sibling Hotel follows: Google places Hotel right after Golf.
     """
 
     @pytest.fixture
@@ -299,10 +298,8 @@ class TestAnAddedTaskThatFollowsAnAddedTaskAlreadySent:
     def test_only_the_second_task_is_left_to_send(self, plan: PushPlan) -> None:
         assert _ids(plan) == ["local-hotel"]
 
-    def test_the_second_follows_the_task_above_the_first_not_the_first(
-        self, plan: PushPlan
-    ) -> None:
-        assert _insert(plan, 0).previous == "a"
+    def test_the_second_follows_the_first_by_the_id_google_gave_it(self, plan: PushPlan) -> None:
+        assert _insert(plan, 0).previous == "g1"
 
 
 class TestTheIdMadeAtGoogleGivenToTheOperationsAfter:

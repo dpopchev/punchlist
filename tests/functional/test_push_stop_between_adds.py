@@ -31,11 +31,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-# The one mark of the tests that fail until B-0021 is fixed; the last Task of B-0021 removes it.
-_NOT_FIXED_YET = pytest.mark.xfail(
-    strict=True, reason="B-0021: a task added after a task already sent is placed before it"
-)
-
 
 def _task(id: str, title: str, position: str) -> Task:
     """An invented task, its position as wide as the ones Google gives."""
@@ -150,11 +145,9 @@ class TestAPushStoppedBetweenTwoTasksAddedOneBelowTheOther:
     def test_punch_status_lists_the_second_task_alone(self, two_added: _Run) -> None:
         assert two_added.status_between.stdout == "+ Hotel (Errands)\n"
 
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_the_second_task_below_the_first(self, two_added: _Run) -> None:
         assert two_added.drawn_between == ["Alpha", "Golf", "Hotel", "Bravo"]
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_names_the_id_google_gave_the_first_as_the_sibling_it_follows(
         self, two_added: _Run
     ) -> None:
@@ -168,7 +161,6 @@ class TestAPushStoppedBetweenTwoTasksAddedOneBelowTheOther:
             0,
         )
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_the_second_task_right_below_the_first(self, two_added: _Run) -> None:
         assert two_added.google.titles_under("l1", None) == ["Alpha", "Golf", "Hotel", "Bravo"]
 
@@ -184,13 +176,11 @@ def three_added(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Run]:
 
 
 class TestAPushStoppedAfterTheFirstOfThreeTasksAddedInARow:
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_them_in_the_order_they_were_added(
         self, three_added: _Run
     ) -> None:
         assert three_added.drawn_between == ["Alpha", "Golf", "Hotel", "India", "Bravo"]
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_makes_each_right_after_the_one_made_before_it(
         self, three_added: _Run
     ) -> None:
@@ -199,7 +189,6 @@ class TestAPushStoppedAfterTheFirstOfThreeTasksAddedInARow:
             {"previous": ["made-2"]},
         ]
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_them_in_the_order_they_were_added(self, three_added: _Run) -> None:
         assert three_added.google.titles_under("l1", None) == [
             "Alpha",
@@ -220,7 +209,6 @@ def stopped_at_the_last_of_three(tmp_path_factory: pytest.TempPathFactory) -> It
 
 
 class TestAPushStoppedBeforeTheLastOfThreeTasksAddedInARow:
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_them_in_the_order_they_were_added(
         self, stopped_at_the_last_of_three: _Run
     ) -> None:
@@ -232,7 +220,6 @@ class TestAPushStoppedBeforeTheLastOfThreeTasksAddedInARow:
             "Bravo",
         ]
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_makes_the_last_right_after_the_second(
         self, stopped_at_the_last_of_three: _Run
     ) -> None:
@@ -259,13 +246,11 @@ def subtask_and_sibling(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_R
 
 
 class TestAPushStoppedAfterATaskWhoseSubtaskAndSiblingAreLeft:
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_the_sibling_below_the_task_and_its_subtask(
         self, subtask_and_sibling: _Run
     ) -> None:
         assert subtask_and_sibling.drawn_between == ["Alpha", "Golf", "Hotel", "India", "Bravo"]
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_makes_the_sibling_after_the_task_and_the_subtask_under_it(
         self, subtask_and_sibling: _Run
     ) -> None:
@@ -279,7 +264,6 @@ class TestAPushStoppedAfterATaskWhoseSubtaskAndSiblingAreLeft:
     ) -> None:
         assert subtask_and_sibling.google.titles_under("l1", "made-1") == ["Hotel"]
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_the_sibling_right_below_the_task(
         self, subtask_and_sibling: _Run
     ) -> None:
@@ -304,19 +288,16 @@ def pulled_between(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Run]:
 
 
 class TestAPullThatMergesBetweenTheStopAndTheNextPush:
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_the_second_task_below_the_first(
         self, pulled_between: _Run
     ) -> None:
         assert pulled_between.drawn_between == ["Alpha", "Golf", "Hotel", "Bravo"]
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_names_the_id_google_gave_the_first(
         self, pulled_between: _Run
     ) -> None:
         assert pulled_between.queries_of_the_second_push() == [{"previous": ["made-1"]}]
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_the_second_task_right_below_the_first(
         self, pulled_between: _Run
     ) -> None:
