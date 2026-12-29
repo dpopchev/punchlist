@@ -14,6 +14,11 @@ agent = "haiku-u0030"
 commit = "a91f37f"
 filed_during = "U-0019"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0030 on 2026-12-29 in a clone of main at a91f37f; the coordinator read two kept files whole and the runner's report. With the real command in a terminal of 80 by 24, on an invented store of one task with no notes and the variable EDITOR naming a script of the run that writes a marker file and saves one line: after the keys l, l, j and i the detail drew that line under Notes, the marker file existed, the store file held the line as the notes of the task, and the command ended with the exit status 0 and no traceback. make check ended with \"4685 passed in 223.32s\" and \"[DONE] all checks passed\", exit status 0. The two tests of the item passed as landed, \"2 passed in 3.02s\", and both failed, \"2 failed in 3.60s\", in the clone with the one line of the entry module changed so that it gives the edit of the notes an empty editor command, so the test fails when the entry point stops giving the view the editor the variable names. Limit: the second wiring of the entry module, for the refusal of an editor, was not changed in the run, and no test of this item holds it."
+on = 2026-12-29 06:38:57+00:00
+
 [criterion]
 given = "the variable EDITOR set to a script before punch starts, and a store with a task"
 when = "i is pressed in the view with the focus on the notes of the detail"
