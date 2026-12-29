@@ -89,3 +89,15 @@ governs = [
 supersedes = [
     "S-0047#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0053 handed S-0053 back on 2026-12-29 with its three Tasks completed at three commits, 7eb1078, 05ba969 and 50eb2a7, by the developer's name and with no attribution; it landed at d89f315. The coordinator read the log of the branch, the whole change of the source and of the README and the frames of the first run. In the source: one helper names the parent a task stands under, the parent the store holds whether shown or not; the one arrangement of the shown tasks places the subtasks of a parent not shown as one group at the position of that parent among the open tasks, and the set of siblings reads the same helper; two docstrings of the outline say so. The lane's checks: the guard 10 passed, 13 xfailed; the model 15 failed, 11 passed then 26 passed; the last Task 21 failed, 85 passed then 106 passed; ruff, the format check and pyright clean; the folders of the task, the view, its app, the outline, the store, the package and the functional tests 3412 passed. Its runs of the real punch at 80 by 24 on an invented store: with completed tasks not shown, x on the parent leaves \"Alpha, Sub one, Sub two, Bravo, Quebec\" with the third subtask under Quebec, the next row selected; J on the last subtask of the group saves nothing; K exchanges the positions of the two subtasks alone; u takes the move back; o adds a task between the two under the same parent; dd removes one alone; the angle keys save nothing. An open parent Google marks hidden gives the same group from the start; a completed hidden parent with completed tasks shown is drawn with its subtasks as before. Differences from the draft: the README sentences set by hand over the sentences the merge of the pull changed, one docstring reflowed. The landing printed the governed line S-0047#3: replaced by S-0053#2 in the same turn. Seen and not changed: the docstring of the new tests of the model names parents a, b and c where the file holds one parent, noted for the drafter of U-0021; the 15 warnings of a run of pytest by an agent, as S-0050#3 reads them. For the developer to review beside S-0053#1: a completed subtask of an open parent Google marks hidden stands inside its group, so a row marked done can stand among the open tasks; a test of the model holds it and no frame of it was seen before the criterion run."
+noted = 2026-12-29 02:05:23+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "column",
+    "task",
+]
