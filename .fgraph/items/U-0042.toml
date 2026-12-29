@@ -14,12 +14,13 @@ then = "it ends with all checks passed, every test that ran before still collect
 
 [[tasks]]
 id = "T-0322"
-state = "backlog"
+state = "started"
 title = "Group the parallel tests of make test by class"
 description = "The Python layer of the make tree changes one line: the pytest line of the test target adds the dist mode of the parallel plugin that sends every test of one class to one worker, loadscope, so a setup a class shares runs once for it; a test with no class then goes with its module. The worker count and the other options of that line stay as they are, the recipe line keeps its tab, and the comment above the target says why. A new package test, written first and seen failing, reads the recipe that make would print for the test target, as the neighbouring test of the parallel run does, and asserts that the line carries the mode; one assert, the marker of its neighbour. No test is dropped, skipped or deselected, and no existing test changes. The project file keeps its pytest options, so a run in one process is as before.\nFiles it changes:\nmk/python.mk\ntests/package/test_class_on_one_worker.py\nRead only: ./Makefile, tests/package/test_tests_run_in_parallel.py\nOut of bounds: every existing test file, the quick and the integration test targets, the options of the project file and the lock file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_class_on_one_worker.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "mk/python.mk, the pytest line of the test target carrying the dist mode that keeps the tests of one class on one worker"
 created = 2026-12-29 09:13:12+00:00
+started = 2026-12-29 14:14:46+00:00
 
 [[knowledge]]
 kind = "finding"
