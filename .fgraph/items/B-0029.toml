@@ -1,0 +1,21 @@
+id = "B-0029"
+state = "backlog"
+title = "A task moved to follow a task moved keeps its place when a push stops between them and is run again"
+description = "The same cause as B-0021 and B-0024 on a third path, read by the coordinator in the report of the drafter sonnet-b0024 and not in a run of its own: the task moved first takes the position Google answered, and the task moved to follow it keeps a position made here that sorts before it as text. The step of B-0021 and B-0024 places only the tasks with no entry in the base that directly follow, and a moved follower has an entry, so the step stops at it. The drafter tried no fix and named one way: to count as a follower each task whose position or parent differs from its entry. The readme says of this case, since B-0024, that a task moved to follow a task moved may stay at another place than the view drew it; the fix takes that sentence away with its test. Only the order is touched: no title, note, date, status or deletion. Left out: a push that runs through, and a store file already left in another order by a push before the fix."
+about = [
+    "push",
+    "change",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-29 05:17:52+00:00
+depends_on = [
+    "B-0024",
+]
+filed_during = "B-0024"
+
+[criterion]
+observed = "Seen by the drafter sonnet-b0024 with the real command against a stand-in on the loopback, the same with and without the fix of B-0024: the store holding the tasks Alpha with the subtask Alpha one, Bravo and Charlie, then Alpha moved below Bravo and Alpha one made a top-level task below Alpha, the stand-in answering the second write with the status 500. The first punch push prints \"Push stopped: 1 change sent, 1 not sent, the first of them ~ Alpha one (Errands): HTTP 500: Backend Error. Run punch push again to send the rest.\" and exits with the status 1. The store, which drew Bravo, Alpha, Alpha one, Charlie before the push, then draws Bravo, Alpha one, Alpha, Charlie. The second punch push exits with the status 0, its move of Alpha one naming Bravo as the previous sibling, and the stand-in ends in the order Bravo, Alpha one, Alpha, Charlie."
+expected = "After the stop the store draws Bravo, Alpha, Alpha one, Charlie, as before the push; the second punch push exits with the status 0, its move of Alpha one naming Alpha as the previous sibling, and the stand-in ends in the order Bravo, Alpha, Alpha one, Charlie."
+steps = "The steps cannot be written as plain commands from an empty repository: they need a stand-in for Google Tasks on the loopback that answers one chosen write with the status 500, an invented token and client file, and changes of the store made through the functions of the store, which no command of the shell holds. In words: pull a task with one subtask and two more top-level tasks from the stand-in, move the first task below the second, make its subtask a top-level task below it, make the stand-in fail the second write, run punch push, then let the stand-in answer and run punch push again. The first Task of this item writes them as a functional test on the shared stand-in of the functional tests."
+seen_on = "ce5b870"
