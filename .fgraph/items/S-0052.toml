@@ -17,12 +17,15 @@ depends_on = [
 ]
 
 [criterion]
-given = "a store whose last pull found two conflicts and settled none"
-when = "punch runs"
+given = "a store whose last pull found two conflicts and one change of Google that is no conflict, and settled none"
+when = "punch runs, c opens the panel of the conflicts, and m, t or u is pressed there"
 invariants = [
-    "the view says how many conflicts wait and shows each with the version of this machine and the version of Google",
-    "one key keeps the version of this machine and another takes the version of Google for the selected conflict, which then leaves the list, and the choice holds after quitting",
-    "with no conflict waiting the view opens as it does today",
+    "m keeps the version of this machine and t takes the version of Google for the conflict shown, which leaves the list, and the next is shown",
+    "a choice holds after quitting: the next run counts one conflict fewer, and punch status lists a version kept as a change and a version taken as none",
+    "u takes back the last choice: the conflict waits again and the store is as it was before it",
+    "while a conflict waits punch push is refused and punch pull shows those left alone",
+    "with the last one settled the panel closes, the other change of Google is in the store, and punch push sends the versions kept with no pull between, after which punch status lists no change",
+    "with no conflict waiting the view opens as it does today and the keys change nothing",
 ]
 
 [[knowledge]]
