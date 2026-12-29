@@ -1,0 +1,16 @@
+id = "B-0037"
+state = "backlog"
+title = "The view of punch ends when its input is closed"
+description = "Seen by the drafter opus-s0052 on 2026-12-29 on its sample of the view that shows the conflicts, built over main at 797a2df, and not run on main: the keys c and q, which open and close the panel of the sample, sent through a pipe that then closed, left the command running until the drafter stopped it at 60 seconds. Its drafter first runs it on main as it is, with a key the view of today takes, and says whether the library gives the view a sign that its input ended; if the view of main ends, the item has nothing to do and says so. A person at a terminal does not meet it; a script, a test or a closed terminal can leave a process behind. Left out: what the view does when its terminal is resized or lost in another way."
+about = [
+    "view",
+]
+complexity = "low"
+created = 2026-12-29 16:59:52+00:00
+filed_during = "S-0052"
+
+[criterion]
+observed = "with its keys sent through a pipe that is then closed, punch goes on running with no input left to read, until it is stopped from outside; seen for 60 seconds"
+expected = "once its input is closed punch leaves the view and ends with the exit status 0, the store as its last save left it"
+steps = "In words, since it was seen on a sample build over that commit and not on main as it is: with a store in place, run punch with its standard input a pipe, write a key that does not leave the view into the pipe, close the pipe, and wait; the functional tests that send keys through a pipe show how the pipe is made."
+seen_on = "797a2df"
