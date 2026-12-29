@@ -192,7 +192,8 @@ def conflict_line(count: int) -> str:
     things = "1 task or task list was" if count == 1 else f"{count} tasks or task lists were"
     return (
         f"Nothing pulled: {things} changed both on this machine and at Google since the last "
-        "pull. Run punch pull --force to pull anyway and drop the changes made on this machine."
+        "pull. Run punch pull --mine to keep the version of this machine, or punch pull --theirs "
+        "to take the version of Google."
     )
 
 

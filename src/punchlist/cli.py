@@ -21,6 +21,7 @@ from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
 from punchlist.pull import run as run_pull
 from punchlist.push import run as run_push
+from punchlist.side import Side
 from punchlist.status import run as run_status
 from punchlist.store import load_store, save_store, store_file_exists, write_store_text
 from punchlist.text_file import read_text_file
@@ -77,10 +78,25 @@ def build_parser(open_browser: bool, version: str = "punch") -> argparse.Argumen
     pull = commands.add_parser(
         "pull", help="store the task lists and tasks of the account on this machine"
     )
-    pull.add_argument(
+    way = pull.add_mutually_exclusive_group()
+    way.add_argument(
         "--force",
         action="store_true",
         help="replace the store by the account, dropping the changes made on this machine",
+    )
+    way.add_argument(
+        "--mine",
+        dest="side",
+        action="store_const",
+        const=Side.HERE,
+        help="keep the version of this machine of every task and task list changed on both sides",
+    )
+    way.add_argument(
+        "--theirs",
+        dest="side",
+        action="store_const",
+        const=Side.GOOGLE,
+        help="take the version of Google of every task and task list changed on both sides",
     )
     commands.add_parser(
         "status",
@@ -114,8 +130,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     the changes of Google for the rest, says in one line that Google holds nothing new where it
     stores nothing, and stores nothing, with the status 1, where a task or a task list was changed
     both here and at Google, each shown with the version of this machine and that of Google before
-    the line that counts them, unless `--force` is given, which replaces the store by the account;
-    a store never pulled that holds a task list added is refused before any request. `punch
+    the line that counts them. `--mine` keeps the version of this machine of each of them and
+    `--theirs` takes that of Google, the other changes merged and the status 0, and `--force`
+    replaces the store by the account; no two of the three go together. A store never pulled that
+    holds a task list added is refused before any request, unless `--force` is given. `punch
     status` prints one line for each of those changes, marked + for an added task or task list, ~
     for a changed one and - for a deleted one, or one line that says there is none or no pull to
     compare with, and exits 0; it reads the store alone, writes nothing and sends nothing. `punch
@@ -153,6 +171,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 now=time.time,
                 out=out,
                 force=args.force,
+                side=args.side,
             )
         )
     if command == "push":
