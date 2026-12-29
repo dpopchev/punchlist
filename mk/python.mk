@@ -89,11 +89,12 @@ endef
 M ?=
 K ?=
 # TEST_WORKERS is the number of pytest-xdist workers of make test: auto is one per core, 1 runs
-# the tests in turn (TEST_WORKERS=1 with -x or -s to read a failure in order).
+# the tests in turn (TEST_WORKERS=1 with -x or -s to read a failure in order). --dist loadscope
+# keeps the tests of one class on one worker, so a fixture the class shares runs once for it.
 TEST_WORKERS ?= auto
 .PHONY: test
 test: ## Pytest with doctests, in parallel (M=<marker> one category, K=<expression> matching tests, TEST_WORKERS=<workers>)
-	$(call _pytest,-n $(TEST_WORKERS) -m "$(if $(M),$(M),not integration)" $(if $(K),-k "$(K)"))
+	$(call _pytest,-n $(TEST_WORKERS) --dist loadscope -m "$(if $(M),$(M),not integration)" $(if $(K),-k "$(K)"))
 	$(call log_done,tests passed)
 
 .PHONY: test-quick
