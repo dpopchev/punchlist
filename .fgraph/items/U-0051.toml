@@ -10,3 +10,9 @@ filed_during = "S-0063"
 given = "a clone of main after make sync"
 when = "make check runs"
 then = "it ends with all checks passed and as many tests as before, and its output holds no Traceback and no warning of an exception ignored in a deallocator, at each of five runs in a row"
+
+[[knowledge]]
+kind = "finding"
+text = "The traceback U-0051 is about was seen a second time on 2026-12-29, by the lane sonnet-u0047 in the output of the whole suite on its branch, cut from main after S-0063 landed: a bare traceback ending in KeyboardInterrupt under the line of the parallel plugin that says the workers are brought up, every one of 5182 tests passing and the exit status 0. So it is not of one item and shows at the start of a run as well as at its end. Not traced by the lane. For the drafter of U-0051: both sightings are of runs in parallel made while other agents ran tests on the same machine; a signal that reaches a process of another run cannot be ruled out, and a run made alone settles it."
+noted = 2026-12-29 20:27:40+00:00
+side = "process"
