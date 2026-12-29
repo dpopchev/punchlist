@@ -428,9 +428,10 @@ class ViewApp(App[None]):
     leaves the order, the status, the tasks, the fields or the change not taken back as they were.
     ? opens, with the focus anywhere, a panel over the view that lists every key with what it does,
     the one screen that stands in front of the view: ?, Esc and q close it, and the view comes back
-    as it was, with its selections and its focus; no other key acts on the view behind it. The
-    keys of the panel are in `punchlist.keys`. ? types its letter while the row at the bottom is
-    open, and, as any other key, is used up after a first d and by the question of dd.
+    as it was, with its selections and its focus; no other key acts on the view behind it, but
+    ctrl+q still leaves the app. The keys of the panel are in `punchlist.keys`. ? types its letter
+    while the row at the bottom is open, and, as any other key, is used up after a first d and by
+    the question of dd.
     Under the columns one line
     says which sync is set up, that the change could not be saved, or why a field was not edited;
     the row at the bottom stands under it while it is typed.

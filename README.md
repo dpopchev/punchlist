@@ -265,7 +265,8 @@ keys of the panel itself; the four scroll keys of the detail, `Ctrl+d`, `Ctrl+u`
 `Ctrl+y`, have a row each. It is the one screen that stands in front of the view, and the columns
 stay as they were behind it. `?`, `Esc` and `q` close it; `q` there closes the panel and does not
 leave the view. `j` and `k` scroll it one row, as far as its first and its last row, for a terminal
-too small to show the whole list. No other key does anything while it is open: an arrow key, `x`,
+too small to show the whole list. No other key of the view does anything while it is open, but
+`Ctrl+q` still leaves the app and `Ctrl+p` opens the command palette of Textual: an arrow key, `x`,
 `d`, `u`, `o`, `J` and the rest move nothing, change nothing and save nothing. Once it is closed the
 view is as it was, with the same task list, task and field selected and the same focus. While the
 row at the bottom is open, `?` types its letter and opens nothing; a `?` after a first `d` is the

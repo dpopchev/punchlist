@@ -21,31 +21,40 @@ then = "the view does what it did before the change, and the docstring of the ap
 
 [[tasks]]
 id = "T-0299"
-state = "backlog"
+state = "completed"
 title = "Cover the quit keys while a screen stands over the view"
 description = "Adds the tests of the app of the view with the test driver of Textual at 80 by 24. Each key is pressed in turn and what is seen after it is asserted, one assert per test. With the panel of the keys open, ctrl+q leaves the app with status 0; with nothing open, ctrl+q leaves the app; with the row of a title open, ctrl+q is refused, the app keeps running and the row stays empty, and q is typed into the row and the app keeps running. The tests describe the app as it is, so they pass before any text is corrected; this Task is a guard. No key and no behavior changes, and no printed text changes.\nFiles it changes:\ntests/view_app/test_quit_keys_open_screens.py\nOut of bounds: every other file, any key and what a key does, and the texts of the app of the view and of the readme, which the next Tasks correct."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_quit_keys_open_screens.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/view_app/test_quit_keys_open_screens.py, seven tests of the quit keys with the panel of the keys open and with the row of a title open, which pass on main"
 created = 2026-12-29 05:22:23+00:00
+started = 2026-12-29 05:23:53+00:00
+completed = 2026-12-29 05:25:21+00:00
+commit = "537cf6f82530312d0b8b9ae971f733945a3c716a"
 
 [[tasks]]
 id = "T-0300"
-state = "backlog"
+state = "completed"
 title = "Correct the docstring of the app of the view"
 description = "Corrects the docstring of the app of the view, whose sentence on the panel of the keys said that no other key acts on the view behind it. Run through the test driver, ctrl+q with the panel open leaves the app with status 0, so the sentence now says that ctrl+q still leaves the app. Adds the test that reads that docstring, with its words joined by single spaces, which asserts the corrected sentence is there and the old one is gone, one assert per test; it fails until the docstring is corrected. No key and no behavior changes, and no printed text changes.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_view_app_docstring.py\nOut of bounds: every other file, the docstring of the check of the actions and the docstring of the panel of the keys, which stay as they are, the readme, and any key or behavior."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_view_app_docstring.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the docstring of the app of the view saying that ctrl+q still leaves the app with the panel of the keys open"
 created = 2026-12-29 05:22:31+00:00
+started = 2026-12-29 05:25:24+00:00
+completed = 2026-12-29 05:26:38+00:00
+commit = "f972f1688552520ee42da694513692f3ddd9486e"
 
 [[tasks]]
 id = "T-0301"
-state = "backlog"
+state = "completed"
 title = "Correct the readme passage on the panel of the keys"
 description = "Corrects the passage of the readme on the panel of the keys, which said that no other key does anything while the panel is open. Run through the test driver, ctrl+q with the panel open leaves the app, and ctrl+p opens the command palette of Textual over the panel; the passage now names both and says the other keys of the view do nothing. Adds the package test that reads the readme with its words joined by single spaces, which asserts the corrected sentence is there and the old one is gone, one assert per test; it fails until the passage is corrected. This is the last Task of the item, so it also lists each file the earlier Tasks change. No key and no behavior changes, and no printed text changes. The lines this Task writes stay within 100 columns.\nFiles it changes:\n./README.md\nsrc/punchlist/view_app.py\ntests/package/test_readme_panel_keys.py\ntests/view_app/test_quit_keys_open_screens.py\ntests/view_app/test_view_app_docstring.py\nOut of bounds: every other file, any key and any behavior, the docstring of the check of the actions and the docstring of the panel of the keys, and the readme line of the section on the pull that is 101 columns long on main, which stays as it is."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_panel_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the passage on the panel of the keys saying which keys still act while the panel is open"
 created = 2026-12-29 05:22:42+00:00
+started = 2026-12-29 05:26:38+00:00
+completed = 2026-12-29 05:33:22+00:00
+commit = "7dfce029d32435d4dcbfdd4fc898e7ab26c27df3"
 
 [[knowledge]]
 kind = "finding"
