@@ -1,11 +1,15 @@
 """The pull of punchlist -- the task lists and tasks of the account, read from Google to a store.
 
 The order of the task lists is the user's: a pull keeps it and takes nothing of it from Google.
-A pull refuses to replace a change made on this machine since the last pull unless it is asked
-to go on, and the store it leaves holds the base of each task list, so it holds no such change.
+A pull keeps the changes made on this machine since the last pull and takes the changes of Google
+for every task and task list not changed here; with nothing new at Google it stores nothing, a
+task or a task list changed on both sides keeps it from storing anything, and asked to go on it
+replaces the store, which then holds no change made here. A store that holds a change and no pull
+to merge it against is refused before Google is read.
 """
 
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
@@ -17,10 +21,13 @@ from punchlist.store import (
     StoredList,
     StoreError,
     WriteStoreText,
+    list_is_made_here,
     load_store,
     local_change_count,
+    merged_store,
     pulled_store,
     save_store,
+    unpulled_change_count,
 )
 from punchlist.task import Task, TaskError, task_from_json
 from punchlist.task_list import TaskList, TaskListError, task_list_from_json
@@ -125,21 +132,96 @@ def _held_store(store_path: Path, read_text: ReadText) -> Store:
         return Store()
 
 
-def pull_refusal(held: Store, *, force: bool) -> str | None:
-    """The one line that refuses the pull, None when it may go on.
+def _changes(count: int) -> str:
+    """The count with its word, `1 change` or `N changes`."""
+    return "1 change" if count == 1 else f"{count} changes"
 
-    The pull is refused when the held store holds a change made on this machine since the last
-    pull and it is not asked to go on; the line says how many changes would be replaced and how
-    to pull anyway.
+
+def _holds_a_pull(store: Store) -> bool:
+    """Whether the store holds a task list a pull wrote or one removed here, so there is a base to
+    merge the changes of both sides against."""
+    return bool(store.removed) or any(
+        stored.base is not None and not list_is_made_here(stored) for stored in store.lists
+    )
+
+
+def pull_refusal(held: Store, *, force: bool) -> str | None:
+    """The one line that refuses the pull before any request, None when it may go on.
+
+    The pull is refused when the held store holds a change made on this machine and no pull to
+    merge it against -- no task list a pull wrote and none removed, as the demo with a task list
+    added, whose way S-0041 has not decided -- and it is not asked to go on; the line says how
+    many changes would be replaced and how to pull anyway. A store that holds a pull is merged
+    (`pull_outcome`) and one with no change is replaced, so neither is refused here.
     """
     count = local_change_count(held)
-    if force or count == 0:
+    if force or count == 0 or _holds_a_pull(held):
         return None
-    changes = "1 change" if count == 1 else f"{count} changes"
     return (
-        f"Nothing pulled: {changes} made on this machine since the last pull would be replaced. "
-        "Run punch pull --force to pull anyway."
+        f"Nothing pulled: {_changes(count)} made on this machine since the last pull would be "
+        "replaced. Run punch pull --force to pull anyway."
     )
+
+
+def stored_line(store: Store) -> str:
+    """The line of a pull that stored the store: how many task lists and tasks it holds, and how
+    many changes made on this machine it kept, where it kept some."""
+    kept = local_change_count(store)
+    keeping = f", keeping {_changes(kept)} made on this machine" if kept else ""
+    return f"Stored {store.list_count} task lists and {store.task_count} tasks{keeping}."
+
+
+def unchanged_line(held: Store) -> str:
+    """The line of a pull that found nothing new at Google and stored nothing, with how many
+    changes made on this machine the store keeps."""
+    count = local_change_count(held)
+    verb = "is" if count == 1 else "are"
+    return (
+        f"Nothing new at Google since the last pull; {_changes(count)} made on this machine "
+        f"{verb} kept."
+    )
+
+
+def conflict_line(count: int) -> str:
+    """The line of a pull that stored nothing since `count` tasks or task lists were changed both
+    here and at Google."""
+    things = "1 task or task list was" if count == 1 else f"{count} tasks or task lists were"
+    return (
+        f"Nothing pulled: {things} changed both on this machine and at Google since the last "
+        "pull. Run punch pull --force to pull anyway and drop the changes made on this machine."
+    )
+
+
+@dataclass(frozen=True)
+class PullOutcome:
+    """What a pull does once Google is read: the store it saves, None for none, its one line and
+    its exit status."""
+
+    store: Store | None
+    line: str
+    status: int
+
+
+def pull_outcome(held: Store, read: Store, *, force: bool) -> PullOutcome:
+    """What a pull of the held store does with what Google lists now, `read`; it does nothing.
+
+    Asked to go on, or over a store that holds no change made on this machine, the store is
+    replaced (`pulled_store`), as a store never pulled and the demo are. Else, with no change at
+    Google that the last pull did not bring, by the count the push refuses by
+    (`unpulled_change_count`), nothing is stored and the line says so with the status 0; with a
+    task or a task list changed on both sides (`merged_store`) nothing is stored and the line says
+    how many, one each, with the status 1; else the store saved is the merge, which keeps the
+    changes made here and takes those of Google, and the line counts the changes it kept.
+    """
+    if force or not local_change_count(held):
+        store = pulled_store(held, read)
+        return PullOutcome(store, stored_line(store), 0)
+    if unpulled_change_count(held, read) == 0:
+        return PullOutcome(None, unchanged_line(held), 0)
+    merged = merged_store(held, read)
+    if merged.conflicts:
+        return PullOutcome(None, conflict_line(len(merged.conflicts)), 1)
+    return PullOutcome(merged.store, stored_line(merged.store), 0)
 
 
 def run(
@@ -158,14 +240,19 @@ def run(
     out: Out,
     force: bool = False,
 ) -> int:
-    """Pull the account into the store: return the exit status, 0 when stored, 1 otherwise.
+    """Pull the account into the store: return the exit status, 0 when stored or when Google holds
+    nothing new, 1 otherwise.
 
     Everything is read before anything is written, so a failure leaves the store as it was.
     The task lists the store held keep their places, one new at Google goes last and one deleted
-    there is gone. A held store that holds a change made on this machine is not replaced unless
-    `force` is given: the line of `pull_refusal` is printed, no request is sent and the status is
-    1; it is decided after the login and the client file are read and before any renewal.
-    Nothing of the token, the client secret or a task is given to `out`.
+    there is gone. A held store that holds a change made on this machine and no pull to merge it
+    against is not replaced unless `force` is given: the line of `pull_refusal` is printed, no
+    request is sent and the status is 1; it is decided after the login and the client file are
+    read and before any renewal. Else the token is renewed when it has expired, Google is read,
+    the store is saved only where `pull_outcome` gives one -- replaced or merged -- and its line is
+    printed and its status returned; where Google holds nothing new or a task or task list was
+    changed on both sides the store is left as it was. Nothing of the token, the client secret or
+    a task is given to `out`.
     """
     try:
         stored = token_from_text(read_text(token_path))
@@ -211,11 +298,12 @@ def run(
     except (TaskListError, TaskError, PageError) as error:
         out(f"The answer of Google could not be read: {error}. The store is as it was.")
         return 1
-    store = pulled_store(held, read)
-    try:
-        save_store(store_path, store, write_text=write_text)
-    except (OSError, StoreError) as error:
-        out(f"The store could not be written: {error}. The store is as it was.")
-        return 1
-    out(f"Stored {store.list_count} task lists and {store.task_count} tasks.")
-    return 0
+    outcome = pull_outcome(held, read, force=force)
+    if outcome.store is not None:
+        try:
+            save_store(store_path, outcome.store, write_text=write_text)
+        except (OSError, StoreError) as error:
+            out(f"The store could not be written: {error}. The store is as it was.")
+            return 1
+    out(outcome.line)
+    return outcome.status

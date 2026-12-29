@@ -25,12 +25,9 @@ from punchlist.token import Token, token_to_text
 
 _ANSWERS: dict[str, dict[str, object]] = {
     "/tasks/v1/users/@me/lists": {"items": [{"id": "l1", "title": "Home"}]},
-    "/tasks/v1/lists/l1/tasks": {"items": [{"id": "t1", "title": "one"}, {"id": "t2"}]},
+    "/tasks/v1/lists/l1/tasks": {"items": [{"id": "t1", "title": "one", "position": "1"}]},
 }
-_LINE = (
-    "Nothing pulled: 1 change made on this machine since the last pull would be replaced. "
-    "Run punch pull --force to pull anyway.\n"
-)
+_LINE = "Nothing new at Google since the last pull; 1 change made on this machine is kept.\n"
 
 
 @pytest.mark.command
@@ -161,7 +158,7 @@ def _serving() -> Iterator[_Server]:
 
 
 @pytest.mark.edge
-class TestTheRealCommandOverAChange:
+class TestTheRealCommandOverAChangeWithNothingNewAtGoogle:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
         for server in _serving():
@@ -170,11 +167,11 @@ class TestTheRealCommandOverAChange:
     def test_it_prints_the_one_line(self, ran: _Run) -> None:
         assert ran.result.stdout == _LINE
 
-    def test_the_exit_status_is_one(self, ran: _Run) -> None:
-        assert ran.result.returncode == 1
+    def test_the_exit_status_is_zero(self, ran: _Run) -> None:
+        assert ran.result.returncode == 0
 
-    def test_the_server_saw_no_request(self, ran: _Run) -> None:
-        assert ran.server.paths == []
+    def test_the_server_saw_the_two_reads(self, ran: _Run) -> None:
+        assert ran.server.paths == ["/tasks/v1/users/@me/lists", "/tasks/v1/lists/l1/tasks"]
 
     def test_the_file_is_as_it_was(self, ran: _Run) -> None:
         assert ran.store_path.read_text(encoding="utf-8") == ran.before
