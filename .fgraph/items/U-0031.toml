@@ -41,3 +41,14 @@ about = [
     "store",
     "push",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0031 handed U-0031 back on 2026-12-29 with its one Task completed at one commit, 70c14de, by the developer's identity and with no attribution; the coordinator read the log of the branch and the whole change, the docstring and the new test module, and landed it at c684f88. The docstring of the function that builds the store a pull leaves now says that after a pull an entry of the base is written by the functions that take a task Google answered, made, moved or deleted, naming the four, that the base title is written by those that take a task list Google made or renamed, naming the two, and that the store of a pull and of a merge write both whole; the words one place are gone. The lane checked each name against the module and found no other function that writes the base. Its runs: the recorded check 5 failed on the docstring as it was and 5 passed after; ruff, the format check and pyright clean; the tests of the store, the push, the pull and the package 983 passed; the gate passed at the landing. The landing was held some minutes by the coordinator so that it would not keep a merge on main while the developer was about to tag a release, and run when no tag had come. The landing printed no governed line. The lane proposed no term and reported no finding."
+noted = 2026-12-29 08:42:15+00:00
+mark = "open"
+side = "project"
+about = [
+    "store",
+    "push",
+]
