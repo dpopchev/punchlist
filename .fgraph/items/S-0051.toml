@@ -67,13 +67,15 @@ commit = "3fdf31da0de0ee2ed8465dc3629662cdce8b699b"
 
 [[tasks]]
 id = "T-0326"
-state = "started"
+state = "completed"
 title = "Add the options that choose a side to the pull command"
 description = "Add the options --mine and --theirs to the pull command, each giving its side to the run of the pull, in one group with the option --force of which one is given at a time, so two of them are a usage error with the exit status 2. The help says that mine keeps the version of this machine, and theirs takes the version of Google, of every task and task list changed on both sides. The last line of a pull that meets a conflict with no side now ends with: Run punch pull --mine to keep the version of this machine, or punch pull --theirs to take the version of Google; its two unit tests are rewritten first. The docstring of the entry names the options. The tests are written first and seen failing. After this Task and until the last one the whole suite fails in functional tests alone: the marked tests of this story pass under a strict mark, and the tests that quote the last line of a pull with a conflict, in the tests of the merging pull, of the pull that shows the conflicts and of the push of a renamed and deleted task list, still quote the option --force. The last Task takes the mark off and rewrites the others.\nFiles it changes:\nsrc/punchlist/cli.py\nsrc/punchlist/pull.py\ntests/cli/test_pull_side.py\ntests/pull/test_merges.py\nRead only: tests/cli/test_pull_force.py\nOut of bounds: the functional tests, the readme, the refusal of the push and the refusal of a store never pulled."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/cli/test_pull_side.py tests/cli/test_pull_force.py tests/pull/test_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, the options of the pull that keep the version of this machine or take the version of Google"
 created = 2026-12-29 14:15:28+00:00
 started = 2026-12-29 14:39:01+00:00
+completed = 2026-12-29 14:41:20+00:00
+commit = "a1d1f8c995863519c417c2f22080b5a1bfe8ae34"
 
 [[tasks]]
 id = "T-0327"
