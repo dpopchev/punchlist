@@ -21,7 +21,7 @@ from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
 from punchlist.pull import run as run_pull
 from punchlist.push import run as run_push
-from punchlist.reading import reading_path, remove_reading_file, save_reading
+from punchlist.reading import load_reading, reading_path, remove_reading_file, save_reading
 from punchlist.side import Side
 from punchlist.status import run as run_status
 from punchlist.store import load_store, save_store, store_file_exists, write_store_text
@@ -124,7 +124,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     date, makes a task a subtask or a top-level task again with > and <, deletes a task with its
     subtasks, adds a task list, naming it by `new_task_id` too, or deletes one with its tasks, and
     takes the last change of the run back with u; with no store file it first writes the demo, a
-    tour of the view, and opens the view on it. `punch login` runs the login; `punch logout`
+    tour of the view, and opens the view on it. While what a pull kept of Google beside the store
+    holds a conflict, it says how many wait and shows them with c, one at a time, changing nothing.
+    `punch login` runs the login; `punch logout`
     disconnects the account; `punch pull` stores the task lists and tasks of the account, the task
     lists in the order the store holds, and replaces the demo by them; it keeps each change made on
     this machine since the last pull, a task added, a task list added or deleted included, and takes
@@ -237,6 +239,11 @@ def main(argv: Sequence[str] | None = None) -> None:
                     refusal_of_editor=partial(editor_refusal, editor_command()),
                     after_done=settings.after_done,
                     show_completed=settings.show_completed,
+                    load_reading=partial(
+                        load_reading,
+                        reading_path(settings.store_path),
+                        read_text=read_text_file,
+                    ),
                 ),
                 out=out,
             )
