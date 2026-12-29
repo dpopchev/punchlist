@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "S-0044"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0058 on 2026-12-29 in clones of main at 6299c03 and at its first parent 803ecf6, with the real command in a terminal of 80 by 24 on fresh homes with no store file; the coordinator read one kept file whole, the first ninety lines of another and the runner's report. Invariant 1: the first run writes a demo whose task list Full task holds the step \"Ctrl+d/u/e/y: scroll\" as its ninth row, its detail longer than its column of 21 rows; with the focus on its detail Ctrl+d moved the rows by 10 and Ctrl+u back to the same frame, Ctrl+e by one row and Ctrl+y back; pressed to the end, the last row drawn was \"Status: open\" and a further Ctrl+d or Ctrl+e changed nothing, and at the top a further Ctrl+u or Ctrl+y changed nothing; after one Ctrl+d the due date was not in view and after j it was, and after k the notes stood at the first row; with the focus on the tasks and on the task lists each of the four keys left the frame as it was; the checksum of the store file was the same before the scrolling, after it and after q; exit status 0, no traceback. Invariant 2: a second run on the same home drew the same first frame, text and colors, and left the store; the store a first run writes holds 26 tasks where that of the commit before holds 25, the one new task, and the two steps after it differ in their id and position alone, every other task and the four task lists equal. Seen on the way and filed as a Bug: with the focus moved from a scrolled detail back to the tasks by h, the detail stood with the notes at its first row and not its title. Limit: one size of terminal; the sentence on the field moved to was tried from the notes to the due date and back, not for every field."
+on = 2026-12-29 07:21:57+00:00
+
 [criterion]
 given = "a home folder with no store file, in a terminal of 80 columns and 24 rows"
 when = "punch runs"
