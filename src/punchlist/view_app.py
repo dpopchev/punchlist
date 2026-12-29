@@ -1,5 +1,6 @@
 """The Textual shell of the view -- the thin app that draws the columns of the pure view."""
 
+import gc
 from collections.abc import Callable
 from contextlib import nullcontext
 from dataclasses import replace
@@ -117,6 +118,17 @@ class ColumnText(Static):
         self._selected_at = selected_at
         self._set_top = top
         self._top = 0
+        self._built: tuple[RowsAt, int, list[str]] | None = None
+
+    def _rows(self, width: int) -> list[str]:
+        """The rows at the width, asked for once for each `rows_at` given and each width.
+
+        `rows_at` draws from the view and the store it was made of, which never change, so the
+        rows of the same one at the same width are the same.
+        """
+        if self._built is None or self._built[:2] != (self._rows_at, width):
+            self._built = (self._rows_at, width, self._rows_at(width))
+        return self._built[2]
 
     @property
     def top(self) -> int:
@@ -153,7 +165,7 @@ class ColumnText(Static):
         shown from the top.
         """
         width = self.content_size.width
-        rows = self._rows_at(width)
+        rows = self._rows(width)
         selected = self._selected if self._selected_at is None else self._selected_at(width)
         row = self._row if self._selected_at is None or self._row is None else selected
         if selected is None:
@@ -475,6 +487,24 @@ def no_refusal() -> str | None:
     return None
 
 
+# Does what is to be done once the first frame of the view is shown.
+AtReady = Callable[[], None]
+
+
+def nothing_at_ready() -> None:
+    """What is done once the view is ready where nothing is asked for: nothing."""
+
+
+def freeze_the_start() -> None:
+    """Collect the objects alive once, then freeze them, so no later full collection reads them.
+
+    A full collection of the interpreter reads every object alive, the modules of the start too,
+    which stalls a key; the frozen ones are left out of each collection after this one.
+    """
+    gc.collect()
+    gc.freeze()
+
+
 class ViewApp(App[None]):
     """The task lists, the tasks of the selected task list and the detail of the selected task.
 
@@ -592,8 +622,10 @@ class ViewApp(App[None]):
         refusal_of_editor: RefusalOfEditor = no_refusal,
         show_completed: bool = True,
         reading: Store | None = None,
+        at_ready: AtReady = nothing_at_ready,
     ) -> None:
         super().__init__()
+        self._at_ready = at_ready
         self._store = store
         self._sync = sync
         self._reading = reading
@@ -609,6 +641,10 @@ class ViewApp(App[None]):
         self._armed = False
         self._asking = False
         self._past: Past = ()
+
+    def on_ready(self) -> None:
+        """Do what is asked for once the first frame is shown."""
+        self._at_ready()
 
     def compose(self) -> ComposeResult:
         """Yield one frame around the three columns, its titles on its edges, and the sync line."""
@@ -971,6 +1007,9 @@ def show_view(
     whether the completed tasks are shown, those Google marks hidden included; `load_reading` gives
     the reading of Google a pull that met a conflict kept, read once as the view opens, against
     which the conflicts that wait are counted and shown.
+
+    Once the first frame is shown, the objects alive are collected once and frozen
+    (`freeze_the_start`), so no later full collection stalls a key.
     """
     ViewApp(
         store,
@@ -982,4 +1021,5 @@ def show_view(
         refusal_of_editor=refusal_of_editor,
         show_completed=show_completed,
         reading=load_reading(),
+        at_ready=freeze_the_start,
     ).run()

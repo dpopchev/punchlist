@@ -17,39 +17,51 @@ then = "the 99th of a hundred of the times from a key to the first byte that ans
 
 [[tasks]]
 id = "T-0339"
-state = "backlog"
+state = "completed"
 title = "Measure the time of an answer of the view to a key"
 description = "A script that takes the measure of the item again. It starts the real command in a pseudo terminal of 110 by 40 over an invented store of 20 task lists of 100 tasks, some with notes of ten lines, some subtasks, a third completed, some titles longer than the column, a few with letters that are not plain ASCII and with wide characters. It moves the focus to the tasks, presses j and k 200 times in turns of 50 so that every press moves, times each from the key written to the first byte answered, and prints the median, the 95th and the 99th of a hundred. Every folder and file the view reads or writes is inside a folder made for the run. The tests sit beside the script, are written first and seen failing: the numbers, the keys, the invented store and one short run of the real view. No test asserts a time of the view. No doc shows the line.\nFiles it changes:\nscripts/utils/key_times.py\nscripts/utils/test_key_times.py\nRead only: src/punchlist/store.py, src/punchlist/task.py, src/punchlist/task_list.py, src/punchlist/cli.py, ./pyproject.toml\nOut of bounds: the source of the program, the layers of the make file, the store of the user and any address."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest scripts/utils/test_key_times.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "scripts/utils/key_times.py, the script that prints the median, the 95th and the 99th of a hundred of the times"
 created = 2026-12-29 18:11:08+00:00
+started = 2026-12-29 19:23:12+00:00
+completed = 2026-12-29 19:24:58+00:00
+commit = "2d59cb8ec6e3361dc28fcc7ff7aae8c6c33c1396"
 
 [[tasks]]
 id = "T-0340"
-state = "backlog"
+state = "completed"
 title = "Freeze the objects alive once the view is ready"
 description = "A full collection of the interpreter reads every object alive and stalls a key. The app of the view takes what to do once its first frame is shown, nothing by default, and the entry that runs the real view gives it one collection followed by a freeze of the objects then alive. The tests that drive the app therefore freeze nothing. The tests are written first and seen failing: the app over a fake that counts, the real freeze run alone and undone, and the real command in a subprocess that ends with frozen objects. The docstring of the function that shows the view says the freeze. No key does anything else and no line changes. No doc shows any of this.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_freeze_at_ready.py\ntests/cli/test_view_freezes_its_start.py\nRead only: src/punchlist/cli.py, tests/cli/test_view_command.py\nOut of bounds: the save before the draw, the start of the program, the redraw of the frame and the pure view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_freeze_at_ready.py tests/cli/test_view_freezes_its_start.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the objects of the start collected once and frozen after the first frame"
 created = 2026-12-29 18:11:16+00:00
+started = 2026-12-29 19:24:58+00:00
+completed = 2026-12-29 19:27:06+00:00
+commit = "c49a10973212e015cb9d50e5ac4eeb31499f3b32"
 
 [[tasks]]
 id = "T-0341"
-state = "backlog"
+state = "completed"
 title = "Cut a row of plain letters by its length"
 description = "Every character of a row is measured to find its width in cells, at every key. A row of ASCII characters alone takes one cell for each, so it is now cut by its length. Every other row is measured as before, and every row is drawn as before. The tests are written first: they keep the former cut whole as the reference and compare the two over invented rows that are plain, wide, combining, holding the mark of a cut and mixed, at every width from 0 to 100, and they count no measuring call in a build of the columns for 2000 plain rows, which is the one seen failing. No doc shows any of this.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_cut_plain_rows.py\nRead only: tests/view/test_cut.py\nOut of bounds: the wrapping of the detail, the app of the view and the store."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_cut_plain_rows.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, a row of ASCII characters cut with no character measured"
 created = 2026-12-29 18:11:24+00:00
+started = 2026-12-29 19:27:07+00:00
+completed = 2026-12-29 19:34:17+00:00
+commit = "0070ed858883f3df48766d6a698b4dbb9a043969"
 
 [[tasks]]
 id = "T-0342"
-state = "backlog"
+state = "completed"
 title = "Build each column once for a key"
 description = "A column asks for its rows twice at each key, once to move its window when it is shown them and once when it is painted. It now keeps the rows it was given for the same source of rows and the same width, which holds because a source of rows draws from a view and a store that never change. A new key gives a new source and a resize gives a new width, so both build again. The test is written first and seen failing. No doc shows any of this. The files of the earlier Tasks are listed so that a failure of the gate in one of them is fixed within this Task.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_rows_built_once.py\nscripts/utils/key_times.py\nscripts/utils/test_key_times.py\nsrc/punchlist/view.py\ntests/view/test_cut_plain_rows.py\ntests/view_app/test_freeze_at_ready.py\ntests/cli/test_view_freezes_its_start.py\nRead only: tests/view_app/test_column_text.py\nOut of bounds: the pure view beyond the cut of a row, the save before the draw, the start of the program and the redraw of the frame."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_rows_built_once.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, a column asking for its rows once for each key and width"
 created = 2026-12-29 18:11:32+00:00
+started = 2026-12-29 19:34:18+00:00
+completed = 2026-12-29 19:47:42+00:00
+commit = "adbac07faabedf2bb298c9d7d3923a0817dfc55a"
 
 [[knowledge]]
 kind = "finding"
