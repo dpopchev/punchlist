@@ -32,7 +32,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0343"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the view that settles the conflicts"
 description = "Add the functional tests of the criterion. They run the real command against the shared stand-in of Google: a pull that meets two conflicts, one task retitled on both sides and given notes at Google and one retitled here and deleted at Google, with one more task retitled at Google alone and one marked done here alone. The view is then run with its keys sent through a pipe, as the tests of the view that shows the conflicts do; the function that runs it moves from those tests into a helper module of its own that both use, and no test of theirs changes. The tests that fail today stand under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes. For each of the two keys the conflict leaves the list and the next is shown, and the next run counts one; the status lists a version kept and no version taken; with one still open a push is refused and writes nothing, and a pull shows the other alone; the undo in the panel shows the conflict again and leaves the bytes of the store as they were, and the undo in the view takes back the last choice with its merge; and for mine for both, theirs for both and each of the two mixes the panel closes and the line names the sync alone, the store holds the versions chosen and the other change of Google, the status lists the versions kept, a push sends them with no pull between, and the status then lists no change. The tests that pass today stand outside the mark: the two keys change nothing with the panel closed, the undo with no choice made changes nothing, and with no conflict the keys open and change nothing. One assert per test.\nFiles it changes:\ntests/functional/test_view_settles_conflicts.py\ntests/functional/piped_view.py\ntests/functional/test_view_shows_conflicts.py\nRead only: tests/functional/google_standin.py, src/punchlist/store.py, src/punchlist/task.py\nOut of bounds: the source of the command, the stand-in, the other functional tests and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_view_settles_conflicts.py tests/functional/test_view_shows_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -40,6 +40,8 @@ guard = true
 expected_output = "tests/functional/test_view_settles_conflicts.py, the functional tests of the choice for each conflict in the view, those that fail today under one strict mark of an expected failure"
 created = 2026-12-29 20:40:27+00:00
 started = 2026-12-29 20:56:52+00:00
+completed = 2026-12-29 21:09:24+00:00
+commit = "d67e9011ea1a9e952690f0bb03efe2c38014f120"
 
 [[tasks]]
 id = "T-0344"
