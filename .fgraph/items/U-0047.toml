@@ -17,13 +17,15 @@ then = "the 99th of a hundred of the times from a key to the first byte that ans
 
 [[tasks]]
 id = "T-0339"
-state = "started"
+state = "completed"
 title = "Measure the time of an answer of the view to a key"
 description = "A script that takes the measure of the item again. It starts the real command in a pseudo terminal of 110 by 40 over an invented store of 20 task lists of 100 tasks, some with notes of ten lines, some subtasks, a third completed, some titles longer than the column, a few with letters that are not plain ASCII and with wide characters. It moves the focus to the tasks, presses j and k 200 times in turns of 50 so that every press moves, times each from the key written to the first byte answered, and prints the median, the 95th and the 99th of a hundred. Every folder and file the view reads or writes is inside a folder made for the run. The tests sit beside the script, are written first and seen failing: the numbers, the keys, the invented store and one short run of the real view. No test asserts a time of the view. No doc shows the line.\nFiles it changes:\nscripts/utils/key_times.py\nscripts/utils/test_key_times.py\nRead only: src/punchlist/store.py, src/punchlist/task.py, src/punchlist/task_list.py, src/punchlist/cli.py, ./pyproject.toml\nOut of bounds: the source of the program, the layers of the make file, the store of the user and any address."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest scripts/utils/test_key_times.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "scripts/utils/key_times.py, the script that prints the median, the 95th and the 99th of a hundred of the times"
 created = 2026-12-29 18:11:08+00:00
 started = 2026-12-29 19:23:12+00:00
+completed = 2026-12-29 19:24:58+00:00
+commit = "2d59cb8ec6e3361dc28fcc7ff7aae8c6c33c1396"
 
 [[tasks]]
 id = "T-0340"
