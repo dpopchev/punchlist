@@ -17,8 +17,8 @@ pytestmark = pytest.mark.view
 
 _ROW_CELLS = 78
 _FULL_LINE = (
-    "The change could not be saved: [Errno 21] Is a directory: "
-    "'/invented/store.json.tmp'. The store is as it was."
+    "Change not saved, the store is as it was: [Errno 21] Is a directory: "
+    "'/invented/store.json.tmp'."
 )
 
 
@@ -58,7 +58,7 @@ class TestALineLongerThanTheRow:
 
     def test_the_row_starts_with_the_words_of_the_change(self) -> None:
         assert _line_after_x(_long_failure()).startswith(
-            "The change could not be saved: [Errno 21]"
+            "Change not saved, the store is as it was: [Errno 21]"
         )
 
     def test_the_row_ends_with_the_mark_of_a_cut(self) -> None:

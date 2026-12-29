@@ -30,7 +30,7 @@ _STORE = pulled_store(
         )
     ),
 )
-_UNSAVED_LINE = "The change could not be saved: disk full. The store is as it was."
+_UNSAVED_LINE = "Change not saved, the store is as it was: disk full."
 _ASK = "Delete this task list with its 2 tasks? y deletes, any other key keeps"
 _TO_EMPTY = ["j"]
 _DD = ["d", "d"]

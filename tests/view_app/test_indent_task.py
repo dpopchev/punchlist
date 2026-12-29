@@ -30,7 +30,7 @@ _STORE = Store(
         StoredList(TaskList("l2", "Empty", ""), ()),
     )
 )
-_UNSAVED_LINE = "The change could not be saved: disk full. The store is as it was."
+_UNSAVED_LINE = "Change not saved, the store is as it was: disk full."
 _IN = "greater_than_sign"
 _OUT = "less_than_sign"
 _TO_C = ["l", "j", "j", "j"]

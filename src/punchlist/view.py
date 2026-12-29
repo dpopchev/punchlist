@@ -745,8 +745,12 @@ def without_last_change(past: Past) -> Past:
 
 
 def unsaved_line(error: OSError | StoreError) -> str:
-    """The line that says why the change could not be saved, and that the store is as it was."""
-    return f"The change could not be saved: {error}. The store is as it was."
+    """The line that says the change was not saved and the store is as it was, and then why.
+
+    The two facts stand first, so the row under the columns, which cuts a line at its end, keeps
+    them and cuts the cause, which can hold a path of any length.
+    """
+    return f"Change not saved, the store is as it was: {error}."
 
 
 def _stored_list(view: View, store: Store) -> StoredList | None:

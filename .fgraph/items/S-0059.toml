@@ -23,31 +23,40 @@ then = "the row under the columns says, before any cut, that the change could no
 
 [[tasks]]
 id = "T-0315"
-state = "backlog"
+state = "completed"
 title = "Add the criterion tests of the line of a failed save"
 description = "Adds the criterion as functional tests that drive the app with the real save of the store over a file in a temporary folder, with a folder lying at the name of the staged file, and press l and x. Under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes: at 80 columns the line under the columns starts with the words that say the change was not saved and the store is as it was; the cause of the system follows them; on a row wide enough the cause ends the line whole. Outside the mark, as they pass today: the line holds at most 78 cells, it ends with the mark of a cut, and the store file is byte for byte as it was. One assert per test.\nFiles it changes:\ntests/functional/test_unsaved_line_first.py\nRead only: src/punchlist/view_app.py, src/punchlist/view.py, src/punchlist/store.py\nOut of bounds: every source module, the readme, the earlier tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_unsaved_line_first.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_unsaved_line_first.py, the criterion as functional tests under one strict mark of an expected failure"
 created = 2026-12-29 07:27:51+00:00
+started = 2026-12-29 07:29:11+00:00
+completed = 2026-12-29 07:31:34+00:00
+commit = "c863f594f2974e162b91f6239ef7b92d2680b357"
 
 [[tasks]]
 id = "T-0316"
-state = "backlog"
+state = "completed"
 title = "Reorder the words of the line of a failed save"
 description = "The line of a failed save, built by the model of the view and used for every change, becomes: Change not saved, the store is as it was: followed by the cause the system gives and a period. The cut at the end of the row then takes from the cause alone. The cause is kept as the system words it, path included. Tests first in a new test file of the view: for a permission refused, a folder in the way, a read-only file system and a full disk, the line cut to 78 cells still starts with both facts, the number of the error and its words. The docstring of the function that builds the line says the new order. The criterion tests turn to unexpected passes and the earlier tests that hold the old line fail until the last Task removes the mark and rewrites them.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_unsaved_line_words.py\nRead only: src/punchlist/view_app.py\nOut of bounds: the save of the store, the widget that cuts the line, the other lines under the columns, the lines of a pull and of a push, the readme, the earlier tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_unsaved_line_words.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the line of a failed save saying both facts before the cause"
 created = 2026-12-29 07:28:01+00:00
+started = 2026-12-29 07:31:39+00:00
+completed = 2026-12-29 07:32:46+00:00
+commit = "09b3588a473d4c590a73cb0a626d8f4b30b90b49"
 
 [[tasks]]
 id = "T-0317"
-state = "backlog"
+state = "completed"
 title = "Document the line of a failed save"
 description = "Says in the section of the readme on the view that when a change cannot be saved the line under the columns says that the change was not saved and that the store is as it was, and then the cause the system gives, so that at 80 columns the cut takes from the cause alone; the lines written stay within 100 columns. Tests first in a new test file of the readme, seen failing. Removes the strict mark of an expected failure from the criterion tests and rewrites the expected line in the earlier tests of the view and of the app that hold the old words, none removed. A failure of the gate in a file of an earlier Task is fixed and committed within this Task.\nFiles it changes:\n./README.md\ntests/package/test_readme_unsaved_line.py\ntests/functional/test_unsaved_line_first.py\ntests/view/test_unsaved_line.py\ntests/view_app/test_add_task.py\ntests/view_app/test_delete_task.py\ntests/view_app/test_edit_field.py\ntests/view_app/test_edit_task_lists.py\ntests/view_app/test_edit_title.py\ntests/view_app/test_indent_task.py\ntests/view_app/test_line_cut_at_row.py\ntests/view_app/test_move_task_lists.py\ntests/view_app/test_move_tasks.py\ntests/view_app/test_toggle_tasks.py\ntests/view_app/test_undo.py\nsrc/punchlist/view.py\ntests/view/test_unsaved_line_words.py\nOut of bounds: the wording of the line, the other sections of the readme, the lines of a pull and of a push."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_unsaved_line_first.py tests/package/test_readme_unsaved_line.py tests/view/test_unsaved_line.py tests/view_app/test_add_task.py tests/view_app/test_delete_task.py tests/view_app/test_edit_field.py tests/view_app/test_edit_task_lists.py tests/view_app/test_edit_title.py tests/view_app/test_indent_task.py tests/view_app/test_line_cut_at_row.py tests/view_app/test_move_task_lists.py tests/view_app/test_move_tasks.py tests/view_app/test_toggle_tasks.py tests/view_app/test_undo.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, a sentence that says what the line of a failed save says and what the cut takes"
 created = 2026-12-29 07:28:12+00:00
+started = 2026-12-29 07:32:51+00:00
+completed = 2026-12-29 07:52:06+00:00
+commit = "e9566ed8a98fb2eec0a8cf06357368eb39c8a4ba"
 
 [[knowledge]]
 kind = "finding"

@@ -44,8 +44,11 @@ together at the top level, not indented, at the place that task would take among
 its position, in their own order, and `J` and `K` move one of them among them alone. A task list
 whose tasks are all not shown reads as one with no task: its column is empty, and `l` and `Enter`
 put the focus on it, where `o` adds the first task. The store keeps every task not shown as it was,
-`punch pull` included. The line that says which sync is set up stays under the frame. `h`, `l`,
-`Enter`, `J`, `K` and `q` act as before, and so do `j` and `k` in the other two columns.
+`punch pull` included. The line that says which sync is set up stays under the frame. When a
+change cannot be saved, that line says instead that the change was not saved and that the store is
+as it was, and then the cause the system gives; the two facts stand first, so at 80 columns the cut
+takes from the cause alone. `h`, `l`, `Enter`, `J`, `K` and `q` act as before, and so do `j` and
+`k` in the other two columns.
 
 ## The order of the task lists
 
