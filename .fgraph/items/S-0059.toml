@@ -1,0 +1,20 @@
+id = "S-0059"
+state = "backlog"
+title = "The line of a change that could not be saved says within the row that the store is as it was"
+description = "Filed during S-0046 by the coordinator on 2026-12-29 from the report of the drafter haiku-s0046: the line of a failed save holds the error of the system with the whole path of the staged file between its first words and its closing words, the store is as it was, so at 80 columns the closing words never show, with the cut of S-0046 as without it. The wording and the order are the drafter's to propose with frames and the developer's to review. The drafter also confirms a reading the report made and did not run: the function of the store that stages a save removes the staged file before it opens it, so a folder at that name raises from the removal and not from the opening. Left out: the lines of the editor and of a day refused, a second row under the columns, and where the whole cause can be read."
+about = [
+    "view",
+    "store",
+]
+complexity = "low"
+created = 2026-12-29 00:01:00+00:00
+depends_on = [
+    "S-0046",
+]
+filed_during = "S-0046"
+amends = "S-0021"
+
+[criterion]
+given = "a store with a task, in a terminal 80 columns wide, and a folder named as the store file with .tmp added lying beside the store file, so that a save of the store fails"
+when = "punch runs and the keys l and x are pressed"
+then = "the row under the columns says, before any cut, that the change could not be saved and that the store is as it was, and the cause the system gives follows them, cut with the mark where it does not fit"
