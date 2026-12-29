@@ -1,5 +1,5 @@
 id = "S-0063"
-state = "started"
+state = "completed"
 title = "After a pull that met conflicts the view says how many wait and shows each with both versions"
 description = "The first of the two interim steps S-0052 is broken down into, agreed by the developer on 2026-12-29 with the word go to the design and the cut the coordinator showed with frames: a panel over the view, opened by c, one conflict at a time in the printed form of S-0051#4, read only in this step. It realizes no criterion of the Feature by itself: S-0052, which lands after it, carries the fifth. A pull that meets a conflict now keeps what Google lists in a file of its own beside the store, named after the store file, in the format of the store and private; the store file stays byte for byte as it was and its format does not change; no list of conflicts is written, the view finding them by the merge of the store with that reading; the reading is dropped by every pull that leaves no conflict and by a push before its first write, and left by a refused push and a dry run; the view reaches no network. It changes what S-0061 landed in one thing: a pull that meets a conflict writes that file. Left out: the keys that settle a conflict, which are S-0052; a mark on the rows in conflict, an optional later item; the last line of a pull that meets a conflict, which names the options of the pull until the view can settle them; and the tour of the demo."
 parent = "F-0005"
@@ -13,7 +13,9 @@ about = [
 complexity = "high"
 created = 2026-12-29 17:19:46+00:00
 started = 2026-12-29 17:21:47+00:00
+completed = 2026-12-29 19:21:32+00:00
 agent = "opus-s0063"
+commit = "6a67ed1"
 depends_on = [
     "S-0051",
 ]
