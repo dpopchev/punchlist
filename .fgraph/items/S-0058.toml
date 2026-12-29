@@ -1,5 +1,5 @@
 id = "S-0058"
-state = "backlog"
+state = "started"
 title = "The tour of the demo has a step for reading a long detail with the scroll keys"
 description = "Filed during S-0044 by the coordinator on 2026-12-29 from the report of the drafter sonnet-s0044: every detail of the demo is short, so nothing of it scrolls and the tour has no step for the four keys S-0044 adds, while each other key of the view has its step. Where the step stands among the task lists of the demo, and how long its notes are, is the drafter's to propose with frames. Left out: any change of the keys themselves and of the other steps."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 23:18:57+00:00
+started = 2026-12-29 06:59:09+00:00
+agent = "haiku-s0058"
 depends_on = [
     "S-0044",
 ]
