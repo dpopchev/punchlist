@@ -29,58 +29,88 @@ invariants = [
 
 [[tasks]]
 id = "T-0304"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the pull that shows the conflicts"
 description = "Add the functional tests of the criterion of this step. They run the real command against the shared stand-in of Google, over a store pulled from the account the functional tests of the merging pull use, with one more task retitled at Google in every scenario. These tests fail today and stand under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes: the three conflicts of the Given (a task retitled here to a long title and retitled with other notes at Google, a task retitled here and deleted at Google, a task list renamed on both sides) are shown as eleven exact lines, none wider than 80 columns, the long title ending in the mark of a cut; and each of the eight ways of a conflict is shown as its exact lines. The tests that pass today stand outside the mark: the last line counts the conflicts and names the option force; the exit status is 1; the store is byte for byte as it was; the pull makes six reads and no write; the status lists the same changes after the pull; a push while the conflicts stand is refused with the count of the changes Google holds; a pull with the option force replaces the store; a pull with no conflict merges as today. One assert per test; an exit status a fixture needs is checked by a raise in its helper.\nFiles it changes:\ntests/functional/test_pull_shows_conflicts.py\nRead only: tests/functional/google_standin.py, tests/functional/test_pull_merges.py, src/punchlist/pull.py, src/punchlist/store.py\nOut of bounds: the source of the command, the other functional tests and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_shows_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_pull_shows_conflicts.py, the functional tests of the conflicts a pull shows, those that fail today under one strict mark of an expected failure"
 created = 2026-12-29 06:08:11+00:00
+started = 2026-12-29 06:42:12+00:00
+completed = 2026-12-29 06:48:21+00:00
+commit = "7508a878d145dc1375c6b3a41e2dd453117c2103"
 
 [[tasks]]
 id = "T-0305"
-state = "backlog"
+state = "completed"
 title = "Add the id of a task conflict and the task drawn above a task"
 description = "Give the conflict of a task the id of the task it names. The merge of the tasks sets it for each way of a conflict: the task here, its entry at the last pull, or the task at Google. Add a pure function of the task module that gives the sibling drawn right above a task in its column, or none for the first. It covers a subtask among the subtasks of its parent, completed tasks drawn below the open ones, and a task the view hides placed among the shown ones, so a place reads as below a task or at the top. The tests of the merge of the tasks that build a conflict give it the id. The tests are written first and seen failing.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_merged_tasks.py\ntests/task/test_task_above.py\nRead only: src/punchlist/store.py, src/punchlist/view.py\nOut of bounds: the merge of the store, the pull and the printing of a conflict."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_merged_tasks.py tests/task/test_task_above.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, a task conflict holding the id of its task and a function giving the sibling drawn right above a task"
 created = 2026-12-29 06:08:23+00:00
+started = 2026-12-29 06:48:21+00:00
+completed = 2026-12-29 06:50:38+00:00
+commit = "c050260d6e5fba31f5a290728c4685c61a9def0a"
 
 [[tasks]]
 id = "T-0306"
-state = "backlog"
+state = "completed"
 title = "Add the ids of the task list and the task to a merge conflict"
 description = "Give the conflict of a merge of the store the id of its task list and the id of its task, none for a conflict of a task list. The merge of the store sets them from the task conflicts and for a task list renamed or deleted on one side. The docstring of the merge says each conflict names the ids. The tests of the merge of the store that build a conflict give it the ids; they are rewritten first and seen failing.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_merged_store.py\nRead only: src/punchlist/task.py, src/punchlist/pull.py\nOut of bounds: the merge of the tasks, the pull and the printing of a conflict."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_merged_store.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, a merge conflict holding the id of its task list and the id of its task"
 created = 2026-12-29 06:08:36+00:00
+started = 2026-12-29 06:50:39+00:00
+completed = 2026-12-29 06:52:29+00:00
+commit = "77b453f8f37b0f4cb53b5adf61845dcc8b5b232e"
 
 [[tasks]]
 id = "T-0307"
-state = "backlog"
+state = "completed"
 title = "Add the lines that show each conflict with both versions"
 description = "Add a module of pure functions, named after the term conflict, that turns the store held, the store read from Google and the conflicts of the merge into the lines of the conflicts, one block per conflict. Each block opens with a header that names the task by its title at the last pull and its task list, or names the task list, and says the way of the conflict in words. Then comes a row per field the two versions differ in, the field being the title, the notes, the due date, the status, the parent or the place: the version of this machine above the version of Google, the field marked ~, a side that deleted marked -, a task held under a task deleted on the other side marked +. A value reads in words: no title, none, open or done, the title of the parent, below a task or at the top. A place row shows when the parent or the position differs, or when no other field differs. Every row is cut at 80 columns with the cut of the view. The fields are a closed set, an Enum, matched exhaustively. The tests are written first and seen failing.\nFiles it changes:\nsrc/punchlist/conflict.py\ntests/conflict/test_conflict_lines.py\nRead only: src/punchlist/detail.py, src/punchlist/view.py, src/punchlist/task.py, src/punchlist/store.py\nOut of bounds: the pull and its lines, the merge and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict/test_conflict_lines.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/conflict.py, the lines that show each conflict with the version of this machine and the version of Google"
 created = 2026-12-29 06:08:50+00:00
+started = 2026-12-29 06:52:29+00:00
+completed = 2026-12-29 06:55:20+00:00
+commit = "aa3f5d368a71d43c3866f62db1a0b359e3a441d0"
 
 [[tasks]]
 id = "T-0308"
-state = "backlog"
+state = "completed"
 title = "Show the conflicts in the run of the pull"
 description = "Give the outcome of a pull the lines of its conflicts, made by the module of the lines of a conflict that the Task before adds. They are empty for a pull that stores. The run of the pull prints them before its last line. The store is still not saved and the exit status is still 1. The docstrings of the outcome and of the run say so. The tests of the merging pull build the outcome with its lines, and add a pull of a task changed on both sides shown with both versions and a pull that stores with no conflict shown; they are written first and seen failing. After this Task and until the last one, the functional tests of the merging pull that read the one line of a conflict and the marked functional tests of this step fail in the whole suite, the output now holding the blocks before the line: the last Task rewrites the first and takes the mark off the second.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_merges.py\nRead only: src/punchlist/store.py, src/punchlist/console.py, src/punchlist/conflict.py\nOut of bounds: the entry, the readme and the functional tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the lines of the conflicts printed before the last line of a pull that stores nothing"
 created = 2026-12-29 06:09:02+00:00
+started = 2026-12-29 06:55:21+00:00
+completed = 2026-12-29 06:56:46+00:00
+commit = "d4919b2d742948dea7e776fbca66dc401fbb6ed3"
 
 [[tasks]]
 id = "T-0309"
-state = "backlog"
+state = "completed"
 title = "Document the conflicts a pull shows and remove the mark of their functional tests"
 description = "Remove the strict mark of an expected failure from the functional tests of the pull that shows the conflicts, and add their tests of the readme, one phrase per test, written first and seen failing. In the readme, the section on the pull and the changes made here shows the three conflicts as example output; it says that a conflict is named by the title the last pull brought, that each line is at most 80 columns with a longer value cut, and that this version lets no side be chosen yet; it keeps the line of the count. The section on the push says that the pull stores nothing and shows each conflict with both versions. The docstrings of the entry and of the pull say the same. Rewrite the earlier functional tests the change makes false: the test that the pull says in one line that one was changed on both sides becomes a test that it ends with that line, the line of the count being now the last of several; the test that this version shows no conflict and lets no side be chosen becomes a test that this version lets no side be chosen, the pull now showing the conflicts. The lines this Task writes in the readme stay within 100 columns. The files of the earlier Tasks are listed so that a failure of the gate in one of them is fixed within this Task.\nFiles it changes:\n./README.md\nsrc/punchlist/cli.py\nsrc/punchlist/pull.py\ntests/functional/test_pull_merges.py\ntests/functional/test_pull_shows_conflicts.py\nsrc/punchlist/task.py\ntests/task/test_merged_tasks.py\ntests/task/test_task_above.py\nsrc/punchlist/store.py\ntests/store/test_merged_store.py\nsrc/punchlist/conflict.py\ntests/conflict/test_conflict_lines.py\ntests/pull/test_merges.py\nRead only: tests/functional/test_push.py, tests/functional/google_standin.py\nOut of bounds: the options that choose a side, which are the next step, the help of the option force, and the status and the push."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_shows_conflicts.py tests/functional/test_pull_merges.py tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, how a pull shows a conflict, with the three conflicts as example output"
 created = 2026-12-29 06:09:20+00:00
+started = 2026-12-29 06:56:46+00:00
+completed = 2026-12-29 07:16:54+00:00
+commit = "1348d08aa7251f8be9c80c22f17012008077344b"
+
+[[tasks]]
+id = "T-0314"
+state = "completed"
+title = "Align the lines of a conflict with the printed form the developer chose"
+description = "The lines of a conflict were written by the earlier Tasks from the words of the record alone, the sample of the draft being lost at the time, and they depart from the form the developer chose, which the last finding of the story of the choice of a side now keeps line for line. This Task brings them to that form, tests first. Rewrite the unit tests of the lines of a conflict and the exact lines the functional tests of the pull expect, and see them fail; then change the module of the lines of a conflict. What changes: the way reads on this machine where it reads here, and renamed on this machine and at Google for a task list renamed on both sides; the second row of one field leaves its mark and the name of its field blank, so the two values stand one above the other; the name of the field is padded to 10 columns; a row of a deletion names what was deleted, a task, a task list or a parent, the deleted parent with its title; a task list deleted on one side with a task changed on the other names that task on a row of its own, and a task title Google holds in a task list deleted here is a row marked with a plus beside the row of the title it had; a task under a deleted parent reads with its title, a comma and the word under with the title of the parent; a missing value reads in brackets. What stays: the marks, the two words for the sides, the name by the title of the last pull, the cut at 80 columns, the line of the count, the exit status, the store left as it was, the fields as a closed set matched exhaustively. The readme shows the three conflicts in the same form and its tests follow. Where a case is not in the form the record keeps, keep what the earlier Tasks print and say so in the hand-back.\nFiles it changes:\nsrc/punchlist/conflict.py\ntests/conflict/test_conflict_lines.py\ntests/functional/test_pull_shows_conflicts.py\ntests/functional/test_pull_merges.py\ntests/pull/test_merges.py\n./README.md\nsrc/punchlist/pull.py\nsrc/punchlist/store.py\nsrc/punchlist/task.py\ntests/store/test_merged_store.py\ntests/task/test_merged_tasks.py\ntests/task/test_task_above.py\nOut of bounds: the options that choose a side, the merge itself, the status and the push, and the entry."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict/test_conflict_lines.py tests/functional/test_pull_shows_conflicts.py tests/functional/test_pull_merges.py tests/pull/test_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/conflict.py, the lines of a conflict printed line for line in the form the record keeps as chosen"
+created = 2026-12-29 07:20:08+00:00
+started = 2026-12-29 07:20:48+00:00
+completed = 2026-12-29 07:38:16+00:00
+commit = "9e35c94158e7d854e21163c8207ef34345987c37"
 
 [[knowledge]]
 kind = "finding"

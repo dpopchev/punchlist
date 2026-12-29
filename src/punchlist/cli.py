@@ -113,8 +113,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     this machine since the last pull, a task added, a task list added or deleted included, and takes
     the changes of Google for the rest, says in one line that Google holds nothing new where it
     stores nothing, and stores nothing, with the status 1, where a task or a task list was changed
-    both here and at Google, unless `--force` is given, which replaces the store by the account; a
-    store never pulled that holds a task list added is refused so before any request. `punch
+    both here and at Google, each shown with the version of this machine and that of Google before
+    the line that counts them, unless `--force` is given, which replaces the store by the account;
+    a store never pulled that holds a task list added is refused before any request. `punch
     status` prints one line for each of those changes, marked + for an added task or task list, ~
     for a changed one and - for a deleted one, or one line that says there is none or no pull to
     compare with, and exits 0; it reads the store alone, writes nothing and sends nothing. `punch

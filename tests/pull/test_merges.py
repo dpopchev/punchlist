@@ -77,6 +77,13 @@ _ALPHA_AT_GOOGLE = Store(
         _GOOGLE.lists[1],
     )
 )
+_ALPHA_SHOWN = (
+    "Alpha (Errands): changed on this machine and at Google",
+    "  ~ title      this machine  Alpha",
+    "               Google        A",
+    "  ~ status     this machine  done",
+    "               Google        open",
+)
 
 
 class TestTheLines:
@@ -146,9 +153,14 @@ class TestTheOutcome:
         outcome = pull_outcome(_CHANGED, _DELTA_AT_GOOGLE, force=False)
         assert local_changes(outcome.store or Store()) == local_changes(_CHANGED)
 
-    def test_with_a_task_changed_on_both_sides_nothing_is_stored(self) -> None:
+    def test_a_merge_that_is_stored_shows_no_conflict(self) -> None:
+        assert pull_outcome(_CHANGED, _DELTA_AT_GOOGLE, force=False).shown == ()
+
+    def test_with_a_task_changed_on_both_sides_nothing_is_stored_and_both_versions_are_shown(
+        self,
+    ) -> None:
         assert pull_outcome(_CHANGED, _ALPHA_AT_GOOGLE, force=False) == PullOutcome(
-            None, conflict_line(1), 1
+            None, conflict_line(1), 1, _ALPHA_SHOWN
         )
 
 
@@ -247,8 +259,8 @@ class TestARunWithATaskChangedOnBothSides:
     def pull(self) -> Pull:
         return Pull(_CHANGED, _ALPHA_AT_GOOGLE)
 
-    def test_it_prints_the_one_line(self, pull: Pull) -> None:
-        assert pull.lines == [conflict_line(1)]
+    def test_it_prints_the_conflict_and_then_the_line_of_the_count(self, pull: Pull) -> None:
+        assert pull.lines == [*_ALPHA_SHOWN, conflict_line(1)]
 
     def test_the_status_is_one(self, pull: Pull) -> None:
         assert pull.status == 1

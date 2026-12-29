@@ -99,7 +99,7 @@ class TestATaskListRenamedOnBothSidesToTwoTitles:
         here = with_retitled_list(_PULLED, 1, "Later here")
         merged = merged_store(here, _google(_list("l2", "Later at Google", _LATER)))
         assert merged.conflicts == (
-            MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, "Later here", None),
+            MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, "Later here", None, "l2", None),
         )
 
 
@@ -111,13 +111,13 @@ class TestATaskListDeletedAtGoogle:
     def test_it_is_a_conflict_where_it_was_renamed_here(self) -> None:
         here = with_retitled_list(_PULLED, 1, "Later here")
         assert merged_store(here, _google(without=("l2",))).conflicts == (
-            MergeConflict(Conflict.DELETED_AT_GOOGLE, "Later here", None),
+            MergeConflict(Conflict.DELETED_AT_GOOGLE, "Later here", None, "l2", None),
         )
 
     def test_it_is_a_conflict_where_a_task_was_changed_in_it_here(self) -> None:
         here = with_retitled_task(_PULLED, 1, 0, "Delta here")
         assert merged_store(here, _google(without=("l2",))).conflicts == (
-            MergeConflict(Conflict.DELETED_AT_GOOGLE, "Later", None),
+            MergeConflict(Conflict.DELETED_AT_GOOGLE, "Later", None, "l2", None),
         )
 
 
@@ -126,7 +126,7 @@ class TestATaskChangedOnBothSides:
         here = with_retitled_task(_PULLED, 0, 0, "Alpha here")
         there = _google(_list("l1", "Errands", (_task("a", "A at G", "10"), _ERRANDS[1])))
         assert merged_store(here, there).conflicts == (
-            MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, "Alpha here", "Errands"),
+            MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, "Alpha here", "Errands", "l1", "a"),
         )
 
 
@@ -135,7 +135,7 @@ class TestATaskOfATaskListRenamedHereChangedOnBothSides:
         here = with_retitled_task(with_retitled_list(_PULLED, 1, "Later here"), 1, 0, "D here")
         there = _google(_list("l2", "Later", (_task("d", "D at G", "10"),)))
         assert merged_store(here, there).conflicts == (
-            MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, "D here", "Later here"),
+            MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, "D here", "Later here", "l2", "d"),
         )
 
 
@@ -171,12 +171,12 @@ class TestATaskListRemovedHere:
     def test_it_is_a_conflict_where_google_retitled_a_task_of_it(self) -> None:
         here = with_removed_list(_PULLED, 2)
         merged = merged_store(here, _google(_list("l3", "Old", (_task("f", "F at G", "10"),))))
-        assert merged.conflicts == (MergeConflict(Conflict.DELETED_HERE, "Old", None),)
+        assert merged.conflicts == (MergeConflict(Conflict.DELETED_HERE, "Old", None, "l3", None),)
 
     def test_it_is_a_conflict_where_google_renamed_it(self) -> None:
         here = with_removed_list(_PULLED, 2)
         merged = merged_store(here, _google(_list("l3", "Old at Google", _OLD)))
-        assert merged.conflicts == (MergeConflict(Conflict.DELETED_HERE, "Old", None),)
+        assert merged.conflicts == (MergeConflict(Conflict.DELETED_HERE, "Old", None, "l3", None),)
 
 
 class TestATaskListWithNoBase:

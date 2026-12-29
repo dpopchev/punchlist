@@ -292,14 +292,43 @@ a task deleted here and changed at Google, a task changed here in a task list de
 task added or made a subtask here under a task deleted at Google, a task added at Google under a
 task deleted here, a task list renamed here and at Google to two titles, and a task list deleted
 here whose title or task titles Google changed. A pull that meets one stores nothing, no task and no
-task list, prints one line, `Nothing pulled: 1 task or task list was changed both on this machine
+task list, and shows each of them, a conflict, with the version of this machine above the version of
+Google, as in
+
+```text
+Alpha (Errands): changed on this machine and at Google
+  ~ title      this machine  Alpha here with a title long enough to pass the ei…
+               Google        Alpha at Google
+  ~ notes      this machine  (none)
+               Google        Bring two bags
+Charlie (Errands): changed on this machine and deleted at Google
+  ~ title      this machine  Charlie here
+  - task       Google        deleted
+Later (task list): renamed on this machine and at Google
+  ~ title      this machine  Later here
+               Google        Later at Google
+```
+
+It then ends with one line, `Nothing pulled: 1 task or task list was changed both on this machine
 and at Google since the last pull. Run punch pull --force to pull anyway and drop the changes made
 on this machine.`, with the count and `tasks or task lists were` for more than one, and exits with
-the status 1; this version does not show them yet nor let a side be chosen. A task or a task list
-that Google holds just as it stands here, as a push can leave it when Google took a change and its
-answer or the store was lost, is no conflict: the pull takes it, and it is no change left to send.
-A task added here whose insert Google took with its answer lost is not known as the same task, so
-the pull takes the one Google made and keeps the one made here, and a push sends it again.
+the status 1; this version lets no side be chosen yet.
+
+A conflict is named by the title the last pull brought, a task added since by the title it has, with
+its task list in brackets, or the words `task list` for a task list itself, and then the way it was
+changed. A row stands for each field that differs, the title, the notes, the due date, the status,
+the parent or the place, and the place reads as below a task or at the top: `~` marks a field that
+differs, `-` a side that deleted and `+` a task one side holds under a task the other side deleted.
+In a task list deleted on one side, each task changed on the other has a row of its own: a task
+changed here is marked as `punch status` marks it, and of a task list deleted here a task title
+Google holds now is marked `+` and one it no longer holds `-`. Each line is at most 80 columns, a
+longer value cut with `…`; the line of the count is longer.
+
+A task or a task list that Google holds just as it stands here, as a push can leave it when Google
+took a change and its answer or the store was lost, is no conflict: the pull takes it, and it is no
+change left to send. A task added here whose insert Google took with its answer lost is not known as
+the same task, so the pull takes the one Google made and keeps the one made here, and a push sends
+it again.
 
 A change is a task marked done or open again, a task moved, a task made a subtask or a top-level
 task again, a task added, a task given another title, other notes or another due date, a task
@@ -450,11 +479,11 @@ list given another title there, and a task list added or deleted there with one 
 its tasks; it counts whatever was done on this machine, so a task deleted on both sides counts one.
 A task Google hid when its completed tasks were cleared, and a completed time Google set, count
 none. `punch pull` then takes the changes of Google and keeps those made here, and the push after
-it sends them; where a task or a task list was changed on both sides the pull stores nothing, and
-the one way on today is `punch pull --force`, which drops the changes made here, or else to undo
-the changes at Google there. Google is read once, before anything is sent: a change made at
-Google between that reading and the sending is not seen, since Google Tasks takes no condition on a
-write that the push could use.
+it sends them; where a task or a task list was changed on both sides the pull stores nothing and
+shows each conflict with both versions, and the one way on today is `punch pull --force`, which
+drops the changes made here, or else to undo the changes at Google there. Google is read once,
+before anything is sent: a change made at Google between that reading and the sending is not seen,
+since Google Tasks takes no condition on a write that the push could use.
 
 With no login stored it prints `No login is stored. Run punch login first.`, for a store that holds
 no pull, as the demo, `Nothing pushed: no pull is recorded in this store to compare with. Run punch

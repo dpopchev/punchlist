@@ -186,7 +186,7 @@ class TestATaskMovedHereAndAtGoogleToAnotherPlace:
         here = _with(_PULLED, "a", position="25")
         there = _with(_PULLED, "a", position="35")
         assert _merged(here, there).conflicts == (
-            TaskConflict(Conflict.CHANGED_ON_BOTH_SIDES, "a"),
+            TaskConflict(Conflict.CHANGED_ON_BOTH_SIDES, "a", "a"),
         )
 
 
@@ -195,7 +195,7 @@ class TestATaskChangedOnBothSidesInDifferentFields:
         here = _with(_PULLED, "b", title="Bravo here")
         there = _with(_PULLED, "b", notes="notes at Google")
         assert _merged(here, there).conflicts == (
-            TaskConflict(Conflict.CHANGED_ON_BOTH_SIDES, "Bravo here"),
+            TaskConflict(Conflict.CHANGED_ON_BOTH_SIDES, "Bravo here", "b"),
         )
 
 
@@ -203,7 +203,7 @@ class TestATaskChangedHereAndDeletedAtGoogle:
     def test_it_is_a_conflict(self) -> None:
         here = _with(_PULLED, "b", title="Bravo here")
         assert _merged(here, _without(_PULLED, "b")).conflicts == (
-            TaskConflict(Conflict.DELETED_AT_GOOGLE, "Bravo here"),
+            TaskConflict(Conflict.DELETED_AT_GOOGLE, "Bravo here", "b"),
         )
 
 
@@ -211,7 +211,7 @@ class TestATaskDeletedHereAndChangedAtGoogle:
     def test_it_is_a_conflict_named_by_the_title_of_its_entry(self) -> None:
         there = _with(_PULLED, "b", title="Bravo at Google")
         assert _merged(_without(_PULLED, "b"), there).conflicts == (
-            TaskConflict(Conflict.DELETED_HERE, "b"),
+            TaskConflict(Conflict.DELETED_HERE, "b", "b"),
         )
 
 
@@ -219,7 +219,7 @@ class TestATaskAddedHereUnderAParentDeletedAtGoogle:
     def test_it_is_a_conflict(self) -> None:
         here = (*_PULLED, _task("local-g", "20", "a"))
         assert _merged(here, _without(_PULLED, "a")).conflicts == (
-            TaskConflict(Conflict.PARENT_DELETED, "local-g"),
+            TaskConflict(Conflict.PARENT_DELETED, "local-g", "local-g"),
         )
 
 
@@ -227,7 +227,7 @@ class TestATaskMadeASubtaskHereOfATaskDeletedAtGoogle:
     def test_it_is_a_conflict(self) -> None:
         here = _with(_PULLED, "b", parent="a", position="10")
         assert _merged(here, _without(_PULLED, "a")).conflicts == (
-            TaskConflict(Conflict.PARENT_DELETED, "b"),
+            TaskConflict(Conflict.PARENT_DELETED, "b", "b"),
         )
 
 
@@ -235,7 +235,7 @@ class TestATaskAddedAtGoogleUnderAParentDeletedHere:
     def test_it_is_a_conflict_named_by_its_title_at_google(self) -> None:
         there = (*_PULLED, _task("g", "20", "a"))
         assert _merged(_without(_PULLED, "a"), there).conflicts == (
-            TaskConflict(Conflict.PARENT_DELETED, "g"),
+            TaskConflict(Conflict.PARENT_DELETED, "g", "g"),
         )
 
 
@@ -244,7 +244,7 @@ class TestASubtaskAddedHereUnderATaskChangedOnBothSides:
         here = (*_with(_PULLED, "a", title="Alpha here"), _task("local-g", "10", "a"))
         there = _with(_PULLED, "a", title="Alpha at Google")
         assert _merged(here, there).conflicts == (
-            TaskConflict(Conflict.CHANGED_ON_BOTH_SIDES, "Alpha here"),
+            TaskConflict(Conflict.CHANGED_ON_BOTH_SIDES, "Alpha here", "a"),
         )
 
 

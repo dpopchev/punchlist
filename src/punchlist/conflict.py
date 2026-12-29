@@ -1,0 +1,340 @@
+"""The lines that show the conflicts of a pull -- each task and task list changed on both sides,
+with the version of this machine and the version of Google.
+
+A conflict is one block: a header with the title the last pull brought, the task list in brackets,
+or the words `task list` for a task list itself, and the way of the conflict; then the rows. A row
+is a mark, a name, the side and the value: ~ for a field that differs, the version of this machine
+above that of Google, whose row leaves the mark and the name blank; - for a side that deleted the
+task, the task list or the parent of the task; + for a task one side holds under a task the other
+side deleted. In a task list deleted on one side the tasks changed on the other have a row each,
+and a task title Google holds in one deleted here is marked + with the title it had marked - below.
+Every line fits 80 columns.
+"""
+
+from collections import Counter
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+from enum import Enum
+from typing import assert_never
+
+from punchlist.detail import due_day
+from punchlist.store import MergeConflict, RemovedList, Store, StoredList, list_is_renamed
+from punchlist.task import (
+    BaseTask,
+    Conflict,
+    Mark,
+    Task,
+    TaskStatus,
+    based_tasks,
+    task_above,
+    task_changes,
+)
+from punchlist.view import cut_row
+
+_WIDTH = 80
+_DELETED = "deleted"
+_NONE = "(none)"
+
+
+class ConflictField(Enum):
+    """The closed set of the fields two versions of a task can differ in, in the order of the rows;
+    a task list has its title alone."""
+
+    TITLE = "title"
+    NOTES = "notes"
+    DUE = "due"
+    STATUS = "status"
+    PARENT = "parent"
+    PLACE = "place"
+
+
+class _Whole(Enum):
+    """What a row names when it is no field: a task or a task list, held or deleted as a whole."""
+
+    TASK = "task"
+    TASK_LIST = "task list"
+
+
+class _Side(Enum):
+    """The two sides of a conflict, each as its rows name it."""
+
+    HERE = "this machine"
+    GOOGLE = "Google"
+
+
+@dataclass(frozen=True)
+class _Version:
+    """A task as one side holds it, with every task of its task list there, and whether its parent
+    is a task the other side deleted."""
+
+    side: _Side
+    task: Task
+    tasks: Sequence[Task]
+    parent_is_deleted: bool
+
+
+def _on_one_line(text: str) -> str:
+    """The text with its line breaks and tabs as spaces, so it is one row as wide as it counts."""
+    return " ".join(text.splitlines()).replace("\t", " ")
+
+
+def _title(text: str) -> str:
+    """The title on one line, `(no title)` for an empty one."""
+    return _on_one_line(text) or "(no title)"
+
+
+def _header(name: str, way: str) -> str:
+    """The header of a block; a name too long for the line is cut, so the way stays whole."""
+    tail = f": {way}"
+    return cut_row(name, _WIDTH - len(tail)) + tail
+
+
+def _row(mark: Mark, name: ConflictField | _Whole, side: _Side, value: str) -> str:
+    """One row of a block, cut to the width."""
+    return cut_row(f"  {mark} {name.value:<9}  {side.value:<12}  {value}", _WIDTH)
+
+
+def _second_row(side: _Side, value: str) -> str:
+    """The second row of a field: its mark and its name blank, its value below the first one."""
+    return cut_row(f"{'':<15}{side.value:<12}  {value}", _WIDTH)
+
+
+def _differs(field: ConflictField, one: BaseTask, other: BaseTask) -> bool:
+    """Whether the two hold the field differently; the place differs with the parent too."""
+    match field:
+        case ConflictField.TITLE:
+            return one.title != other.title
+        case ConflictField.NOTES:
+            return one.notes != other.notes
+        case ConflictField.DUE:
+            return one.due != other.due
+        case ConflictField.STATUS:
+            return one.status is not other.status
+        case ConflictField.PARENT:
+            return one.parent != other.parent
+        case ConflictField.PLACE:
+            return (one.parent, one.position) != (other.parent, other.position)
+        case _:
+            assert_never(field)
+
+
+def _status_word(status: TaskStatus) -> str:
+    """The status in a word."""
+    match status:
+        case TaskStatus.NEEDS_ACTION:
+            return "open"
+        case TaskStatus.COMPLETED:
+            return "done"
+        case _:
+            assert_never(status)
+
+
+def _parent_title(version: _Version) -> str:
+    """The title of the parent on that side, `(none)` for a top-level task and for a parent that
+    side does not hold."""
+    parent = next((each for each in version.tasks if each.id == version.task.parent), None)
+    return _NONE if parent is None else _title(parent.title)
+
+
+def _place(version: _Version) -> str:
+    """The place in words: below the sibling drawn above it, or at the top."""
+    above = task_above(version.tasks, version.task)
+    return "at the top" if above is None else f"below {_title(above.title)}"
+
+
+def _value(field: ConflictField, version: _Version) -> str:
+    """The value of the field in words."""
+    match field:
+        case ConflictField.TITLE:
+            return _title(version.task.title)
+        case ConflictField.NOTES:
+            return _on_one_line(version.task.notes) or _NONE
+        case ConflictField.DUE:
+            return due_day(version.task) or _NONE
+        case ConflictField.STATUS:
+            return _status_word(version.task.status)
+        case ConflictField.PARENT:
+            return _parent_title(version)
+        case ConflictField.PLACE:
+            return _place(version)
+        case _:
+            assert_never(field)
+
+
+def _changed_rows(field: ConflictField, values: Sequence[tuple[_Side, str]]) -> list[str]:
+    """The rows of a field that differs, one for each side that holds a version, the first with the
+    mark and the name of the field."""
+    return [
+        _row(Mark.CHANGED, field, side, value) if index == 0 else _second_row(side, value)
+        for index, (side, value) in enumerate(values)
+    ]
+
+
+def _other_side(side: _Side) -> _Side:
+    """The side across from the one given."""
+    match side:
+        case _Side.HERE:
+            return _Side.GOOGLE
+        case _Side.GOOGLE:
+            return _Side.HERE
+        case _:
+            assert_never(side)
+
+
+def _field_rows(field: ConflictField, versions: Sequence[_Version]) -> list[str]:
+    """The rows of one field; for the parent, where a version stands under a task the other side
+    deleted, the task with its parent and below it the parent deleted."""
+    under_deleted = [version for version in versions if version.parent_is_deleted]
+    if field is not ConflictField.PARENT or not under_deleted:
+        return _changed_rows(field, [(each.side, _value(field, each)) for each in versions])
+    rows: list[str] = []
+    for version in under_deleted:
+        parent = _parent_title(version)
+        held = f"{_title(version.task.title)}, under {parent}"
+        deleted = f"{_DELETED}: {parent}"
+        rows.append(_row(Mark.ADDED, _Whole.TASK, version.side, held))
+        rows.append(_row(Mark.DELETED, field, _other_side(version.side), deleted))
+    return rows
+
+
+def _shown_fields(
+    way: Conflict, versions: Sequence[_Version], entry: BaseTask | None
+) -> list[ConflictField]:
+    """The fields the block shows, the place where there is none.
+
+    With a version on each side they are those that differ and read differently, and with one they
+    are those that differ from its entry at the last pull; the parent is one where the way is a
+    parent deleted.
+    """
+    held = based_tasks(version.task for version in versions)
+    compared = held if len(held) == 2 or entry is None else (*held, entry)
+    fields = [
+        field
+        for field in ConflictField
+        if (field is ConflictField.PARENT and way is Conflict.PARENT_DELETED)
+        or (
+            len(compared) == 2
+            and _differs(field, compared[0], compared[1])
+            and (len(held) == 1 or len({_value(field, version) for version in versions}) == 2)
+        )
+    ]
+    return fields or [ConflictField.PLACE]
+
+
+def _task_way(way: Conflict, versions: Sequence[_Version]) -> str:
+    """The way of the conflict of a task in words, naming the side that deleted a parent."""
+    match way:
+        case Conflict.CHANGED_ON_BOTH_SIDES | Conflict.DELETED_AT_GOOGLE | Conflict.DELETED_HERE:
+            return way.value
+        case Conflict.PARENT_DELETED:
+            held_here = any(v.side is _Side.HERE and v.parent_is_deleted for v in versions)
+            return f"under a task deleted {'at Google' if held_here else 'on this machine'}"
+        case _:
+            assert_never(way)
+
+
+def _versions(stored: StoredList, now: StoredList, task_id: str) -> list[_Version]:
+    """The task as each side that holds it does, that of this machine first."""
+    base_ids = {entry.id for entry in stored.base or ()}
+    sides = ((_Side.HERE, stored.tasks, now.tasks), (_Side.GOOGLE, now.tasks, stored.tasks))
+    return [
+        _Version(
+            side,
+            task,
+            tasks,
+            task.parent in base_ids and task.parent not in {each.id for each in others},
+        )
+        for side, tasks, others in sides
+        for task in tasks
+        if task.id == task_id
+    ]
+
+
+def _task_block(held: Store, read: Store, conflict: MergeConflict, task_id: str) -> list[str]:
+    """The block of a task, in a task list both sides hold."""
+    stored = next(each for each in held.lists if each.task_list.id == conflict.list_id)
+    now = next(each for each in read.lists if each.task_list.id == conflict.list_id)
+    versions = _versions(stored, now, task_id)
+    entry = next((each for each in stored.base or () if each.id == task_id), None)
+    way = conflict.conflict
+    name = _title(conflict.title if entry is None else entry.title)
+    lines = [_header(f"{name} ({_title(conflict.task_list or '')})", _task_way(way, versions))]
+    if way is Conflict.DELETED_HERE:
+        lines.append(_row(Mark.DELETED, _Whole.TASK, _Side.HERE, _DELETED))
+    for field in _shown_fields(way, versions, entry):
+        lines.extend(_field_rows(field, versions))
+    if way is Conflict.DELETED_AT_GOOGLE:
+        lines.append(_row(Mark.DELETED, _Whole.TASK, _Side.GOOGLE, _DELETED))
+    return lines
+
+
+def _held_list_block(stored: StoredList, now: StoredList | None, way: Conflict) -> list[str]:
+    """The block of a task list held here, `now` the one of Google, None for one deleted there:
+    renamed on both sides, or its title and its tasks changed here."""
+    title = stored.task_list.title if stored.base_title is None else stored.base_title
+    name = f"{_title(title)} (task list)"
+    here = _title(stored.task_list.title)
+    if now is not None:
+        values = ((_Side.HERE, here), (_Side.GOOGLE, _title(now.task_list.title)))
+        return [
+            _header(name, "renamed on this machine and at Google"),
+            *_changed_rows(ConflictField.TITLE, values),
+        ]
+    renamed = ((_Side.HERE, here),) if list_is_renamed(stored) else ()
+    return [
+        _header(name, way.value),
+        *_changed_rows(ConflictField.TITLE, renamed),
+        *(
+            _row(change.mark, _Whole.TASK, _Side.HERE, _title(change.title))
+            for change in task_changes(stored.tasks, stored.base)
+        ),
+        _row(Mark.DELETED, _Whole.TASK_LIST, _Side.GOOGLE, _DELETED),
+    ]
+
+
+def _removed_list_block(gone: RemovedList, now: StoredList, way: Conflict) -> list[str]:
+    """The block of a task list removed here: the title Google holds where it is another, then the
+    task titles Google holds that the last pull did not bring and those it no longer holds."""
+    title = now.task_list.title
+    renamed = ((_Side.GOOGLE, _title(title)),) if gone.title and title != gone.title else ()
+    titles, kept = Counter(task.title for task in now.tasks), Counter(gone.task_titles)
+    return [
+        _header(f"{_title(gone.title)} (task list)", way.value),
+        _row(Mark.DELETED, _Whole.TASK_LIST, _Side.HERE, _DELETED),
+        *_changed_rows(ConflictField.TITLE, renamed),
+        *(
+            _row(mark, _Whole.TASK, _Side.GOOGLE, _title(each))
+            for mark, left in ((Mark.ADDED, titles - kept), (Mark.DELETED, kept - titles))
+            for each in left.elements()
+        ),
+    ]
+
+
+def _list_block(held: Store, read: Store, conflict: MergeConflict) -> list[str]:
+    """The block of a task list, held here or removed here."""
+    listed = {each.task_list.id: each for each in read.lists}
+    stored = next((each for each in held.lists if each.task_list.id == conflict.list_id), None)
+    if stored is not None:
+        return _held_list_block(stored, listed.get(conflict.list_id), conflict.conflict)
+    gone = next(each for each in held.removed if each.id == conflict.list_id)
+    return _removed_list_block(gone, listed[conflict.list_id], conflict.conflict)
+
+
+def conflict_lines(held: Store, read: Store, conflicts: Iterable[MergeConflict]) -> list[str]:
+    """The lines that show the conflicts of the merge of the store `held` with what Google lists,
+    `read`: one block for each, in the order given, none for no conflict.
+
+    A task or a task list is named by its title at the last pull, a task added since by the title
+    it has. A field reads in words: the due date as its day, the status as open or done, the parent
+    by its title, the place as below a task or at the top, and a missing value in brackets. The
+    place is shown where the parent or the position differs, or where no other field does.
+    """
+    return [
+        line
+        for conflict in conflicts
+        for line in (
+            _list_block(held, read, conflict)
+            if conflict.task_id is None
+            else _task_block(held, read, conflict, conflict.task_id)
+        )
+    ]
