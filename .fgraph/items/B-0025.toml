@@ -32,3 +32,15 @@ about = [
     "task-list",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Once S-0050 lands, the defect of B-0025 also stops a plain pull: a task list renamed and then deleted here makes punch pull store nothing with the line of a task or task list changed on both sides and the exit status 1, while Google holds exactly what the last pull stored. Seen by the drafter opus-s0050 on 2026-12-29 on its sample of S-0050 with the real punch against the stand-in: after punch status listed the deleted task list by the title given here and its task, punch pull ended with 1 after four reads and left the store as it was. The cause as the drafter read it, the same as B-0025#1: the removed task list keeps the title given here and not its base title, so the comparison with what Google lists never matches. The fix of B-0025 settles both; until it lands the way on is punch pull with the option force, which drops the changes made here. The coordinator did not repeat the run."
+noted = 2026-12-29 00:43:29+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "conflict",
+    "task-list",
+]
