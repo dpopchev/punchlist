@@ -10,6 +10,6 @@ created = 2026-12-28 08:23:11+00:00
 filed_during = "B-0018"
 
 [criterion]
-given = "a store with a task, in a terminal 80 columns wide, and a cause that makes the view say a line longer than 78 characters under its columns"
-when = "the key that makes the view say that line is pressed"
+given = "a store with a task, in a terminal 80 columns wide, and a folder named as the store file with .tmp added lying beside the store file, so that a save of the store fails"
+when = "punch runs and the keys l and x are pressed"
 then = "the row under the columns shows the start of the line and ends with the mark of a cut that a title too long for its column takes, so no word is lost without a sign; a line that fits is shown whole as today"
