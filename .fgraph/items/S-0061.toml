@@ -42,12 +42,13 @@ commit = "7508a878d145dc1375c6b3a41e2dd453117c2103"
 
 [[tasks]]
 id = "T-0305"
-state = "backlog"
+state = "started"
 title = "Add the id of a task conflict and the task drawn above a task"
 description = "Give the conflict of a task the id of the task it names. The merge of the tasks sets it for each way of a conflict: the task here, its entry at the last pull, or the task at Google. Add a pure function of the task module that gives the sibling drawn right above a task in its column, or none for the first. It covers a subtask among the subtasks of its parent, completed tasks drawn below the open ones, and a task the view hides placed among the shown ones, so a place reads as below a task or at the top. The tests of the merge of the tasks that build a conflict give it the id. The tests are written first and seen failing.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_merged_tasks.py\ntests/task/test_task_above.py\nRead only: src/punchlist/store.py, src/punchlist/view.py\nOut of bounds: the merge of the store, the pull and the printing of a conflict."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_merged_tasks.py tests/task/test_task_above.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, a task conflict holding the id of its task and a function giving the sibling drawn right above a task"
 created = 2026-12-29 06:08:23+00:00
+started = 2026-12-29 06:48:21+00:00
 
 [[tasks]]
 id = "T-0306"
