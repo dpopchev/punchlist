@@ -26,3 +26,13 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/package/test_tour_steps_share_one_helper.py, the guard test of the package widened to the nine tour steps, none of them holding a copy of the helper"
 created = 2026-12-29 05:33:02+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0029 holds on main and its one guard Task T-0302 was filed from the draft of the drafter haiku-u0029, built and run in a clone of main at 1d0f27c on 2026-12-29; the coordinator read its report and no patch. The five functional tests of the tour steps for the detail, for the panel of the keys, for the angle keys, for the task lists and for u each hold a copy of the helper that runs the first run and reads the tasks drawn; each copy has the body of the shared helper byte for byte and differs by a leading underscore in its name alone, so all five take the shared one. The four earlier steps import it already, and a test of the package guards those four by a list of file names. The Task makes the five import the shared helper, drops each copy with the imports only it used, and widens the list of the guard test from four to nine. It is a guard: every changed file is a test file, so the check passes once they are written; no split gives a red. What proves the criterion, run on the sample: the widened test put on main with the copies still there printed 2 failed, naming the five; a copy put back in one of the nine printed 1 failed; the shared function renamed gave 5 errors at collection. Measured: the five files 324 lines before and 95 after; 1391 tests collected in the functional folder and 4628 in the suite before and after, the ids equal; make check landing passed on the sample; ruff, the format check and pyright clean. For the developer to review: the guard names the nine by a list, not by a pattern, so a tenth tour step is guarded only once it is added to the list; it finds a copy by the shape of a function that is no test, so a copy under another shape passes. Words that are no term: tour step, helper, first run. Slips of the drafter: one git status run in the checkout of main, read only; tail and grep on its logs; an extra pytest flag in the red run."
+noted = 2026-12-29 05:33:12+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+]
