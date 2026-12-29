@@ -21,6 +21,7 @@ from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
 from punchlist.pull import run as run_pull
 from punchlist.push import run as run_push
+from punchlist.reading import reading_path, remove_reading_file, save_reading
 from punchlist.side import Side
 from punchlist.status import run as run_status
 from punchlist.store import load_store, save_store, store_file_exists, write_store_text
@@ -130,7 +131,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     the changes of Google for the rest, says in one line that Google holds nothing new where it
     stores nothing, and stores nothing, with the status 1, where a task or a task list was changed
     both here and at Google, each shown with the version of this machine and that of Google before
-    the line that counts them. `--mine` keeps the version of this machine of each of them and
+    the line that counts them; what Google lists is then kept in a file beside the store, for the
+    view, until a pull that leaves no conflict drops it.
+    `--mine` keeps the version of this machine of each of them and
     `--theirs` takes that of Google, the other changes merged and the status 0, and `--force`
     replaces the store by the account; no two of the three go together. A store never pulled that
     holds a task list added is refused before any request, unless `--force` is given. `punch
@@ -155,6 +158,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     command = args.command
     logging.addLevelName(logging.WARNING, "WARN")
     logging.basicConfig(level=settings.log_level, format="[%(levelname)s] %(message)s")
+    keep_reading = partial(
+        save_reading,
+        reading_path(settings.store_path),
+        write_text=write_store_text,
+        remove_file=remove_reading_file,
+    )
     if command == "pull":
         sys.exit(
             run_pull(
@@ -172,6 +181,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 out=out,
                 force=args.force,
                 side=args.side,
+                keep_reading=keep_reading,
             )
         )
     if command == "push":

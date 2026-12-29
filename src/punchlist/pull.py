@@ -5,8 +5,10 @@ A pull keeps the changes made on this machine since the last pull and takes the 
 for every task and task list not changed here; with nothing new at Google it stores nothing. A task
 or a task list changed on both sides is shown with the version of this machine and that of Google
 and keeps the pull from storing anything, unless a side is given, whose version is then kept for
-each; asked to go on it replaces the store, which then holds no change made here. A store that
-holds a change and no pull to merge it against is refused before Google is read.
+each. A pull that stores nothing for a conflict has what Google lists kept beside the store, for
+the view to show; every other one that read Google drops it. Asked to go on the pull replaces the
+store, which then holds no change made here. A store that holds a change and no pull to merge it
+against is refused before Google is read.
 """
 
 from collections.abc import Callable, Iterator
@@ -19,6 +21,7 @@ from punchlist.client import ClientError, parse_client
 from punchlist.conflict import conflict_lines
 from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm
+from punchlist.reading import KeepReading, reading_not_kept
 from punchlist.side import Side, settled_store
 from punchlist.store import (
     Store,
@@ -210,6 +213,13 @@ def side_line(side: Side, count: int) -> str:
     return f"{verb} the version of {side.value} for {things} changed on both sides."
 
 
+def unkept_line(kept: Store | None, cause: str) -> str:
+    """The line of a run that could not keep what Google lists for the view, `kept`, or for None
+    could not remove what an earlier pull kept."""
+    verb = "removed" if kept is None else "written"
+    return f"The version of Google kept for the view could not be {verb}: {cause}."
+
+
 @dataclass(frozen=True)
 class PullOutcome:
     """What a pull does once Google is read: the store it saves, None for none, its last line, its
@@ -271,6 +281,7 @@ def run(
     out: Out,
     force: bool = False,
     side: Side | None = None,
+    keep_reading: KeepReading = reading_not_kept,
 ) -> int:
     """Pull the account into the store: return the exit status, 0 when stored or when Google holds
     nothing new, 1 otherwise.
@@ -286,8 +297,12 @@ def run(
     changed on both sides and no `side` is given, the store is left as it was. With a side each
     task and task list changed on both sides is stored with the version of that side. The lines
     that show each conflict, with what the two versions of the task or task list hold, are printed
-    before that line, whether a side is given or not. Nothing of the token or the client secret is
-    given to `out`, and nothing of a task but in those lines.
+    before that line, whether a side is given or not. A pull that stores nothing for a conflict
+    gives what Google lists to `keep_reading`, which keeps it beside the store for the view, and
+    every other pull that read Google has the one kept before dropped, ahead of the save, so no
+    reading outlives the store it was read against; where that fails the rest is done as before,
+    one more line says so last and the status is as it was. Nothing of the token or the client
+    secret is given to `out`, and nothing of a task but in the lines that show a conflict.
     """
     try:
         stored = token_from_text(read_text(token_path))
@@ -334,12 +349,20 @@ def run(
         out(f"The answer of Google could not be read: {error}. The store is as it was.")
         return 1
     outcome = pull_outcome(held, read, force=force, side=side)
+    kept = read if outcome.store is None and outcome.shown else None
+    unkept: tuple[str, ...] = ()
+    try:
+        keep_reading(kept)
+    except (OSError, StoreError) as error:
+        unkept = (unkept_line(kept, str(error)),)
     if outcome.store is not None:
         try:
             save_store(store_path, outcome.store, write_text=write_text)
         except (OSError, StoreError) as error:
             out(f"The store could not be written: {error}. The store is as it was.")
+            for line in unkept:
+                out(line)
             return 1
-    for line in (*outcome.shown, outcome.line):
+    for line in (*outcome.shown, outcome.line, *unkept):
         out(line)
     return outcome.status
