@@ -221,10 +221,14 @@ def _unpulled_in_tasks(base: Sequence[BaseTask], listed: Iterable[Task]) -> int:
 
 def _unpulled_in_removed(gone: RemovedList, listed: StoredList) -> int:
     """How many changes Google holds in a task list removed here: its title, when one is kept, and
-    each title of a task that is more or fewer at Google than the titles the store keeps."""
+    its tasks against the base kept of it, as those of a task list held (`_unpulled_in_tasks`).
+    With no base kept, each title of a task that is more or fewer at Google than the titles the
+    store keeps is one, and no other change of a task is seen."""
+    retitled = int(bool(gone.title) and listed.task_list.title != gone.title)
+    if gone.base is not None:
+        return retitled + _unpulled_in_tasks(gone.base, listed.tasks)
     titles = Counter(task.title for task in listed.tasks)
     kept = Counter(gone.task_titles)
-    retitled = int(bool(gone.title) and listed.task_list.title != gone.title)
     return retitled + (titles - kept).total() + (kept - titles).total()
 
 
@@ -690,14 +694,14 @@ def merged_store(held: Store, read: Store) -> MergedStore:
     else it takes the title of Google, which becomes its base title. Its tasks are merged as
     `merged_tasks` merges them. One Google deleted is gone where it holds no change made here, its
     title included. A task list removed here stays removed while Google holds it with the title
-    and the task titles the store keeps of it, by the comparison `unpulled_change_count` uses, and
+    and the tasks the store keeps of it, by the comparison `unpulled_change_count` uses, and
     is forgotten where Google deleted it too. A task list Google added comes after the task lists
     held, in the order Google gave, as `pulled_store` gives it. The task lists held keep their
     order, so `local_changes` of the store left lists the changes of the store held, a task list
     renamed at Google named by its new title, less those Google holds as they stand here. Every
     other task or task list changed on both sides is a conflict: a task list renamed here and at
     Google to two titles, one changed here and deleted at Google, one removed here while Google
-    holds another title or other task titles of it, and each conflict of its tasks, named with the
+    holds another title or other tasks of it, and each conflict of its tasks, named with the
     title of the task list here; each names the id of its task list and that of its task, none for
     a conflict of a task list. They come in the order of the store, the task lists removed last.
     """
