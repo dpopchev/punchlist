@@ -54,3 +54,14 @@ about = [
 supersedes = [
     "U-0022#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0022 handed U-0022 back on 2026-12-29 with its one Task completed at one commit, 708260f, by the developer's identity and with no attribution; the coordinator read the log of the branch and the change of the task module, of the new test and of two of the seven moved test files, and landed it at fd4bdba. The counter of the changed tasks is gone from the task module, nine lines, and no source module named it; 47 calls in seven test modules now take the length of the list of the changes over the same arguments, no test removed or renamed; the one test that compared the counter with the length of the list asserts 3 changes; one new test reads the source of the task module as text and asserts that the name is not in it. Its runs: the recorded check 1 failed and 118 passed before the moves and 119 passed after; the ids of the seven modules 118 before and after, the lists equal; ruff, the format check and pyright clean; the tests of the task, the store, the status, the pull, the push and the package 1440 passed; the gate passed at the landing. The lane was cut by the end of the session during its lint run and resumed by the coordinator: it found its Task still started and its edits in place, and shortened one docstring over 100 columns before its commit. The landing printed the governed line S-0053#2 for the task module: kept, the rule on the subtasks of a task the view does not show being untouched by the removal of a counter. Seen and left: the record of the completed item S-0022 names the counter in the expected output of one of its Tasks, which is history. For the developer to review, as U-0022#2 says: three tests repeat a case another test of the list of the changes holds. The lane proposed no term."
+noted = 2026-12-29 06:39:05+00:00
+mark = "open"
+side = "project"
+about = [
+    "change",
+    "task",
+]
