@@ -40,3 +40,13 @@ side = "project"
 about = [
     "sync",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0020 handed B-0020 back on 2026-12-29 with its one Task completed at one commit, 2e2cd21, by the developer's name and with no attribution; it landed at bc07814. The coordinator read the log of the branch and its whole change: one new function of the HTTP module reads the body of a refused answer and gives the message of the error object its JSON holds, nothing where that object has no message that is a text, and the text of the body for every other body; the one place that raises the error of a refused answer calls it. Two new test files, six tests of the module on a local server and two of the real push against the shared stand-in, which is not changed. The lane's check: red 5 failed, 3 passed, green 8 passed; ruff, the format check and pyright clean; the folders of the HTTP module, the push, the pull, the token, the login and the functional tests 1791 passed. No difference from the draft. The landing printed no governed line. Not tested though the draft probed them: a message of white space alone, a JSON list and a JSON number; the first gives the status alone by the rule B-0019 landed, the others keep their text. The words refused answer and Google error object of the terms line of the hand-back are those B-0020#1 holds."
+noted = 2026-12-29 02:09:37+00:00
+mark = "open"
+side = "project"
+about = [
+    "sync",
+]
