@@ -25,13 +25,14 @@ seen_on = "3fbe1e5"
 
 [[tasks]]
 id = "T-0310"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of the deletion of a renamed task list"
 description = "Add the functional tests of the expected behavior of this bug. They run the real command against the shared stand-in of Google, over a store of three task lists as a pull leaves them, the third holding two tasks, each change made with the functions of the store that the view calls. A task list renamed and then deleted here is pushed as one deletion: the push prints the lines of the status and that it sent one change, ends with the status 0, sends one delete and no rename, Google holds the list no more and the status then says there is no change. A pull in that state keeps the three changes and ends with the status 0. These tests fail today and stand under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes. The tests that pass today stand outside the mark: a pull in that state leaves the store file and the lines of the status as they were; a task list renamed and not deleted is sent as one change of its title; a task list deleted and never renamed is sent as one delete and kept by a pull; a task list deleted here that Google renamed, whether or not it was renamed here first, is refused by a push with nothing written and by a pull as changed on both sides, the store left as it was. A pull that meets a conflict is judged by its last line alone, since the lines before it change with the step that shows the conflicts. One assert per test; an exit status a fixture needs is checked by a raise in its helper.\nFiles it changes:\ntests/functional/test_push_renamed_deleted.py\nRead only: tests/functional/google_standin.py, src/punchlist/store.py\nOut of bounds: the source of the command, the other tests and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_renamed_deleted.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_push_renamed_deleted.py, the functional tests of a task list renamed and then deleted here, those that fail today under one strict mark of an expected failure"
 created = 2026-12-29 06:43:56+00:00
+started = 2026-12-29 07:43:26+00:00
 
 [[tasks]]
 id = "T-0311"
