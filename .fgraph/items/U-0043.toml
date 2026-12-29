@@ -1,11 +1,13 @@
 id = "U-0043"
-state = "started"
+state = "completed"
 title = "Cut the wait per pressed key in the app tests from about 65 ms to about 20 ms"
 description = "The second of four items the developer agreed on 2026-12-29 with the words keep all, to the tree shown after the review of the tests for their time; no behavior of punch changes. The review measured that the test driver of the library waits 40 ms or more for each key and that the suite presses about 7400 keys; shortening the wait inside key presses alone took the tests of the app from 189 to 128 seconds and those of the undo from 53 to 27, all passing in four full runs, under load from other agents. It is one new file of the tests. Its cost, which the developer was told: it reaches into private parts of the library at its pinned version, so it must fail loudly, never silently run slow or wrong, when an upgrade removes them. Its drafter measures the baseline again on main as it is, the numbers of the title being those of the review, and brings a baseline that moved to the developer. No term of the record names the tests. Left out: any change of a test of the app, and running the real command in the process of the tests."
 complexity = "medium"
 created = 2026-12-29 08:22:54+00:00
 started = 2026-12-29 16:43:24+00:00
+completed = 2026-12-29 18:10:40+00:00
 agent = "sonnet-u0043"
+commit = "bbe9239"
 
 [criterion]
 given = "a clone of main after make sync, on the machine of the developer with nothing else running"
