@@ -1,7 +1,7 @@
 id = "U-0047"
 state = "backlog"
-title = "Cut the time the view of punch takes to answer a key to under 50 ms"
-description = "Asked by the developer on 2026-12-29: put an Upkeep to make the view more snappy, it feels laggy now. No measure exists yet: the baseline of the title is not known, and the two targets, 50 ms for a key and half a second for the first frame, are the proposal of the coordinator, which the developer reviews once a profile gives the numbers of today; the title then takes the form cut from the baseline to the target. A profile is made first, by one subagent that changes nothing: where the time goes at the start, whether through uv or the installed command, at a key that moves the selection and at a key that saves, on a small store and on one of the size of the Given. What of it the item takes, and whether it is cut into steps, follows the profile. Not known either: which of the three the developer feels as slow, asked of him. No behavior changes: every key does what it does today. Left out: the speed of the tests, which U-0042 to U-0045 hold, and the time a pull or a push takes against Google."
+title = "Cut the slowest of a hundred answers of the view to a key that moves from 98 ms to under 50 ms"
+description = "Asked by the developer on 2026-12-29: put an Upkeep to make the view more snappy, it feels laggy now. Rewritten the same day from the profile kept as U-0047#1, on his word go: the item takes the two causes that were measured and are safe. The first, the full garbage collections of the interpreter, which stall about one key in thirty for 60 to 80 ms: the objects alive once the view is ready are frozen, which in a trial took the 99th of j and k from 98 to 35 ms. The second, every row of a column measured character by character and each column built twice at every key: a shortcut for a row of plain letters, which in a benchmark took one build of the columns from 4.28 to 0.58 ms with the same output, and one build per key where the draft finds it safe. The measure is the one of the profile: the app run in a real pseudo terminal, the time from the key written to the first byte answered; its drafter builds it as a script kept beside the tests or in the scripts of the repository, so the number can be taken again, and says how a test can hold it without failing on a loaded machine. No behavior changes. Left out, each its own item or none: the save that runs before the draw at a key that changes, filed only if such a key still feels slow; the start of the program, which another item of the same day holds; the redraw of the whole frame by the library; the speed of the tests."
 about = [
     "view",
 ]
@@ -9,9 +9,9 @@ complexity = "medium"
 created = 2026-12-29 08:44:11+00:00
 
 [criterion]
-given = "a store of the size of a real account, 20 task lists of 100 tasks each, in a terminal of 110 by 40"
-when = "punch runs and a key that moves the selection, j, k, h or l, or a key that changes a task, x, is pressed"
-then = "the frame that answers the key is drawn within 50 ms of the key, and the view draws its first frame within half a second of the start of the installed command, every key doing what it does today"
+given = "a store of 20 task lists of 100 tasks each, in a terminal of 110 by 40, on a machine with nothing else running"
+when = "punch runs and j and k are pressed 200 times in the column of the tasks"
+then = "the 99th of a hundred of the times from a key to the first byte that answers it is under 50 ms, where it was 98, the median no higher than the 27 ms of today, every key doing what it does today and every row drawn as today"
 
 [[knowledge]]
 kind = "finding"
