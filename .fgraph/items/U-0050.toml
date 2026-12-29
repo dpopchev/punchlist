@@ -1,0 +1,12 @@
+id = "U-0050"
+state = "backlog"
+title = "make check reaches no address when it runs the type check"
+description = "Seen by the lane sonnet-u0043 on 2026-12-29, a reading of the wrapper of the type checker in the virtual environment and no capture of the network: at each run the wrapper asks the package index for its latest version unless a variable of its own is set, so every make check, the gate of each landing included, reaches an address, which the rule of this session for its agents forbids and which fails or stalls with no network. It sends nothing of the project by the reading of the lane; its drafter confirms what is sent, shows the request by a run with the network refused, and sets the variable in the recipe of the type check of the Python layer of the make tree. The same line may stand in the template the layer came from, which is the developer's and outside this repository. No term of the record names the checks. Left out: any change of what the type check checks."
+complexity = "low"
+created = 2026-12-29 17:32:09+00:00
+filed_during = "U-0043"
+
+[criterion]
+given = "a clone of main after make sync, on a machine with no network"
+when = "make check runs"
+then = "it ends with all checks passed as today, and the type check of it asks no address for the newest version of its tool, the recipe setting what the tool reads to leave that question out"
