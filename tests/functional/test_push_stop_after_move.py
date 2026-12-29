@@ -35,10 +35,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-_NOT_FIXED_YET = pytest.mark.xfail(
-    strict=True, reason="B-0024: a task added below a task moved is placed before it"
-)
-
 
 def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
     """An invented task, its position as wide as the ones Google gives."""
@@ -225,11 +221,9 @@ class TestAPushStoppedAfterTheMoveOfATaskWithATaskAddedBelowIt:
             "- Delta two (Errands)\n"
         )
 
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_the_task_added_below_the_task_moved(self, item: _Run) -> None:
         assert item.drawn_between == ["Bravo", "Alpha", "Golf", "Charlie now"]
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_names_the_task_moved_as_the_sibling_the_insert_follows(
         self, item: _Run
     ) -> None:
@@ -249,7 +243,6 @@ class TestAPushStoppedAfterTheMoveOfATaskWithATaskAddedBelowIt:
     def test_the_push_run_again_ends_with_the_status_zero(self, item: _Run) -> None:
         assert item.again.returncode == 0
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_the_task_added_right_below_the_task_moved(self, item: _Run) -> None:
         assert item.google.titles_under("l1", None) == ["Bravo", "Alpha", "Golf", "Charlie now"]
 
@@ -258,13 +251,11 @@ class TestAPushStoppedAfterTheMoveOfATaskWithATaskAddedBelowIt:
 
 
 class TestAPushStoppedAfterTheMoveOfATaskWithTwoTasksAddedInARowBelowIt:
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_them_in_the_order_they_were_added(
         self, stopped_after_the_move: _Run
     ) -> None:
         assert stopped_after_the_move.drawn_between == _TWO_DRAWN
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_makes_each_right_after_the_one_before_it(
         self, stopped_after_the_move: _Run
     ) -> None:
@@ -273,7 +264,6 @@ class TestAPushStoppedAfterTheMoveOfATaskWithTwoTasksAddedInARowBelowIt:
             {"previous": ["made-1"]},
         ]
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_them_in_the_order_they_were_added(
         self, stopped_after_the_move: _Run
     ) -> None:
@@ -284,13 +274,11 @@ class TestAPushStoppedAfterTheMoveOfATaskWithTwoTasksAddedInARowBelowIt:
 
 
 class TestAPushStoppedAfterTheFirstOfTwoTasksAddedBelowATaskMoved:
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_the_second_below_the_first(
         self, stopped_after_the_first_insert: _Run
     ) -> None:
         assert stopped_after_the_first_insert.drawn_between == _TWO_DRAWN
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_names_the_id_google_gave_the_first(
         self, stopped_after_the_first_insert: _Run
     ) -> None:
@@ -298,7 +286,6 @@ class TestAPushStoppedAfterTheFirstOfTwoTasksAddedBelowATaskMoved:
             {"previous": ["made-1"]}
         ]
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_the_second_right_below_the_first(
         self, stopped_after_the_first_insert: _Run
     ) -> None:
@@ -306,19 +293,16 @@ class TestAPushStoppedAfterTheFirstOfTwoTasksAddedBelowATaskMoved:
 
 
 class TestAPullThatMergesBetweenTheStopAndTheNextPush:
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_the_task_added_below_the_task_moved(
         self, pulled_between: _Run
     ) -> None:
         assert pulled_between.drawn_between == ["Bravo", "Alpha", "Golf", "Charlie now"]
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_names_the_task_moved_as_the_sibling_the_insert_follows(
         self, pulled_between: _Run
     ) -> None:
         assert pulled_between.queries_of_the_second_push()[0] == {"previous": ["a"]}
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_the_task_added_right_below_the_task_moved(
         self, pulled_between: _Run
     ) -> None:
@@ -357,7 +341,6 @@ class TestAPushStoppedAfterTheMoveOfATaskWithASubtaskAddedUnderIt:
 
 
 class TestAPushStoppedAfterTheMoveOfATaskWithATaskAddedAndATaskMovedBelowIt:
-    @_NOT_FIXED_YET
     def test_the_view_still_draws_the_task_added_below_the_task_moved(
         self, moved_after_added: _Run
     ) -> None:
@@ -371,7 +354,6 @@ class TestAPushStoppedAfterTheMoveOfATaskWithATaskAddedAndATaskMovedBelowIt:
             "Charlie",
         ]
 
-    @_NOT_FIXED_YET
     def test_the_push_run_again_sends_the_insert_after_the_task_moved_then_the_other_move(
         self, moved_after_added: _Run
     ) -> None:
@@ -380,7 +362,6 @@ class TestAPushStoppedAfterTheMoveOfATaskWithATaskAddedAndATaskMovedBelowIt:
             {"previous": ["d"]},
         ]
 
-    @_NOT_FIXED_YET
     def test_google_then_holds_the_tasks_where_the_view_drew_them(
         self, moved_after_added: _Run
     ) -> None:

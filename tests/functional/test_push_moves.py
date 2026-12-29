@@ -353,8 +353,14 @@ class TestTheReadmeSaysWhatAPushSendsOfTasksMoved:
     def test_the_line_of_a_push_with_no_request_to_send(self) -> None:
         assert "prints `Sent 0 changes to Google.`" in _README
 
-    def test_that_a_push_stopped_midway_may_leave_a_task_at_another_place(self) -> None:
-        assert "at another place than the view drew it" in _README
+    def test_that_a_push_stopped_midway_may_leave_a_task_moved_at_another_place(self) -> None:
+        assert (
+            "may leave a task moved to follow a task moved before the stop at another place than "
+            "the view drew it"
+        ) in _README
+
+    def test_that_a_task_added_to_follow_a_task_moved_stays_where_the_view_drew_it(self) -> None:
+        assert "a task added to follow a task moved stays where the view drew it" in _README
 
     def test_that_the_view_says_punch_push_sends_a_task_made_a_subtask(self) -> None:
         assert "`punch push` sends the change, and `punch pull` keeps it until then" in _README
