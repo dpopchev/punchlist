@@ -1,5 +1,5 @@
 id = "U-0026"
-state = "started"
+state = "completed"
 title = "The tests of the run of the push take their fake of the push from one place"
 description = "Reported by the drafter sonnet-s0057 and by the lane sonnet-s0057 on 2026-12-28 and not read by the coordinator: a class that fakes the push is defined in the test file of the run, in the one of the run of the added and deleted tasks and, since S-0057, in the one of the run of the moves. The first step of this item is to show the three are the same or say how they differ. No behavior of the program changes. Left out: the stand-in of the functional tests, which U-0025 holds, and any test of the plan."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-28 21:35:08+00:00
 started = 2026-12-29 04:53:52+00:00
+completed = 2026-12-29 05:15:31+00:00
 agent = "sonnet-u0026"
+commit = "688bb0b"
 depends_on = [
     "S-0057",
 ]
