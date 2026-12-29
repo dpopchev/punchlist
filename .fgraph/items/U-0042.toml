@@ -8,4 +8,4 @@ created = 2026-12-29 08:22:46+00:00
 [criterion]
 given = "a clone of main after make sync"
 when = "make check runs, its tests in parallel as today"
-then = "it ends with all checks passed and as many tests as before, every test of one class having run on one worker of the parallel run, so that a setup a class shares runs once for it"
+then = "it ends with all checks passed, every test that ran before still collected and passing and none dropped, and in a run of the tests that reports the worker of each test every test of one class has run on one worker, so that a setup a class shares runs once for it"
