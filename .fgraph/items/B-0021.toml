@@ -1,5 +1,5 @@
 id = "B-0021"
-state = "started"
+state = "completed"
 title = "Two tasks added one after the other keep their order when a push stops between them and is run again"
 description = "Found by the draft of S-0056 and shown by the lane sonnet-s0056 on 2026-12-28 with a unit test of the plan that records the behavior as it is; the coordinator read the code of the plan and filed it before the landing. The cause, as read: a task made at Google takes the position Google gave, which is on another scale than the positions made on this machine, so a task added here and not yet sent no longer sorts after the sibling it was added below. Only a stop between two tasks added next to each other under one parent shows it; a push that sends both in one run hands the id Google made to the second and places it right. Google and the store agree after the second push, on the wrong order. An idea of the lane, not decided: read a task that has an entry as standing before a task that has none; another: keep with a task added here the sibling it was added below. Left out: the order of a task moved, which is S-0057, and what Google does with the positions of the other siblings after an insert, which only the first real push of the developer shows."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-28 20:02:20+00:00
 started = 2026-12-29 02:53:14+00:00
+completed = 2026-12-29 03:11:11+00:00
 agent = "sonnet-b0021"
+commit = "2607a02"
 filed_during = "S-0056"
 
 [criterion]
