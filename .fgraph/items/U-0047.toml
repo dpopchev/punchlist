@@ -1,5 +1,5 @@
 id = "U-0047"
-state = "started"
+state = "completed"
 title = "Cut the slowest of a hundred answers of the view to a key that moves from 98 ms to under 50 ms"
 description = "Asked by the developer on 2026-12-29: put an Upkeep to make the view more snappy, it feels laggy now. Rewritten the same day from the profile kept as U-0047#1, on his word go: the item takes the two causes that were measured and are safe. The first, the full garbage collections of the interpreter, which stall about one key in thirty for 60 to 80 ms: the objects alive once the view is ready are frozen, which in a trial took the 99th of j and k from 98 to 35 ms. The second, every row of a column measured character by character and each column built twice at every key: a shortcut for a row of plain letters, which in a benchmark took one build of the columns from 4.28 to 0.58 ms with the same output, and one build per key where the draft finds it safe. The measure is the one of the profile: the app run in a real pseudo terminal, the time from the key written to the first byte answered; its drafter builds it as a script kept beside the tests or in the scripts of the repository, so the number can be taken again, and says how a test can hold it without failing on a loaded machine. No behavior changes. Left out, each its own item or none: the save that runs before the draw at a key that changes, filed only if such a key still feels slow; the start of the program, which another item of the same day holds; the redraw of the whole frame by the library; the speed of the tests."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-29 08:44:11+00:00
 started = 2026-12-29 19:22:01+00:00
+completed = 2026-12-29 20:27:14+00:00
 agent = "sonnet-u0047"
+commit = "f6fa583"
 
 [criterion]
 given = "a store of 20 task lists of 100 tasks each, in a terminal of 110 by 40, on a machine with nothing else running"
