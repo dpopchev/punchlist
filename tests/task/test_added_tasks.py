@@ -113,13 +113,13 @@ class TestTheNewTask:
     def test_it_is_the_last_of_the_tuple(self) -> None:
         assert _below(_TASKS, _A)[-1].id == "n"
 
-    def test_a_task_whose_parent_is_hidden_gets_a_sibling_at_the_top_level(self) -> None:
+    def test_a_task_whose_parent_is_hidden_gets_a_sibling_right_after_it(self) -> None:
         tasks = (*_TASKS, _task("o", "40", "h"))
-        assert _rows(_below(tasks, 4))[-2:] == [("o", 0), ("n", 0)]
+        assert _rows(_below(tasks, 3))[3:5] == [("o", 0), ("n", 0)]
 
     def test_it_has_the_parent_of_that_task(self) -> None:
         tasks = (*_TASKS, _task("o", "40", "h"))
-        assert _new(_below(tasks, 4)).parent == "h"
+        assert _new(_below(tasks, 3)).parent == "h"
 
 
 class TestWhatStaysAsItWas:

@@ -39,12 +39,13 @@ under Reading a long detail, bring the rest into view. A completed task is shown
 below the open tasks, in the column of the tasks, in the detail and on the bottom edge, and so is a
 completed task that Google marks hidden, which it does for the tasks completed in its own clients;
 with the setting `show_completed` at `false` no completed task is shown. An open task that Google
-marks hidden is never shown, and no key shows it. A subtask whose parent is not shown stands at the
-top level, and a task list whose tasks are all not shown reads as one with no task: its column is
-empty, and `l` and `Enter` put the focus on it, where `o` adds the first task. The store keeps
-every task not shown as it was, `punch pull` included. The line that says which sync is set up
-stays under the frame. `h`, `l`, `Enter`, `J`, `K` and `q` act as before, and so do `j` and `k` in
-the other two columns.
+marks hidden is never shown, and no key shows it. The subtasks of a task that is not shown stand
+together at the top level, not indented, at the place that task would take among the open tasks by
+its position, in their own order, and `J` and `K` move one of them among them alone. A task list
+whose tasks are all not shown reads as one with no task: its column is empty, and `l` and `Enter`
+put the focus on it, where `o` adds the first task. The store keeps every task not shown as it was,
+`punch pull` included. The line that says which sync is set up stays under the frame. `h`, `l`,
+`Enter`, `J`, `K` and `q` act as before, and so do `j` and `k` in the other two columns.
 
 ## The order of the task lists
 
@@ -109,15 +110,15 @@ on the first task of a task list, which has none above it, on a task that has su
 ones too, and on a subtask, and `<` changes nothing on a top-level task; nothing is saved then. The
 task above is the top-level task drawn just before it, so a subtask drawn between them is passed,
 and a hidden task is never it, and for the first completed task it is the last open one: the task
-goes under the task shown before it. A task drawn at the top level only because its parent is hidden
-keeps its parent in the store, so `>` and `<` both leave it as it is. `J` and `K` keep a subtask
-under its parent as before. With the focus on the task lists or on
-the detail, and while the row at the bottom is open, where `>` and `<` type their characters, the
-keys do nothing; a `>` or `<` after a first `d` is the key that ends it. `punch push` sends the
-change, and `punch pull` keeps it until then, while Google neither changes that task nor deletes
-its new parent; `punch pull --force` takes the tasks as Google gives them. If the store cannot be
-saved, the line under the columns says that the change could not be saved and the tasks stay as
-they were.
+goes under the task shown before it. A subtask drawn at the top level only because its parent is
+not shown keeps its parent in the store, so `>` and `<` both leave it as it is. `J` and `K` keep a
+subtask under its parent as before. With the focus on the task lists or on the detail, and while
+the row at the bottom is open, where `>` and `<` type their characters, the keys do nothing; a `>`
+or `<` after a first `d` is the key that ends it. `punch push` sends the change, and `punch pull`
+keeps it until then, while Google neither changes that task nor deletes its new parent;
+`punch pull --force` takes the tasks as Google gives them. If the store cannot be saved, the
+line under the columns says that the change could not be saved and the tasks stay as they
+were.
 
 ## Done and open
 

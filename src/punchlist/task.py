@@ -190,9 +190,18 @@ def shown_tasks(tasks: Iterable[Task], *, show_completed: bool = True) -> list[T
     ]
 
 
-def _is_top(task: Task, ids: Collection[str]) -> bool:
-    """Whether the task has no parent, or a parent that is not among the given tasks."""
-    return task.parent is None or task.parent not in ids
+def _home(task: Task, stored: Collection[str]) -> str | None:
+    """The id of the parent a task stands under, None at the top level.
+
+    A parent the store holds is the home of its subtasks whether it is shown or not; a parent the
+    store does not hold leaves its subtask at the top level.
+    """
+    return task.parent if task.parent in stored else None
+
+
+def _place_key(task: Task) -> tuple[bool, str, str]:
+    """The key a task is placed by among the top-level tasks: its group, position and id."""
+    return (task.status is TaskStatus.COMPLETED, task.position, task.id)
 
 
 def arranged_tasks(tasks: Iterable[Task], *, show_completed: bool = True) -> list[tuple[Task, int]]:
@@ -200,19 +209,32 @@ def arranged_tasks(tasks: Iterable[Task], *, show_completed: bool = True) -> lis
 
     Under each parent, the top level included, the open tasks come first by position and the
     completed ones below them by position, a completed parent standing below with all its
-    subtasks. A task `shown_tasks` leaves out is left out. A task whose parent is not among the
-    shown tasks stands at the top level, so no shown task is dropped.
+    subtasks. A task `shown_tasks` leaves out is left out. The subtasks of a parent that is not
+    shown stand together at the top level, among the open tasks at the position of that parent,
+    in their own order and not indented, whatever the status of that parent; a task whose parent
+    the store does not hold stands at the top level by its own place, so no shown task is
+    dropped.
     """
-    given = shown_tasks(tasks, show_completed=show_completed)
-    ids = {task.id for task in given}
+    held = list(tasks)
+    stored = {task.id: task for task in held}
+    given = shown_tasks(held, show_completed=show_completed)
+    shown = {task.id for task in given}
     children: dict[str, list[Task]] = {}
+    tops: list[Task] = []
     for task in given:
-        if not _is_top(task, ids) and task.parent is not None:
-            children.setdefault(task.parent, []).append(task)
-    placed: list[tuple[Task, int]] = []
-    for top in _grouped(task for task in given if _is_top(task, ids)):
-        placed.extend(_placed_under(top, 0, children))
-    return placed
+        home = _home(task, stored)
+        if home is None:
+            tops.append(task)
+        else:
+            children.setdefault(home, []).append(task)
+    units = [(_place_key(top), _placed_under(top, 0, children)) for top in tops]
+    for parent, subtasks in children.items():
+        if parent not in shown:
+            standing = [
+                placed for each in _grouped(subtasks) for placed in _placed_under(each, 0, children)
+            ]
+            units.append(((False, stored[parent].position, parent), standing))
+    return [placed for _, unit in sorted(units, key=lambda unit: unit[0]) for placed in unit]
 
 
 def _swapped_positions(tasks: Sequence[Task], first: Task, second: Task) -> tuple[Task, ...]:
@@ -226,13 +248,13 @@ def _swapped_positions(tasks: Sequence[Task], first: Task, second: Task) -> tupl
 def _under_parent_of(tasks: Sequence[Task], task: Task, *, show_completed: bool) -> list[Task]:
     """The shown tasks under the parent of `task`, `task` among them, in no order.
 
-    A task `shown_tasks` leaves out is never one, and a task whose parent is not among the shown
-    tasks is a top-level one.
+    A task `shown_tasks` leaves out is never one. The subtasks of a parent that is not shown are
+    siblings of one another and of no top-level task; a task whose parent the store does not hold
+    is a top-level one.
     """
+    stored = {each.id for each in tasks}
     shown = shown_tasks(tasks, show_completed=show_completed)
-    ids = {each.id for each in shown}
-    parent = None if _is_top(task, ids) else task.parent
-    return [each for each in shown if (None if _is_top(each, ids) else each.parent) == parent]
+    return [each for each in shown if _home(each, stored) == _home(task, stored)]
 
 
 def _siblings(tasks: Sequence[Task], task: Task, *, show_completed: bool) -> list[Task]:
@@ -257,9 +279,10 @@ def _moved_tasks(
     """The tasks with the one in the row at `index` exchanged with its sibling `step` places on.
 
     The row is a row of the shown tasks. The siblings are the shown tasks under one parent, in the
-    order of the rows, so a hidden task is never one; a task whose parent is not among the shown
-    tasks is a top-level one. The sibling must be of the same status: the last open task has none
-    below it and the first completed task none above it, so a task never passes the other group.
+    order of the rows, so a hidden task is never one; the siblings of a subtask of a parent that is
+    not shown are its other subtasks and no top-level task. The sibling must be of the same
+    status: the last open task has none below it and the first completed task none above it, so a
+    task never passes the other group.
     With no sibling there, or one of the same position, nothing is exchanged and the tasks are
     given back as they were. A hidden task, and a task of the other group between the two by
     position, keeps its position, and only the two exchanged change.
