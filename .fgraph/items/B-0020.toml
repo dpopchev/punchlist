@@ -13,6 +13,11 @@ agent = "haiku-b0020"
 commit = "bc07814"
 filed_during = "S-0055"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0020 on 2026-12-29 with the real punch push in a clone of bc07814 and, for the before, a clone of its parent, against the stand-in of the functional tests on 127.0.0.1 whose third write is answered with the status 500, over an invented store of one task list Inbox with five tasks retitled here; the coordinator read the kept outputs of the run with the JSON and of the before. At bc07814, the write answered with the JSON of a Google error holding the message Backend Error: the five lines of the changes, then the one line \"Push stopped: 2 changes sent, 3 not sent, the first of them ~ File taxes (Inbox): HTTP 500: Backend Error. Run punch push again to send the rest.\", exit 1, three writes received by the stand-in. At bc07814, the write answered with the plain text Backend Error: the same line, exit 1. At the parent commit, the JSON answer: the same line with the raw JSON after \"HTTP 500: \" in the place of the message, exit 1. No Traceback in any run. Limit: the runs are of the push alone; the login, the pull and the renewal read the same cause and were not run, and no error of the real Google was seen."
+on = 2026-12-29 02:11:58+00:00
+
 [criterion]
 observed = "A write that the server answers with the status 500 and the JSON body of an error, as Google answers one, ends the push with the one line \"Push stopped: 2 changes sent, 3 not sent, the first of them ~ File taxes (Inbox): HTTP 500: {\"error\": {\"code\": 500, \"message\": \"Backend Error\"}}. Run punch push again to send the rest.\"; exit status 1."
 expected = "The same write ends the push with the one line \"Push stopped: 2 changes sent, 3 not sent, the first of them ~ File taxes (Inbox): HTTP 500: Backend Error. Run punch push again to send the rest.\"; exit status 1. An answer that is no JSON of an error keeps its text as the cause, as today."
