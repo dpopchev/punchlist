@@ -14,13 +14,14 @@ then = "they all pass, as many as before, in about two thirds of the time they t
 
 [[tasks]]
 id = "T-0328"
-state = "backlog"
+state = "started"
 title = "Shorten the wait for each pressed key in a test run"
 description = "For each pressed key the test driver of the library waits twice or more for the process to be idle, in steps of 20 ms, so a key costs about 63 ms of waiting. Every run of the tests now sets, at its start, a wait of the same shape in steps of 5 ms in the place of the idle wait that the application module of the library imported, which only the key press routine reads. A pause that a test asks for, the wait for a screen and the wait for the animator stay those of the library. The new tests time the wait this run set, the shortest of ten so that load cannot shorten it, and fail while it is 15 ms or more, and show that a pause keeps the wait of the library; the test is written first and seen failing before the step is there, by a run the lane makes by hand, since every file of this Task is a test file and the record cannot see it fail. One assert per test. No doc shows any of this.\nFiles it changes:\ntests/conftest.py\ntests/package/test_short_key_wait.py\nRead only: ./conftest.py, ./pyproject.toml\nOut of bounds: the tests of the application, the source of the program, the files of the library, running the real command inside the test process."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_short_key_wait.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/conftest.py, the shorter wait for each pressed key set at the start of every test run"
 created = 2026-12-29 16:43:01+00:00
+started = 2026-12-29 16:44:10+00:00
 
 [[tasks]]
 id = "T-0329"
