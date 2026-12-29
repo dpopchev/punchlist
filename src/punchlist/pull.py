@@ -3,9 +3,10 @@
 The order of the task lists is the user's: a pull keeps it and takes nothing of it from Google.
 A pull keeps the changes made on this machine since the last pull and takes the changes of Google
 for every task and task list not changed here; with nothing new at Google it stores nothing, a
-task or a task list changed on both sides keeps it from storing anything, and asked to go on it
-replaces the store, which then holds no change made here. A store that holds a change and no pull
-to merge it against is refused before Google is read.
+task or a task list changed on both sides keeps it from storing anything and is shown with the
+version of this machine and that of Google, and asked to go on it replaces the store, which then
+holds no change made here. A store that holds a change and no pull to merge it against is refused
+before Google is read.
 """
 
 from collections.abc import Callable, Iterator

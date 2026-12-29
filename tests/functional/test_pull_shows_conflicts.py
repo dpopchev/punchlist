@@ -13,6 +13,7 @@ test reaches Google or opens a browser.
 import subprocess
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
 from google_standin import Google, Punch, machine, serving
@@ -33,10 +34,6 @@ from punchlist.task import Task, TaskStatus, arranged_tasks, task_to_json
 from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
-
-_not_shown_yet = pytest.mark.xfail(
-    reason="S-0061: a pull prints the line of the count alone until its last Task", strict=True
-)
 
 
 def _task(task_id: str, title: str, position: str, parent: str | None = None) -> Task:
@@ -175,15 +172,12 @@ def three_conflicts(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pulle
 
 
 class TestAPullWithThreeConflicts:
-    @_not_shown_yet
     def test_it_shows_each_conflict_with_both_versions(self, three_conflicts: _Pulled) -> None:
         assert three_conflicts.lines()[:-1] == _THREE_CONFLICTS
 
-    @_not_shown_yet
     def test_no_line_of_a_conflict_is_wider_than_80_columns(self, three_conflicts: _Pulled) -> None:
         assert [len(line) <= 80 for line in three_conflicts.lines()[:-1]] == [True] * 11
 
-    @_not_shown_yet
     def test_a_title_too_long_for_its_row_ends_in_the_mark_of_a_cut(
         self, three_conflicts: _Pulled
     ) -> None:
@@ -346,7 +340,6 @@ _WAYS = {
 
 
 class TestEachWayOfAConflict:
-    @_not_shown_yet
     @pytest.mark.parametrize("way", _WAYS.values(), ids=_WAYS.keys())
     def test_it_is_shown_with_both_versions_before_the_line_of_the_count(
         self, way: _Way, tmp_path_factory: pytest.TempPathFactory
@@ -401,3 +394,29 @@ class TestAPullWithNoConflict:
 
     def test_punch_status_lists_the_same_changes_after_the_pull(self, no_conflict: _Pulled) -> None:
         assert no_conflict.status_after == no_conflict.status_before
+
+
+# The README as one line of words, so a phrase reads the same wherever its lines break.
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeSaysHowAPullShowsAConflict:
+    def test_the_three_conflicts_as_example_output(self) -> None:
+        assert " ".join("\n".join(_THREE_CONFLICTS).split()) in _README
+
+    def test_that_a_conflict_is_named_by_the_title_the_last_pull_brought(self) -> None:
+        assert "A conflict is named by the title the last pull brought" in _README
+
+    def test_that_each_line_is_at_most_80_columns_with_a_longer_value_cut(self) -> None:
+        assert "Each line is at most 80 columns, a longer value cut with `\u2026`" in _README
+
+    def test_what_the_three_marks_say(self) -> None:
+        assert (
+            "`~` marks a field that differs, `-` a side that deleted and `+` a task one side holds "
+            "under a task the other side deleted"
+        ) in _README
+
+    def test_in_the_section_on_the_push_that_the_pull_shows_them_and_stores_nothing(self) -> None:
+        assert "the pull stores nothing and shows each conflict with both versions" in _README

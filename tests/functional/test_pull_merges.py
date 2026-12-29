@@ -5,9 +5,10 @@ The real command runs in a subprocess with HOME and every path inside a temporar
 invented store, a token and a client file; the address of the tasks and the address of the renewal
 point at the stand-in on the loopback of `google_standin`, which records every request. A change
 here is made the way the view makes it, with the functions of the store, and a change at Google is
-made in what the stand-in holds before the command runs. Each scenario runs once per class. A task
-or a task list changed on both sides is the next step (S-0051): until it lands such a pull stores
-nothing and says so in one line. No test reaches Google or opens a browser.
+made in what the stand-in holds before the command runs. Each scenario runs once per class. With a
+task or a task list changed on both sides a pull stores nothing and ends with the line that says
+so; how it shows each one before that line is in `test_pull_shows_conflicts`. No test reaches
+Google or opens a browser.
 """
 
 import subprocess
@@ -443,10 +444,10 @@ def both_sides(
 
 
 class TestAPullWithATaskOrATaskListChangedOnBothSides:
-    def test_it_says_in_one_line_that_one_was_changed_on_both_sides(
+    def test_it_ends_with_the_line_that_one_was_changed_on_both_sides(
         self, both_sides: _Pulled
     ) -> None:
-        assert both_sides.pull.stdout == _CONFLICT
+        assert both_sides.pull.stdout.splitlines(keepends=True)[-1] == _CONFLICT
 
     def test_the_exit_status_is_one(self, both_sides: _Pulled) -> None:
         assert both_sides.pull.returncode == 1
@@ -589,8 +590,8 @@ class TestTheReadmeSaysWhatAPullDoesWithTheChangesMadeHere:
     def test_the_line_of_a_pull_that_meets_a_task_changed_on_both_sides(self) -> None:
         assert f"`{_CONFLICT.strip()}`" in _README
 
-    def test_that_this_version_shows_no_conflict_and_lets_no_side_be_chosen(self) -> None:
-        assert "this version does not show them yet nor let a side be chosen" in _README
+    def test_that_this_version_lets_no_side_be_chosen(self) -> None:
+        assert "this version lets no side be chosen yet" in _README
 
     def test_that_the_same_change_on_both_sides_is_no_conflict(self) -> None:
         assert "is no conflict: the pull takes it, and it is no change left to send" in _README
