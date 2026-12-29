@@ -29,9 +29,9 @@ class TestTheNestStep:
     def test_full_task_holds_a_step_that_nests_a_task(self) -> None:
         assert _NEST_TITLE in _titles()
 
-    def test_it_stands_just_after_the_step_that_edits_the_detail(self) -> None:
+    def test_it_stands_just_after_the_step_that_scrolls_the_detail(self) -> None:
         titles = _titles()
-        assert titles[titles.index(_NEST_TITLE) - 1] == "Press i: edit detail"
+        assert titles[titles.index(_NEST_TITLE) - 1] == "Ctrl+d/u/e/y: scroll"
 
     def test_it_stands_just_before_the_step_that_leads_to_empty(self) -> None:
         titles = _titles()

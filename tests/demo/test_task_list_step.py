@@ -9,6 +9,7 @@ pytestmark = pytest.mark.model
 
 _LIST_TITLE = "o, O and dd: a list"
 _KEYS_TITLE = "Press ?: the keys"
+_SCROLL_TITLE = "Ctrl+d/u/e/y: scroll"
 _ARRANGE_KEY = "punchlist:demo:arrange"
 _BEFORE = [
     (
@@ -69,9 +70,9 @@ def _list_notes() -> str:
 
 
 def _kept(store: Store) -> list[tuple[str, list[str]]]:
-    """The task lists of the store with the titles of their tasks, the steps of the list and of
-    the panel of the keys left out."""
-    left_out = (_LIST_TITLE, _KEYS_TITLE)
+    """The task lists of the store with the titles of their tasks, the steps of the list, of the
+    panel of the keys and of the scroll keys left out."""
+    left_out = (_LIST_TITLE, _KEYS_TITLE, _SCROLL_TITLE)
     return [
         (s.task_list.title, [t.title for t in s.tasks if t.title not in left_out])
         for s in store.lists

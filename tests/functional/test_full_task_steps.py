@@ -21,8 +21,8 @@ from punchlist.view_app import ViewApp
 pytestmark = pytest.mark.functional
 
 _TO_TASKS = ["j", "j", "l"]
-_TO_NEXT = [*_TO_TASKS, *["j"] * 9]
-_TO_DONE = [*_TO_TASKS, *["j"] * 10]
+_TO_NEXT = [*_TO_TASKS, *["j"] * 10]
+_TO_DONE = [*_TO_TASKS, *["j"] * 11]
 
 
 def _selected_row(keys: Sequence[str]) -> str:
