@@ -63,3 +63,16 @@ about = [
     "conflict",
     "task-list",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of B-0025 still holds on main, its cause is the one B-0025#1 names, and a fix that keeps the format of the store file exists: its two Tasks T-0310 and T-0311 were filed from the draft of the drafter sonnet-b0025, built and run in a clone of main at 899b257 on 2026-12-29; the coordinator read its report and no patch. The item is not started while S-0061 is: both change the store module. With the real command against the stand-in on main, a task list renamed and then deleted here: the status lists three lines, the push is refused with the line that Google holds 1 change not yet pulled, and the pull is refused as changed on both sides, each with the exit status 1 and no write. The cause: the removal of a task list keeps the title given here, and the count of the changes Google holds compares it with the title Google lists, for the push, the pull and the merge alike. The fix is one expression: the removal keeps the title the last pull brought, and the title the task list holds only where no such title is stored. On the sample: the push prints the lines of the status and that it sent 1 change, exit status 0, one delete and no rename; the pull keeps the 3 changes, exit status 0; a task list renamed and not deleted, deleted and never renamed, or deleted here and renamed at Google behave as on main. Runs: the guard 16 passed and 6 under the mark, the 6 failing with the mark lifted; the second Task 10 failed and 52 passed, then 62 passed; 4683 tests collected on that main and 4711 on the sample; make check landing passed on the sample; ruff, the format check and pyright clean. For the developer to review: the lines of the status and of the push now name such a task list by the title of the last pull, where main prints the title given here; not built, the other way, a new key in the removed entry that keeps both titles. One edge changes: where Google renamed the task list to the very title given here before it was deleted here, main counts no change and deletes it, and the fix counts one and refuses. A store written before the fix that holds a renamed and removed task list stays refused by the push and by the pull, the title of the last pull never having been written: the way on, run by the drafter, is punch pull --force and the deletion made again. One earlier unit test that pins the title held at the removal is rewritten by the second Task. With S-0061: the drafter did not try its patches together with those of S-0061; its two functional tests of a conflict read the last line alone so that the blocks S-0061 prints do not break them, and the merge names a removed task list by the title kept, which after the fix is the title of the last pull, as S-0061 asks. The changes were made with the functions of the store the view calls, never by keys. The drafter proposed no term. Slips of the drafter: files of its clone edited with heredocs of Python and read with cat, sed and grep; its helper scripts kept in the scratchpad."
+noted = 2026-12-29 06:44:18+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "pull",
+    "store",
+    "task-list",
+]
