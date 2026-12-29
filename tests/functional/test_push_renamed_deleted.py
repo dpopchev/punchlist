@@ -5,14 +5,14 @@ exactly what the last pull stored.
 The real command runs in a subprocess with HOME and every path inside a temporary folder, over an
 invented store, a token and a client file; the address of the tasks and the address of the renewal
 point at the stand-in on the loopback of `google_standin`. A change here is made the way the view
-makes it, with the functions of the store. Each scenario runs once per class. The classes that
-hold the fault are marked with `_FAULT` and removed from it by the Task that fixes it; the others
-hold what the command does before and after the fix. No test reaches Google or opens a browser.
+makes it, with the functions of the store. Each scenario runs once per class. No test reaches
+Google or opens a browser.
 """
 
 import subprocess
 from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
 from google_standin import Google, list_path, machine, serving
@@ -29,8 +29,6 @@ from punchlist.task import Task, TaskStatus
 from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
-
-_FAULT = pytest.mark.xfail(strict=True, reason="B-0025: a task list renamed then deleted here")
 
 
 def _task(task_id: str, title: str, position: str) -> Task:
@@ -179,7 +177,6 @@ def renamed_deleted_renamed_there(tmp_path_factory: pytest.TempPathFactory) -> I
     yield from _ran(tmp_path_factory, _renamed_then_deleted(), "Old at Google")
 
 
-@_FAULT
 class TestAPushOfATaskListRenamedThenDeleted:
     def test_it_prints_the_lines_of_punch_status_and_that_it_sent_one_change(
         self, renamed_deleted: _Ran
@@ -201,7 +198,6 @@ class TestAPushOfATaskListRenamedThenDeleted:
         assert renamed_deleted.status_after_push.stdout == _NO_CHANGE
 
 
-@_FAULT
 class TestAPullOfATaskListRenamedThenDeleted:
     def test_it_keeps_the_three_changes_and_ends_with_zero(self, renamed_deleted: _Ran) -> None:
         pull = renamed_deleted.pull
@@ -283,3 +279,16 @@ class TestATaskListRenamedAndDeletedHereWhileGoogleRenamedItToo:
     ) -> None:
         run = renamed_deleted_renamed_there
         assert run.store_after_pull == run.store_before
+
+
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeSaysWhatATaskListRenamedThenDeletedIs:
+    def test_that_it_is_listed_by_the_title_it_had_at_the_last_pull(self) -> None:
+        assert "renamed here and then deleted here is listed by the title it had" in _README
+
+    def test_that_it_is_the_same_one_deletion(self) -> None:
+        assert "is the same one deletion, not a rename Google is told of" in _README

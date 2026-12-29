@@ -460,7 +460,9 @@ in the task list Google made, each as a task added here. A task list renamed her
 title alone, before its tasks, and the store takes the title Google answers. A task list deleted
 here is deleted at Google with one request, after every other change, whatever the tasks it held,
 since the store keeps no id of its tasks to delete them one by one; `punch status` and the dry run
-list it and each of its tasks before it goes, and it counts as one change sent. A task list Google
+list it and each of its tasks before it goes, and it counts as one change sent. A task list
+renamed here and then deleted here is listed by the title it had at the last pull and is the same
+one deletion, not a rename Google is told of. A task list Google
 says is already gone, 404 or 410, is taken as deleted. A task list made here and deleted here again
 before a push sends nothing. The default task list of Google cannot be deleted: a push that would
 delete it reads which task list is the default and is refused before anything is sent, with the one
