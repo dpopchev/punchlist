@@ -251,6 +251,24 @@ class TitleRow(Input):
         self.value = ""
         self.app.set_focus(None)
 
+    def _on_paste(self, event: events.Paste) -> None:
+        """Insert the first line of a paste cut to the room the title has left, at the cursor.
+
+        Input refuses a paste that would pass its limit whole, so the text is cut here first: the
+        selection, if any, gives up its room, and a paste within the limit is taken whole as before.
+        Given to this handler alone, the paste does not reach the handler of Input.
+        """
+        event.stop()
+        event.prevent_default()
+        lines = event.text.splitlines()
+        if not lines:
+            return
+        start, end = sorted(self.selection)
+        room = TITLE_LIMIT - (len(self.value) - (end - start))
+        text = lines[0][: max(room, 0)]
+        if text:
+            self.replace(text, start, end)
+
     async def on_key(self, event: events.Key) -> None:
         """Close the row on Enter, saying the text typed, and on Esc, saying nothing."""
         if event.key not in ("enter", "escape") or not self.is_open:
