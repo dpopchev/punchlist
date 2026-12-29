@@ -38,3 +38,18 @@ about = [
     "push",
     "store",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The conflicts a pull met are settled in the view in a panel over it, opened by the key c, one conflict at a time in the printed form of S-0051#4, with m to keep the version of this machine, t to take the version of Google and u to take a choice back; it is built in two steps, first S-0063, which shows them read only, then S-0052 as titled, the two keys, which waits for S-0063. A pull that meets a conflict keeps what Google lists in a file of its own beside the store, in the format of the store, the store file untouched and its format unchanged; the view finds the conflicts by the merge of the store with that reading and reaches no network; the reading is dropped by every pull that leaves no conflict and by a push before its first write. With the last conflict settled the view merges the other changes of Google from the reading, so a push works at once. Why: the panel shows each of the eight ways of a conflict, where marks on the rows and the versions in the column of the detail, the alternative shown with frames, have no row for a task deleted here, a task added at Google under a task deleted here and a task list deleted here, and cannot hold the printed block in the 29 cells of the detail at 80 columns; in a sample of the second step m and t gave what the options --mine and --theirs give in 22 of 22 cases. Not taken: the columns; the keys of vim for a diff, do and dp with ]c and [c, which share d with dd; a key inside the store file for the reading, which would make a pull with a conflict change the store; merging the other changes of Google at the next pull. Left open, for later: a mark on each row in conflict, an optional third step. The draft of the drafter opus-s0052 of 2026-12-29 stands behind it: eight Tasks of the first step built and run, 4998 tests before and 5129 after, the patches and twelve frames kept on disk beside the checkout. To sequence: S-0060 changes the same section of the readme and the same module of the app. Words the draft needs, none a term: reading -- the task lists and tasks of the account as a pull read them from Google, kept beside the store while a conflict waits; panel -- a screen over the view that shows one thing and is closed by a key. Decided by the developer on 2026-12-29 with the word go, to the options the coordinator showed."
+noted = 2026-12-29 17:20:04+00:00
+side = "project"
+about = [
+    "conflict",
+    "view",
+    "pull",
+    "store",
+]
+supersedes = [
+    "S-0052#1",
+]
