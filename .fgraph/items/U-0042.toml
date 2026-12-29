@@ -32,3 +32,10 @@ text = "The one Task T-0322 of U-0042 was filed from the draft of the drafter ha
 noted = 2026-12-29 09:13:34+00:00
 mark = "open"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0042 handed U-0042 back on 2026-12-29 with its one Task completed at one commit, 80ff950, by the developer's identity and with no attribution; the coordinator read the log of the branch and the whole change, and landed it at 3248235. The test target of the Python layer of the make tree runs pytest with the dist mode that groups by class beside the worker count, its recipe line keeping its tab, and the comment above says why; a new package test reads the recipe make would print and asserts the mode. Its runs: the recorded check 1 failed on the recipe as it was and 1 passed after; make --dry-run test printed the pytest line with the mode; ruff, the format check and pyright clean; make test once with the mode, 4823 passed in 204.55 seconds on a loaded machine, a time that compares with nothing; the gate passed at the landing. The lane counted 4823 tests where the draft counted 4818 on its sample: main had gained the five tests of U-0031 between the two. The landing printed no governed line. The lane proposed no term and reported no finding. Slips of the lane: the temporary folder of its check and of its first dry run on the memory-backed volume; one mistaken wait of its own that failed and changed nothing."
+noted = 2026-12-29 14:44:08+00:00
+mark = "open"
+side = "process"
