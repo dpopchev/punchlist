@@ -19,6 +19,11 @@ depends_on = [
 ]
 amends = "S-0050"
 
+[verified]
+answer = "yes"
+text = "Run by the runner opus-s0061 on 2026-12-29 in a clone of main at 82e64d2, with the real command against the stand-in on 127.0.0.1; the coordinator read two kept files and the runner's report. Invariant 1: on the Given, with one title of 90 characters here, punch pull printed three blocks of eleven lines in the form S-0051#4 keeps, ten of them equal to it word for word and the eleventh differing by its long title alone, cut at 80 columns with the mark of a cut; no line of a block wider than 80. Invariant 2: it then printed the line that counts 3 tasks or task lists and names --force, 187 columns wide and not cut, with the exit status 1; the stand-in saw six reads and no write, the store file kept its checksum, its time and its inode, and punch status listed the same three changes before and after. Invariant 3: each of the eight ways of S-0051#1, alone on a store freshly pulled, printed its block as S-0051#4 gives it, the exit status 1, no write, the store unchanged. Invariant 4: with --force the pull stored 5 task lists and 8 tasks with the exit status 0 and the status then listed no change; with one change here and another at Google and no conflict it stored and said it kept 1 change, exit status 0, the store holding both. make check ended with \"4776 passed in 185.41s\" and \"[DONE] all checks passed\". No traceback in any run. Limits: the ways were run with a title changed, not with the notes, the due date, the status, the parent or the place; the eighth way was not run with the title of the task list changed; one size of the values beyond the cut."
+on = 2026-12-29 07:50:07+00:00
+
 [criterion]
 given = "a store pulled from an account, with a task retitled here and retitled with other notes at Google, a task retitled here and deleted at Google, and a task list renamed on both sides"
 when = "punch pull runs"
