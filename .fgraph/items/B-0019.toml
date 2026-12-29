@@ -1,5 +1,5 @@
 id = "B-0019"
-state = "backlog"
+state = "started"
 title = "An HTTP error with an empty answer is told by its status alone, with no stray colon and dot"
 description = "Filed during S-0055 by the coordinator on 2026-12-28, from the report of the drafter opus-s0055 and again of the lane opus-s0055, neither of which touched it: the function of the HTTP module that reads the answer of a request writes the status, a colon and the text of the answer, so an empty text leaves a colon and a dot. The coordinator has not seen the line itself; the exact text above is as the two agents reported it, and the drafter of this Bug confirms it first with the failing test. It shows in every command that reaches Google, the login, the pull and the push. Left out: any change of the cause of an answer that holds a text, and of the lines around the cause."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 18:48:56+00:00
+started = 2026-12-29 01:27:07+00:00
+agent = "haiku-b0019"
 filed_during = "S-0055"
 
 [criterion]
