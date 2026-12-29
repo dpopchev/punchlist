@@ -19,6 +19,11 @@ depends_on = [
     "S-0002",
 ]
 
+[verified]
+answer = "yes"
+text = "Answered by the word of the developer on 2026-12-29, after his own use of punch login and punch pull against his Google account since 2026-12-28, and by no run of an agent. Invariant 1: he said on 2026-12-28 that a login with a token already stored printed his list titles at once with no link (his answer \"2 yes\"); asked whether a run more than an hour after a login had renewed the token with no link, he answered on 2026-12-29 \"I am happy with punch login and browser behaviour\", which the coordinator reads as his acceptance (decision of the same day on F-0001). Invariant 2, a refresh that Google refuses: answered from the tests with their stand-in for Google, as F-0001#2 decides, and never seen against Google. Limits: no line a command printed was given; that an access part had expired between two of his runs, so that a renewal against Google took place, was not said in words; the answer of Google to a refused refresh is taken as the tests assume it. A run of his that shows otherwise is filed as a Bug."
+on = 2026-12-29 08:21:27+00:00
+
 [criterion]
 given = "a stored token whose access part has expired"
 when = "gtasks runs"
