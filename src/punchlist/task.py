@@ -273,6 +273,19 @@ def _column_siblings(tasks: Sequence[Task], task: Task, *, show_completed: bool)
     return _grouped(_under_parent_of(tasks, task, show_completed=show_completed))
 
 
+def task_above(tasks: Sequence[Task], task: Task) -> Task | None:
+    """The sibling drawn right above `task` in its column, None for the first one of its parent.
+
+    The siblings are those shown with the completed tasks shown, the open ones first, a subtask
+    standing among the subtasks of its parent alone. A task the view hides is placed among them
+    where it would be drawn, and is itself never the one above another.
+    """
+    shown = _under_parent_of(tasks, task, show_completed=True)
+    siblings = _grouped([*(each for each in shown if each.id != task.id), task])
+    place = siblings.index(task)
+    return siblings[place - 1] if place > 0 else None
+
+
 def _moved_tasks(
     tasks: Sequence[Task], index: int, step: int, *, show_completed: bool
 ) -> tuple[Task, ...]:
@@ -810,11 +823,13 @@ class Conflict(StrEnum):
 
 @dataclass(frozen=True)
 class TaskConflict:
-    """One task changed on both sides since the last pull: the way, and its title -- the one it
-    holds here, that of its entry for a task deleted here, that of Google for one added there."""
+    """One task changed on both sides since the last pull: the way, its title -- the one it holds
+    here, that of its entry for a task deleted here, that of Google for one added there -- and its
+    id, the same on both sides and in the base."""
 
     conflict: Conflict
     title: str
+    task_id: str
 
 
 @dataclass(frozen=True)
@@ -897,7 +912,7 @@ def merged_tasks(
             case None:
                 pass
             case Conflict() as conflict:
-                conflicts.append(TaskConflict(conflict, task.title))
+                conflicts.append(TaskConflict(conflict, task.title, task.id))
                 clashing.add(task.id)
             case _Kept() as result:
                 merged.append(result.task)
@@ -913,7 +928,7 @@ def merged_tasks(
         if entry.id in ids or google is None:
             continue
         if _based(google) != entry:
-            conflicts.append(TaskConflict(Conflict.DELETED_HERE, entry.title))
+            conflicts.append(TaskConflict(Conflict.DELETED_HERE, entry.title, entry.id))
             clashing.add(entry.id)
             continue
         kept[entry.id] = entry
@@ -924,7 +939,7 @@ def merged_tasks(
             kept[google.id] = _based(google)
     present = {task.id for task in merged}
     conflicts.extend(
-        TaskConflict(Conflict.PARENT_DELETED, task.title)
+        TaskConflict(Conflict.PARENT_DELETED, task.title, task.id)
         for task in merged
         if task.parent is not None
         and task.parent not in present
