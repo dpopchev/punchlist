@@ -73,3 +73,13 @@ about = [
     "conflict",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The name of the field in a row of a conflict is padded to 9 columns, not to 10 as the prose of S-0051#4 says: the printed lines of S-0051#4 and of the report of the drafter are right and its sentence on the widths is wrong by one, an error of the coordinator in writing it. A row is two spaces, the mark, a space, the name of the field padded to 9 columns, two spaces, the side padded to 12 columns, two spaces, the value, so a value starts after 29 columns; the lane opus-s0061 saw the contradiction on 2026-12-29 and followed the printed lines, which the tests of S-0061 hold. The rest of S-0051#4 stands."
+noted = 2026-12-29 07:39:05+00:00
+side = "project"
+about = [
+    "conflict",
+    "pull",
+]
