@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "U-0016"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0027 on 2026-12-29 in a clone of fc66472 and of its first parent 493dd20, each after make sync; the coordinator read two kept files and the runner's report, and not the whole output of make check. make check at fc66472 ended with \"4628 passed in 277.12s\", \"[DONE] tests passed\" and \"[DONE] all checks passed\", exit status 0. Collected with the marker of the suite: 4627 at 493dd20 and 4628 at fc66472, the one more being the new test of the package, so the earlier tests are the same. Read in the clone: the app of the view imports the enum of after_done from its own module at its line 18; the settings module imports it at its line 37 and uses it once, for its field, at its line 156; each of the nine changed test files imports it from its own module, each quoted with its line; a search of the source and the tests found no import of the enum from the settings module. Limit: the same behavior of punch is held by the suite passing and by the change being import lines alone, not by a run of the real command."
+on = 2026-12-29 05:09:28+00:00
+
 [criterion]
 given = "main with the enum of the two words of after_done in a module of its own, the settings module still holding the name, and the app of the view and nine test files taking the enum from the settings module"
 when = "make check runs"
