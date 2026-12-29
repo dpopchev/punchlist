@@ -23,7 +23,7 @@ def _task(id: str, position: str) -> Task:
 
 _STORE = Store((StoredList(TaskList("l1", "Trips", ""), (_task("a", "1"), _task("b", "2"))),))
 _SYNC_LINE = "Local only: no sync is set up."
-_UNSAVED_LINE = "The change could not be saved: disk full. The store is as it was."
+_UNSAVED_LINE = "Change not saved, the store is as it was: disk full."
 
 
 @dataclass(frozen=True)

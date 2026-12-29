@@ -22,9 +22,6 @@ from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
 
-_NOT_YET = pytest.mark.xfail(
-    strict=True, reason="S-0059: the line of a failed save ends with those words"
-)
 _FIRST_WORDS = "Change not saved, the store is as it was: "
 _CAUSE = "[Errno 21] Is a directory: "
 _ROW_CELLS = 78
@@ -70,7 +67,6 @@ def _scenario(folder: Path, width: int) -> _Seen:
     return _Seen(line, staged, before, path.read_bytes())
 
 
-@_NOT_YET
 class TestTheLineSaysFirstWhatHappenedToTheStore:
     def test_at_80_columns_it_starts_with_both_facts(self, tmp_path: Path) -> None:
         assert _scenario(tmp_path, 80).line.startswith(_FIRST_WORDS)

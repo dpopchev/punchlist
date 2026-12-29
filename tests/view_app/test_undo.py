@@ -29,7 +29,7 @@ _STORE = Store(
     )
 )
 _SYNC_LINE = "Local only: no sync is set up."
-_UNSAVED_LINE = "The change could not be saved: disk full. The store is as it was."
+_UNSAVED_LINE = "Change not saved, the store is as it was: disk full."
 _TO_A = ["l"]
 
 
