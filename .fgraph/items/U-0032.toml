@@ -17,3 +17,13 @@ filed_during = "S-0050"
 given = "a clone of main after make sync, with S-0050 landed"
 when = "make check runs"
 then = "it passes, and each functional test of an undo that today asserts that the pull is not refused asserts instead a fact that fails when the undo leaves the change in the store, as the count of the changes made here being 0"
+
+[[tasks]]
+id = "T-0319"
+state = "backlog"
+title = "Rewrite the undo test that reads the refusal of the pull"
+description = "The functional tests of the undo: the test that the pull is not refused after an undo reads a refusal that no pull makes any more for a store a pull left, so it passes whether or not the undo took the change back. It asserts instead that the count of the changes made here is 0 after the undo, which fails when the undo leaves the change in the store. The test is renamed to say that the undo leaves no change for the pull, and the import of the refusal function is dropped with it. One assert per test; the other tests of the file stand as they are. The lane shows the test bites: with the undo of the model of the view made to save nothing, in its worktree and taken back before the commit, the rewritten test fails.\nFiles it changes:\ntests/functional/test_undo.py\nOut of bounds: the source of the view, of the pull and of the store, the other functional tests of the task lists and of the subtasks, and every other test."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_undo.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_undo.py, its test of the pull after an undo asserting that no change made here is left"
+created = 2026-12-29 08:35:35+00:00
