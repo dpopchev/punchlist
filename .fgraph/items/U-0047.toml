@@ -1,0 +1,14 @@
+id = "U-0047"
+state = "backlog"
+title = "Cut the time the view of punch takes to answer a key to under 50 ms"
+description = "Asked by the developer on 2026-12-29: put an Upkeep to make the view more snappy, it feels laggy now. No measure exists yet: the baseline of the title is not known, and the two targets, 50 ms for a key and half a second for the first frame, are the proposal of the coordinator, which the developer reviews once a profile gives the numbers of today; the title then takes the form cut from the baseline to the target. A profile is made first, by one subagent that changes nothing: where the time goes at the start, whether through uv or the installed command, at a key that moves the selection and at a key that saves, on a small store and on one of the size of the Given. What of it the item takes, and whether it is cut into steps, follows the profile. Not known either: which of the three the developer feels as slow, asked of him. No behavior changes: every key does what it does today. Left out: the speed of the tests, which U-0042 to U-0045 hold, and the time a pull or a push takes against Google."
+about = [
+    "view",
+]
+complexity = "medium"
+created = 2026-12-29 08:44:11+00:00
+
+[criterion]
+given = "a store of the size of a real account, 20 task lists of 100 tasks each, in a terminal of 110 by 40"
+when = "punch runs and a key that moves the selection, j, k, h or l, or a key that changes a task, x, is pressed"
+then = "the frame that answers the key is drawn within 50 ms of the key, and the view draws its first frame within half a second of the start of the installed command, every key doing what it does today"
