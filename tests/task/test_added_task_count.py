@@ -7,7 +7,7 @@ from punchlist.task import (
     TaskStatus,
     added_tasks,
     based_tasks,
-    changed_task_count,
+    task_changes,
     toggled_tasks,
 )
 
@@ -27,32 +27,32 @@ _TASKS = (_task("a", "10"), _task("b", "20", done=True), _task("c", "30"), _task
 class TestATaskAddedHere:
     def test_two_tasks_with_no_entry_count_two(self) -> None:
         tasks = (*_TASKS, _task("y", "98"), _task("z", "99"))
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 2
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 2
 
     def test_a_task_with_no_entry_marked_done_counts_one(self) -> None:
         tasks = toggled_tasks((*_TASKS, _task("z", "99")), 3)
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 1
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 1
 
     def test_a_task_with_no_entry_marked_and_unmarked_again_counts_one(self) -> None:
         tasks = toggled_tasks(toggled_tasks((*_TASKS, _task("z", "99")), 3), 4)
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 1
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 1
 
     def test_a_task_with_no_entry_and_a_task_marked_count_two(self) -> None:
         tasks = toggled_tasks((*_TASKS, _task("z", "99")), 0)
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 2
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 2
 
     def test_a_task_added_beside_another_counts_one(self) -> None:
         tasks = added_tasks(_TASKS, 0, title="New", task_id="n", below=True)
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 1
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 1
 
     def test_a_task_added_beside_another_moves_no_other_one(self) -> None:
         tasks = added_tasks(_TASKS, 0, title="New", task_id="n", below=False)
-        assert changed_task_count(tasks[:-1], based_tasks(_TASKS)) == 0
+        assert len(task_changes(tasks[:-1], based_tasks(_TASKS))) == 0
 
     def test_a_task_added_in_a_task_list_with_no_base_counts_none(self) -> None:
         tasks = added_tasks(_TASKS, 0, title="New", task_id="n", below=True)
-        assert changed_task_count(tasks, None) == 0
+        assert len(task_changes(tasks, None)) == 0
 
     def test_a_task_added_in_a_task_list_that_held_none_counts_one(self) -> None:
         tasks = added_tasks((), 0, title="New", task_id="n", below=True)
-        assert changed_task_count(tasks, ()) == 1
+        assert len(task_changes(tasks, ())) == 1

@@ -11,7 +11,7 @@ from punchlist.task import (
     base_task_from_json,
     base_task_to_json,
     based_tasks,
-    changed_task_count,
+    task_changes,
 )
 
 pytestmark = pytest.mark.model
@@ -80,7 +80,7 @@ class TestAnEntryWrittenBefore:
 
     def test_it_counts_no_change(self) -> None:
         entry = base_task_from_json(_KEYS, _HELD)
-        assert changed_task_count(_TASKS[:1], (entry,)) == 0
+        assert len(task_changes(_TASKS[:1], (entry,))) == 0
 
 
 class TestARefusedEntry:
@@ -97,28 +97,28 @@ class TestARefusedEntry:
 
 class TestTheCountOfTheNotesAndTheDueDatesChanged:
     def test_notes_changed_count_one(self) -> None:
-        assert changed_task_count(_changed(0, notes="Other"), based_tasks(_TASKS)) == 1
+        assert len(task_changes(_changed(0, notes="Other"), based_tasks(_TASKS))) == 1
 
     def test_notes_given_to_a_task_with_none_count_one(self) -> None:
-        assert changed_task_count(_changed(1, notes="New"), based_tasks(_TASKS)) == 1
+        assert len(task_changes(_changed(1, notes="New"), based_tasks(_TASKS))) == 1
 
     def test_notes_changed_back_count_none(self) -> None:
         tasks = _changed(0, notes="First\nSecond")
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 0
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 0
 
     def test_a_due_date_changed_counts_one(self) -> None:
         tasks = _changed(0, due="2027-02-01T00:00:00.000Z")
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 1
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 1
 
     def test_a_due_date_taken_away_counts_one(self) -> None:
-        assert changed_task_count(_changed(0, due=None), based_tasks(_TASKS)) == 1
+        assert len(task_changes(_changed(0, due=None), based_tasks(_TASKS))) == 1
 
     def test_a_due_date_given_back_counts_none(self) -> None:
-        assert changed_task_count(_changed(0, due=_DUE), based_tasks(_TASKS)) == 0
+        assert len(task_changes(_changed(0, due=_DUE), based_tasks(_TASKS))) == 0
 
     def test_notes_and_a_due_date_of_one_task_count_one(self) -> None:
         tasks = tuple(replace(task, notes="x", due=None) for task in _TASKS[:1]) + _TASKS[1:]
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 1
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 1
 
     def test_notes_changed_with_no_base_count_none(self) -> None:
-        assert changed_task_count(_changed(0, notes="Other"), None) == 0
+        assert len(task_changes(_changed(0, notes="Other"), None)) == 0

@@ -8,7 +8,6 @@ from punchlist.task import (
     TaskChange,
     TaskStatus,
     based_tasks,
-    changed_task_count,
     moved_down_tasks,
     removed_tasks,
     retitled_tasks,
@@ -103,4 +102,4 @@ class TestNoChange:
 class TestTheCount:
     def test_it_is_the_number_of_the_changes(self) -> None:
         tasks = removed_tasks(toggled_tasks((*_TASKS, _NEW), 0), 1)
-        assert changed_task_count(tasks, _BASE) == len(task_changes(tasks, _BASE))
+        assert len(task_changes(tasks, _BASE)) == 3

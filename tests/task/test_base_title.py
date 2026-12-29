@@ -12,7 +12,7 @@ from punchlist.task import (
     base_task_from_json,
     base_task_to_json,
     based_tasks,
-    changed_task_count,
+    task_changes,
 )
 
 pytestmark = pytest.mark.model
@@ -68,23 +68,23 @@ class TestAnEntryWithNoTitle:
 
 class TestTheCountOfTheTitlesChanged:
     def test_a_title_changed_counts_one(self) -> None:
-        assert changed_task_count(_retitled(_TASKS, 0, "Zed"), based_tasks(_TASKS)) == 1
+        assert len(task_changes(_retitled(_TASKS, 0, "Zed"), based_tasks(_TASKS))) == 1
 
     def test_two_titles_changed_count_two(self) -> None:
         tasks = _retitled(_retitled(_TASKS, 0, "Zed"), 1, "Yak")
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 2
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 2
 
     def test_a_title_changed_and_changed_back_counts_none(self) -> None:
         tasks = _retitled(_retitled(_TASKS, 0, "Zed"), 0, "Alpha")
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 0
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 0
 
     def test_a_task_added_counts_one_whatever_its_title(self) -> None:
         tasks = (*_TASKS, _task("n", "New"))
-        assert changed_task_count(_retitled(tasks, 2, "Newer"), based_tasks(_TASKS)) == 1
+        assert len(task_changes(_retitled(tasks, 2, "Newer"), based_tasks(_TASKS))) == 1
 
     def test_a_title_changed_with_no_base_counts_none(self) -> None:
-        assert changed_task_count(_retitled(_TASKS, 0, "Zed"), None) == 0
+        assert len(task_changes(_retitled(_TASKS, 0, "Zed"), None)) == 0
 
     def test_a_task_marked_done_and_retitled_counts_one(self) -> None:
         done = replace(_TASKS[0], title="Zed", status=TaskStatus.COMPLETED)
-        assert changed_task_count((done, _TASKS[1]), based_tasks(_TASKS)) == 1
+        assert len(task_changes((done, _TASKS[1]), based_tasks(_TASKS))) == 1

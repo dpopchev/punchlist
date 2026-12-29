@@ -19,12 +19,15 @@ then = "it says in one line that 2 changes made on this machine are kept, as tod
 
 [[tasks]]
 id = "T-0289"
-state = "backlog"
+state = "completed"
 title = "Remove the counter of the changed tasks from the task module"
 description = "The task module defines a function that counts the changes of a task list, changed_task_count, and no source module calls it: the store counts its changes as the list of them, through task_changes. Seven test modules call it, forty-seven times in all, and nothing else does. This Task removes the function from the task module and moves each of those calls to task_changes, so that a count is the length of the list of the changes over the same arguments; every test keeps its name and its class, and none is removed. The one test that compared the counter with the length of the list now asserts the number of the changes its tasks give. It adds one test that the task module holds no name changed_task_count, which fails while the function is there. Without the moved calls the seven test modules fail at collection. No printed line changes, and no doc shows the text of one. Nothing changes what a change is, of a pull or of a status.\nFiles it changes:\nsrc/punchlist/task.py\ntests/package/test_no_changed_task_count.py\ntests/task/test_added_task_count.py\ntests/task/test_base_notes_due.py\ntests/task/test_base_title.py\ntests/task/test_changed_tasks.py\ntests/task/test_completed_below.py\ntests/task/test_removed_task_count.py\ntests/task/test_task_changes.py\nRead only: src/punchlist/store.py\nOut of bounds: what a change is, what a pull or a status is, and the list of the changes the store keeps."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_no_changed_task_count.py tests/task/test_added_task_count.py tests/task/test_base_notes_due.py tests/task/test_base_title.py tests/task/test_changed_tasks.py tests/task/test_completed_below.py tests/task/test_removed_task_count.py tests/task/test_task_changes.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py holds no function named changed_task_count, and every test that called it counts the changes through task_changes, none removed"
 created = 2026-12-29 03:18:04+00:00
+started = 2026-12-29 06:07:20+00:00
+completed = 2026-12-29 06:34:44+00:00
+commit = "708260f6c3e460242c3d058b3866ea0242cdc87d"
 
 [[knowledge]]
 kind = "finding"
