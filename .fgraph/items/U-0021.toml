@@ -48,6 +48,15 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 expected_output = "./.env.example, the lines that name PUNCHLIST_AFTER_DONE with its two values and its shipped value"
 created = 2026-12-29 02:24:01+00:00
 
+[[tasks]]
+id = "T-0286"
+state = "backlog"
+title = "Say in the docstrings of the task module that a task not shown is never reached"
+description = "Changes the docstrings of the functions that change a task by its row, in the module of the task, so that each says a task not shown is never reached, is never a sibling in a move, or is never the task above, as the function means it. Seven sentences change, one per function: the move of a task among its siblings, the status, the title, the notes, the due date, the removal, and the making of a subtask. The word hidden stays where it means the mark Google sets, and the sentences on the tasks below a task stay as they are. No code, name or behavior changes. The new test file reads the docstrings of the module from its source text, the private functions included, with the words of each joined, since a test imports no private name of a module; it holds seven tests that each name the phrase their function must say, and one that no docstring says a hidden task is never reached; all eight fail before the change. No earlier test fails under the change.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_docstring_not_shown.py\nOut of bounds: every function body, the docstrings on the tasks below a task, the sentence that says a task opened again is as at Google, the rest of the module, every other module, the readme and the example environment file."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_docstring_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/task.py, the docstrings of the changes of a task say that a task not shown is never reached, and none says that of a hidden task"
+created = 2026-12-29 02:24:10+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Two things for the drafter of U-0021 to read since S-0053 landed at d89f315 on 2026-12-29. The sentences U-0021 was filed over changed: a subtask whose parent is not shown no longer stands alone at the top level, the subtasks of such a parent stand together at its place (S-0053#2), and the README and the docstrings of the outline and of the module of the task already say so; the draft starts from main as it is and says what is left of U-0021. And the docstring of the tests of the model that S-0053 added names parents a, b and c where the file holds one parent, seen by the lane sonnet-s0053 and not changed: the drafter says whether U-0021 takes it or it is filed apart."
