@@ -23,3 +23,13 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/test_push.py runs the dry run against the shared stand-in and holds no server of its own"
 created = 2026-12-29 03:50:33+00:00
+
+[[tasks]]
+id = "T-0291"
+state = "backlog"
+title = "Remove the stand-in method that no test calls"
+description = "The shared stand-in of the functional tests of the push keeps one method that no test calls: the listing of the requests of one method, which only the method of the PATCH requests calls. This Task folds that listing into the method of the PATCH requests, which answers the same paths, so the stand-in holds no public method that no test calls. This is the last Task of the item, so it also names the dry run module that the first Task changed, so that a gate failure in it is fixed and committed here. It changes test code alone; its check passes on main as it is.\nFiles it changes:\ntests/functional/google_standin.py\ntests/functional/test_push.py\nRead only: tests/functional/test_push_adds_deletes.py, tests/functional/test_push_empty_failure.py, tests/functional/test_push_error_object.py, tests/functional/test_push_lists.py, tests/functional/test_push_moves.py, tests/functional/test_push_sends.py, tests/functional/test_push_stop_between_adds.py, tests/functional/test_pull_merges.py\nOut of bounds: the product code, the attributes and constants of the stand-in that no test reads, the option that renumbers positions and its fields, the fake of the push repeated in the unit tests of the run, and the status and pull functional files."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push.py tests/functional/test_push_adds_deletes.py tests/functional/test_push_empty_failure.py tests/functional/test_push_error_object.py tests/functional/test_push_lists.py tests/functional/test_push_moves.py tests/functional/test_push_sends.py tests/functional/test_push_stop_between_adds.py tests/functional/test_pull_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/google_standin.py holds no public method that no test calls"
+created = 2026-12-29 03:50:42+00:00
