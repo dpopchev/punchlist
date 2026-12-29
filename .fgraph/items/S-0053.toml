@@ -17,6 +17,11 @@ commit = "d89f315"
 filed_during = "S-0047"
 amends = "S-0020"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0053 on 2026-12-29 with the real punch in tmux at 80 by 24 in a clone of d89f315 and, for the before, a clone of its first parent, on an invented store written through the store module; the coordinator read the kept frames of the run of the When and of the second extra run. Given: one task list with Alpha, Parent, Bravo and Quebec at the positions 100, 200, 300 and 400, Sub one at 150 and Sub two at 350 under Parent, Sub three under Quebec, and the setting show_completed false. When, the keys l, j, x and q: the column of the tasks before x reads Alpha, Parent with its two subtasks indented, Bravo, Quebec with Sub three indented; after x it reads Alpha, Sub one, Sub two, Bravo, Quebec, Sub three indented, the two subtasks together in their order and not indented, no row of Parent, Sub one selected and named on the bottom edge; exit 0; the store after q holds Parent completed and both subtasks with Parent as their parent at the positions 150 and 350, every other task as it was. Extra runs: after x, j and K the column reads Alpha, Sub two, Sub one, Bravo, Quebec and the store holds the positions of the two subtasks exchanged and every other position as it was; with completed tasks shown and Parent open and marked hidden by Google, Sub two completed, the first frame reads Alpha, Sub one, Sub two marked done, Bravo, Quebec, the group at the place of Parent with a row marked done among the open tasks; at the parent commit the same keys leave Alpha, Sub one, Bravo, Sub two, the two subtasks apart. No Traceback. A slip of the runner: a folder made with an unquoted pattern briefly touched the folder of another agent under the shared scratch folder, where it removed nothing."
+on = 2026-12-29 02:12:07+00:00
+
 [criterion]
 given = "a store with a task list that holds, between two other top-level tasks, an open task with two open subtasks, and the setting show_completed at false"
 when = "punch runs and x is pressed on the task with the two subtasks"
