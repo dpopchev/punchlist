@@ -5,7 +5,7 @@ description = "Reported by the drafter sonnet-s0057 and by the lane sonnet-s0057
 about = [
     "push",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-28 21:35:08+00:00
 depends_on = [
     "S-0057",
