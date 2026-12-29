@@ -48,13 +48,14 @@ commit = "52ab83e2cc8e376b35509a1a228268a53de3be8f"
 
 [[tasks]]
 id = "T-0321"
-state = "backlog"
+state = "started"
 title = "Rewrite the subtask undo test that reads the refusal of the pull"
 description = "The functional tests of the subtasks, the keys that make a task a subtask and back: the test that the pull is not refused after an undo reads a refusal that no pull makes any more for a store a pull left. It asserts instead that the count of the changes made here is 0 after the undo, which fails when the undo leaves the change in the store. The test is renamed to say that the undo leaves no change for the pull, and the import of the refusal function is dropped with it. One assert per test; the other tests of the file stand as they are. The lane shows the test bites, as in the Tasks before. As the last Task of the work item it lists the files of the earlier Tasks too, and a failure of the gate in one of them is fixed and committed here.\nFiles it changes:\ntests/functional/test_nest_task.py\ntests/functional/test_undo.py\ntests/functional/test_edit_task_lists.py\nOut of bounds: the source of the view, of the pull and of the store, and every other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_nest_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_nest_task.py, its test of the pull after an undo of a subtask asserting that no change made here is left"
 created = 2026-12-29 08:35:53+00:00
+started = 2026-12-29 08:52:02+00:00
 
 [[knowledge]]
 kind = "finding"
