@@ -1,5 +1,5 @@
 id = "U-0027"
-state = "backlog"
+state = "started"
 title = "The app of the view and the tests take the enum of after_done from its own module"
 description = "Left by U-0016 on purpose, its Then being of the view module alone, and filed by the coordinator on 2026-12-28 from the hand-back of the lane haiku-u0016: the app of the view takes one name from the settings module, the enum, and nine test files do the same, through the name the settings module keeps. A name is then taken from a module that is not its home. No behavior of the program changes. Left out: the setting, its values, and the enum of the log level, which stays in the settings module."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 21:54:56+00:00
+started = 2026-12-29 04:46:17+00:00
+agent = "haiku-u0027"
 depends_on = [
     "U-0016",
 ]
