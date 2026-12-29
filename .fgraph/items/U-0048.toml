@@ -1,0 +1,19 @@
+id = "U-0048"
+state = "backlog"
+title = "The settling of the conflicts of a pull ends with an error, never without end, when a conflict stays one after it is settled"
+description = "Seen by the coordinator on 2026-12-29 in the change of the branch of S-0051, a reading and no run: the function that settles every conflict makes the merge again in a loop until it finds none, and its docstring says a task or a task list settled is not changed on both sides again, so this ends. Nothing in the code holds that: a way of a conflict that the settling of one conflict does not take away, such as one a later item adds to the merge, would make the command run without end with the store untouched. The lane settled 20000 made stores with both sides and each ended, so no case is known today. The step makes the claim a check: a conflict seen again after it was settled stops the function with an error, which the run of the pull gives as one line. No behavior a person sees changes while the claim holds. Left out: the merge itself and the lines of a conflict."
+about = [
+    "conflict",
+    "pull",
+]
+complexity = "low"
+created = 2026-12-29 15:20:44+00:00
+depends_on = [
+    "S-0051",
+]
+filed_during = "S-0051"
+
+[criterion]
+given = "a store pulled from an account with a task changed on both sides, and a stand-in for Google on this machine"
+when = "punch pull --mine runs"
+then = "every conflict is settled and the store is saved with the exit status 0, as today, and the function that settles them stops with an error that names the conflict where the merge still gives a conflict it has settled before, a unit test holding it with a fake merge that never ends"
