@@ -54,13 +54,15 @@ commit = "c050260d6e5fba31f5a290728c4685c61a9def0a"
 
 [[tasks]]
 id = "T-0306"
-state = "started"
+state = "completed"
 title = "Add the ids of the task list and the task to a merge conflict"
 description = "Give the conflict of a merge of the store the id of its task list and the id of its task, none for a conflict of a task list. The merge of the store sets them from the task conflicts and for a task list renamed or deleted on one side. The docstring of the merge says each conflict names the ids. The tests of the merge of the store that build a conflict give it the ids; they are rewritten first and seen failing.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_merged_store.py\nRead only: src/punchlist/task.py, src/punchlist/pull.py\nOut of bounds: the merge of the tasks, the pull and the printing of a conflict."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_merged_store.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, a merge conflict holding the id of its task list and the id of its task"
 created = 2026-12-29 06:08:36+00:00
 started = 2026-12-29 06:50:39+00:00
+completed = 2026-12-29 06:52:29+00:00
+commit = "77b453f8f37b0f4cb53b5adf61845dcc8b5b232e"
 
 [[tasks]]
 id = "T-0307"
