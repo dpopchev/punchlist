@@ -10,7 +10,7 @@ created = 2026-12-28 18:48:56+00:00
 filed_during = "S-0055"
 
 [criterion]
-observed = "A request that the server answers with the status 500 and an empty body gives the cause \"HTTP 500: .\" in the one line of the command that made it, as in \"Push stopped: 0 changes sent, 1 not sent, the first of them ~ Alpha (Errands): HTTP 500: .. Run punch push again to send the rest.\"; exit status 1, no file changed."
+observed = "A request that the server answers with the status 500 and an empty body gives the cause \"HTTP 500: \", the status, a colon and a space with no text after them, and the command that made it adds its own dot, as in \"Push stopped: 2 changes sent, 3 not sent, the first of them ~ Charlie (Errands): HTTP 500: . Run punch push again to send the rest.\"; exit status 1, no file changed. Seen on 2026-12-29 by the drafter haiku-b0019 with a test of the HTTP module against a server on the loopback and with the real punch push against the stand-in of the functional tests; a line with no dot of its own, as that of a renewal of the login that failed, ends with the colon and the space."
 expected = "The same request gives the cause \"HTTP 500\", with nothing after the status, in the same one line; exit status 1, no file changed. An answer with a text keeps the cause as today, \"HTTP 500: Backend Error\"."
 steps = "The steps cannot be written as commands from an empty repository: the defect shows only against a server that answers a request with an error status and an empty body, and no command of punch makes one. A test reproduces it: a server on the loopback that answers 500 with no body, and the effect of the HTTP module that gets JSON called on its address; the text of the error it raises is the observed."
-seen_on = "471fdea"
+seen_on = "c3ea13d"
