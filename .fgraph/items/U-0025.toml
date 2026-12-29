@@ -33,3 +33,13 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/google_standin.py holds no public method that no test calls"
 created = 2026-12-29 03:50:42+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The dry run is the one functional file of the push that still serves a server of its own, and the two guard Tasks T-0290 and T-0291 of U-0025 were filed from the draft of the drafter haiku-u0025, made in a clone of main at f32f6ae on 2026-12-29; the coordinator read its report and no patch. On main seven functional files of the push and the functional file of the merging pull share the stand-in module; the file of the dry run keeps a server class, a handler and a function that serves it. Of the public methods of the shared stand-in one alone is called by no test, the listing of the requests of one method, which only the listing of the PATCH requests calls. Both Tasks are guards: every file they change is a test file or the test helper, so no check can fail before the change, and the count of tests stays, 255 in the nine files, 35 in the file of the dry run and 4617 in the suite before and after; make check landing passed on the sample. The first Task moves the dry run onto the shared stand-in, which gains one option, a read that fails, since its writes alone could fail; the second folds the uncalled method into its one caller. What proves the criterion at the landing: the gate with the same count, and a reader's check that the file of the dry run defines no server and the stand-in no such method; no test can assert that a helper holds no uncalled method. The description of the item is stale in its counts: eight files share the helper, not two. Found and filed in the same turn: the functional file of the status keeps a server of its own, the stand-in holds an option that renumbers positions which no test uses, and the fake of what a push sent stands in four unit test files of the run, not two. Left for the developer to review: the attributes and constants of the stand-in that no test reads, which are no methods; the check of each Task runs nine files, about three minutes. Words that are no term: stand-in, dry run, functional test. Slips of the drafter: sed and cat on files it could read with the Read tool; one state run with a pytest flag of its own."
+noted = 2026-12-29 03:50:52+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+]
