@@ -1,5 +1,5 @@
 id = "B-0020"
-state = "backlog"
+state = "started"
 title = "The cause of an error that Google answers as JSON is the message of that error, not its raw JSON"
 description = "Filed during S-0055 by the coordinator on 2026-12-28, from the criterion run of the runner opus-s0055 on main at 0ab6adf, whose stand-in answered a failing write as Google answers one, with the JSON of an error; the stand-ins of the lane and of the tests answer a plain text, so no test shows it. The function of the HTTP module that reads the answer of a request gives the whole text of the answer as the cause, so the login, the pull and the push all print the raw JSON of an error of Google. It meets B-0019, the cause of an empty answer, in the same function: the two may be drafted together and stay two items. Left out: any change of the status in the cause, of the lines around it, and of the answer of the token endpoint, whose errors have another shape."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 18:57:42+00:00
+started = 2026-12-29 01:54:27+00:00
+agent = "haiku-b0020"
 filed_during = "S-0055"
 
 [criterion]
