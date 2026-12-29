@@ -26,3 +26,14 @@ description = "The app of the view takes the enum of the two words of the settin
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_after_done_taken_from_its_own_module.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "tests/package/test_after_done_taken_from_its_own_module.py, the one test that reads the package and the tests and passes only when no file takes the enum of after_done from the settings module"
 created = 2026-12-29 04:46:05+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0027 holds on main and its one Task T-0294 was filed from the draft of the drafter haiku-u0027, made in a clone of main at 4b1aceb on 2026-12-29 with the sample built and run; the coordinator read its report and no patch. Ten files import the enum of the two words of after_done from the settings module: the app of the view at its line 18 and nine test files, of the settings, of the functional tests, of the view and of the app of the view; none reaches the name another way. The enum is defined in its own module, the module of the view already takes it from there, and the settings module imports it for its own field alone, with no list of exported names and no comment that says the name is offered; no standing line governs the three source files. The Task is one and no guard: a new test of the package reads the from-imports of the source and of the tests through the syntax tree and asserts that none takes the enum from the settings module; with the test files of the Task on main and the app unchanged it printed 1 failed, naming the app of the view alone, and after the change 1 passed. On the sample 4627 tests were collected before and 4628 after, no earlier test failed, and make check landing passed with 4628 tests; the format check and pyright clean. The settings module, the module of the view and the readme change nothing. For the developer to review: the new test sees the from-import form alone, as the test U-0016 left does, so an import of the whole settings module followed by the name would pass unseen; the test file of the settings itself now takes the enum from its own module too, as the criterion says every test. Seen and left: show_completed is a plain truth value and no enum, so nothing beside after_done is to move. Words that are no term: enum, app, module. Slips of the drafter: an awk on the output of a search in its clone, and git add -N there."
+noted = 2026-12-29 04:46:14+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "setting",
+]
