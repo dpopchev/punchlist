@@ -99,18 +99,20 @@ class StoredList:
 @dataclass(frozen=True)
 class RemovedList:
     """A task list the last pull brought and this machine removed since: its id, the number of
-    tasks its base held, its title and the titles of those tasks.
+    tasks its base held, its title, the titles of those tasks and that base.
 
-    Nothing else of it is kept, since the pull that goes on brings it back whole; the count is what
-    the removal replaces, so it is told to the user before that pull, and the titles are what the
-    list of the changes names. An empty title and fewer titles than the count are what a store
-    wrote before the titles were kept reads as.
+    Its tasks are not kept, since the pull that goes on brings them back whole; the count is what
+    the removal replaces, so it is told to the user before that pull, the titles are what the list
+    of the changes names and the base is what the tasks Google lists are held against. An empty
+    title and fewer titles than the count are what a store wrote before the titles were kept reads
+    as, and no base is what one wrote before the base was kept reads as.
     """
 
     id: str
     task_count: int
     title: str = ""
     task_titles: tuple[str, ...] = ()
+    base: tuple[BaseTask, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -546,12 +548,13 @@ def with_removed_list(store: Store, list_index: int) -> Store:
     """The store with the task list at `list_index` removed, with its tasks.
 
     A task list a pull wrote is remembered as removed, with the number of tasks its base held, its
-    title and their titles, so the guard of the pull counts it and each task of it and the list of
-    the changes names them; one made on this machine and one a pull never wrote leave no trace. The
-    title kept is the base title, the one of the last pull, whatever the task list was renamed to
-    here since, so a task list renamed and removed here is not read as one Google renamed; where no
-    base title is stored it is the title the task list holds. The order of the other task lists is
-    kept. An index that is not there gives the store as it is, the very same object.
+    title, their titles and that base, so the guard of the pull counts it and each task of it, the
+    list of the changes names them and the base can be compared with what Google lists; one made
+    on this machine and one a pull never wrote leave no trace. The title kept is the base title,
+    the one of the last pull, whatever the task list was renamed to here since, so a task list
+    renamed and removed here is not read as one Google renamed; where no base title is stored it
+    is the title the task list holds. The order of the other task lists is kept. An index that is
+    not there gives the store as it is, the very same object.
     """
     if not 0 <= list_index < store.list_count:
         return store
@@ -565,6 +568,7 @@ def with_removed_list(store: Store, list_index: int) -> Store:
                 len(stored.base),
                 stored.task_list.title if stored.base_title is None else stored.base_title,
                 tuple(entry.title for entry in stored.base),
+                stored.base,
             ),
         )
     )
@@ -978,7 +982,8 @@ def store_to_text(store: Store) -> str:
     A task list that holds a base writes it as the key base after its tasks, and a base title as
     the key base_title after it, null for one made on this machine; one with none writes no such
     key. The task lists removed here are the key removed, written only when there are some, each
-    with its id, its number of tasks, its title and the titles of its tasks.
+    with its id, its number of tasks, its title, the titles of its tasks and, where one is held,
+    its base under the key base.
     """
     document: dict[str, object] = {
         "format": _FORMAT,
@@ -1009,6 +1014,11 @@ def store_to_text(store: Store) -> str:
                         "tasks": gone.task_count,
                         "title": gone.title,
                         "task_titles": list(gone.task_titles),
+                        **(
+                            {}
+                            if gone.base is None
+                            else {"base": [base_task_to_json(entry) for entry in gone.base]}
+                        ),
                     }
                     for gone in store.removed
                 ]
@@ -1072,9 +1082,10 @@ def _removed_from_json(raw: object) -> tuple[RemovedList, ...]:
     """The task lists removed here of a store's JSON; none for no key removed.
 
     Raises StoreError for a key that is no list, an entry that is no object, has no id or holds
-    a number of tasks that is no whole number from 0 up, a title that is no text or task titles
-    that are no list of texts; an entry with no title and no task titles, as a store wrote it
-    before they were kept, reads an empty title and none.
+    a number of tasks that is no whole number from 0 up, a title that is no text, task titles
+    that are no list of texts or a base that is no list; an entry of a base it refuses raises
+    TaskError. An entry with no title and no task titles, as a store wrote it before they were
+    kept, reads an empty title and none, and one with no base reads none.
     """
     if raw is None:
         return ()
@@ -1094,7 +1105,8 @@ def _removed_from_json(raw: object) -> tuple[RemovedList, ...]:
             raise StoreError("a removed task list of the store has a title that is no text")
         if not isinstance(titles, list) or not all(isinstance(each, str) for each in titles):
             raise StoreError("a removed task list of the store has task titles that are no texts")
-        removed.append(RemovedList(identity, tasks, title, tuple(titles)))
+        base = _base_from_json(item, ())
+        removed.append(RemovedList(identity, tasks, title, tuple(titles), base))
     return tuple(removed)
 
 

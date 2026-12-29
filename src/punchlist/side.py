@@ -160,7 +160,8 @@ def _settled_removed(gone: RemovedList, now: StoredList, side: Side) -> tuple[Re
     match side:
         case Side.HERE:
             titles = tuple(task.title for task in now.tasks)
-            return (RemovedList(gone.id, len(titles), now.task_list.title, titles),)
+            base = based_tasks(now.tasks)
+            return (RemovedList(gone.id, len(titles), now.task_list.title, titles, base),)
         case Side.GOOGLE:
             return ()
         case _:

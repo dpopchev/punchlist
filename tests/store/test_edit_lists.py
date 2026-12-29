@@ -124,10 +124,11 @@ class TestARemovedTaskList:
         assert with_removed_list(store, 0).lists == ()
 
     def test_one_the_pull_brought_is_remembered_with_the_tasks_of_its_base(self) -> None:
-        assert with_removed_list(_PULLED, 0).removed == (RemovedList("l1", 2, "One", ("a", "b")),)
+        gone = RemovedList("l1", 2, "One", ("a", "b"), _PULLED.lists[0].base)
+        assert with_removed_list(_PULLED, 0).removed == (gone,)
 
     def test_one_with_no_task_is_remembered_with_none(self) -> None:
-        assert with_removed_list(_PULLED, 1).removed == (RemovedList("l2", 0, "Two", ()),)
+        assert with_removed_list(_PULLED, 1).removed == (RemovedList("l2", 0, "Two", (), ()),)
 
     def test_it_counts_one_change_and_one_for_each_task_of_its_base(self) -> None:
         assert local_change_count(with_removed_list(_PULLED, 0)) == 3
