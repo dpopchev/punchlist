@@ -42,3 +42,14 @@ about = [
     "view",
     "setting",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0030 handed U-0030 back on 2026-12-29 with its one Task completed at one commit, af32f27, by the developer's identity and with no attribution; the coordinator read the whole new test file and the log of the branch, and landed it at a91f37f. The file is the drafter's as drafted: one class, one fixture that writes a store of one task, writes a shell script that saves a fixed text and a marker file, and runs the real command in a subprocess with the variable EDITOR naming that script and the keys l, l, j, i, q, q; two tests of one assert each, that the marker exists and that the notes of the task in the store are the text the script saved. Its runs: the recorded check 2 passed, with EDITOR and VISUAL of its shell unset around it; ruff, the format check and pyright clean; the tests of the entry, of the settings and of the editor 371 passed; the gate passed at the landing. The first landing was cut by the end of the session and left a merge held on main with the two files of the branch staged; the coordinator aborted that merge, which held nothing else, and landed again. For the developer to review: the helper that runs the command raises on no exit status, the lane holding that both asserts fail when the run did no work; the keys depend on the order of the focus in the view. The landing printed no governed line. The lane proposed no term and reported no finding beyond U-0039, filed before."
+noted = 2026-12-29 06:29:23+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "detail",
+]
