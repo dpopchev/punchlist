@@ -1,5 +1,5 @@
 id = "U-0028"
-state = "backlog"
+state = "started"
 title = "The docstrings of the app of the view and the README say which keys still act while the panel of the keys or the row of a title is open"
 description = "Found by the drafter haiku-u0017 on 2026-12-28 from a reading of main at 34e2264, never from a run: three texts say that no other key acts while the panel of the keys is open, the docstring of the app of the view, the docstring of its check of the actions and the passage of the README on the panel. By the reading, the quit that Textual binds to ctrl+q with priority still acts with the panel open, and the check of the actions refuses q while the row of a title is open although q is no priority binding, which its docstring does not say. The drafter of this item first shows with the app what ctrl+q does with the panel open and what q does with the row open; the texts then follow what was seen. Left out: any change of a key or of what it does, which is a Story if the developer wants ctrl+q refused behind the panel."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 22:09:44+00:00
+started = 2026-12-29 05:23:12+00:00
+agent = "haiku-u0028"
 depends_on = [
     "U-0017",
 ]
