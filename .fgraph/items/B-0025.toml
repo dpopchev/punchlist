@@ -1,5 +1,5 @@
 id = "B-0025"
-state = "started"
+state = "completed"
 title = "punch push sends the deletion of a task list that was renamed here before it was deleted"
 description = "Found by the drafter opus-s0049 on 2026-12-28 with a probe of the refusal of the push on main at 3fbe1e5 and with the real command on its sample of S-0049: until S-0049 lands the real command refuses such a store earlier, as a kind not built yet, so the expected holds once S-0049 is on main. The way on today is punch pull --force, which drops the changes made here. The cause as the drafter read it, a theory and no part of the observed, is kept as a Finding on this item. Left out: any other refusal of the push."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-28 22:31:58+00:00
 started = 2026-12-29 07:42:29+00:00
+completed = 2026-12-29 08:09:37+00:00
 agent = "sonnet-b0025"
+commit = "3058a1e"
 depends_on = [
     "S-0049",
 ]
