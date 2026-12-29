@@ -15,7 +15,8 @@ from 1, with the title of its body, a PATCH of a task list gives it the title of
 DELETE of a task list deletes it with its tasks; each is answered with the task list, the DELETE
 with no body, a task list it holds none of with 404 and the default task list with 400, which is
 an assumption, since the reference does not say what Google answers. The write numbered
-`failing_write`, counted from 1, is answered 500 and changes nothing. No test reaches Google or
+`failing_write`, counted from 1, is answered 500 and changes nothing. The read numbered
+`failing_read`, counted from 1 over the reads, is answered 500 too. No test reaches Google or
 opens a browser.
 """
 
@@ -56,6 +57,8 @@ class Google:
     made: int = 0
     made_lists: int = 0
     port: int = 0
+    failing_read: int | None = None
+    reads: int = 0
 
     def of_method(self, method: str, since: int = 0) -> list[str]:
         """The paths of the requests of that method from the request numbered `since`, counted
@@ -322,6 +325,10 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
 
         def do_GET(self) -> None:
             path, _ = self._record(None)
+            google.reads += 1
+            if google.reads == google.failing_read:
+                self._send(500, google.failing_answer)
+                return
             page = _page(google, path)
             self._send(200, page) if page is not None else self._send(404, "Not Found")
 
@@ -385,12 +392,13 @@ def serving(
     failing_write: int | None = None,
     renumbering: bool = False,
     failing_answer: str | None = "Backend Error",
+    failing_read: int | None = None,
 ) -> Iterator[Google]:
     """The stand-in holding the account given, served on the loopback until the iterator ends.
 
     It holds a copy of the task lists given, so a task list it makes, renames or deletes leaves the
-    account of the next stand-in as it was given. The write that fails is answered with the text
-    `failing_answer`, and with an empty body for None.
+    account of the next stand-in as it was given. The write that fails, and the read that fails, are
+    answered with the text `failing_answer`, and with an empty body for None.
     """
     google = Google(
         dict(lists),
@@ -398,6 +406,7 @@ def serving(
         failing_write,
         renumbering,
         failing_answer,
+        failing_read=failing_read,
     )
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), _handler(google))
     google.port = httpd.server_address[1]
