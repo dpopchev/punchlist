@@ -1,4 +1,5 @@
-"""The criterion of S-0022: punch pull refuses to replace a change made here unless it is asked.
+"""The criterion of S-0022, as S-0050 amends it: punch pull keeps a change made here unless it is
+asked to replace it, and with Google holding what the last pull stored it stores nothing new.
 
 Through the run of the pull, never main(); every effect is a fake over invented data, so no test
 reaches Google, opens a browser or binds a port. A change is made the way the view makes it, with
@@ -47,14 +48,8 @@ _CLIENT_TEXT = json.dumps(
 )
 _LISTS = "/tasks/v1/users/@me/lists"
 _TASKS = "/tasks/v1/lists/{}/tasks"
-_ONE = (
-    "Nothing pulled: 1 change made on this machine since the last pull would be replaced. "
-    "Run punch pull --force to pull anyway."
-)
-_TWO = (
-    "Nothing pulled: 2 changes made on this machine since the last pull would be replaced. "
-    "Run punch pull --force to pull anyway."
-)
+_ONE = "Nothing new at Google since the last pull; 1 change made on this machine is kept."
+_TWO = "Nothing new at Google since the last pull; 2 changes made on this machine are kept."
 _STORED = "Stored 2 task lists and 5 tasks."
 # The rows of the first task list: Alpha, Charlie, Charlie sub, Bravo done. Once Alpha is marked
 # done it stands below Charlie, so Charlie is the first row and Alpha the third.
@@ -173,7 +168,7 @@ def _task(id: str, done: bool) -> Task:
     return Task(id, id, "", status, None, None, "", None, "1", False, ())
 
 
-class TestAPullAfterAMarkedTaskIsRefused:
+class TestAPullAfterAMarkedTaskKeepsIt:
     @pytest.fixture
     def machine(self) -> _Machine:
         machine = _pulled()
@@ -183,20 +178,20 @@ class TestAPullAfterAMarkedTaskIsRefused:
         machine.pull()
         return machine
 
-    def test_it_prints_one_line_with_the_count_and_the_option(self, machine: _Machine) -> None:
+    def test_it_prints_one_line_with_the_count_of_the_changes_kept(self, machine: _Machine) -> None:
         assert machine.lines == [_ONE]
 
-    def test_the_status_is_one(self, machine: _Machine) -> None:
-        assert machine.statuses[-1] == 1
+    def test_the_status_is_zero(self, machine: _Machine) -> None:
+        assert machine.statuses[-1] == 0
 
-    def test_no_request_is_sent(self, machine: _Machine) -> None:
-        assert machine.requests == []
+    def test_it_reads_the_task_lists_and_the_tasks_of_each(self, machine: _Machine) -> None:
+        assert len(machine.requests) == 3
 
     def test_no_file_is_changed(self, machine: _Machine) -> None:
         assert machine.text == machine.before
 
 
-class TestAPullAfterATaskMadeOpenAgainIsRefused:
+class TestAPullAfterATaskMadeOpenAgainKeepsIt:
     def test_the_line_counts_one_change(self) -> None:
         machine = _pulled()
         machine.toggle(_BRAVO)
@@ -204,7 +199,7 @@ class TestAPullAfterATaskMadeOpenAgainIsRefused:
         assert machine.lines == [_ONE]
 
 
-class TestAPullAfterTwoMarkedTasksIsRefused:
+class TestAPullAfterTwoMarkedTasksKeepsThem:
     def test_the_line_counts_two_changes(self) -> None:
         machine = _pulled()
         machine.toggle(_ALPHA)
@@ -213,7 +208,7 @@ class TestAPullAfterTwoMarkedTasksIsRefused:
         assert machine.lines == [_TWO]
 
 
-class TestAPullAfterAMovedTaskIsRefused:
+class TestAPullAfterAMovedTaskKeepsIt:
     def test_the_two_tasks_that_exchanged_positions_are_counted(self) -> None:
         machine = _pulled()
         machine.move_down(_ALPHA)
@@ -231,18 +226,18 @@ class TestAPullAskedToPullAnyway:
         machine.pull(force=True)
         return machine
 
-    def test_it_is_the_pull_after_the_refusal_that_exits_zero(self, machine: _Machine) -> None:
-        assert machine.statuses == [0, 1, 0]
+    def test_each_of_the_three_pulls_exits_zero(self, machine: _Machine) -> None:
+        assert machine.statuses == [0, 0, 0]
 
     def test_it_replaces_the_store(self, machine: _Machine) -> None:
         assert machine.text != machine.before
 
-    def test_only_the_two_pulls_that_were_not_refused_asked_google(self, machine: _Machine) -> None:
-        assert len(machine.requests) == 6
+    def test_each_of_the_three_pulls_asked_google(self, machine: _Machine) -> None:
+        assert len(machine.requests) == 9
 
     def test_the_store_then_holds_no_change_made_on_this_machine(self, machine: _Machine) -> None:
         machine.pull()
-        assert machine.statuses == [0, 1, 0, 0]
+        assert machine.lines == [_STORED]
 
 
 class TestAPullWithNoChangeMadeOnThisMachine:

@@ -17,7 +17,7 @@ import pytest
 from textual import events
 from textual.widgets import Input, Static
 
-from punchlist.pull import pull_refusal
+from punchlist.pull import pull_refusal, unchanged_line
 from punchlist.store import (
     Store,
     StoredList,
@@ -442,16 +442,16 @@ class TestTheGuardOfThePull:
         keys = [*_o("Fresh"), "l", *_o("New")]
         assert local_change_count(_last_saved(_scenario(keys))) == 2
 
-    def test_the_pull_is_refused_while_a_task_list_added_stands(self) -> None:
+    def test_a_pull_with_nothing_new_at_google_keeps_a_task_list_added(self) -> None:
         saved = _last_saved(_scenario(_o("Fresh")))
-        assert (pull_refusal(saved, force=False) or "").startswith(
-            "Nothing pulled: 1 change made on this machine"
+        assert unchanged_line(saved).startswith(
+            "Nothing new at Google since the last pull; 1 change made on this machine"
         )
 
-    def test_the_pull_is_refused_while_a_task_list_removed_stands(self) -> None:
+    def test_a_pull_with_nothing_new_at_google_keeps_a_task_list_removed(self) -> None:
         saved = _last_saved(_scenario([*_DD, "y"]))
-        assert (pull_refusal(saved, force=False) or "").startswith(
-            "Nothing pulled: 3 changes made on this machine"
+        assert unchanged_line(saved).startswith(
+            "Nothing new at Google since the last pull; 3 changes made on this machine"
         )
 
     def test_the_pull_is_not_refused_after_the_undo(self) -> None:

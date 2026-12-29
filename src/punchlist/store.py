@@ -188,8 +188,8 @@ def local_changes(store: Store) -> tuple[Change, ...]:
 def local_change_count(store: Store) -> int:
     """How many changes the store holds that were made on this machine since the last pull.
 
-    The number of the changes `local_changes` gives, so the count the pull refuses by and the lines
-    `punch status` prints are one reading of the store.
+    The number of the changes `local_changes` gives, so the count a pull keeps and names in its
+    line and the lines `punch status` prints are one reading of the store.
     """
     return len(local_changes(store))
 

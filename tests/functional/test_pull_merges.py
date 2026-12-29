@@ -13,6 +13,7 @@ nothing and says so in one line. No test reaches Google or opens a browser.
 import subprocess
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
 from google_standin import Google, machine, serving
@@ -36,11 +37,6 @@ from punchlist.task import Task, TaskStatus, arranged_tasks, task_to_json
 from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
-
-# The behavior S-0050 adds, failing until its last Task; defined once, put on each test of it.
-_MERGE = pytest.mark.xfail(
-    strict=True, reason="S-0050: punch pull merges the changes of both sides"
-)
 
 
 def _task(task_id: str, title: str, position: str, parent: str | None = None) -> Task:
@@ -195,7 +191,6 @@ def merged(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pulled]:
 
 
 class TestAPullWithChangesOnBothSidesInDifferentThings:
-    @_MERGE
     def test_it_says_what_it_stored_and_how_many_changes_made_here_it_kept(
         self, merged: _Pulled
     ) -> None:
@@ -203,7 +198,6 @@ class TestAPullWithChangesOnBothSidesInDifferentThings:
             "Stored 5 task lists and 9 tasks, keeping 9 changes made on this machine.\n"
         )
 
-    @_MERGE
     def test_the_exit_status_is_zero(self, merged: _Pulled) -> None:
         assert merged.pull.returncode == 0
 
@@ -213,25 +207,21 @@ class TestAPullWithChangesOnBothSidesInDifferentThings:
     def test_punch_status_lists_the_same_changes_after_the_pull(self, merged: _Pulled) -> None:
         assert merged.status_after.stdout == merged.status_before.stdout
 
-    @_MERGE
     def test_it_takes_a_task_retitled_at_google_and_drops_one_deleted_there(
         self, merged: _Pulled
     ) -> None:
         assert merged.titles()["Later here"] == ["Delta at Google"]
 
-    @_MERGE
     def test_it_takes_a_task_added_at_google_beside_the_changes_made_here(
         self, merged: _Pulled
     ) -> None:
         assert merged.titles()["Errands"] == ["Alpha here", "Golf", "India", "Bravo"]
 
-    @_MERGE
     def test_it_takes_a_task_list_renamed_at_google_with_its_tasks_moved_there(
         self, merged: _Pulled
     ) -> None:
         assert merged.titles()["Spare at Google"] == ["Lima", "Kilo"]
 
-    @_MERGE
     def test_it_drops_a_task_list_deleted_at_google_and_takes_one_added_there_last(
         self, merged: _Pulled
     ) -> None:
@@ -263,17 +253,14 @@ def pushed_after(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_PushedAf
 
 
 class TestAPushAfterThePull:
-    @_MERGE
     def test_it_is_not_refused_and_sends_the_changes_made_here(
         self, pushed_after: _PushedAfter
     ) -> None:
         assert pushed_after.push.stdout.splitlines()[-1] == "Sent 8 changes to Google."
 
-    @_MERGE
     def test_it_ends_with_the_status_zero(self, pushed_after: _PushedAfter) -> None:
         assert pushed_after.push.returncode == 0
 
-    @_MERGE
     def test_punch_status_then_says_there_is_no_change(self, pushed_after: _PushedAfter) -> None:
         assert pushed_after.status.stdout == _NO_CHANGE
 
@@ -285,7 +272,6 @@ def unchanged_at_google(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_P
 
 
 class TestAPullWithNoChangeAtGoogle:
-    @_MERGE
     def test_it_says_in_one_line_that_there_is_nothing_new_and_what_it_keeps(
         self, unchanged_at_google: _Pulled
     ) -> None:
@@ -293,11 +279,9 @@ class TestAPullWithNoChangeAtGoogle:
             "Nothing new at Google since the last pull; 9 changes made on this machine are kept.\n"
         )
 
-    @_MERGE
     def test_the_exit_status_is_zero(self, unchanged_at_google: _Pulled) -> None:
         assert unchanged_at_google.pull.returncode == 0
 
-    @_MERGE
     def test_it_reads_the_task_lists_and_the_tasks_and_writes_nothing_to_google(
         self, unchanged_at_google: _Pulled
     ) -> None:
@@ -459,7 +443,6 @@ def both_sides(
 
 
 class TestAPullWithATaskOrATaskListChangedOnBothSides:
-    @_MERGE
     def test_it_says_in_one_line_that_one_was_changed_on_both_sides(
         self, both_sides: _Pulled
     ) -> None:
@@ -526,18 +509,15 @@ class TestTheSameChangesOnBothSides:
             "Nothing pushed: Google holds 4 changes not yet pulled. Run punch pull first.\n"
         )
 
-    @_MERGE
     def test_the_pull_stores_what_google_holds(self, same_both_sides: _SameBothSides) -> None:
         pull = same_both_sides.pulled.pull
         assert (pull.stdout, pull.returncode) == ("Stored 5 task lists and 8 tasks.\n", 0)
 
-    @_MERGE
     def test_punch_status_then_says_there_is_no_change(
         self, same_both_sides: _SameBothSides
     ) -> None:
         assert same_both_sides.pulled.status_after.stdout == _NO_CHANGE
 
-    @_MERGE
     def test_a_push_then_says_there_is_no_change(self, same_both_sides: _SameBothSides) -> None:
         push = same_both_sides.push
         assert (push.stdout, push.returncode) == (_NO_CHANGE, 0)
@@ -572,3 +552,62 @@ class TestAPullOfAStoreNeverPulledWithATaskListAdded:
 
     def test_it_sends_no_request(self, demo_with_a_task_list: _Pulled) -> None:
         assert demo_with_a_task_list.requests_of_the_pull() == []
+
+
+# The README as one line of words, so a phrase reads the same wherever its lines break.
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeSaysWhatAPullDoesWithTheChangesMadeHere:
+    def test_that_a_pull_keeps_them_and_takes_those_of_google(self) -> None:
+        assert (
+            "`punch pull` keeps the changes made on this machine since the last pull and takes "
+            "the changes of Google for every task and task list not changed here"
+        ) in _README
+
+    def test_the_line_of_a_pull_that_merged(self) -> None:
+        assert (
+            "`Stored 5 task lists and 9 tasks, keeping 9 changes made on this machine.`" in _README
+        )
+
+    def test_that_punch_status_then_lists_the_same_changes(self) -> None:
+        assert "`punch status` then lists the same changes as before it" in _README
+
+    def test_that_a_task_list_renamed_at_google_is_named_by_its_new_title(self) -> None:
+        assert "a task list renamed at Google named by its new title" in _README
+
+    def test_the_line_of_a_pull_with_nothing_new_at_google(self) -> None:
+        assert (
+            "`Nothing new at Google since the last pull; 9 changes made on this machine are kept.`"
+        ) in _README
+
+    def test_that_a_task_is_not_merged_field_by_field(self) -> None:
+        assert "A task is not merged field by field" in _README
+
+    def test_the_line_of_a_pull_that_meets_a_task_changed_on_both_sides(self) -> None:
+        assert f"`{_CONFLICT.strip()}`" in _README
+
+    def test_that_this_version_shows_no_conflict_and_lets_no_side_be_chosen(self) -> None:
+        assert "this version does not show them yet nor let a side be chosen" in _README
+
+    def test_that_the_same_change_on_both_sides_is_no_conflict(self) -> None:
+        assert "is no conflict: the pull takes it, and it is no change left to send" in _README
+
+    def test_that_a_task_added_whose_answer_was_lost_is_sent_again(self) -> None:
+        assert "keeps the one made here, and a push sends it again" in _README
+
+    def test_that_the_option_force_drops_the_changes_made_here(self) -> None:
+        assert "`punch pull --force` replaces the store by the account and drops the changes" in (
+            _README
+        )
+
+    def test_that_each_change_is_counted_as_punch_status_lists_it(self) -> None:
+        assert "each counted as `punch status` lists it" in _README
+
+    def test_the_line_of_a_store_never_pulled_with_a_task_list_added(self) -> None:
+        assert f"`{_REFUSED_BEFORE.strip()}`" in _README
+
+    def test_that_no_section_says_the_pull_refuses_first(self) -> None:
+        assert "refuses first" not in _README

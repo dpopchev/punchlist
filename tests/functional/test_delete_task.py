@@ -17,7 +17,7 @@ from itertools import count
 import pytest
 from textual.widgets import Input, Static
 
-from punchlist.pull import pull_refusal
+from punchlist.pull import unchanged_line
 from punchlist.store import (
     SaveStore,
     Store,
@@ -372,9 +372,9 @@ class TestTheGuardOfThePull:
     def test_a_subtask_counts_one(self) -> None:
         assert local_change_count(_last_saved(_scenario([*_TO_ALPHA_ONE, *_DD]))) == 1
 
-    def test_the_pull_is_refused_with_that_count(self) -> None:
-        refusal = pull_refusal(_last_saved(_scenario([*_TO_ALPHA, *_DD])), force=False)
-        assert (refusal or "").startswith("Nothing pulled: 4 changes made on this machine")
+    def test_a_pull_with_nothing_new_at_google_keeps_that_count(self) -> None:
+        line = unchanged_line(_last_saved(_scenario([*_TO_ALPHA, *_DD])))
+        assert line.startswith("Nothing new at Google since the last pull; 4 changes made on")
 
     def test_two_deletions_count_the_sum(self) -> None:
         assert local_change_count(_last_saved(_scenario([*_TO_ALPHA, *_DD, *_DD]))) == 5

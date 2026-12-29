@@ -16,7 +16,7 @@ from itertools import count
 import pytest
 from textual.widgets import Input, Static
 
-from punchlist.pull import pull_refusal
+from punchlist.pull import unchanged_line
 from punchlist.store import (
     Store,
     StoredList,
@@ -211,9 +211,9 @@ class TestTheGuardOfThePull:
     def test_one_edit_is_one_change(self) -> None:
         assert local_change_count(_last_saved(_renamed_alpha())) == 1
 
-    def test_the_pull_is_refused_with_that_change(self) -> None:
-        refusal = pull_refusal(_last_saved(_renamed_alpha()), force=False)
-        assert (refusal or "").startswith("Nothing pulled: 1 change made on this machine")
+    def test_a_pull_with_nothing_new_at_google_keeps_that_change(self) -> None:
+        line = unchanged_line(_last_saved(_renamed_alpha()))
+        assert line.startswith("Nothing new at Google since the last pull; 1 change made on")
 
     def test_two_edits_are_two_changes(self) -> None:
         keys = [*_TO_ALPHA, "i", "!", "enter", "j", "i", "!", "enter"]
@@ -285,9 +285,9 @@ class TestIOnATaskList:
     def test_the_count_holds_in_a_new_run(self) -> None:
         assert local_change_count(_kept(_edited([], 7, "Chores"))) == 1
 
-    def test_the_pull_is_refused_with_that_change(self) -> None:
-        refusal = pull_refusal(_last_saved(_edited([], 7, "Chores")), force=False)
-        assert (refusal or "").startswith("Nothing pulled: 1 change made on this machine")
+    def test_a_pull_with_nothing_new_at_google_keeps_that_change(self) -> None:
+        line = unchanged_line(_last_saved(_edited([], 7, "Chores")))
+        assert line.startswith("Nothing new at Google since the last pull; 1 change made on")
 
 
 class TestEscInPlaceOfEnter:
