@@ -9,6 +9,11 @@ completed = 2026-12-29 14:43:58+00:00
 agent = "haiku-u0042"
 commit = "3248235"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0042 on 2026-12-29 in clones of main at 3248235 and at its first parent d3c4a2c, on a machine shared with other agents; the coordinator read one kept file whole and the runner's report. make check ended with \"4823 passed in 264.45s\" and \"[DONE] all checks passed\", exit status 0. The tests collected are 4822 at the parent and 4823 at 3248235, every id of the parent still there and the one new id that of the test this item adds. make --dry-run test prints the pytest line with \"-n auto --dist loadscope\"; that same command run so that each test reports its worker gave 4823 passed on 14 workers, 935 classes of which none ran on more than one worker, and 87 modules with tests of no class of which none was split. Limit: how many times a setup of a class ran was not counted, the claim resting on the spread; the times, 229 to 298 seconds under a load of 8 to 17, compare with nothing."
+on = 2026-12-29 14:56:07+00:00
+
 [criterion]
 given = "a clone of main after make sync"
 when = "make check runs, its tests in parallel as today"
