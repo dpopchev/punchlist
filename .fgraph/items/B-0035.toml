@@ -1,0 +1,17 @@
+id = "B-0035"
+state = "backlog"
+title = "punch pull keeps a change made to a task whose parent Google does not list, with no conflict shown"
+description = "Seen by the drafter opus-s0051 on 2026-12-29 with the real command against the stand-in, on main at de7d426: a task whose parent Google does not list, as a task under a hidden or cleared parent can be, is read by the merge as a task under a parent deleted here once it is changed here. Whether Google really lists a task with a parent it does not list was not asked of Google; its drafter says what the reference of Google and the record of the hidden tasks, S-0053, give. With the choice of a side of S-0051 the option mine settles it, the push then sending a move and a change of the title. Left out: the two Bugs of the same turn on two levels of subtasks."
+about = [
+    "pull",
+    "conflict",
+]
+complexity = "medium"
+created = 2026-12-29 14:16:37+00:00
+filed_during = "S-0051"
+
+[criterion]
+observed = "punch pull prints a block \"Orphan (Errands): under a task deleted on this machine\" with two rows of the parent that read (none), then the line that counts 1 task or task list changed on both sides, and ends with the exit status 1, though nothing of Orphan changed at Google and no task was deleted here"
+expected = "punch pull stores the change of Google to the other task, keeps the title given to Orphan here, prints that it kept 1 change made on this machine and ends with the exit status 0"
+steps = "In words, since the state needs the stand-in for Google that the functional tests of the pull hold and no command of the program builds: at the stand-in keep one task list that holds Alpha and a task Orphan whose parent is a task the task list does not list; pull it; give Orphan another title here; give Alpha another title at the stand-in; run punch pull against the stand-in."
+seen_on = "de7d426"
