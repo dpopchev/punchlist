@@ -1,0 +1,18 @@
+id = "B-0032"
+state = "backlog"
+title = "A conflict whose two versions differ only beyond the cut of the row shows that they differ"
+description = "Named by the lane opus-s0061 on 2026-12-29 from a reading of the module of the lines of a conflict on its branch, and not run: each row is cut at 80 columns from its end, so two long values that share their beginning print alike; the same holds for long notes. Its drafter first shows it by a run. How the difference is brought into view is the developer's to choose from what the draft proposes, a cut from the start or the middle of a value or a row more; the limit of 80 columns of S-0051#4 stays. Left out: the choice of a side, and the conflicts in the view, which draw their own rows."
+parent = "F-0005"
+about = [
+    "conflict",
+    "pull",
+]
+complexity = "low"
+created = 2026-12-29 07:39:13+00:00
+filed_during = "S-0061"
+
+[criterion]
+observed = "punch pull prints the two rows of the title with the same text, each cut at 80 columns with the mark of a cut, so the block shows two versions that read alike; exit status 1"
+expected = "punch pull prints the two rows of the title so that a reader sees they differ, the part where they differ in view on at least one of them; exit status 1"
+steps = "In words, since the state needs a stand-in for Google that the functional tests of the pull hold and no command of the program builds: pull a store from the stand-in; give one task here a title of 90 characters; give the same task at the stand-in a title that holds the same first 80 characters and another ending; run punch pull against the stand-in and read the two rows of the title."
+seen_on = "9e35c94"
