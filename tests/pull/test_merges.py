@@ -113,15 +113,17 @@ class TestTheLines:
     def test_the_line_of_one_conflict_is_in_the_singular(self) -> None:
         assert conflict_line(1) == (
             "Nothing pulled: 1 task or task list was changed both on this machine and at Google "
-            "since the last pull. Run punch pull --mine to keep the version of this machine, or "
-            "punch pull --theirs to take the version of Google."
+            "since the last pull. Run punch and press c to choose for each, punch pull --mine to "
+            "keep the version of this machine for all, or punch pull --theirs to take the version "
+            "of Google for all."
         )
 
     def test_the_line_of_two_conflicts_is_in_the_plural(self) -> None:
         assert conflict_line(2) == (
             "Nothing pulled: 2 tasks or task lists were changed both on this machine and at "
-            "Google since the last pull. Run punch pull --mine to keep the version of this "
-            "machine, or punch pull --theirs to take the version of Google."
+            "Google since the last pull. Run punch and press c to choose for each, punch pull "
+            "--mine to keep the version of this machine for all, or punch pull --theirs to take "
+            "the version of Google for all."
         )
 
 

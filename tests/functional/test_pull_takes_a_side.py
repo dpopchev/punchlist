@@ -541,8 +541,9 @@ class TestAPullWithNoOption:
     def test_its_last_line_names_the_two_options(self, plain: _Settled) -> None:
         assert plain.pull.stdout.splitlines()[-1] == (
             "Nothing pulled: 3 tasks or task lists were changed both on this machine and at "
-            "Google since the last pull. Run punch pull --mine to keep the version of this "
-            "machine, or punch pull --theirs to take the version of Google."
+            "Google since the last pull. Run punch and press c to choose for each, punch pull "
+            "--mine to keep the version of this machine for all, or punch pull --theirs to take "
+            "the version of Google for all."
         )
 
     def test_the_exit_status_is_one(self, plain: _Settled) -> None:

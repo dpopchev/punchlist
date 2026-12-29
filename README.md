@@ -315,10 +315,11 @@ Later (task list): renamed on this machine and at Google
 ```
 
 It then ends with one line, `Nothing pulled: 1 task or task list was changed both on this machine
-and at Google since the last pull. Run punch pull --mine to keep the version of this machine, or
-punch pull --theirs to take the version of Google.`, with the count and `tasks or task lists were`
-for more than one, and exits with the status 1. What Google lists is then kept in a file beside the
-store, so `punch` shows the same conflicts; see the conflicts in the view below.
+and at Google since the last pull. Run punch and press c to choose for each, punch pull --mine to
+keep the version of this machine for all, or punch pull --theirs to take the version of Google for
+all.`, with the count and `tasks or task lists were` for more than one, and exits with the status 1.
+What Google lists is then kept in a file beside the store, so `punch` shows the same conflicts; see
+the conflicts in the view below.
 
 `punch pull --mine` keeps the version of this machine for every conflict and `punch pull --theirs`
 takes the version of Google for every conflict. Both show the same blocks, merge the other changes

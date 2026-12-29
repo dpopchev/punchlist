@@ -161,8 +161,8 @@ def _count_line(things: str) -> str:
     """The last line of a pull that met conflicts, `things` their count with its words."""
     return (
         f"Nothing pulled: {things} changed both on this machine and at Google since the last "
-        "pull. Run punch pull --mine to keep the version of this machine, or punch pull --theirs "
-        "to take the version of Google."
+        "pull. Run punch and press c to choose for each, punch pull --mine to keep the version of "
+        "this machine for all, or punch pull --theirs to take the version of Google for all."
     )
 
 
