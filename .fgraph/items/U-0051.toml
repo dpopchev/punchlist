@@ -1,0 +1,12 @@
+id = "U-0051"
+state = "backlog"
+title = "make check prints no exception ignored at the end of its tests"
+description = "Seen once by the runner opus-s0063 on 2026-12-29 in the log of make check in a clone of main at 6a67ed1, where every test passed, 5154 of them: after the progress reached its end pytest printed a warning of an exception ignored while calling the deallocator of an event loop of asyncio, its traceback ending in KeyboardInterrupt in the standard library, with no frame of the program. No test failed, the runner sent no interrupt, and it found the words of an interrupt nowhere in the source or the tests; whether the commit before prints it too was not looked at. An interrupt that reaches a process of the tests points at a test that stops a program it started by a signal that also reaches its own process, or at a view left running when its test ends, as the functional tests that drive the view through a pipe could leave one (B-0037). Its drafter runs make check at 6a67ed1 and at the commit before it, several times each, names the test that brings it, and says whether a process is left behind. No term of the record names the tests. Left out: any change of what the view does when its input closes, which B-0037 holds."
+complexity = "low"
+created = 2026-12-29 19:36:10+00:00
+filed_during = "S-0063"
+
+[criterion]
+given = "a clone of main after make sync"
+when = "make check runs"
+then = "it ends with all checks passed and as many tests as before, and its output holds no Traceback and no warning of an exception ignored in a deallocator, at each of five runs in a row"
