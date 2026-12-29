@@ -1,0 +1,22 @@
+id = "B-0038"
+state = "backlog"
+title = "The view counts the conflicts that wait after a pull with a side that could not save the store"
+description = "Named by the lane opus-s0063 on 2026-12-29 from a reading of its own change of the pull, and not run: a pull that leaves no conflict drops the reading before it saves the store, as the design decided so that no reading outlives the store it was read against, so where the save then fails the reading is gone and the store unchanged. Its drafter first shows it by a run. The fix is the order of the two or a reading put back; the developer reviews which. A second case of the same kind, for the same drafter to show and take or split off: a pull that meets a conflict and cannot write the new file leaves an older reading in place, which the view then shows, the pull saying only that it could not write. Left out: a reading left by a dry run or a refused push after Google went back to what the last pull stored, which the view cannot know without the network."
+about = [
+    "conflict",
+    "pull",
+    "view",
+    "store",
+]
+complexity = "low"
+created = 2026-12-29 19:15:02+00:00
+depends_on = [
+    "S-0063",
+]
+filed_during = "S-0063"
+
+[criterion]
+observed = "punch pull --mine prints that the store could not be written and ends with the exit status 1, the file a pull kept of Google beside the store being gone already; punch then shows the line of the sync with no conflict counted, and c opens nothing, though the store still holds every conflict"
+expected = "punch pull --mine prints that the store could not be written and ends with the exit status 1, and what Google lists is still kept beside the store, so punch counts the conflicts that wait and c shows them"
+steps = "In words, since it needs the stand-in for Google of the functional tests and a store that cannot be written at one moment: pull a store, make a conflict, run punch pull so that the file beside the store is written; make the store file unwritable, as by a folder at the name of its staged file; run punch pull --mine against the stand-in; run punch and read the line under the columns."
+seen_on = "fb6df84"
