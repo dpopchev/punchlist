@@ -1,0 +1,13 @@
+id = "B-0036"
+state = "backlog"
+title = "make uninstall removes the installed punch every time it runs"
+description = "Found by the drafter sonnet-u0043 on 2026-12-29 while it ran the whole suite three times: the functional test of the install that says a second uninstall finds nothing failed in 2 of 3 runs, the first uninstall having left the tool installed, and the drafter traced it to the check of the recipe and reproduced that check alone in a shell. It is the cause U-0041 asks for, seen first by the lane haiku-s0059 the same day, and it is a fault of the command a person runs, not of the test. The fix is the developer's Makefile layer of this repository; whether the template it came from holds the same line is for the developer, outside this repository. Its drafter says whether the recipe of the install or any other recipe holds the same shape. No term of the record names the packaging. Left out: any change of what make install does."
+complexity = "low"
+created = 2026-12-29 16:42:43+00:00
+filed_during = "U-0043"
+
+[criterion]
+observed = "about once in 150 runs under load, make uninstall over an installed punch prints the warning that nothing is installed and exits 0, and the command punch is still installed"
+expected = "make uninstall over an installed punch removes it, prints that it was uninstalled and exits 0, every time; with nothing installed it prints the warning and exits 0, as today"
+steps = "In words, since the fault shows about once in 150 runs and on a loaded machine: the recipe of the uninstall in the wheel layer of the make tree asks the tool list whether the package is installed by a printf piped into grep -q under pipefail; grep -q can end at its first match before printf has written its second line, printf then dies of the closed pipe, the pipe counts as failed and the recipe takes the branch of nothing installed. The same shape, run 3000 times in a shell on a loaded machine, missed 20 times: for i in $(seq 3000); do bash -eu -o pipefail -c 'x=$(printf \"punchlist v0.2.0\\n- punch\\n\"); printf \"%s\\n\" \"$x\" | grep -q \"^punchlist \"' || echo MISS; done"
+seen_on = "e8a3db1"
