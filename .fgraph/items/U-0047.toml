@@ -41,13 +41,15 @@ commit = "c49a10973212e015cb9d50e5ac4eeb31499f3b32"
 
 [[tasks]]
 id = "T-0341"
-state = "started"
+state = "completed"
 title = "Cut a row of plain letters by its length"
 description = "Every character of a row is measured to find its width in cells, at every key. A row of ASCII characters alone takes one cell for each, so it is now cut by its length. Every other row is measured as before, and every row is drawn as before. The tests are written first: they keep the former cut whole as the reference and compare the two over invented rows that are plain, wide, combining, holding the mark of a cut and mixed, at every width from 0 to 100, and they count no measuring call in a build of the columns for 2000 plain rows, which is the one seen failing. No doc shows any of this.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_cut_plain_rows.py\nRead only: tests/view/test_cut.py\nOut of bounds: the wrapping of the detail, the app of the view and the store."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_cut_plain_rows.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, a row of ASCII characters cut with no character measured"
 created = 2026-12-29 18:11:24+00:00
 started = 2026-12-29 19:27:07+00:00
+completed = 2026-12-29 19:34:17+00:00
+commit = "0070ed858883f3df48766d6a698b4dbb9a043969"
 
 [[tasks]]
 id = "T-0342"
