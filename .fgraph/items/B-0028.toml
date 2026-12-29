@@ -36,13 +36,15 @@ commit = "519c87e376857d4f95405055bbfee9d81cb3a05d"
 
 [[tasks]]
 id = "T-0350"
-state = "started"
+state = "completed"
 title = "Keep the base of a removed task list"
 description = "A removed task list keeps the base of its tasks, beside its id, its count, its title and the titles of its tasks. The base is written in the store file under the entry of the removed task list and read back. An entry with no base, as the first released version wrote it, reads as having none and is written back as it was, byte for byte; the number of the format stays. Keeping the version of this machine for a removed task list takes as its base what Google holds. What the pull and the push compare does not change in this Task, and no doc shows the base. The new tests are written first and seen failing. Six earlier tests compare a whole removed entry and are made false; they are rewritten here: two of the store that edits task lists, one of the store after a task list deleted at Google, one of the store settled with a side, one of the plan of the push for task lists, and one of the view that edits task lists.\nFiles it changes:\nsrc/punchlist/store.py\nsrc/punchlist/side.py\ntests/store/test_removed_base.py\ntests/store/test_edit_lists.py\ntests/store/test_sent_lists.py\ntests/side/test_settled_store.py\ntests/push/test_plan_lists.py\ntests/view/test_edit_task_lists.py\nRead only: src/punchlist/task.py\nOut of bounds: what the pull and the push compare, the lines of a conflict, the number of the format of the store file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_removed_base.py tests/store/test_edit_lists.py tests/store/test_sent_lists.py tests/side/test_settled_store.py tests/push/test_plan_lists.py tests/view/test_edit_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the base of the tasks of each removed task list, kept, written and read back"
 created = 2026-12-29 23:30:23+00:00
 started = 2026-12-29 23:43:34+00:00
+completed = 2026-12-29 23:46:04+00:00
+commit = "6d5eca99cabea5aaf03a66521d297c44549b9d50"
 
 [[tasks]]
 id = "T-0351"
