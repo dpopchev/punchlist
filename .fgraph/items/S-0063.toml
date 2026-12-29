@@ -21,6 +21,11 @@ depends_on = [
 ]
 amends = "S-0061"
 
+[verified]
+answer = "yes"
+text = "Run by the runner opus-s0063 on 2026-12-29 in a clone of main at 6a67ed1, with the real command against the stand-in on 127.0.0.1 and the real view in a terminal of 80 by 24; the coordinator read the part of the log of make check that holds the anomaly below and the runner's report. Invariant 1: after a pull that met three conflicts the line under the columns read \"Sync: Google Tasks. 3 conflicts with Google wait: c shows them.\"; c showed \"Conflict 1 of 3\" with the version of this machine above that of Google, j the second and the third, k the one before, q gave the view back; every row of a panel equalled the row the pull printed, but a title of 71 characters, which the pull cuts and the panel shows whole, wrapped under itself. Invariant 2: each of the eight ways of S-0051#1, alone, gave the line \"1 conflict with Google waits: c shows it.\" and a panel equal to the block of the pull, those of a task and of a task list deleted here included. Invariant 3: the store file kept its checksum before the pull, after it and after every view; with no conflict the line named the sync alone and the frame after c was the frame before it. Invariant 4: after punch pull --mine the file beside the store was gone and the line named the sync alone; after a dry run it stayed and the view still counted three; after a push that sent it was gone and none waited. The file beside the store had mode 600. make check ended with \"5154 passed in 444.12s\" and \"[DONE] all checks passed\", exit status 0. The runner classed its third run as falsified by the letter of its brief, which named a traceback: the log of make check holds one, a warning of pytest for an exception ignored in the deallocator of an event loop, ending in KeyboardInterrupt, after every test had passed and with no frame of the program; no command and no view printed one. The coordinator takes the criterion as holding and filed the warning as U-0051. Limits: that the view opens as today with no conflict was not compared with the commit before; changes here made through the functions of the store; nothing against Google."
+on = 2026-12-29 19:36:22+00:00
+
 [criterion]
 given = "a store whose last pull found three conflicts and settled none"
 when = "punch runs"
