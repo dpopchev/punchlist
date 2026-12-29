@@ -24,3 +24,14 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/cli/test_editor_view_command.py, two tests that run the real punch command with EDITOR set to a script of the test, which pass on main"
 created = 2026-12-29 06:01:39+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0030 holds on main and its one guard Task T-0303 was filed from the draft of the drafter haiku-u0030, built and run in a clone of main at 70df7b9 on 2026-12-29; the coordinator read its report and no patch. No test sets the variable EDITOR and goes through the entry point: the tests of the settings read the variable alone, the tests of the editor and of the app of the view use fakes, the functional test of the detail never runs the entry point, the test of the view command builds its environment without the variable, and the conftest of the suite removes it for every test. The entry module wires the command the variable names into the view twice, for the edit of the notes and for the refusal. The Task adds two tests of one run of the real command in a subprocess, the variable set to a shell script the test writes in its own folder: the script ran, and the notes of the task in the store are the text it saved. Both pass on main, so the Task is a guard. What shows it bites, run on the sample and taken back: with the entry module giving the view an empty editor command, both tests failed. Measured: 4639 tests collected before and 4641 after; make check landing passed on the sample with 4641; ruff, the format check and pyright clean. For the developer to review: the keys the test presses depend on the order of the focus in the view, as its neighbours do; the second test, on the store, was added since the Then says what the editor saves becomes the notes. Found and filed in the same turn: a test of the settings and the docstring of the function it tests disagree on when the variable is read. Words that are no term: editor, notes, entry point. Slips of the drafter: cat and sed on files of its clone, two sleeps to wait for a run, its first command sent beside a read of the record."
+noted = 2026-12-29 06:01:47+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "setting",
+]
