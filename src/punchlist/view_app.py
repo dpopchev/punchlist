@@ -34,6 +34,7 @@ from punchlist.view import (
     added_task,
     clamped_top,
     column_rows,
+    cut_row,
     deleted_list,
     deleted_task,
     deletes_list,
@@ -167,6 +168,22 @@ class ColumnText(Static):
         index = row - first
         start = sum(len(shown) + 1 for shown in rows[:index])
         return content.stylize("reverse", start, start + len(rows[index]))
+
+
+class SyncLine(Static):
+    """The line under the columns, cut to the width of the row at each paint with the mark of a cut.
+
+    The row is one row high, so a text longer than its width would wrap and its second row be
+    clipped with no mark. The cut is the one a title too long for its column takes (`cut_row`),
+    asked at the width the row has when it is painted; before the first layout no width is known
+    and the text is kept whole.
+    """
+
+    def render(self) -> Content:
+        """The text of the line, cut to the width of the row."""
+        text = str(super().render())
+        width = self.content_size.width
+        return Content(text if width <= 0 else cut_row(text, width))
 
 
 # What the row of the title says while it is empty.
@@ -479,7 +496,7 @@ class ViewApp(App[None]):
                     id=column.value,
                     classes=_classes(self._view, column),
                 )
-        yield Static(sync_line(self._sync), id="sync", markup=False)
+        yield SyncLine(sync_line(self._sync), id="sync", markup=False)
         yield Static("", id="ask", markup=False)
         yield TitleRow()
 
