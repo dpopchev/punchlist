@@ -13,6 +13,11 @@ agent = "haiku-u0025"
 commit = "e136da1"
 filed_during = "S-0056"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0025 on 2026-12-29 in a clone of e136da1 and of its first parent fbcb911, after make sync; the coordinator read two kept files and the runner's report, and not the whole output of make check. make check at e136da1 ended with \"4617 passed in 205.74s\", \"[DONE] tests passed\" and \"[DONE] all checks passed\", exit status 0. The count collected with the marker of the suite: 4617 at e136da1 and 4617 at fbcb911, so as many tests as before. Read in the clone: the functional file of the dry run imports the task lists path, the stand-in class, the machine and the serving function from the shared stand-in module, imports no server or handler of the standard library, and defines no server class, no request handler and no serving function among its 28 top-level names. The five public methods of the stand-in class each have a test that calls them: patches, body_of, query_of, writes_made and titles_under, each named with a file and a line; none is left uncalled. Limit: that no public method is uncalled was read by the runner at one call each, not held by a test, and the functions of the stand-in module outside its class were not listed."
+on = 2026-12-29 04:31:40+00:00
+
 [criterion]
 given = "a clone of main after make sync, with S-0056 landed"
 when = "make check runs"
