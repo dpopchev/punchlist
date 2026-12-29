@@ -1,5 +1,5 @@
 id = "U-0024"
-state = "backlog"
+state = "removed"
 title = "The three changes of the store after a push find the task list and its base in one place"
 description = "Seen by the lane sonnet-s0056 on 2026-12-28 and read by the coordinator in the change of the branch: the two changes of the store that S-0056 adds repeat the opening lines of the one S-0055 added, which find the task list by its id and give the store back when it is not there or holds no base. The store module is about 900 lines and the push module about 540 after S-0056. No behavior changes. Left out: splitting either module, and any change of what a push sends."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 20:02:26+00:00
+removed = 2026-12-29 06:05:41+00:00
+reason = "The four changes of the store after a push, after a task sent, made, moved or deleted at Google, each keep their own opening lines that find the task list by its id and give back the very same store where it is not there or holds no base: no shared step is made. The step drafted for U-0024 on 2026-12-29 made the store module 14 lines longer and no caller shorter by more than two lines, and the criterion could not hold as written, naming three changes where four share the opening and as many tests as before where a Task seen failing first adds one (U-0024#1). Removed on the word of the developer on 2026-12-29 (drop U-0024), to the proposal of the coordinator. Not taken: a rewrite of the criterion for the four, and another shape, one step that takes the change as a function, which was not measured."
 filed_during = "S-0056"
 
 [criterion]
@@ -21,6 +23,15 @@ text = "The shared step U-0024 asks for saves no line and its criterion cannot h
 noted = 2026-12-29 03:23:37+00:00
 mark = "open"
 side = "project"
+about = [
+    "store",
+    "push",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "The four changes of the store after a push, after a task sent, made, moved or deleted at Google, each keep their own opening lines that find the task list by its id and give back the very same store where it is not there or holds no base: no shared step is made. The step drafted for U-0024 on 2026-12-29 made the store module 14 lines longer and no caller shorter by more than two lines, and the criterion could not hold as written, naming three changes where four share the opening and as many tests as before where a Task seen failing first adds one (U-0024#1). Removed on the word of the developer on 2026-12-29 (drop U-0024), to the proposal of the coordinator. Not taken: a rewrite of the criterion for the four, and another shape, one step that takes the change as a function, which was not measured."
+noted = 2026-12-29 06:05:41+00:00
 about = [
     "store",
     "push",
