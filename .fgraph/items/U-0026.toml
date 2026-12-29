@@ -21,22 +21,28 @@ then = "it passes with the same tests as before, none added, removed or renamed,
 
 [[tasks]]
 id = "T-0295"
-state = "backlog"
+state = "completed"
 title = "Add the folder of the push tests to the pytest import path"
 description = "Adds the folder of the unit tests of the push to the folders pytest puts on the import path, so a helper module there can be imported by name, as the folders of the helper scripts and of the functional tests already are. The comment above the setting is extended to name the new folder. No behavior of the program changes, and the whole suite passes after this Task alone.\nFiles it changes:\n./pyproject.toml\nRead only: tests/push/test_run.py\nOut of bounds: the other options of the pytest section, the lint and type settings, and every test."
 check = "bash -c 'python3 -c \"import tomllib,sys; sys.exit(0 if \\\"tests/push\\\" in tomllib.load(open(\\\"pyproject.toml\\\",\\\"rb\\\"))[\\\"tool\\\"][\\\"pytest\\\"][\\\"ini_options\\\"][\\\"pythonpath\\\"] else 1)\"'"
 expected_output = "./pyproject.toml, the folder of the unit tests of the push among the folders of the pythonpath setting of the pytest options"
 created = 2026-12-29 04:53:20+00:00
+started = 2026-12-29 04:55:04+00:00
+completed = 2026-12-29 04:56:13+00:00
+commit = "849a93929486820d61cd2a8a728cf68f232d8aa0"
 
 [[tasks]]
 id = "T-0296"
-state = "backlog"
+state = "completed"
 title = "Extract the fake of the push to one helper module for the run tests"
 description = "Moves what the four unit test files of the run of the push repeat into one helper module beside them: the record of one write request, the base class that runs the push over fakes (the files, the wiring of the run, the lines printed, the writes recorded, the stores saved, the failing write and the failing save), and the constants of the client text, the address of the service and the clock. Each test file keeps its own subclass of the base with its own reads and answers, its own fixtures, expected values and tests, so no test is added, removed or renamed and no expected value changes. The record keeps the bearer of a write without taking part in a comparison, so the comparisons of the files that give none hold. The base class takes no switch for a difference between the files: what differs stays in the file that needs it. Imports are in the order ruff expects and the lines stay within 100 columns. This is the last Task of the item, so it also names the project file the first Task changed, so that a gate failure in it is fixed and committed here. It changes test code alone; its check passes on main as it is.\nFiles it changes:\ntests/push/push_fake.py\ntests/push/test_run.py\ntests/push/test_run_added_deleted.py\ntests/push/test_run_lists.py\ntests/push/test_run_moves.py\n./pyproject.toml\nOut of bounds: the behavior of the program, the plan tests of the push, the stand-in of the functional tests, every other folder of tests, and the helper each file keeps to build its invented tasks."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_run.py tests/push/test_run_added_deleted.py tests/push/test_run_lists.py tests/push/test_run_moves.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/push/push_fake.py, the shared fake of the push that the four test files of the run use"
 created = 2026-12-29 04:53:31+00:00
+started = 2026-12-29 04:56:14+00:00
+completed = 2026-12-29 05:06:21+00:00
+commit = "4d08211a3456d61482e51bec7fe0dbb19aa4d115"
 
 [[knowledge]]
 kind = "finding"

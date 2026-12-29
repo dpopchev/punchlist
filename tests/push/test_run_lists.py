@@ -9,16 +9,16 @@ the body, a POST to the tasks with a task of the id `made-N`, N counted from 1, 
 no answer.
 """
 
-import json
 from collections.abc import Mapping
-from dataclasses import dataclass, replace
-from pathlib import Path
+from dataclasses import replace
 from urllib.parse import parse_qs, urlparse
 
 import pytest
+from push_fake import API as _API
+from push_fake import CLIENT_PATH, CLIENT_TEXT, STORE_PATH, TOKEN_PATH, FakePush, Sent
+from push_fake import NOW as _NOW
 
 from punchlist.http_json import HttpError, WriteMethod
-from punchlist.push import run
 from punchlist.store import (
     Change,
     Store,
@@ -39,21 +39,9 @@ from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.command
 
-_API = "http://api.example/tasks/v1"
 _LISTS = f"{_API}/users/@me/lists"
 _DEFAULT = f"{_LISTS}/@default"
-_NOW = 1000.0
 _SET_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
-_CLIENT_TEXT = json.dumps(
-    {
-        "installed": {
-            "client_id": "id-1",
-            "client_secret": "secret-1",
-            "auth_uri": "https://accounts.example/auth",
-            "token_uri": "https://oauth.example/token",
-        }
-    }
-)
 
 
 def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
@@ -82,16 +70,7 @@ def _fresh(store: Store = _PULLED) -> Store:
     return with_indented_task(store, 1, 1)
 
 
-@dataclass(frozen=True)
-class Sent:
-    """One request that writes, as the fake of the sending was given it."""
-
-    method: WriteMethod
-    url: str
-    body: Mapping[str, object]
-
-
-class Push:
+class Push(FakePush):
     """One run of a push over fakes.
 
     The reading answers the task lists and tasks of `google` and, for `@default`, the task list
@@ -114,43 +93,18 @@ class Push:
         save_error: Exception | None = None,
         dry_run: bool = False,
     ) -> None:
-        self.files = {
-            Path("token.json"): token_to_text(Token("access-1", "refresh-1", _NOW + 60)),
-            Path("client.json"): _CLIENT_TEXT,
-            Path("store.json"): store_to_text(store),
+        files = {
+            TOKEN_PATH: token_to_text(Token("access-1", "refresh-1", _NOW + 60)),
+            CLIENT_PATH: CLIENT_TEXT,
+            STORE_PATH: store_to_text(store),
         }
         self.google = google
         self.default = default
         self.default_error = default_error
-        self.failing_write = failing_write
         self.delete_status = delete_status
         self.list_answer = list_answer
-        self.save_error = save_error
-        self.lines: list[str] = []
         self.read: list[str] = []
-        self.sent: list[Sent] = []
-        self.saved: list[Store] = []
-        self.status = run(
-            client_path=Path("client.json"),
-            token_path=Path("token.json"),
-            store_path=Path("store.json"),
-            api_url=_API,
-            read_text=self.files.__getitem__,
-            post_form=lambda url, data: {},
-            get_json=self._get_json,
-            send_json=self._send_json,
-            write_token=lambda path, text: None,
-            remove_token=lambda path: None,
-            save=self._save,
-            now=lambda: _NOW,
-            out=self.lines.append,
-            dry_run=dry_run,
-        )
-
-    @property
-    def last_store(self) -> Store:
-        """The store as it was saved last."""
-        return self.saved[-1]
+        super().__init__(files, failing_write=failing_write, save_error=save_error, dry_run=dry_run)
 
     def _get_json(self, url: str, bearer: str) -> dict[str, object]:
         address = url.partition("?")[0]
@@ -165,12 +119,9 @@ class Push:
         held = next(stored for stored in self.google.lists if stored.task_list.id == list_id)
         return {"items": [task_to_json(task) for task in held.tasks]}
 
-    def _send_json(
-        self, method: WriteMethod, url: str, bearer: str, body: Mapping[str, object]
+    def _answer(
+        self, method: WriteMethod, url: str, body: Mapping[str, object]
     ) -> dict[str, object]:
-        self.sent.append(Sent(method, url, body))
-        if len(self.sent) == self.failing_write:
-            raise HttpError(500, "Backend Error")
         address = url.partition("?")[0]
         if method is WriteMethod.DELETE:
             if self.delete_status is not None:
@@ -187,11 +138,6 @@ class Push:
         parent = parse_qs(urlparse(url).query).get("parent", [None])[0]
         made = _task(f"made-{count}", str(body["title"]), f"P-{count}", parent)
         return task_to_json(replace(made, updated=_SET_AT_GOOGLE))
-
-    def _save(self, store: Store) -> None:
-        if self.save_error is not None:
-            raise self.save_error
-        self.saved.append(store)
 
 
 class TestATaskListMadeHereWithItsTasks:
