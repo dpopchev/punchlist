@@ -6,16 +6,16 @@ Every effect is a fake over invented data, so no test reaches Google: the sendin
 with a task of the id `made-N`, N counted from 1, and a DELETE with no answer.
 """
 
-import json
 from collections.abc import Mapping
-from dataclasses import dataclass, replace
-from pathlib import Path
+from dataclasses import replace
 from urllib.parse import parse_qs, urlparse
 
 import pytest
+from push_fake import API as _API
+from push_fake import CLIENT_PATH, CLIENT_TEXT, STORE_PATH, TOKEN_PATH, FakePush, Sent
+from push_fake import NOW as _NOW
 
 from punchlist.http_json import HttpError, WriteMethod
-from punchlist.push import run
 from punchlist.store import (
     Store,
     StoredList,
@@ -32,19 +32,7 @@ from punchlist.token import Token, token_to_text
 
 pytestmark = pytest.mark.command
 
-_API = "http://api.example/tasks/v1"
-_NOW = 1000.0
 _LISTS = f"{_API}/lists/l1/tasks"
-_CLIENT_TEXT = json.dumps(
-    {
-        "installed": {
-            "client_id": "id-1",
-            "client_secret": "secret-1",
-            "auth_uri": "https://accounts.example/auth",
-            "token_uri": "https://oauth.example/token",
-        }
-    }
-)
 _MADE_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
 
 
@@ -67,16 +55,7 @@ def _pulled(tasks: tuple[Task, ...] = _TASKS) -> Store:
     return pulled_store(Store(), Store((StoredList(TaskList("l1", "One", ""), tasks),)))
 
 
-@dataclass(frozen=True)
-class Sent:
-    """One request that writes, as the fake of the sending was given it."""
-
-    method: WriteMethod
-    url: str
-    body: Mapping[str, object]
-
-
-class Push:
+class Push(FakePush):
     """One run of a push over fakes.
 
     The sending answers a POST with the body made a task of the id `made-N` with the position
@@ -96,47 +75,19 @@ class Push:
         save_error: Exception | None = None,
     ) -> None:
         token = token_to_text(Token("access-1", "refresh-1", _NOW + 60))
-        self.files = {
-            Path("token.json"): token,
-            Path("client.json"): _CLIENT_TEXT,
-            Path("store.json"): store_to_text(store),
+        files = {
+            TOKEN_PATH: token,
+            CLIENT_PATH: CLIENT_TEXT,
+            STORE_PATH: store_to_text(store),
         }
         self.google = google
-        self.failing_write = failing_write
         self.delete_status = delete_status
         self.answer = answer
-        self.save_error = save_error
-        self.lines: list[str] = []
-        self.sent: list[Sent] = []
-        self.saved: list[Store] = []
-        self.status = run(
-            client_path=Path("client.json"),
-            token_path=Path("token.json"),
-            store_path=Path("store.json"),
-            api_url=_API,
-            read_text=self._read_text,
-            post_form=lambda url, data: {},
-            get_json=self._get_json,
-            send_json=self._send_json,
-            write_token=lambda path, text: None,
-            remove_token=lambda path: None,
-            save=self._save,
-            now=lambda: _NOW,
-            out=self.lines.append,
-            dry_run=False,
-        )
+        super().__init__(files, failing_write=failing_write, save_error=save_error)
 
-    @property
-    def last_store(self) -> Store:
-        """The store as it was saved last."""
-        return self.saved[-1]
-
-    def _send_json(
-        self, method: WriteMethod, url: str, bearer: str, body: Mapping[str, object]
+    def _answer(
+        self, method: WriteMethod, url: str, body: Mapping[str, object]
     ) -> dict[str, object]:
-        self.sent.append(Sent(method, url, body))
-        if len(self.sent) == self.failing_write:
-            raise HttpError(500, "Backend Error")
         if method is WriteMethod.DELETE:
             if self.delete_status is not None:
                 raise HttpError(self.delete_status, "gone")
@@ -153,14 +104,6 @@ class Push:
             updated=_MADE_AT_GOOGLE,
         )
         return task_to_json(made)
-
-    def _save(self, store: Store) -> None:
-        if self.save_error is not None:
-            raise self.save_error
-        self.saved.append(store)
-
-    def _read_text(self, path: Path) -> str:
-        return self.files[path]
 
     def _get_json(self, url: str, bearer: str) -> dict[str, object]:
         address = url.partition("?")[0]

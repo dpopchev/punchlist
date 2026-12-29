@@ -6,17 +6,23 @@ task it is sent changed by the body, as Google answers a PATCH, and the saving k
 it is given.
 """
 
-import json
 from collections.abc import Mapping
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from push_fake import API as _API
+from push_fake import CLIENT_PATH as _CLIENT_PATH
+from push_fake import CLIENT_TEXT as _CLIENT_TEXT
+from push_fake import NOW as _NOW
+from push_fake import STORE_PATH as _STORE_PATH
+from push_fake import TOKEN_PATH as _TOKEN_PATH
+from push_fake import FakePush
 
 from punchlist.demo import demo_store
 from punchlist.http_json import HttpError, WriteMethod
 from punchlist.overview import STORE_NOT_READ
-from punchlist.push import NEVER_PULLED, NO_LOGIN, push_refusal, run
+from punchlist.push import NEVER_PULLED, NO_LOGIN, push_refusal
 from punchlist.status import NO_CHANGE
 from punchlist.store import (
     Store,
@@ -33,21 +39,6 @@ from punchlist.token import REFUSAL_CAUSES, Token, token_from_text, token_to_tex
 
 pytestmark = pytest.mark.command
 
-_CLIENT_PATH = Path("client.json")
-_TOKEN_PATH = Path("token.json")
-_STORE_PATH = Path("store.json")
-_API = "http://api.example/tasks/v1"
-_NOW = 1000.0
-_CLIENT_TEXT = json.dumps(
-    {
-        "installed": {
-            "client_id": "id-1",
-            "client_secret": "secret-1",
-            "auth_uri": "https://accounts.example/auth",
-            "token_uri": "https://oauth.example/token",
-        }
-    }
-)
 _FRESH = Token("access-1", "refresh-1", _NOW + 60)
 _EXPIRED = Token("access-1", "refresh-1", _NOW - 60)
 _LISTS_URL = f"{_API}/users/@me/lists"
@@ -76,17 +67,7 @@ def _pages(tasks: tuple[Task, ...] = _TASKS) -> dict[str, dict[str, object]]:
 _SET_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
 
 
-@dataclass(frozen=True)
-class Sent:
-    """One request that writes, as the fake of the sending was given it."""
-
-    method: WriteMethod
-    url: str
-    bearer: str
-    body: Mapping[str, object]
-
-
-class Push:
+class Push(FakePush):
     """One run of the push over fakes: the files, the pages of Google, and what was asked, sent
     and saved.
 
@@ -109,47 +90,24 @@ class Push:
         answer: dict[str, object] | None = None,
         save_error: Exception | None = None,
     ) -> None:
-        self.files: dict[Path, str] = {}
+        files: dict[Path, str] = {}
         if token is not None:
-            self.files[_TOKEN_PATH] = token if isinstance(token, str) else token_to_text(token)
+            files[_TOKEN_PATH] = token if isinstance(token, str) else token_to_text(token)
         if client is not None:
-            self.files[_CLIENT_PATH] = client
+            files[_CLIENT_PATH] = client
         if held is not None:
-            self.files[_STORE_PATH] = held
+            files[_STORE_PATH] = held
         self.pages = _pages() if pages is None else pages
         self.renewal = renewal
-        self.failing_write = failing_write
         self.answer = answer
-        self.save_error = save_error
-        self.lines: list[str] = []
         self.requests: list[str] = []
         self.bearers: list[str] = []
         self.posts: list[str] = []
-        self.sent: list[Sent] = []
-        self.saved: list[Store] = []
-        self.status = run(
-            client_path=_CLIENT_PATH,
-            token_path=_TOKEN_PATH,
-            store_path=_STORE_PATH,
-            api_url=_API,
-            read_text=self._read_text,
-            post_form=self._post_form,
-            get_json=self._get_json,
-            send_json=self._send_json,
-            write_token=self._write_text,
-            remove_token=self._remove_text,
-            save=self._save,
-            now=lambda: _NOW,
-            out=self.lines.append,
-            dry_run=dry_run,
-        )
+        super().__init__(files, failing_write=failing_write, save_error=save_error, dry_run=dry_run)
 
-    def _send_json(
-        self, method: WriteMethod, url: str, bearer: str, body: Mapping[str, object]
+    def _answer(
+        self, method: WriteMethod, url: str, body: Mapping[str, object]
     ) -> dict[str, object]:
-        self.sent.append(Sent(method, url, bearer, body))
-        if len(self.sent) == self.failing_write:
-            raise HttpError(500, "Backend Error")
         if self.answer is not None:
             return self.answer
         task_id = url.rpartition("/")[2]
@@ -158,22 +116,6 @@ class Push:
         if answered["status"] == "completed" and answered["completed"] is None:
             answered["completed"] = _SET_AT_GOOGLE
         return answered
-
-    def _save(self, store: Store) -> None:
-        if self.save_error is not None:
-            raise self.save_error
-        self.saved.append(store)
-
-    def _read_text(self, path: Path) -> str:
-        if path not in self.files:
-            raise FileNotFoundError(path)
-        return self.files[path]
-
-    def _write_text(self, path: Path, text: str) -> None:
-        self.files[path] = text
-
-    def _remove_text(self, path: Path) -> None:
-        self.files.pop(path, None)
 
     def _post_form(self, url: str, data: Mapping[str, str]) -> dict[str, object]:
         self.posts.append(url)
