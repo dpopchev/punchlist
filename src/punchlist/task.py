@@ -6,7 +6,9 @@ date, a task made the last subtask of the top-level task above it or a top-level
 its parent, a task added among its siblings, the position of a task between two others, with the
 base of a pull -- the tasks as the last pull brought them -- and the count of the tasks changed
 since, the body of the PATCH that sends a task changed here, the body of the POST that makes a
-task added here, and the removal of a task with the tasks below it.
+task added here, the removal of a task with the tasks below it, and the merge of the tasks of a
+task list by a pull, which keeps the changes made here, takes those of Google and names each task
+changed on both sides as a conflict.
 
 An entry of the base holds the title, the notes and the due date of its task, so a change of any
 of them made on this machine counts, and a store written before an entry held one reads it as
@@ -779,3 +781,142 @@ def changed_task_count(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -
     the count and the list of the changes are never two readings of the store.
     """
     return len(task_changes(tasks, base))
+
+
+class Conflict(StrEnum):
+    """The closed set of the ways a task is changed on both sides since the last pull: changed
+    here and at Google, changed here and deleted at Google, deleted here and changed at Google, and
+    a task that would stand under a parent deleted on the other side."""
+
+    CHANGED_ON_BOTH_SIDES = "changed here and at Google"
+    DELETED_AT_GOOGLE = "changed here and deleted at Google"
+    DELETED_HERE = "deleted here and changed at Google"
+    PARENT_DELETED = "under a parent deleted on the other side"
+
+
+@dataclass(frozen=True)
+class TaskConflict:
+    """One task changed on both sides since the last pull: the way, and its title -- the one it
+    holds here, that of its entry for a task deleted here, that of Google for one added there."""
+
+    conflict: Conflict
+    title: str
+
+
+@dataclass(frozen=True)
+class MergedTasks:
+    """The tasks of a task list as a pull that keeps the changes made here leaves them, with their
+    base and the conflicts, none when the two sides changed different tasks."""
+
+    tasks: tuple[Task, ...]
+    base: tuple[BaseTask, ...]
+    conflicts: tuple[TaskConflict, ...] = ()
+
+
+@dataclass(frozen=True)
+class _Kept:
+    """A task a merge keeps: the task, its entry, None for a task added here, and whether it is
+    the one held here."""
+
+    task: Task
+    entry: BaseTask | None
+    from_here: bool
+
+
+def _merged_task(
+    task: Task, entry: BaseTask | None, google: Task | None
+) -> _Kept | Conflict | None:
+    """What a merge keeps of a task held here, `entry` its entry in the base and `google` the task
+    of its id Google lists: the task kept, None for none, or the way it is a conflict.
+
+    A task as its entry is Google's with its entry, none where Google deleted it. A task changed
+    or added here is kept with the entry it had while Google holds that entry, or holds none of a
+    task added here; where Google holds it as it stands here Google's is taken with its entry, so
+    a change Google took and the store did not is none. Else it is a conflict.
+    """
+    mine = _based(task)
+    if entry is not None and mine == entry:
+        return None if google is None else _Kept(google, _based(google), from_here=False)
+    if google is None:
+        return _Kept(task, None, from_here=True) if entry is None else Conflict.DELETED_AT_GOOGLE
+    theirs = _based(google)
+    if theirs == mine:
+        return _Kept(google, theirs, from_here=False)
+    if entry is not None and theirs == entry:
+        return _Kept(task, entry, from_here=True)
+    return Conflict.CHANGED_ON_BOTH_SIDES
+
+
+def merged_tasks(
+    tasks: Iterable[Task], base: Sequence[BaseTask], listed: Iterable[Task]
+) -> MergedTasks:
+    """The tasks of a task list a pull leaves that keeps the changes made here and takes those of
+    Google: `tasks` the tasks held, `base` the base of the last pull, `listed` what Google lists.
+
+    A task is the same task by its id, and changed on a side when it differs from its entry in a
+    field the base keeps (`task_changes`). A task changed on neither side or at Google alone is
+    Google's, with its entry; one Google deleted is gone with its entry; one Google added comes
+    after the tasks held, in the order Google lists them, with its entry. A task changed, added or
+    deleted here is kept as it is, with the entry it had, while Google holds that entry unchanged;
+    where Google holds the task as it stands here -- its title, notes, due date, status, parent and
+    position -- Google's is taken with its entry, so it is no change left (S-0050#1), and a task
+    deleted on both sides is gone with its entry. Every other task changed on both sides is a
+    conflict: changed here and at Google, changed here and deleted at Google, deleted here and
+    changed at Google; and so is a task that would stand under a parent the merge does not hold,
+    where the task is kept from here or its parent was deleted here, its parent not a conflict
+    itself. A task Google alone lists under a parent Google deleted is none. The tasks keep the
+    order they are held in, so the changes they hold come in the same order; a task taken is
+    Google's whole, its hidden flag, its times and its links included. The conflicts come in the
+    order of the tasks held, then of the base, then those of a parent deleted.
+    """
+    held = list(tasks)
+    there = {task.id: task for task in listed}
+    entries = {entry.id: entry for entry in base}
+    ids = {task.id for task in held}
+    merged: list[Task] = []
+    kept: dict[str, BaseTask] = {}
+    here: set[str] = set()
+    clashing: set[str] = set()
+    conflicts: list[TaskConflict] = []
+    for task in held:
+        match _merged_task(task, entries.get(task.id), there.get(task.id)):
+            case None:
+                pass
+            case Conflict() as conflict:
+                conflicts.append(TaskConflict(conflict, task.title))
+                clashing.add(task.id)
+            case _Kept() as result:
+                merged.append(result.task)
+                if result.entry is not None:
+                    kept[task.id] = result.entry
+                if result.from_here:
+                    here.add(task.id)
+            case _ as never:
+                assert_never(never)
+    gone_here: set[str] = set()
+    for entry in base:
+        google = there.get(entry.id)
+        if entry.id in ids or google is None:
+            continue
+        if _based(google) != entry:
+            conflicts.append(TaskConflict(Conflict.DELETED_HERE, entry.title))
+            clashing.add(entry.id)
+            continue
+        kept[entry.id] = entry
+        gone_here.add(entry.id)
+    for google in there.values():
+        if google.id not in entries and google.id not in ids:
+            merged.append(google)
+            kept[google.id] = _based(google)
+    present = {task.id for task in merged}
+    conflicts.extend(
+        TaskConflict(Conflict.PARENT_DELETED, task.title)
+        for task in merged
+        if task.parent is not None
+        and task.parent not in present
+        and task.parent not in clashing
+        and (task.id in here or task.parent in gone_here)
+    )
+    order = [entry.id for entry in base if entry.id in kept]
+    order.extend(key for key in kept if key not in entries)
+    return MergedTasks(tuple(merged), tuple(kept[key] for key in order), tuple(conflicts))

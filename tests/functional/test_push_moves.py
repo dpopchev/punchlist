@@ -357,4 +357,4 @@ class TestTheReadmeSaysWhatAPushSendsOfTasksMoved:
         assert "at another place than the view drew it" in _README
 
     def test_that_the_view_says_punch_push_sends_a_task_made_a_subtask(self) -> None:
-        assert "`punch push` sends the change, and `punch pull` refuses first" in _README
+        assert "`punch push` sends the change, and `punch pull` keeps it until then" in _README

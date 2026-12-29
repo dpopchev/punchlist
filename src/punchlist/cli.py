@@ -80,7 +80,7 @@ def build_parser(open_browser: bool, version: str = "punch") -> argparse.Argumen
     pull.add_argument(
         "--force",
         action="store_true",
-        help="pull even when that replaces a change made on this machine since the last pull",
+        help="replace the store by the account, dropping the changes made on this machine",
     )
     commands.add_parser(
         "status",
@@ -109,21 +109,25 @@ def main(argv: Sequence[str] | None = None) -> None:
     takes the last change of the run back with u; with no store file it first writes the demo, a
     tour of the view, and opens the view on it. `punch login` runs the login; `punch logout`
     disconnects the account; `punch pull` stores the task lists and tasks of the account, the task
-    lists in the order the store holds, and replaces the demo by them; it refuses, with the status
-    1, to replace a change made on this machine since the last pull, a task added, a task list added
-    or deleted included, unless `--force` is given. `punch status` prints one line for each of
-    those changes, marked + for an added task or task list, ~ for a changed one and - for a deleted
-    one, or one line that says there is none or no pull to compare with, and exits 0; it reads the
-    store alone, writes nothing and sends nothing. `punch push --dry-run` reads the task lists and
-    tasks of Google and, while Google holds what the last pull stored, prints the lines of
-    `punch status` and exits 0, writing no file but a renewed token and sending no change; while
-    Google holds a change not yet pulled, with no login stored and for a store that holds no pull
-    it prints one line and exits 1. `punch push` does the same and then sends each change made
-    here, of a task or of a task list, saving the store after each, and says how many it sent,
-    with the status 0; a move Google refuses and the deletion of the default task list are refused
-    in one line before anything is sent, and a push that stops midway says in one line what was
-    sent and what was not, each with the status 1. `punch --version` prints the version of the
-    installed package. Any other argument is a usage error (exit 2).
+    lists in the order the store holds, and replaces the demo by them; it keeps each change made on
+    this machine since the last pull, a task added, a task list added or deleted included, and takes
+    the changes of Google for the rest, says in one line that Google holds nothing new where it
+    stores nothing, and stores nothing, with the status 1, where a task or a task list was changed
+    both here and at Google, unless `--force` is given, which replaces the store by the account; a
+    store never pulled that holds a task list added is refused so before any request. `punch
+    status` prints one line for each of those changes, marked + for an added task or task list, ~
+    for a changed one and - for a deleted one, or one line that says there is none or no pull to
+    compare with, and exits 0; it reads the store alone, writes nothing and sends nothing. `punch
+    push --dry-run` reads the task lists and tasks of Google and, while Google holds what the last
+    pull stored, prints the lines of `punch status` and exits 0, writing no file but a renewed
+    token and sending no change; while Google holds a change not yet pulled, with no login stored
+    and for a store that holds no pull it prints one line and exits 1. `punch push` does the same
+    and then sends each change made here, of a task or of a task list, saving the store after
+    each, and says how many it sent, with the status 0; a move Google refuses and the deletion of
+    the default task list are refused in one line before anything is sent, and a push that stops
+    midway says in one line what was sent and what was not, each with the status 1. `punch
+    --version` prints the version of the installed package. Any other argument is a usage error
+    (exit 2).
     """
     out = partial(print, flush=True)
     settings = load_settings_or_exit(get_settings, out)

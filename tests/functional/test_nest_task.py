@@ -16,7 +16,7 @@ from itertools import count
 import pytest
 from textual.widgets import Input, Static
 
-from punchlist.pull import pull_refusal
+from punchlist.pull import pull_refusal, unchanged_line
 from punchlist.store import (
     Store,
     StoredList,
@@ -280,10 +280,10 @@ class TestTheGuardOfThePull:
         saved = _last_saved(_scenario([*_TREE_TO_BRAVO_ONE, _OUT], _TREE))
         assert local_change_count(saved) == 1
 
-    def test_the_pull_is_refused_while_the_change_stands(self) -> None:
+    def test_a_pull_with_nothing_new_at_google_keeps_the_change(self) -> None:
         saved = _last_saved(_scenario([*_TO_BRAVO, _IN]))
-        assert (pull_refusal(saved, force=False) or "").startswith(
-            "Nothing pulled: 1 change made on this machine"
+        assert unchanged_line(saved).startswith(
+            "Nothing new at Google since the last pull; 1 change made on this machine"
         )
 
     def test_the_pull_is_not_refused_after_the_undo(self) -> None:

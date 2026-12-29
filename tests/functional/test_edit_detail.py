@@ -18,7 +18,7 @@ from textual.geometry import Region
 from textual.widgets import Input, Static
 
 from punchlist.editor import EditorError, no_editor
-from punchlist.pull import pull_refusal
+from punchlist.pull import unchanged_line
 from punchlist.store import (
     Store,
     StoredList,
@@ -557,10 +557,10 @@ class TestThePullCountsTheChanges:
         back = _scenario([*_TO_NOTES, "i"], _kept(first), _editor("First line\nSecond line"))
         assert (len(back.saved), local_change_count(_kept(back, _kept(first)))) == (1, 0)
 
-    def test_the_line_of_the_refusal_says_1_change(self) -> None:
+    def test_the_line_of_a_pull_with_nothing_new_at_google_says_1_change(self) -> None:
         seen = _scenario([*_TO_NOTES, "i"], editor=_editor())
-        refusal = pull_refusal(_kept(seen), force=False) or ""
-        assert refusal.startswith("Nothing pulled: 1 change ")
+        line = unchanged_line(_kept(seen))
+        assert line.startswith("Nothing new at Google since the last pull; 1 change ")
 
     def test_new_notes_then_u_count_none(self) -> None:
         seen = _scenario([*_TO_NOTES, "i", *_U], editor=_editor())

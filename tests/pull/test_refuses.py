@@ -1,4 +1,5 @@
-"""The pull refuses to replace a change made on this machine unless it is asked to go on."""
+"""The pull refuses to replace a change made on this machine in a store that holds no pull to merge
+it against, as the demo with a task list added, unless it is asked to go on."""
 
 import json
 from collections.abc import Mapping
@@ -11,7 +12,9 @@ from punchlist.store import (
     Store,
     StoredList,
     store_to_text,
-    with_moved_down_task,
+    with_added_list,
+    with_added_task,
+    with_removed_list,
     with_toggled_task,
 )
 from punchlist.task import Task, TaskStatus, based_tasks
@@ -53,8 +56,9 @@ def _task(id: str, position: str) -> Task:
 
 _TASKS = (_task("a", "1"), _task("b", "2"))
 _PULLED = Store((StoredList(TaskList("l1", "One", ""), _TASKS, based_tasks(_TASKS)),))
-_ONE_CHANGE = with_toggled_task(_PULLED, 0, 0)
-_TWO_CHANGES = with_moved_down_task(_PULLED, 0, 0)
+_NO_PULL = Store((StoredList(TaskList("l1", "One", ""), _TASKS),))
+_ONE_CHANGE = with_added_list(_NO_PULL, 0, title="Fresh", list_id="local-fresh", below=True)
+_TWO_CHANGES = with_added_task(_ONE_CHANGE, 1, 0, title="Golf", task_id="local-g", below=True)
 
 
 class TestPullRefusal:
@@ -71,8 +75,13 @@ class TestPullRefusal:
         assert pull_refusal(_ONE_CHANGE, force=True) is None
 
     def test_a_store_with_no_base_gives_none(self) -> None:
-        held = Store((StoredList(TaskList("l1", "One", ""), _TASKS),))
-        assert pull_refusal(held, force=False) is None
+        assert pull_refusal(_NO_PULL, force=False) is None
+
+    def test_a_store_that_holds_a_pull_and_a_change_gives_none_since_it_is_merged(self) -> None:
+        assert pull_refusal(with_toggled_task(_PULLED, 0, 0), force=False) is None
+
+    def test_a_store_that_holds_a_task_list_removed_gives_none_since_it_is_merged(self) -> None:
+        assert pull_refusal(with_removed_list(_PULLED, 0), force=False) is None
 
 
 class Pull:

@@ -2,9 +2,11 @@
 
 Its changes are the toggling, the moving, the retitling, the change of the notes and of the due
 date, the making of a task a subtask or a top-level task again, the adding and the removing of a
-task, and the adding and the removing of a task list; a pull writes its base, and a push writes
-the base entry of each task it sent or made and takes away that of each task it deleted, the base
-title of each task list it made or renamed, and forgets each task list removed that it deleted.
+task, and the adding and the removing of a task list; a pull writes its base, whole where it
+replaces the store and for what it takes of Google where it merges the changes of both sides,
+keeping the task lists removed here that Google still holds, and a push writes the base entry of
+each task it sent or made and takes away that of each task it deleted, the base title of each task
+list it made or renamed, and forgets each task list removed that it deleted.
 """
 
 import json
@@ -18,6 +20,7 @@ from pathlib import Path
 
 from punchlist.task import (
     BaseTask,
+    Conflict,
     Mark,
     Task,
     TaskError,
@@ -27,6 +30,7 @@ from punchlist.task import (
     based_tasks,
     dated_tasks,
     indented_tasks,
+    merged_tasks,
     moved_down_tasks,
     moved_up_tasks,
     noted_tasks,
@@ -114,7 +118,8 @@ class Store:
     Google gives a task list no position, so the order of the tuple is the one place the order
     of the task lists lives; it is the order of the file, and the user moves it. The task lists
     removed on this machine since the last pull are kept apart, so the count of the changes holds
-    them; only a pull empties them.
+    them; a pull that replaces the store empties them, one that merges keeps those Google still
+    holds, and a push forgets each it deleted.
     """
 
     lists: tuple[StoredList, ...] = ()
@@ -183,8 +188,8 @@ def local_changes(store: Store) -> tuple[Change, ...]:
 def local_change_count(store: Store) -> int:
     """How many changes the store holds that were made on this machine since the last pull.
 
-    The number of the changes `local_changes` gives, so the count the pull refuses by and the lines
-    `punch status` prints are one reading of the store.
+    The number of the changes `local_changes` gives, so the count a pull keeps and names in its
+    line and the lines `punch status` prints are one reading of the store.
     """
     return len(local_changes(store))
 
@@ -564,26 +569,144 @@ def with_removed_list(store: Store, list_index: int) -> Store:
     )
 
 
+def _pulled_list(stored: StoredList) -> StoredList:
+    """The task list as Google gave it, holding the base of its tasks and its title as the base
+    title, so it holds no change made on this machine."""
+    return replace(stored, base=based_tasks(stored.tasks), base_title=stored.task_list.title)
+
+
 def pulled_store(held: Store, read: Store) -> Store:
-    """The store a pull leaves: the task lists `read` from Google, in the places `held` has them.
+    """The store a pull leaves that replaces the store: the task lists `read` from Google, in the
+    places `held` has them.
 
     A task list is the same task list by its id. One the held store has stays in its place among
     the held ones; one it has not, new at Google, goes after them in the order Google gave; one
     held and not read, deleted at Google, is gone. A task list is whole as Google gave it, its
     title and its tasks included, and holds the base of those tasks and the base title, so the
-    store holds no change made on this machine; it is the one place a whole base is written, and
-    `with_sent_task` the one place an entry of it is. The held store is the order alone.
+    store holds no change made on this machine; it and `merged_store` are the places a whole base
+    is written, and `with_sent_task` the one place an entry of it is. The held store is the order
+    alone.
     """
     place: dict[str, int] = {}
     for stored in held.lists:
         place.setdefault(stored.task_list.id, len(place))
     ordered = sorted(read.lists, key=lambda stored: place.get(stored.task_list.id, len(place)))
-    return Store(
-        tuple(
-            replace(stored, base=based_tasks(stored.tasks), base_title=stored.task_list.title)
-            for stored in ordered
+    return Store(tuple(_pulled_list(stored) for stored in ordered))
+
+
+@dataclass(frozen=True)
+class MergeConflict:
+    """One task or task list changed on both sides since the last pull: the way, its title, as
+    `TaskConflict` gives it for a task, and `task_list` the title its task list holds here, None
+    when the conflict is of the task list itself."""
+
+    conflict: Conflict
+    title: str
+    task_list: str | None
+
+
+@dataclass(frozen=True)
+class MergedStore:
+    """The store a pull leaves that keeps the changes made here and takes those of Google, with
+    the conflicts, none when the two sides changed different things; with a conflict the store is
+    not one to save."""
+
+    store: Store
+    conflicts: tuple[MergeConflict, ...] = ()
+
+
+@dataclass(frozen=True)
+class _MergedList:
+    """What a merge keeps of a task list a pull wrote, None for none, with the conflicts of it and
+    of its tasks."""
+
+    stored: StoredList | None
+    conflicts: tuple[MergeConflict, ...]
+
+
+def _titled_list(stored: StoredList, now: StoredList) -> StoredList | None:
+    """The task list held with the title and the base title a merge gives it, `now` the one Google
+    lists of its id, None where it was renamed here and at Google to two titles.
+
+    Google's task list and title, which becomes the base title, where it was not renamed here or
+    Google holds the title given here; the task list held with its base title where Google keeps
+    that title.
+    """
+    base_title = stored.task_list.title if stored.base_title is None else stored.base_title
+    here, there = stored.task_list.title, now.task_list.title
+    if here in (base_title, there):
+        return replace(stored, task_list=now.task_list, base_title=there)
+    if there == base_title:
+        return replace(stored, base_title=base_title)
+    return None
+
+
+def _merged_list(
+    stored: StoredList, base: Sequence[BaseTask], now: StoredList | None
+) -> _MergedList:
+    """What a merge keeps of a task list a pull wrote, `base` its base and `now` the one Google
+    lists of its id, None for one Google deleted."""
+    title = stored.task_list.title
+    if now is None:
+        changed = list_is_renamed(stored) or bool(task_changes(stored.tasks, base))
+        return _MergedList(
+            None, (MergeConflict(Conflict.DELETED_AT_GOOGLE, title, None),) if changed else ()
         )
+    titled = _titled_list(stored, now)
+    tasks = merged_tasks(stored.tasks, base, now.tasks)
+    renamed = MergeConflict(Conflict.CHANGED_ON_BOTH_SIDES, title, None)
+    conflicts = (
+        *(() if titled is not None else (renamed,)),
+        *(MergeConflict(each.conflict, each.title, title) for each in tasks.conflicts),
     )
+    if titled is None:
+        return _MergedList(None, conflicts)
+    return _MergedList(replace(titled, tasks=tasks.tasks, base=tasks.base), conflicts)
+
+
+def merged_store(held: Store, read: Store) -> MergedStore:
+    """The store a pull leaves that keeps the changes made on this machine and takes those of
+    Google: `held` the store with its base and `read` what Google lists now.
+
+    A task list is the same task list by its id. One made here is kept as it is, and one with no
+    base, which holds no change, is Google's as `pulled_store` gives it, or gone. One a pull wrote
+    keeps its title and its base title where it was renamed here and Google keeps the base title;
+    else it takes the title of Google, which becomes its base title. Its tasks are merged as
+    `merged_tasks` merges them. One Google deleted is gone where it holds no change made here, its
+    title included. A task list removed here stays removed while Google holds it with the title
+    and the task titles the store keeps of it, by the comparison `unpulled_change_count` uses, and
+    is forgotten where Google deleted it too. A task list Google added comes after the task lists
+    held, in the order Google gave, as `pulled_store` gives it. The task lists held keep their
+    order, so `local_changes` of the store left lists the changes of the store held, a task list
+    renamed at Google named by its new title, less those Google holds as they stand here. Every
+    other task or task list changed on both sides is a conflict: a task list renamed here and at
+    Google to two titles, one changed here and deleted at Google, one removed here while Google
+    holds another title or other task titles of it, and each conflict of its tasks, named with the
+    title of the task list here; they come in the order of the store, the task lists removed last.
+    """
+    listed = {stored.task_list.id: stored for stored in read.lists}
+    lists: list[StoredList] = []
+    conflicts: list[MergeConflict] = []
+    for stored in held.lists:
+        now = listed.get(stored.task_list.id)
+        if list_is_made_here(stored):
+            lists.append(stored)
+        elif stored.base is None:
+            lists.extend(() if now is None else (_pulled_list(now),))
+        else:
+            merged = _merged_list(stored, stored.base, now)
+            lists.extend(() if merged.stored is None else (merged.stored,))
+            conflicts.extend(merged.conflicts)
+    removed: list[RemovedList] = []
+    for gone in held.removed:
+        now = listed.get(gone.id)
+        if now is not None and _unpulled_in_removed(gone, now):
+            conflicts.append(MergeConflict(Conflict.DELETED_HERE, gone.title, None))
+        elif now is not None:
+            removed.append(gone)
+    known = {stored.task_list.id for stored in held.lists} | {gone.id for gone in held.removed}
+    lists.extend(_pulled_list(now) for key, now in listed.items() if key not in known)
+    return MergedStore(Store(tuple(lists), tuple(removed)), tuple(conflicts))
 
 
 def with_sent_task(store: Store, list_id: str, sent: Task) -> Store:

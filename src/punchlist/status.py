@@ -3,9 +3,9 @@
 A line is the mark of the change, + for an added task or task list, ~ for a changed one and - for
 a deleted one, the title and, in brackets, the task list of a task, or the words `task list` for
 a task list itself. The lines come as `local_changes` gives the changes, the one reading of the
-store that the pull counts by, so the lines are as many as the changes it refuses over. The
-command reads the store and sends nothing: it writes no file, asks for no token and reaches no
-address.
+store that the pull counts by, so the lines are as many as the changes a pull keeps and names in
+its line. The command reads the store and sends nothing: it writes no file, asks for no token and
+reaches no address.
 """
 
 from collections.abc import Callable
