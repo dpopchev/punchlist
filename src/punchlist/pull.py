@@ -2,22 +2,24 @@
 
 The order of the task lists is the user's: a pull keeps it and takes nothing of it from Google.
 A pull keeps the changes made on this machine since the last pull and takes the changes of Google
-for every task and task list not changed here; with nothing new at Google it stores nothing, a
-task or a task list changed on both sides keeps it from storing anything and is shown with the
-version of this machine and that of Google, and asked to go on it replaces the store, which then
-holds no change made here. A store that holds a change and no pull to merge it against is refused
-before Google is read.
+for every task and task list not changed here; with nothing new at Google it stores nothing. A task
+or a task list changed on both sides is shown with the version of this machine and that of Google
+and keeps the pull from storing anything, unless a side is given, whose version is then kept for
+each; asked to go on it replaces the store, which then holds no change made here. A store that
+holds a change and no pull to merge it against is refused before Google is read.
 """
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import assert_never
 from urllib.parse import quote, urlencode
 
 from punchlist.client import ClientError, parse_client
 from punchlist.conflict import conflict_lines
 from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm
+from punchlist.side import Side, settled_store
 from punchlist.store import (
     Store,
     StoredList,
@@ -194,11 +196,24 @@ def conflict_line(count: int) -> str:
     )
 
 
+def side_line(side: Side, count: int) -> str:
+    """The line of a pull that settled `count` conflicts with the version of the side."""
+    things = "1 task or task list" if count == 1 else f"{count} tasks or task lists"
+    match side:
+        case Side.HERE:
+            verb = "Kept"
+        case Side.GOOGLE:
+            verb = "Took"
+        case _:
+            assert_never(side)
+    return f"{verb} the version of {side.value} for {things} changed on both sides."
+
+
 @dataclass(frozen=True)
 class PullOutcome:
     """What a pull does once Google is read: the store it saves, None for none, its last line, its
-    exit status and the lines that show the conflicts before that line, none for a pull that met
-    none."""
+    exit status and the lines before that line, which show the conflicts and say which side was
+    kept, none for a pull that met none."""
 
     store: Store | None
     line: str
@@ -206,17 +221,19 @@ class PullOutcome:
     shown: tuple[str, ...] = ()
 
 
-def pull_outcome(held: Store, read: Store, *, force: bool) -> PullOutcome:
+def pull_outcome(held: Store, read: Store, *, force: bool, side: Side | None = None) -> PullOutcome:
     """What a pull of the held store does with what Google lists now, `read`; it does nothing.
 
     Asked to go on, or over a store that holds no change made on this machine, the store is
     replaced (`pulled_store`), as a store never pulled and the demo are. Else, with no change at
     Google that the last pull did not bring, by the count the push refuses by
-    (`unpulled_change_count`), nothing is stored and the line says so with the status 0; with a
-    task or a task list changed on both sides (`merged_store`) nothing is stored, each is shown
-    with the version of this machine and that of Google (`conflict_lines`) and the line says how
-    many, one each, with the status 1; else the store saved is the merge, which keeps the changes
-    made here and takes those of Google, and the line counts the changes it kept.
+    (`unpulled_change_count`), nothing is stored and the line says so with the status 0; else the
+    store saved is the merge (`merged_store`), which keeps the changes made here and takes those
+    of Google, and the line counts the changes it kept. A task or a task list changed on both
+    sides is shown with the version of this machine and that of Google (`conflict_lines`): with no
+    side given nothing is stored and the line says how many, one each, with the status 1; with a
+    side each is settled with its version (`settled_store`), one line says how many, and the merge
+    is saved with the status 0.
     """
     if force or not local_change_count(held):
         store = pulled_store(held, read)
@@ -224,10 +241,17 @@ def pull_outcome(held: Store, read: Store, *, force: bool) -> PullOutcome:
     if unpulled_change_count(held, read) == 0:
         return PullOutcome(None, unchanged_line(held), 0)
     merged = merged_store(held, read)
-    if merged.conflicts:
+    if not merged.conflicts:
+        return PullOutcome(merged.store, stored_line(merged.store), 0)
+    if side is None:
         shown = tuple(conflict_lines(held, read, merged.conflicts))
         return PullOutcome(None, conflict_line(len(merged.conflicts)), 1, shown)
-    return PullOutcome(merged.store, stored_line(merged.store), 0)
+    settled = settled_store(held, read, side)
+    shown = (
+        *conflict_lines(held, read, settled.conflicts),
+        side_line(side, len(settled.conflicts)),
+    )
+    return PullOutcome(settled.store, stored_line(settled.store), 0, shown)
 
 
 def run(
@@ -245,6 +269,7 @@ def run(
     now: Now,
     out: Out,
     force: bool = False,
+    side: Side | None = None,
 ) -> int:
     """Pull the account into the store: return the exit status, 0 when stored or when Google holds
     nothing new, 1 otherwise.
@@ -256,10 +281,12 @@ def run(
     request is sent and the status is 1; it is decided after the login and the client file are
     read and before any renewal. Else the token is renewed when it has expired, Google is read,
     the store is saved only where `pull_outcome` gives one -- replaced or merged -- and its line is
-    printed and its status returned; where Google holds nothing new or a task or task list was
-    changed on both sides the store is left as it was. The lines that show each conflict, with
-    what the two versions of the task or task list hold, are printed before that line. Nothing of
-    the token or the client secret is given to `out`, and nothing of a task but in those lines.
+    printed and its status returned; where Google holds nothing new, or a task or task list was
+    changed on both sides and no `side` is given, the store is left as it was. With a side each
+    task and task list changed on both sides is stored with the version of that side. The lines
+    that show each conflict, with what the two versions of the task or task list hold, are printed
+    before that line, whether a side is given or not. Nothing of the token or the client secret is
+    given to `out`, and nothing of a task but in those lines.
     """
     try:
         stored = token_from_text(read_text(token_path))
@@ -305,7 +332,7 @@ def run(
     except (TaskListError, TaskError, PageError) as error:
         out(f"The answer of Google could not be read: {error}. The store is as it was.")
         return 1
-    outcome = pull_outcome(held, read, force=force)
+    outcome = pull_outcome(held, read, force=force, side=side)
     if outcome.store is not None:
         try:
             save_store(store_path, outcome.store, write_text=write_text)
