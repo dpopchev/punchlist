@@ -55,13 +55,15 @@ commit = "a665c3d6966e6a60d51db6e4ac37fe75b8b8b284"
 
 [[tasks]]
 id = "T-0325"
-state = "started"
+state = "completed"
 title = "Add the side to the run of the pull"
 description = "Give the outcome and the run of the pull a side, none when it is not given. With a side and a conflict the store saved is the one the module of the sides settles, the exit status is 0, and the lines printed before the line of what was stored are the blocks of the conflicts settled and one line that says which version was kept and for how many: Kept the version of this machine for 3 tasks or task lists changed on both sides, or Took the version of Google for 3 tasks or task lists changed on both sides, each with a full stop, and 1 task or task list for one. With no conflict, with nothing new at Google and with no change made here a side changes nothing, and the refusal of a store never pulled stays. With no side the pull does and prints what it does today; the last line that names the option --force changes with the next Task, once the options exist. The docstrings of the module, of the outcome and of the run say so. The tests are written first and seen failing. The module of the sides, which the Task before adds, is read and not changed.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_takes_a_side.py\nRead only: src/punchlist/conflict.py, src/punchlist/store.py, tests/pull/test_merges.py\nOut of bounds: the entry, the line of a pull that meets a conflict with no side, the push and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_takes_a_side.py tests/pull/test_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, a pull given a side that stores every conflict with the version of that side"
 created = 2026-12-29 14:15:18+00:00
 started = 2026-12-29 14:37:07+00:00
+completed = 2026-12-29 14:38:59+00:00
+commit = "3fdf31da0de0ee2ed8465dc3629662cdce8b699b"
 
 [[tasks]]
 id = "T-0326"
