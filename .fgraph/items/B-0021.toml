@@ -57,3 +57,15 @@ about = [
     "store",
     "change",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0021 handed B-0021 back on 2026-12-29 with its two Tasks completed at two commits, 7779840 and 292823e, by the developer's name and with no attribution; it landed at 2607a02. The coordinator read the log of the branch, the whole change of the store module and the rewritten test of the plan, and not the two new test files. The change: one private function of the store module that, for the task Google made in the place of a task added here, gives each task with no entry that directly follows it among its siblings a position after the one Google gave and before that of the next sibling with an entry, none where the answer stands under another parent or no position fits; the change of the store that takes the inserted task applies them; the push, the pull and the task module are as they were. The lane's checks: the guard 8 passed and 14 under the mark, each of the 14 failing without the mark on the order or the query it asserts; the second Task 20 failed then 83 passed; ruff, the format check and pyright clean; the folders of the store, the push, the pull, the task, the status and the functional tests 2757 passed. Its run of the real command through the entry function against the stand-in: the push stopped at its second write prints the stop line and exits 1, the store then orders Alpha, Golf, Hotel, Bravo, the status lists the one task left, the push run again sends it with the id Google gave the first as the sibling it follows and exits 0, the status says no change and the stand-in holds Alpha, Golf, Hotel, Bravo. One difference from the draft: an exit status the fixture of the functional tests needs is checked by a raise in its helper, not by an assert. The landing printed no governed line. For the developer to review: the fix lives in the store and gives positions made here after a position of Google, forward only, so a store left in the wrong order before it keeps that order; B-0024 is not touched."
+noted = 2026-12-29 03:11:44+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "store",
+    "change",
+]
