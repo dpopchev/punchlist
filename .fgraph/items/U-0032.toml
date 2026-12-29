@@ -47,3 +47,15 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/test_nest_task.py, its test of the pull after an undo of a subtask asserting that no change made here is left"
 created = 2026-12-29 08:35:53+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0032 holds on main and its three guard Tasks T-0319 to T-0321 were filed from the draft of the drafter haiku-u0032, built and run in a clone of main at 0573f1f on 2026-12-29; the coordinator read its report and no patch. Three functional tests, one each in the files of the undo, of the task lists and of the subtasks, assert that the refusal of the pull is none after an undo. The function of the refusal gives none for every store that holds a pull, with a change or without, since S-0050: the tests read a refusal that cannot be made for their store. Shown by a run: with the undo of the model of the view made to save nothing, 73 tests of the three files failed and those three passed; the break was taken back. Each Task replaces the assert of one of them by the count of the changes made here being 0 after the undo, renames it to say that the undo leaves no change for the pull, and drops the import of the refusal; with the undo broken each rewritten test fails, and with it whole each file passes, 85, 90 and 43 tests, as many as before; make check landing passed on the sample with 4789 tests; ruff, the format check and pyright clean. For the developer to review: the three tests are renamed, their old name stating a refusal no pull makes; the rewritten test of the undo file holds the same scenario and assert as another test of its class, kept in place. Seen and left: the function of the refusal and its docstring still stand, reached by a store never pulled that holds a task list added, which S-0041 rewrites. Not run by the drafter: a pull on a store with no change. Words that are no term: undo, refusal, subtask, count. The drafter waited on two runs of its own with sleeps."
+noted = 2026-12-29 08:36:02+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "change",
+    "view",
+]
