@@ -1,5 +1,5 @@
 id = "B-0022"
-state = "started"
+state = "completed"
 title = "A paste longer than the limit of a title is cut to the limit in the row of a title"
 description = "Found by the drafter haiku-u0014 on 2026-12-28 while it measured the slowest test of the task-list keys: it tried to give the row the long title as one paste. The cause, as it read it and the coordinator did not check: the input of Textual refuses a whole insert that would pass its maximum length, where a typed key past the limit is dropped one at a time. Not checked: the row of the title of a task and the row of a due date, which are the same kind of row, and a real terminal. Left out: the notes, which open in the editor, and any change of the limit of a title."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-28 20:21:42+00:00
 started = 2026-12-29 04:06:06+00:00
+completed = 2026-12-29 04:27:51+00:00
 agent = "haiku-b0022"
+commit = "b8712b0"
 filed_during = "U-0014"
 
 [criterion]
