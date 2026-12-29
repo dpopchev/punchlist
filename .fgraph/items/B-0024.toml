@@ -24,13 +24,14 @@ seen_on = "df313f2"
 
 [[tasks]]
 id = "T-0297"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of a push stopped after a task moved"
 description = "Writes the criterion of B-0024 as functional tests that run the real command against the shared stand-in for Google Tasks on the loopback, with an invented token, client file and store made by the functions of the store module that the view calls, and the strict mark of an expected failure defined once at the top of the file, which the last Task removes. The stand-in is the one the push functional tests share and is not changed; the test sets its failing write to none to make it whole, and reads the order the view draws from the store file the command left. Scenarios, each run once per class: the item itself, Alpha moved below Bravo, Golf added below Alpha, Charlie retitled and Delta deleted, stopped at the second write; two tasks added in a row below the moved task, stopped at the second write; the same two, stopped at the third write; the item with a pull between the stop and the push run again; a subtask added under the moved task; a task added below the moved task and another task moved up below it. They check the lines and the exit status of the stopped push, the lines of the status, the order the view draws after the stop, the query of each write of the push run again, the order the stand-in then holds, and that the status then says there is no change. One assert per test; the fixture that runs a command between the stop and the push run again checks its exit status by a raise in its helper. 15 of its 26 tests fail today and carry the mark; 11 pass today and guard what already holds, among them every test of the subtask.\nFiles it changes:\ntests/functional/test_push_stop_after_move.py\nRead only: tests/functional/google_standin.py, tests/functional/test_push_stop_between_adds.py, src/punchlist/push.py, src/punchlist/store.py, src/punchlist/task.py\nOut of bounds: every source module, the stand-in module, the readme and the other tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_stop_after_move.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_push_stop_after_move.py, the criterion of B-0024 as functional tests of the real command against the shared stand-in, those that fail today under one strict mark of an expected failure"
 created = 2026-12-29 05:17:15+00:00
+started = 2026-12-29 05:18:40+00:00
 
 [[tasks]]
 id = "T-0298"
