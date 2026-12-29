@@ -45,3 +45,13 @@ side = "project"
 about = [
     "push",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The sharing U-0026 asks for works and pays a little, and its two Tasks T-0295 and T-0296 were filed from the second draft, of the drafter sonnet-u0026, built and measured in a clone of main at 4b1aceb on 2026-12-29; the coordinator read its report and no patch, and raised the complexity of the item from low to medium, the first draft at the lower model having built nothing. Built: one helper module beside the four test files of the run holds the record of one write, a base class that runs the push over fakes, and three constants; each file keeps a subclass with its own reads and answers, so no difference between the four became a switch of the base. Measured: the four files 1745 lines before and 1522 after, the helper 122, so 1644 in all, 101 lines less; 256 test ids in the folder before and after, the two lists equal; the four files 170 passed before and after; the suite 4627 collected before and after; ruff, the format check and pyright clean; make check landing passed on the sample, and make check passed with the change of the project file alone. Two ways in were built: the folder added to the import paths of pytest in the project file, which is the one filed, and a conftest of the folder with no change of the project file, which made the one file tried longer, 500 lines against 417, and failed pyright; no standing line governs the project file. The first Task is no guard, its check reading the setting and failing on main; the second is a guard. The criterion counts three files where main holds four: the Tasks hold it for four, which holds it for three. For the developer to review: the record keeps a bearer on every write, out of every comparison, where the first file alone read it; a subclass must call the start of the base last, since the base runs the push there; an absent file now raises the same error in the four files, which no test meets; the name of the helper module is on the import path of every test. Found and filed in the same turn: the helper that builds an invented task and two constants of times are still repeated in the four files. Words that are no term: fake, helper, stand-in, record. Slips of the drafter: one heredoc to edit a file of its second clone, a cat of its own file, and short python calls in place of a search."
+noted = 2026-12-29 04:53:42+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+]
