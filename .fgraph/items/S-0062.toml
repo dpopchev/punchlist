@@ -1,0 +1,21 @@
+id = "S-0062"
+state = "backlog"
+title = "A key in the view opens the link of the selected task in the browser"
+description = "Asked by the developer on 2026-12-29: it is good to have a quick mapping on the link in the detail of a task. Filed as he asked it, with the leans of the coordinator kept as an open finding for him to decide when the item is ordered: the key, the lean being g then x, which opens the link under the cursor in vim; what counts as a link, the lean being the links Google gives a task and the web addresses in its notes; and what happens with several links, the lean being the first, the others shown numbered in the detail. The browser is opened by an effect given to the view as a callable, as the login opens it for the option browser, never from the model of the view. The key is listed in the panel of the keys and in the readme. Left out: a step of the tour for it, a key that copies the link, a link edited in a field of its own, and anything a pull or a push does with a link."
+about = [
+    "view",
+    "detail",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-29 08:44:22+00:00
+
+[criterion]
+given = "a store with a task whose notes hold a web address, a task Google gave a link, and a task with neither"
+when = "punch runs and the key of the link is pressed with the focus on the tasks or on the detail"
+invariants = [
+    "on a task whose notes hold a web address, the address is handed to the browser of the system and the row under the columns names the address it opened; the store is left as it was",
+    "on a task Google gave a link, that link is opened the same way",
+    "on a task with no link the row under the columns says that the task has no link, and nothing is opened",
+    "an address that is neither http nor https is not opened, and the row says so",
+]
