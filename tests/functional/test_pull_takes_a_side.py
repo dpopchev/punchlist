@@ -14,6 +14,7 @@ Google or opens a browser.
 import subprocess
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
 from google_standin import (
@@ -44,8 +45,6 @@ from punchlist.task import Task, TaskStatus, arranged_tasks, task_to_json
 from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
-
-_NOT_BUILT = pytest.mark.xfail(strict=True, reason="S-0051: no side can be chosen yet")
 
 
 def _task(task_id: str, title: str, position: str, parent: str | None = None) -> Task:
@@ -181,7 +180,6 @@ def mine(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Settled]:
     yield from _settled(tmp_path_factory, _given_store(), _given_at_google, "--mine")
 
 
-@_NOT_BUILT
 class TestAPullWithTheOptionMine:
     def test_it_shows_the_conflicts_and_says_which_version_it_kept_and_what_it_stored(
         self, mine: _Settled
@@ -239,7 +237,6 @@ def theirs(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Settled]:
     yield from _settled(tmp_path_factory, _given_store(), _given_at_google, "--theirs")
 
 
-@_NOT_BUILT
 class TestAPullWithTheOptionTheirs:
     def test_it_shows_the_conflicts_and_says_which_version_it_took_and_what_it_stored(
         self, theirs: _Settled
@@ -455,7 +452,6 @@ def way_mine(
         yield _EachWay(way, settled)
 
 
-@_NOT_BUILT
 class TestEachWayOfAConflictWithTheOptionMine:
     def test_it_ends_with_the_status_zero_and_the_version_of_this_machine_as_changes(
         self, way_mine: _EachWay
@@ -480,7 +476,6 @@ def way_theirs(
         yield _EachWay(way, settled)
 
 
-@_NOT_BUILT
 class TestEachWayOfAConflictWithTheOptionTheirs:
     def test_the_exit_status_is_zero(self, way_theirs: _EachWay) -> None:
         assert way_theirs.settled.pull.returncode == 0
@@ -507,7 +502,6 @@ def golf_lost(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Settled]:
     yield from _settled(tmp_path_factory, store, _delete_at_google("l1", 0), "--theirs")
 
 
-@_NOT_BUILT
 class TestATaskAddedHereUnderATaskThatIsAConflictItself:
     def test_the_pull_that_drops_it_shows_it_too(self, golf_lost: _Settled) -> None:
         assert golf_lost.pull.stdout == (
@@ -526,7 +520,6 @@ def _unchanged(google: Google) -> None:
     """Google holds what the last pull stored, but for Kilo."""
 
 
-@_NOT_BUILT
 class TestAPullWithAnOptionAndNoConflict:
     @pytest.mark.parametrize("option", ["--mine", "--theirs"])
     def test_it_merges_the_changes_as_with_no_option(
@@ -545,7 +538,6 @@ def plain(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Settled]:
 
 
 class TestAPullWithNoOption:
-    @_NOT_BUILT
     def test_its_last_line_names_the_two_options(self, plain: _Settled) -> None:
         assert plain.pull.stdout.splitlines()[-1] == (
             "Nothing pulled: 3 tasks or task lists were changed both on this machine and at "
@@ -598,7 +590,6 @@ def two_options(
 
 
 class TestAPullWithTwoOptions:
-    @_NOT_BUILT
     def test_the_error_says_that_the_two_do_not_go_together(self, two_options: _Settled) -> None:
         assert "not allowed with argument" in two_options.pull.stderr
 
@@ -613,9 +604,71 @@ class TestAPullWithTwoOptions:
 
 
 class TestTheHelpOfThePull:
-    @_NOT_BUILT
     def test_it_lists_the_three_options_of_which_one_is_given(
         self, tmp_path_factory: pytest.TempPathFactory
     ) -> None:
         (settled,) = _settled(tmp_path_factory, _pulled_store(), _unchanged, "--help")
         assert "[--force | --mine | --theirs]" in settled.pull.stdout
+
+
+# The README as one line of words, so a phrase reads the same wherever its lines break.
+_README = " ".join(
+    (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8").split()
+)
+
+
+class TestTheReadmeSaysHowASideIsChosen:
+    def test_what_the_two_options_do(self) -> None:
+        assert (
+            "`punch pull --mine` keeps the version of this machine for every conflict and `punch "
+            "pull --theirs` takes the version of Google for every conflict"
+        ) in _README
+
+    def test_that_the_same_blocks_are_shown_and_the_other_changes_merged(self) -> None:
+        assert (
+            "Both show the same blocks, merge the other changes of both sides as a pull with no "
+            "conflict does"
+        ) in _README
+
+    def test_the_two_lines_of_a_pull_with_the_option_mine_as_example_output(self) -> None:
+        assert (
+            "Kept the version of this machine for 3 tasks or task lists changed on both sides. "
+            "Stored 5 task lists and 9 tasks, keeping 4 changes made on this machine."
+        ) in _README
+
+    def test_the_line_of_the_option_theirs(self) -> None:
+        assert (
+            "`Took the version of Google for 3 tasks or task lists changed on both sides.`"
+        ) in _README
+
+    def test_that_a_version_is_kept_or_taken_whole(self) -> None:
+        assert "A version is kept or taken whole, never field by field" in _README
+
+    def test_that_notes_google_added_are_lost_with_the_option_mine(self) -> None:
+        assert "a task retitled here that Google gave notes loses those notes" in _README
+
+    def test_that_a_push_sends_each_version_kept(self) -> None:
+        assert (
+            "each version kept is a change made here that `punch status` lists and `punch push` "
+            "sends"
+        ) in _README
+
+    def test_that_a_task_deleted_at_google_is_made_again_there(self) -> None:
+        assert "the push makes it again there under a new id" in _README
+
+    def test_that_a_task_deleted_here_stays_deleted_with_the_option_mine(self) -> None:
+        assert "stays deleted, listed by the title Google gave it" in _README
+
+    def test_that_no_change_is_left_after_the_option_theirs(self) -> None:
+        assert (
+            "After `--theirs` no change made here is left for the tasks and task lists taken"
+        ) in _README
+
+    def test_that_a_task_deleted_here_comes_back_with_the_option_theirs(self) -> None:
+        assert "one deleted here comes back with its subtasks" in _README
+
+    def test_that_the_count_can_be_higher_than_that_of_the_pull_before(self) -> None:
+        assert "the count can be higher than that of the pull before" in _README
+
+    def test_that_two_of_the_options_are_a_usage_error(self) -> None:
+        assert "two of them are a usage error, with the status 2" in _README

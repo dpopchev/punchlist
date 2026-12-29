@@ -1,5 +1,6 @@
 """The criterion of S-0061: punch pull shows each task and task list changed on both sides with the
-version of this machine and the version of Google, and stores nothing.
+version of this machine and the version of Google, and stores nothing while no side is chosen; how
+a side is chosen is in `test_pull_takes_a_side`.
 
 The real command runs in a subprocess with HOME and every path inside a temporary folder, over an
 invented store, a token and a client file; the address of the tasks and the address of the renewal
@@ -160,7 +161,8 @@ def _count_line(things: str) -> str:
     """The last line of a pull that met conflicts, `things` their count with its words."""
     return (
         f"Nothing pulled: {things} changed both on this machine and at Google since the last "
-        "pull. Run punch pull --force to pull anyway and drop the changes made on this machine."
+        "pull. Run punch pull --mine to keep the version of this machine, or punch pull --theirs "
+        "to take the version of Google."
     )
 
 
@@ -184,7 +186,7 @@ class TestAPullWithThreeConflicts:
         cut = [line for line in three_conflicts.lines() if line.endswith("\u2026")]
         assert [len(line) for line in cut] == [80]
 
-    def test_the_last_line_counts_the_conflicts_and_names_the_option_force(
+    def test_the_last_line_counts_the_conflicts_and_names_the_two_options(
         self, three_conflicts: _Pulled
     ) -> None:
         assert three_conflicts.lines()[-1] == _count_line("3 tasks or task lists were")

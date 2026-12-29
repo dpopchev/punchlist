@@ -51,7 +51,8 @@ _PULL_FIRST = "Nothing pushed: Google holds 1 change not yet pulled. Run punch p
 _KEPT = "Nothing new at Google since the last pull; 3 changes made on this machine are kept.\n"
 _BOTH_SIDES = (
     "Nothing pulled: 1 task or task list was changed both on this machine and at Google since the "
-    "last pull. Run punch pull --force to pull anyway and drop the changes made on this machine."
+    "last pull. Run punch pull --mine to keep the version of this machine, or punch pull --theirs "
+    "to take the version of Google."
 )
 
 
