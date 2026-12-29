@@ -78,11 +78,11 @@ _ALPHA_AT_GOOGLE = Store(
     )
 )
 _ALPHA_SHOWN = (
-    "Alpha (Errands): changed here and at Google",
-    "  ~ title     this machine  Alpha",
-    "  ~ title     Google        A",
-    "  ~ status    this machine  done",
-    "  ~ status    Google        open",
+    "Alpha (Errands): changed on this machine and at Google",
+    "  ~ title      this machine  Alpha",
+    "               Google        A",
+    "  ~ status     this machine  done",
+    "               Google        open",
 )
 
 

@@ -142,17 +142,17 @@ def _given_at_google(google: Google) -> None:
 
 
 _THREE_CONFLICTS = [
-    "Alpha (Errands): changed here and at Google",
-    "  ~ title     this machine  Alpha here with a title long enough to pass the eig\u2026",
-    "  ~ title     Google        Alpha at Google",
-    "  ~ notes     this machine  none",
-    "  ~ notes     Google        Bring two bags",
-    "Charlie (Errands): changed here and deleted at Google",
-    "  ~ title     this machine  Charlie here",
-    "  -           Google        deleted",
-    "Later (task list): changed here and at Google",
-    "  ~ title     this machine  Later here",
-    "  ~ title     Google        Later at Google",
+    "Alpha (Errands): changed on this machine and at Google",
+    "  ~ title      this machine  Alpha here with a title long enough to pass the ei\u2026",
+    "               Google        Alpha at Google",
+    "  ~ notes      this machine  (none)",
+    "               Google        Bring two bags",
+    "Charlie (Errands): changed on this machine and deleted at Google",
+    "  ~ title      this machine  Charlie here",
+    "  - task       Google        deleted",
+    "Later (task list): renamed on this machine and at Google",
+    "  ~ title      this machine  Later here",
+    "               Google        Later at Google",
 ]
 
 
@@ -268,36 +268,36 @@ _WAYS = {
         lambda: with_retitled_task(_pulled_store(), 0, 0, "Alpha here"),
         _retitle_at_google("l1", 0, "Alpha at Google"),
         [
-            "Alpha (Errands): changed here and at Google",
-            "  ~ title     this machine  Alpha here",
-            "  ~ title     Google        Alpha at Google",
+            "Alpha (Errands): changed on this machine and at Google",
+            "  ~ title      this machine  Alpha here",
+            "               Google        Alpha at Google",
         ],
     ),
     "a task retitled here and deleted at Google": _Way(
         lambda: with_retitled_task(_pulled_store(), 0, 2, "Charlie here"),
         _delete_at_google("l1", 2),
         [
-            "Charlie (Errands): changed here and deleted at Google",
-            "  ~ title     this machine  Charlie here",
-            "  -           Google        deleted",
+            "Charlie (Errands): changed on this machine and deleted at Google",
+            "  ~ title      this machine  Charlie here",
+            "  - task       Google        deleted",
         ],
     ),
     "a task deleted here and retitled at Google": _Way(
         lambda: with_removed_task(_pulled_store(), 0, 2),
         _retitle_at_google("l1", 2, "Charlie at Google"),
         [
-            "Charlie (Errands): deleted here and changed at Google",
-            "  -           this machine  deleted",
-            "  ~ title     Google        Charlie at Google",
+            "Charlie (Errands): deleted on this machine and changed at Google",
+            "  - task       this machine  deleted",
+            "  ~ title      Google        Charlie at Google",
         ],
     ),
     "a task retitled here in a task list deleted at Google": _Way(
         lambda: with_retitled_task(_pulled_store(), 1, 0, "Delta here"),
         _delete_list_at_google,
         [
-            "Later (task list): its tasks changed here, deleted at Google",
-            "  ~ title     this machine  Later",
-            "  -           Google        deleted",
+            "Later (task list): changed on this machine and deleted at Google",
+            "  ~ task       this machine  Delta here",
+            "  - task list  Google        deleted",
         ],
     ),
     "a task added here under a parent deleted at Google": _Way(
@@ -305,35 +305,36 @@ _WAYS = {
         _delete_at_google("l1", 0),
         [
             "Golf (Errands): under a task deleted at Google",
-            "  + parent    this machine  Alpha",
-            "  - parent    Google        deleted",
+            "  + task       this machine  Golf, under Alpha",
+            "  - parent     Google        deleted: Alpha",
         ],
     ),
     "a task deleted here and given a subtask at Google": _Way(
         lambda: with_removed_task(_pulled_store(), 0, 0),
         _add_subtask_at_google,
         [
-            "Alpha Sub (Errands): under a task deleted here",
-            "  - parent    this machine  deleted",
-            "  + parent    Google        Alpha",
+            "Alpha Sub (Errands): under a task deleted on this machine",
+            "  + task       Google        Alpha Sub, under Alpha",
+            "  - parent     this machine  deleted: Alpha",
         ],
     ),
     "a task list renamed on both sides": _Way(
         lambda: with_retitled_list(_pulled_store(), 1, "Later here"),
         _rename_list_at_google,
         [
-            "Later (task list): changed here and at Google",
-            "  ~ title     this machine  Later here",
-            "  ~ title     Google        Later at Google",
+            "Later (task list): renamed on this machine and at Google",
+            "  ~ title      this machine  Later here",
+            "               Google        Later at Google",
         ],
     ),
     "a task list deleted here with a task retitled in it at Google": _Way(
         lambda: with_removed_list(_pulled_store(), 2),
         _retitle_at_google("l3", 0, "Foxtrot at Google"),
         [
-            "Old (task list): deleted here, its tasks changed at Google",
-            "  -           this machine  deleted",
-            "  ~ title     Google        Old",
+            "Old (task list): deleted on this machine and changed at Google",
+            "  - task list  this machine  deleted",
+            "  + task       Google        Foxtrot at Google",
+            "  - task       Google        Foxtrot",
         ],
     ),
 }
@@ -416,6 +417,12 @@ class TestTheReadmeSaysHowAPullShowsAConflict:
         assert (
             "`~` marks a field that differs, `-` a side that deleted and `+` a task one side holds "
             "under a task the other side deleted"
+        ) in _README
+
+    def test_that_a_task_changed_in_a_task_list_deleted_on_the_other_side_has_its_row(self) -> None:
+        assert (
+            "In a task list deleted on one side, each task changed on the other has a row of its "
+            "own"
         ) in _README
 
     def test_in_the_section_on_the_push_that_the_pull_shows_them_and_stores_nothing(self) -> None:

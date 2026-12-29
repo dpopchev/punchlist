@@ -296,17 +296,17 @@ task list, and shows each of them, a conflict, with the version of this machine 
 Google, as in
 
 ```text
-Alpha (Errands): changed here and at Google
-  ~ title     this machine  Alpha here with a title long enough to pass the eig…
-  ~ title     Google        Alpha at Google
-  ~ notes     this machine  none
-  ~ notes     Google        Bring two bags
-Charlie (Errands): changed here and deleted at Google
-  ~ title     this machine  Charlie here
-  -           Google        deleted
-Later (task list): changed here and at Google
-  ~ title     this machine  Later here
-  ~ title     Google        Later at Google
+Alpha (Errands): changed on this machine and at Google
+  ~ title      this machine  Alpha here with a title long enough to pass the ei…
+               Google        Alpha at Google
+  ~ notes      this machine  (none)
+               Google        Bring two bags
+Charlie (Errands): changed on this machine and deleted at Google
+  ~ title      this machine  Charlie here
+  - task       Google        deleted
+Later (task list): renamed on this machine and at Google
+  ~ title      this machine  Later here
+               Google        Later at Google
 ```
 
 It then ends with one line, `Nothing pulled: 1 task or task list was changed both on this machine
@@ -319,9 +319,10 @@ its task list in brackets, or the words `task list` for a task list itself, and 
 changed. A row stands for each field that differs, the title, the notes, the due date, the status,
 the parent or the place, and the place reads as below a task or at the top: `~` marks a field that
 differs, `-` a side that deleted and `+` a task one side holds under a task the other side deleted.
-A task list deleted on one side whose tasks alone were changed on the other says so after its name
-and shows its title, not those tasks. Each line is at most 80 columns, a longer value cut with `…`;
-the line of the count is longer.
+In a task list deleted on one side, each task changed on the other has a row of its own: a task
+changed here is marked as `punch status` marks it, and of a task list deleted here a task title
+Google holds now is marked `+` and one it no longer holds `-`. Each line is at most 80 columns, a
+longer value cut with `…`; the line of the count is longer.
 
 A task or a task list that Google holds just as it stands here, as a push can leave it when Google
 took a change and its answer or the store was lost, is no conflict: the pull takes it, and it is no

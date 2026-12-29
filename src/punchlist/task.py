@@ -815,9 +815,9 @@ class Conflict(StrEnum):
     here and at Google, changed here and deleted at Google, deleted here and changed at Google, and
     a task that would stand under a parent deleted on the other side."""
 
-    CHANGED_ON_BOTH_SIDES = "changed here and at Google"
-    DELETED_AT_GOOGLE = "changed here and deleted at Google"
-    DELETED_HERE = "deleted here and changed at Google"
+    CHANGED_ON_BOTH_SIDES = "changed on this machine and at Google"
+    DELETED_AT_GOOGLE = "changed on this machine and deleted at Google"
+    DELETED_HERE = "deleted on this machine and changed at Google"
     PARENT_DELETED = "under a parent deleted on the other side"
 
 
