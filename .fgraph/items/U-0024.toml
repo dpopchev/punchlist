@@ -32,6 +32,7 @@ about = [
 kind = "decision"
 text = "The four changes of the store after a push, after a task sent, made, moved or deleted at Google, each keep their own opening lines that find the task list by its id and give back the very same store where it is not there or holds no base: no shared step is made. The step drafted for U-0024 on 2026-12-29 made the store module 14 lines longer and no caller shorter by more than two lines, and the criterion could not hold as written, naming three changes where four share the opening and as many tests as before where a Task seen failing first adds one (U-0024#1). Removed on the word of the developer on 2026-12-29 (drop U-0024), to the proposal of the coordinator. Not taken: a rewrite of the criterion for the four, and another shape, one step that takes the change as a function, which was not measured."
 noted = 2026-12-29 06:05:41+00:00
+side = "project"
 about = [
     "store",
     "push",
