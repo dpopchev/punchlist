@@ -21,7 +21,7 @@ then = "the view does what it did before the change, and the docstring of the ap
 
 [[tasks]]
 id = "T-0299"
-state = "started"
+state = "completed"
 title = "Cover the quit keys while a screen stands over the view"
 description = "Adds the tests of the app of the view with the test driver of Textual at 80 by 24. Each key is pressed in turn and what is seen after it is asserted, one assert per test. With the panel of the keys open, ctrl+q leaves the app with status 0; with nothing open, ctrl+q leaves the app; with the row of a title open, ctrl+q is refused, the app keeps running and the row stays empty, and q is typed into the row and the app keeps running. The tests describe the app as it is, so they pass before any text is corrected; this Task is a guard. No key and no behavior changes, and no printed text changes.\nFiles it changes:\ntests/view_app/test_quit_keys_open_screens.py\nOut of bounds: every other file, any key and what a key does, and the texts of the app of the view and of the readme, which the next Tasks correct."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_quit_keys_open_screens.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -29,6 +29,8 @@ guard = true
 expected_output = "tests/view_app/test_quit_keys_open_screens.py, seven tests of the quit keys with the panel of the keys open and with the row of a title open, which pass on main"
 created = 2026-12-29 05:22:23+00:00
 started = 2026-12-29 05:23:53+00:00
+completed = 2026-12-29 05:25:21+00:00
+commit = "537cf6f82530312d0b8b9ae971f733945a3c716a"
 
 [[tasks]]
 id = "T-0300"
