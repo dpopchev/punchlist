@@ -60,14 +60,9 @@ class Google:
     failing_read: int | None = None
     reads: int = 0
 
-    def of_method(self, method: str, since: int = 0) -> list[str]:
-        """The paths of the requests of that method from the request numbered `since`, counted
-        from 0."""
-        return [path for each, path, _ in self.requests[since:] if each == method]
-
     def patches(self, since: int = 0) -> list[str]:
         """The paths of the PATCH requests from the request numbered `since`."""
-        return self.of_method("PATCH", since)
+        return [path for each, path, _ in self.requests[since:] if each == "PATCH"]
 
     def body_of(self, path: str, method: str = "PATCH") -> object:
         """The body of the last request of that method to that path, None when none was sent."""
