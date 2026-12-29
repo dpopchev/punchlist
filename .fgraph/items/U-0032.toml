@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "S-0050"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0032 on 2026-12-29 in a clone of main at 7c578ff; the coordinator read the first forty lines of one kept file and the runner's report. make check ended with \"4822 passed in 443.92s\" and \"[DONE] all checks passed\", exit status 0. No test under the tests is named for the pull not being refused after an undo any more, and the function of the refusal is asserted by the tests of the refusal of the pull alone, none about an undo; the three tests of the item, in the functional files of the undo, of the task lists and of the subtasks, each assert that the count of the changes made here in the store last saved is 0. With the undo of the model of the view made to save nothing in the clone, 76 tests of the three files failed and 142 passed, the three among the failures, counting 4, 3 and 1 changes where 0 was asserted; before this item they passed with the undo broken, as U-0032#1 holds. One run of the bite was cut by a limit of time the runner had added and was run again without it. Limit: test code alone, nothing of it is run by the command."
+on = 2026-12-29 14:30:51+00:00
+
 [criterion]
 given = "a clone of main after make sync, with S-0050 landed"
 when = "make check runs"
