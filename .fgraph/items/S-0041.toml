@@ -1,7 +1,7 @@
 id = "S-0041"
 state = "backlog"
-title = "punch pull treats a task list added to a store never pulled as it treats a task added there"
-description = "Filed during S-0029 by the coordinator on 2026-12-27 from the report of the drafter sonnet-s0029, who read it from the count of the local changes on the demo store in its clone and ran no pull for it: the demo holds no base, so a task added to it counts 0 and a task list deleted from it counts 0, but a task list added to it counts 1, so the first punch pull after it would refuse and ask for the option force, while the README says that a store never pulled is replaced with no question. The Then written here takes the side of the README. The other way is open and noted on this item. Left out: a guard of every change of a store never pulled, the push, and any change of what a pull does with a store that was pulled."
+title = "punch pull refuses to replace a store never pulled that holds a change made here, until the option force is given"
+description = "Filed during S-0029 by the coordinator on 2026-12-27 from the report of the drafter sonnet-s0029: in a store never pulled, which holds no base, a task added counted 0 and a task list added counted 1, so the first pull refused for the one and replaced everything with no word for the other, while the README said that a store never pulled is replaced with no question. The Then first written took the side of the README. The developer chose the other way on 2026-12-29: every change made in a store never pulled counts, so the first pull refuses until the option force is given, which protects the task lists and tasks of someone who worked on this machine before the first login and fits a program that is local first. Its drafter says first, by a run on main as it is now, what a pull does today for each kind of change, since S-0050 changed the pull since this was filed, and what the README and the docstrings say of it. Left out: a merge of a store never pulled with the account, which would keep what was made here beside what Google holds; the push; and any change of what a pull does with a store that was pulled."
 about = [
     "pull",
     "store",
@@ -16,9 +16,9 @@ depends_on = [
 filed_during = "S-0029"
 
 [criterion]
-given = "a store never pulled, the demo of a first run, to which a task list was added with o in the view, with a token and a client file in place"
+given = "a store never pulled, the demo of a first run, to which a task was added with o in the view, with a token and a client file in place"
 when = "punch pull runs"
-then = "it pulls with no refusal and replaces the store, as it does after a task is added to the demo and as the README says of a store never pulled"
+then = "it stores nothing, says in one line that the store holds a change made on this machine and no pull to merge it against, names the option --force, and exits with the status 1; the same holds for a task list added, a task marked done and a task deleted there, and a store never pulled that holds no change is replaced with no question, as today"
 
 [[knowledge]]
 kind = "finding"
