@@ -18,12 +18,13 @@ then = "the row under the columns shows the start of the line and ends with the 
 
 [[tasks]]
 id = "T-0272"
-state = "backlog"
+state = "started"
 title = "Cut the line under the columns to the width of the row"
 description = "Cuts the line under the columns to the width the row has at each paint, so at 80 columns it holds 78 cells, and a longer line ends with the mark of a cut, the mark a title too long for its column takes. The line is drawn by a subclass of the static text widget of the app, whose render asks the width of its content at each paint and cuts the text with the cut of rows of the model of the view, which is reused and not copied; a line that fits is drawn whole, and before the first layout, when no width is known, the text is kept whole. Tests first, one assert each, in a new test file that carries the category marker of the neighbouring tests of the app: they drive the app at 80 columns and 24 rows with a save that raises the error of a folder at the staged name, press l and x, and read the line under the columns: it holds at most 78 cells, starts with the words of the change that could not be saved, ends with the mark of a cut and is the line cut to 78 cells; and a line that fits is shown whole.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_line_cut_at_row.py\nRead only: src/punchlist/view.py\nOut of bounds: the cut of the name of an editor, the text of the line of a change that could not be saved, the other lines of the editor, the model of the view, the row of a title and the row of a question, a second row under the columns, a terminal narrower than 80 columns, the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_line_cut_at_row.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the line under the columns drawn at most 78 cells wide at 80 columns, with the mark of a cut where it is longer"
 created = 2026-12-29 00:00:34+00:00
+started = 2026-12-29 00:01:33+00:00
 
 [[knowledge]]
 kind = "finding"
