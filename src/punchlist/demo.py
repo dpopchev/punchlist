@@ -266,6 +266,24 @@ def _full_task() -> StoredList:
             _step(
                 key,
                 10,
+                "Ctrl+d/u/e/y: scroll",
+                "A detail longer than its column shows a window over its rows, like this one.\n"
+                "Press l to move the focus onto this detail.\n"
+                "Ctrl+d scrolls the detail down by half its column.\n"
+                "Ctrl+u scrolls it up by half its column.\n"
+                "Ctrl+e scrolls it down by one row.\n"
+                "Ctrl+y scrolls it up by one row.\n"
+                "Each stops at the first row and at the last, where the status is the last row "
+                "drawn.\n"
+                "They scroll the detail and nothing else: with the focus on the task lists or "
+                "on the tasks they do nothing.\n"
+                "When j or k moves on to another field, as from the notes to the due date, the "
+                "first row of that field comes into view.\n"
+                "Press Ctrl+d now, then Ctrl+y.",
+            ),
+            _step(
+                key,
+                11,
                 "> and <: subtask",
                 "Press l first: > makes the selected task the last subtask of the top-level task "
                 "above.\n"
@@ -276,7 +294,7 @@ def _full_task() -> StoredList:
             ),
             _step(
                 key,
-                11,
+                12,
                 "Next: list Empty",
                 "Press j to go on to the done task below.\n"
                 "The task list Empty, the next one, holds no task.\n"

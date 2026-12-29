@@ -14,6 +14,6 @@ pytestmark = pytest.mark.functional
 
 def test_full_task_draws_the_step_that_nests_a_task() -> None:
     # Start here, then Arrange and Full task with j, the focus to the tasks with l, then the step
-    # that nests a task, the ninth row of Full task, selected with j eight times.
-    tasks = first_run_tasks(["j", "j", "l", *["j"] * 8]).splitlines()
+    # that nests a task, the tenth row of Full task, selected with j nine times.
+    tasks = first_run_tasks(["j", "j", "l", *["j"] * 9]).splitlines()
     assert "> [ ] > and <: subtask" in tasks

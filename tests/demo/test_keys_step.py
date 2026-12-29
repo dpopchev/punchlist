@@ -8,6 +8,7 @@ from punchlist.store import Store, StoredList
 pytestmark = pytest.mark.model
 
 _STEP_TITLE = "Press ?: the keys"
+_SCROLL_TITLE = "Ctrl+d/u/e/y: scroll"
 _START_KEY = "punchlist:demo:start"
 _BEFORE = [
     (
@@ -69,10 +70,11 @@ def _notes() -> str:
 
 
 def _kept(store: Store) -> list[tuple[str, list[str]]]:
-    """The task lists of the store with the titles of their tasks, the step of the panel left
-    out."""
+    """The task lists of the store with the titles of their tasks, the steps of the panel and of
+    the scroll keys left out."""
+    left_out = (_STEP_TITLE, _SCROLL_TITLE)
     return [
-        (s.task_list.title, [t.title for t in s.tasks if t.title != _STEP_TITLE])
+        (s.task_list.title, [t.title for t in s.tasks if t.title not in left_out])
         for s in store.lists
     ]
 
