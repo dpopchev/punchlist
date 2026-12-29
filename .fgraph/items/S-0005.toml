@@ -13,6 +13,11 @@ agent = "haiku-s0005"
 commit = "b156abe"
 amends = "S-0002"
 
+[verified]
+answer = "yes"
+text = "Answered by the word of the developer on 2026-12-29, after his own use of the command, now punch login, against his Google account since 2026-12-28, and by no run of an agent: no agent may reach Google or his client file. Invariant 1: he said on 2026-12-28 that his first login printed a link, opened no browser by itself and printed his list titles after he approved (his answer \"1 yes\"). Invariant 2: asked what punch login with the option browser printed and whether a browser opened by itself, he answered \"I am happy with punch login and browser behaviour\", which the coordinator reads as his acceptance (decision of the same day on F-0001). Limits: no line the command printed was given; whether the browser opened by itself with the option on his machine, Linux under Windows, was not said in words; the tests hold both invariants with fakes alone. A run of his that shows otherwise is filed as a Bug."
+on = 2026-12-29 08:21:17+00:00
+
 [criterion]
 given = "a client file in place and no stored token"
 when = "gtasks runs"
