@@ -39,9 +39,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-# The criterion does not hold yet; the last Task of the step takes the mark away.
-_not_yet = pytest.mark.xfail(strict=True, reason="the view shows no conflict yet")
-
 _ESCAPES = re.compile(r"\x1b\[[0-9;?>=]*[ -/]*[@-~]|\x1b[=>]")
 # The most seconds the view takes to draw a first part, and those with nothing more that end a wait.
 _DRAWN_WITHIN, _QUIET_AFTER = 20.0, 2.0
@@ -191,7 +188,6 @@ def given(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pulled]:
 _THREE_WAIT = "3 conflicts with Google wait: c shows them."
 
 
-@_not_yet
 class TestAfterAPullThatMetThreeConflicts:
     def test_the_line_under_the_columns_says_how_many_wait(self, given: _Pulled) -> None:
         assert given.drawn((f"{_LINE} {_THREE_WAIT}", "q")) == [True]
@@ -367,7 +363,6 @@ _WAYS = {
 }
 
 
-@_not_yet
 @pytest.mark.parametrize("way", _WAYS.values(), ids=_WAYS.keys())
 class TestEachWayOfAConflict:
     @pytest.fixture
