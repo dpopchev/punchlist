@@ -20,6 +20,16 @@ invariants = [
     "the example environment file names PUNCHLIST_AFTER_DONE with its two values, as it names PUNCHLIST_SHOW_COMPLETED",
 ]
 
+[[tasks]]
+id = "T-0283"
+state = "backlog"
+title = "Guard the removal of an open parent with a completed subtask that is not shown"
+description = "Adds one model test of the function that removes a task with the tasks below it: with the setting show_completed false, the row of an open parent that holds a completed subtask goes with that subtask, and the other tasks stay in their order. The behavior is the first invariant of the item, kept as it is today, so the test passes once written and the Task is a guard. One assert per test, the category marker of the neighbouring tests of the removal.\nFiles it changes:\ntests/task/test_removed_not_shown.py\nRead only: src/punchlist/task.py, tests/task/test_removed_tasks.py\nOut of bounds: every source module, the store, the view, the readme, the example environment file and every other test."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_removed_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/task/test_removed_not_shown.py, the test of the removal of an open parent whose completed subtask is not shown"
+created = 2026-12-29 02:23:43+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Two things for the drafter of U-0021 to read since S-0053 landed at d89f315 on 2026-12-29. The sentences U-0021 was filed over changed: a subtask whose parent is not shown no longer stands alone at the top level, the subtasks of such a parent stand together at its place (S-0053#2), and the README and the docstrings of the outline and of the module of the task already say so; the draft starts from main as it is and says what is left of U-0021. And the docstring of the tests of the model that S-0053 added names parents a, b and c where the file holds one parent, seen by the lane sonnet-s0053 and not changed: the drafter says whether U-0021 takes it or it is filed apart."
