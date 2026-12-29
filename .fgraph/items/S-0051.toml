@@ -49,3 +49,17 @@ about = [
     "pull",
     "change",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A conflict is printed by punch pull as one block per conflict, and S-0051 is built in two steps: first S-0061, a pull that shows each task and task list changed on both sides with the version of each side and stores nothing, then S-0051 as filed, the choice of one side for all conflicts, which waits for S-0061. The block: a header naming the task by its title at the last pull with its task list, or the task list, and the way of the conflict in words; then a row per field that differs, the version of this machine above the version of Google, a field that differs marked ~, a side that deleted marked -, a task held under a task the other side deleted marked +, every row cut at 80 columns; then the line of the count. A field is the title, the notes, the due date, the status, the parent or the place, the place read as below a task or at the top. Why: S-0051 did not fit one iteration by the draft of the drafter opus-s0051 at ddda1cc, whose first step is six Tasks and whose merge by side is about 435 more lines with four or five Tasks of its own; and of three printed forms made for the same conflicts, this one showed twenty conflicts in 66 lines with both versions whole, where the form close to the markers of git took 126 and the form of one line per conflict cut the version of Google and never showed notes. Kept from the draft for the second step, each still for the developer to review when its Tasks are drafted: the options --mine and --theirs, exclusive with each other and with --force; after --mine the change made here is still listed and a push sends it; after --theirs no change is left for that task; a task changed here and deleted at Google is made again at Google under --mine; the term side. Out of both steps, each for a later item: a move here that marks both tasks of the pair as changed, a move or an insert whose answer was lost. S-0052 will need the version of Google kept aside by the pull, which neither step builds. Not taken: S-0051 in one item of ten or more Tasks; the two other printed forms. Decided by the developer on 2026-12-29 with the word A, to the options the coordinator showed."
+noted = 2026-12-29 06:07:54+00:00
+side = "project"
+about = [
+    "conflict",
+    "pull",
+    "change",
+]
+supersedes = [
+    "S-0051#2",
+]
