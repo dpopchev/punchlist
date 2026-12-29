@@ -279,8 +279,8 @@ def _moved_tasks(
     """The tasks with the one in the row at `index` exchanged with its sibling `step` places on.
 
     The row is a row of the shown tasks. The siblings are the shown tasks under one parent, in the
-    order of the rows, so a hidden task is never one; the siblings of a subtask of a parent that is
-    not shown are its other subtasks and no top-level task. The sibling must be of the same
+    order of the rows, so a task not shown is never one; the siblings of a subtask of a parent that
+    is not shown are its other subtasks and no top-level task. The sibling must be of the same
     status: the last open task has none below it and the first completed task none above it, so a
     task never passes the other group.
     With no sibling there, or one of the same position, nothing is exchanged and the tasks are
@@ -347,7 +347,7 @@ def toggled_tasks(
 ) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` given the other status.
 
-    The row is a row of the shown tasks, so a hidden task is never reached; its subtasks and its
+    The row is a row of the shown tasks, so a task not shown is never reached; its subtasks and its
     parent keep their status. The tuple keeps its order and every other task, and a row past the
     last and a negative one leave the tasks as they were.
     """
@@ -363,7 +363,7 @@ def retitled_tasks(
 ) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` given that title, and no other field changed.
 
-    The row is a row of the shown tasks, so a hidden task is never reached. The tuple keeps its
+    The row is a row of the shown tasks, so a task not shown is never reached. The tuple keeps its
     order and every other task, the position and the updated time of the task included, since the
     clock is not read on this machine. A row past the last, a negative one and a title the task
     holds already leave the tasks as they were. The title is taken as given: dropping its spaces
@@ -381,9 +381,9 @@ def noted_tasks(
 ) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` given those notes, and no other field changed.
 
-    As `retitled_tasks`: a hidden task is never reached, the order, the position and the updated
-    time stay, and a row that is not there and notes the task holds already leave the tasks as
-    they were. The notes are taken as given: their limit is the work of the view.
+    As `retitled_tasks`: a task not shown is never reached, the order, the position and the
+    updated time stay, and a row that is not there and notes the task holds already leave the tasks
+    as they were. The notes are taken as given: their limit is the work of the view.
     """
     arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
@@ -397,9 +397,9 @@ def dated_tasks(
 ) -> tuple[Task, ...]:
     """The tasks with the one in the row at `index` given that due date, None for none.
 
-    As `retitled_tasks`: a hidden task is never reached, the order, the position and the updated
-    time stay, and a row that is not there and a due date the task holds already leave the tasks
-    as they were. The due date is taken as given, in the form of Google (`due_of_day`).
+    As `retitled_tasks`: a task not shown is never reached, the order, the position and the
+    updated time stay, and a row that is not there and a due date the task holds already leave the
+    tasks as they were. The due date is taken as given, in the form of Google (`due_of_day`).
     """
     arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
@@ -443,7 +443,7 @@ def removed_tasks(
 ) -> tuple[Task, ...]:
     """The tasks without the one in the row at `index` and every task below it.
 
-    The row is a row of the shown tasks, so a hidden task is never reached, but its subtasks are
+    The row is a row of the shown tasks, so a task not shown is never reached, but its subtasks are
     those of the parent they name: the hidden ones below the task go with it, so no task is left
     naming a parent that is gone. The other tasks keep their order and every field, the positions
     of the siblings included. A row past the last and a negative one leave the tasks as they were.
@@ -529,9 +529,9 @@ def indented_tasks(
 
     The row is a row of the shown tasks. The task above is the shown top-level sibling just before
     the task in the order of the rows, open ones first, whatever row it stands in, so a subtask of
-    that task drawn between them is passed and a hidden task is never it. The task takes the id of
-    that task as its parent and a position after every subtask it holds, the hidden ones too, made
-    by `position_between`; no other task changes.
+    that task drawn between them is passed and a task not shown is never it. The task takes the id
+    of that task as its parent and a position after every subtask it holds, the hidden ones too,
+    made by `position_between`; no other task changes.
     Google keeps one level, so the tasks come back as they were for a row that is not there, a task
     that has a parent, a task that has a subtask, hidden ones too, the first shown sibling, which
     has no task above it, a task above that has a parent itself, and a place that is none.

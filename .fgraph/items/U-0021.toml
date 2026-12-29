@@ -24,40 +24,52 @@ invariants = [
 
 [[tasks]]
 id = "T-0283"
-state = "backlog"
+state = "completed"
 title = "Guard the removal of an open parent with a completed subtask that is not shown"
 description = "Adds one model test of the function that removes a task with the tasks below it: with the setting show_completed false, the row of an open parent that holds a completed subtask goes with that subtask, and the other tasks stay in their order. The behavior is the first invariant of the item, kept as it is today, so the test passes once written and the Task is a guard. One assert per test, the category marker of the neighbouring tests of the removal.\nFiles it changes:\ntests/task/test_removed_not_shown.py\nRead only: src/punchlist/task.py, tests/task/test_removed_tasks.py\nOut of bounds: every source module, the store, the view, the readme, the example environment file and every other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_removed_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/task/test_removed_not_shown.py, the test of the removal of an open parent whose completed subtask is not shown"
 created = 2026-12-29 02:23:43+00:00
+started = 2026-12-29 02:25:06+00:00
+completed = 2026-12-29 02:26:44+00:00
+commit = "5a84b32115aeba1ebc949455a42a6cc86d22d47f"
 
 [[tasks]]
 id = "T-0284"
-state = "backlog"
+state = "completed"
 title = "Say in the README what holds for a task not shown on dd and on the angle key"
 description = "Makes the readme say what holds for a task not shown on dd and on the angle key, the completed ones while the setting show_completed is false included. The section on dd for a task list says that a task list holding tasks counts the tasks not shown too. The section on dd for a task says the tasks not shown among its subtasks go with it. The section on the angle key says a task that has subtasks counts those not shown too, and that a task not shown is never the task above. The sentence on a subtask drawn at the top level because its parent is not shown is reworded to say that it stands with the other subtasks of that parent, at its place, and it keeps saying that the subtask keeps its parent in the store and that both angle keys leave it as it is. Every changed paragraph is set again within 100 columns. The new test file reads the readme with its words joined by single spaces, one assert per test: five tests name a phrase the readme must hold and five a phrase it must no longer hold, all ten failing before the change. No earlier test fails under the change.\nFiles it changes:\n./README.md\ntests/package/test_readme_tasks_not_shown.py\nRead only: tests/package/test_readme_orphan_subtasks.py\nOut of bounds: every source module, the example environment file, the sentence that says a task opened again is as at Google, the sections on J and K and on the count of a pull, and every key other than dd and the angle key."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_tasks_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the sections on dd and on the angle key say what holds for a task not shown, the completed ones while the setting show_completed is false included"
 created = 2026-12-29 02:23:52+00:00
+started = 2026-12-29 02:26:44+00:00
+completed = 2026-12-29 02:28:44+00:00
+commit = "fca156a49f6b0cc2dbc7a90209d8e38c55cc7df8"
 
 [[tasks]]
 id = "T-0285"
-state = "backlog"
+state = "completed"
 title = "Name PUNCHLIST_AFTER_DONE in the example environment file"
 description = "Adds to the example environment file, after the lines of the setting show_completed, one comment line saying that the variable PUNCHLIST_AFTER_DONE is stay or follow, where the selection goes after x moves a task, with the shipped value stay, and one commented line that sets it to follow, as the lines of the setting show_completed do. The new test file reads the example file as it is and holds four tests, one assert each: the two values, the sentence on the selection, the shipped value, and the override line; all four fail before the change. No earlier test fails under the change.\nFiles it changes:\n./.env.example\ntests/package/test_env_example_after_done.py\nRead only: tests/package/test_old_name_gone.py, src/punchlist/config.toml\nOut of bounds: the shipped configuration of the program, the readme, the settings module and its tests, the default value of any setting, and every other line of the example file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_env_example_after_done.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./.env.example, the lines that name PUNCHLIST_AFTER_DONE with its two values and its shipped value"
 created = 2026-12-29 02:24:01+00:00
+started = 2026-12-29 02:28:44+00:00
+completed = 2026-12-29 02:29:21+00:00
+commit = "193c446ca1830c69c6cf8a18521b53b7e836565e"
 
 [[tasks]]
 id = "T-0286"
-state = "backlog"
+state = "completed"
 title = "Say in the docstrings of the task module that a task not shown is never reached"
 description = "Changes the docstrings of the functions that change a task by its row, in the module of the task, so that each says a task not shown is never reached, is never a sibling in a move, or is never the task above, as the function means it. Seven sentences change, one per function: the move of a task among its siblings, the status, the title, the notes, the due date, the removal, and the making of a subtask. The word hidden stays where it means the mark Google sets, and the sentences on the tasks below a task stay as they are. No code, name or behavior changes. The new test file reads the docstrings of the module from its source text, the private functions included, with the words of each joined, since a test imports no private name of a module; it holds seven tests that each name the phrase their function must say, and one that no docstring says a hidden task is never reached; all eight fail before the change. No earlier test fails under the change.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_docstring_not_shown.py\nOut of bounds: every function body, the docstrings on the tasks below a task, the sentence that says a task opened again is as at Google, the rest of the module, every other module, the readme and the example environment file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_docstring_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the docstrings of the changes of a task say that a task not shown is never reached, and none says that of a hidden task"
 created = 2026-12-29 02:24:10+00:00
+started = 2026-12-29 02:29:22+00:00
+completed = 2026-12-29 02:35:04+00:00
+commit = "d42bc998d1152ae558ece67899727fc2e2e1c3e0"
 
 [[knowledge]]
 kind = "finding"
