@@ -43,3 +43,13 @@ side = "project"
 about = [
     "demo",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0029 handed U-0029 back on 2026-12-29 with its one Task completed at one commit, cef915e, by the developer's identity and with no attribution line, and it landed at b7e4d6c. The coordinator read the log of the branch with the files of the commit and the diff of the guard test of the package and of one of the five tour tests, that of the panel of the keys; the four others it did not read, their line counts being the same. The commit holds the six files the Task names: each of the five tests drops its copy of the helper, its module constant and the imports only the copy used, imports the shared helper and calls it by its plain name, its test name, keys and assertion unchanged; the guard test lists nine tour steps where it listed four. Reported by the lane: the widened guard alone, with the copies still there, 2 failed and 1 passed, naming the five files; then the check 8 passed; the eight test ids of the six files equal before and after; the five files 324 lines before and 95 after; 1444 passed in the folders of the functional and the package tests; ruff, the format check and pyright clean. The landing gate passed and the landing printed no governed line. The lane did not open the patch of the draft and wrote each file from the Task, so no difference from the patch is known. Words the lane proposes, none added: tour step, helper, first run. Slip of the lane: one redirect into its scratch folder refused by the hook and not retried."
+noted = 2026-12-29 06:01:31+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+]
