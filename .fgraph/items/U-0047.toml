@@ -23,3 +23,12 @@ about = [
     "view",
     "store",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The view is made snappier by the two measured and safe changes of the profile, the freeze of the objects alive at the start and the cheaper building of the rows, with the target that the slowest of a hundred answers to a key that moves is under 50 ms, from 98; the start of the program is its own small item, and the save before the draw is left as it is. Why: on a quiet machine a key that moves is already answered in 27 ms at the median, so the lag is in the slowest keys, which the freeze takes from 98 to 35 ms in a trial; the heaviest slowdown the developer felt is the load the agents of the session put on his machine, 3 to 10 times every time, and no change of the program takes that away. Not taken: half a second to the first frame, which no tried change reaches without another settings library; drawing before saving at a key that changes, which gains 30 to 60 ms on a large store at the risk of a drawing that a failed save must take back, filed only if such a key still feels slow; running one agent at a time while he uses the program, which he did not ask for. Decided by the developer on 2026-12-29 with the word go, to the options the coordinator showed."
+noted = 2026-12-29 16:19:40+00:00
+side = "project"
+about = [
+    "view",
+]
