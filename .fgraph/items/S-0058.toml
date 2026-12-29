@@ -21,3 +21,13 @@ invariants = [
     "the demo holds one task whose detail is longer than its column and whose title names the scroll keys of the detail; its notes say what each of the four keys does, and each thing they say happens when the key is pressed with the focus on its detail",
     "every other task of the demo is as before, and the store of a second run draws the same first frame as the first",
 ]
+
+[[tasks]]
+id = "T-0312"
+state = "backlog"
+title = "Add the criterion tests of the scroll step"
+description = "Write the two invariants of the story as functional tests that press keys in the view over the demo that a first run writes, in a terminal of 80 by 24. The shared helper of the first run that the tour tests import gains a function that returns the rows each column paints and can run punch again on the store the first run wrote; the function the other tour tests import keeps its name and its result. Thirteen tests fail today and stand under one strict mark of an expected failure, defined once at the top of the new file, which the last Task removes: the step is drawn in the task list Full task, one step of the whole demo names the scroll keys, its detail is longer than its column, each of the four scroll keys moves the detail as its sentence says, the keys stop at the first row and at the last where the status is drawn, they do nothing with the focus on the tasks or on the task lists, and j or k after a scroll brings the first row of the field moved to into view. Two hold today and carry no mark: every other task is drawn as before, and a second run draws the same first frame. The new file defines no helper of its own. One assert per test.\nFiles it changes:\ntests/functional/test_scroll_detail_tour.py\ntests/functional/tour_first_run.py\nRead only: src/punchlist/demo.py, src/punchlist/overview.py, src/punchlist/view_app.py\nOut of bounds: the demo and the view are not changed."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_scroll_detail_tour.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_scroll_detail_tour.py, fifteen tests of the two invariants, thirteen of them under one strict mark of an expected failure"
+created = 2026-12-29 06:58:35+00:00
