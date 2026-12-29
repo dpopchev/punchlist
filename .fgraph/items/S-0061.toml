@@ -1,5 +1,5 @@
 id = "S-0061"
-state = "started"
+state = "completed"
 title = "punch pull shows each task and task list changed on both sides with the version of each side and stores nothing"
 description = "The first of the two interim steps S-0051 is broken down into, agreed by the developer on 2026-12-29 with the word A to the cut and to the printed form the coordinator showed: one block per conflict, a header naming the task by its title at the last pull with its task list and the way of the conflict in words, then a row per field that differs with the version of this machine above the version of Google. A field is the title, the notes, the due date, the status, the parent or the place, the place read as below a task or at the top and never as a position. It realizes no criterion of the Feature by itself: S-0051, which lands after it, carries the fourth. It changes what S-0050 landed in one thing: a pull that finds a conflict printed one line and now prints the blocks before that line. No side can be chosen yet; the way on stays the option --force, or the change undone on one side. Left out: the options that choose a side for all conflicts, which are S-0051; the choice per conflict in the view, which is S-0052; the version of Google kept aside by the pull; a move here that marks both tasks of a pair as changed, a move or an insert whose answer from Google was lost; and the false conflict of a task list renamed and then deleted here, which is B-0025 and is shown as a block until it is fixed."
 parent = "F-0005"
@@ -11,7 +11,9 @@ about = [
 complexity = "high"
 created = 2026-12-29 06:07:36+00:00
 started = 2026-12-29 06:39:09+00:00
+completed = 2026-12-29 07:42:07+00:00
 agent = "opus-s0061"
+commit = "82e64d2"
 depends_on = [
     "S-0050",
 ]
