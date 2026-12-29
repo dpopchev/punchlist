@@ -1,5 +1,5 @@
 id = "U-0031"
-state = "backlog"
+state = "started"
 title = "The docstring of the store built by a pull names every function that writes the base after it"
 description = "Found by the lane opus-s0049 on 2026-12-29, a reading of the store module on its branch and no run: the docstring of the function that builds the store of a pull says the function that takes a task Google answered is the one place an entry of the base is written. That is stale since S-0056: the functions that take a task Google made, a task Google moved and a task Google deleted write entries too, and since S-0049 the functions that take a task list Google made and a task list Google renamed write the base title. The behavior is as wanted; the wording is off. The drafter first reads the docstring on main as it stands and names each function that writes the base. Left out: any change of a function of the store."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 23:28:41+00:00
+started = 2026-12-29 08:25:17+00:00
+agent = "haiku-u0031"
 filed_during = "S-0049"
 
 [criterion]
