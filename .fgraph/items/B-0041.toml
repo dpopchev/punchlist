@@ -1,0 +1,17 @@
+id = "B-0041"
+state = "backlog"
+title = "A wrapped row of the detail made of wide characters stays within its column"
+description = "Named by the drafter haiku-b0032 on 2026-12-30 from a reading of the function of the view that wraps the rows of the detail, beside the wrap it built for the lines of a conflict, which counts cells; not run by it and not by the coordinator. Its drafter first shows it by a run of the real view, and where the view already draws such a row within its column says so, the item then being removed on the word of the developer. Left out: the cut of a row of the two other columns, which counts cells already, and the lines of a conflict."
+about = [
+    "view",
+    "detail",
+]
+complexity = "low"
+created = 2026-12-29 23:44:39+00:00
+filed_during = "B-0032"
+
+[criterion]
+observed = "Read and not run: the wrap of the detail counts characters and not terminal cells, so a field of the detail made of characters two cells wide is broken into rows of twice the width of the column; what the view then draws of such a row was not seen"
+expected = "punch draws each row of a wrapped field of the detail within the width of the column of the detail, a character two cells wide counted as two, with no character of the field lost"
+steps = "In words, since the frame is read from a terminal and no command prints it: write a store with one task whose notes are 60 characters that are each two cells wide; run punch in a terminal of 80 by 24, press l and then Enter; read the rows of the notes in the column of the detail."
+seen_on = "2c9538b"
