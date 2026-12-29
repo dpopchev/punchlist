@@ -67,9 +67,10 @@ is selected, holds no task and has no detail; the focus stays on the task lists.
 task list `o` and `O` add the first one. With the focus on the tasks, `o` and `O` still add a task.
 
 `dd`, with the focus on the task lists, deletes the selected task list. One with no task is deleted
-at once. One that holds tasks, the hidden ones too, asks first on the row at the bottom, `Delete
-this task list with its 3 tasks? y deletes, any other key keeps`, once: `y` deletes the task list
-with its tasks, and any other key, `Esc` and `d` included, keeps it and does nothing else. The first
+at once. One that holds tasks, the tasks not shown too, the completed ones while `show_completed`
+is `false` included, asks first on the row at the bottom, `Delete this task list with its 3 tasks?
+y deletes, any other key keeps`, once: `y` deletes the task list with its tasks, and any other
+key, `Esc` and `d` included, keeps it and does nothing else. The first
 `d` shows nothing, as when a task is deleted. The selection goes to the task list that took the
 row of the deleted one, or to the last one; the last task list can be deleted, which leaves the
 view with no task list, no task and no detail, its edges bare, where `o` and `O` add one and `j`,
@@ -106,19 +107,19 @@ With the focus on the tasks, `>` makes the selected task the last subtask of the
 above it, and `<` makes a subtask a top-level task again, placed right below its former parent. The
 task stays selected, the detail shows it, and the change is saved to the store at once, so it holds
 after `q` and a new run. One level of subtasks is kept, as Google keeps it, so `>` changes nothing
-on the first task of a task list, which has none above it, on a task that has subtasks, the hidden
-ones too, and on a subtask, and `<` changes nothing on a top-level task; nothing is saved then. The
-task above is the top-level task drawn just before it, so a subtask drawn between them is passed,
-and a hidden task is never it, and for the first completed task it is the last open one: the task
-goes under the task shown before it. A subtask drawn at the top level only because its parent is
-not shown keeps its parent in the store, so `>` and `<` both leave it as it is. `J` and `K` keep a
-subtask under its parent as before. With the focus on the task lists or on the detail, and while
-the row at the bottom is open, where `>` and `<` type their characters, the keys do nothing; a `>`
-or `<` after a first `d` is the key that ends it. `punch push` sends the change, and `punch pull`
-keeps it until then, while Google neither changes that task nor deletes its new parent;
-`punch pull --force` takes the tasks as Google gives them. If the store cannot be saved, the
-line under the columns says that the change could not be saved and the tasks stay as they
-were.
+on the first task of a task list, which has none above it, on a task that has subtasks, the tasks
+not shown too, the completed ones while `show_completed` is `false` included, and on a subtask, and
+`<` changes nothing on a top-level task; nothing is saved then. The task above is the top-level
+task drawn just before it, so a subtask drawn between them is passed, and a task not shown is never
+it, and for the first completed task it is the last open one: the task goes under the task shown
+before it. A subtask whose parent is not shown stands with the other subtasks of that parent, at
+its place, and keeps its parent in the store, so `>` and `<` both leave it as it is. `J` and `K`
+keep a subtask under its parent as before. With the focus on the task lists or on the detail, and
+while the row at the bottom is open, where `>` and `<` type their characters, the keys do nothing;
+a `>` or `<` after a first `d` is the key that ends it. `punch push` sends the change, and `punch
+pull` keeps it until then, while Google neither changes that task nor deletes its new parent;
+`punch pull --force` takes the tasks as Google gives them. If the store cannot be saved, the line
+under the columns says that the change could not be saved and the tasks stay as they were.
 
 ## Done and open
 
@@ -224,8 +225,9 @@ its title. A detail that fits its column is drawn from its first row, as before.
 ## Deleting a task
 
 With the focus on the tasks, `d` pressed twice, `dd`, deletes the selected task with all its
-subtasks, the hidden ones among them, so no subtask is left without its parent. The change is saved
-at once and holds after `q` and a new run; the selection goes to the task that took the row of the
+subtasks, the tasks not shown among them, the completed ones while `show_completed` is `false`
+included, so no subtask is left without its parent. The change is saved at once and holds after `q`
+and a new run; the selection goes to the task that took the row of the
 deleted one, or to the last task when the last one was deleted, and the detail shows it from the
 top. The first `d` shows nothing and arms the deletion; any other key, `Esc` included, ends it and
 does nothing else, as `d` and an invalid motion do in vim: `d` and then `j` moves nothing, `d` and
