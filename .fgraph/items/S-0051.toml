@@ -1,5 +1,5 @@
 id = "S-0051"
-state = "started"
+state = "completed"
 title = "punch pull shows a task changed on both sides as a conflict and overwrites nothing until one side is chosen"
 description = "Agreed by the developer on 2026-12-28 as the fourth step of F-0005: he asked for a resolution of conflicts with the marks +, - and ~. The first form settles every conflict one way, by an option of the pull; the choice per conflict is the last step, in the view. The exact lines of a conflict are the draft's to propose and the developer's to review. Left out: a choice per conflict on the command line, a merge inside the notes of one task, and a forced push."
 parent = "F-0005"
@@ -12,7 +12,9 @@ about = [
 complexity = "high"
 created = 2026-12-28 08:48:52+00:00
 started = 2026-12-29 14:16:42+00:00
+completed = 2026-12-29 15:24:46+00:00
 agent = "opus-s0051"
+commit = "a4d9a43"
 depends_on = [
     "S-0050",
     "S-0061",
