@@ -1,0 +1,18 @@
+id = "B-0034"
+state = "backlog"
+title = "punch pull shows as a conflict a task made a subtask here that Google gave a subtask of its own"
+description = "Seen by the drafter opus-s0051 on 2026-12-29 with the real command against the stand-in, on main at de7d426: the two changes touch different tasks, so the merge finds no conflict, and what it stores cannot be sent, Google keeping one level of subtasks. The expected is the reading of the coordinator, a conflict shown as the others are; the other way, for the developer to say when the item is ordered, is to merge and bring the task back to the top level with a line that says so. The answer 400 is what the stand-in gives; Google itself was not asked. The same shape the other way round, a subtask added here under a task Google made a subtask, is for its drafter to try. Left out: the order of a deletion and a move in a push, which is another Bug of the same turn."
+about = [
+    "pull",
+    "conflict",
+    "push",
+]
+complexity = "medium"
+created = 2026-12-29 14:16:25+00:00
+filed_during = "S-0051"
+
+[criterion]
+observed = "punch pull prints \"Stored 1 task lists and 3 tasks, keeping 1 change made on this machine.\" and ends with the exit status 0, the store then holding Bravo under Alpha with Bravo Sub under Bravo, two levels of subtasks; punch push then prints \"Push stopped: 0 changes sent, 1 not sent\" with \"HTTP 400: Not Moved\" and ends with the exit status 1"
+expected = "punch pull stores nothing, shows Bravo as a conflict, a task made a subtask here that holds a subtask at Google, and ends with the exit status 1, so that no store holds two levels of subtasks and no push is sent that Google refuses"
+steps = "In words, since the state needs the stand-in for Google that the functional tests of the pull hold and no command of the program builds: pull a store of one task list that holds Alpha and Bravo; make Bravo a subtask of Alpha here; add Bravo Sub under Bravo at the stand-in; run punch pull, then punch push, against the stand-in."
+seen_on = "de7d426"
