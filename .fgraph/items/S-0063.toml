@@ -31,73 +31,97 @@ invariants = [
 
 [[tasks]]
 id = "T-0330"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the view that shows the conflicts"
 description = "Add the functional tests of the criterion. They run the real command against the shared stand-in of Google: a pull that meets the conflicts, then the view, its keys sent through a pipe one write at a time, each once the text the one before brings is drawn, and what it drew read from its standard error with the escape sequences taken out. A wait ends when nothing more is drawn for two seconds, so a text that is missing fails soon. The tests that fail today stand under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes: the line under the columns says that three conflicts wait and names the key; the key shows the first with the version of this machine and with that of Google; j shows the next ones and k the one before; the view changes no byte of the store; after a pull with a side none waits; and for each of the eight ways of a conflict the panel shows its name with its way, and its last row. The tests that pass today stand outside the mark: the pull ends with the status 1 and leaves the store as it was, a push is refused while they wait, the view leaves with the status 0, and with no conflict the line names the sync alone and the key opens nothing. One assert per test.\nFiles it changes:\ntests/functional/test_view_shows_conflicts.py\nRead only: tests/functional/google_standin.py, tests/functional/test_pull_shows_conflicts.py, src/punchlist/pull.py, src/punchlist/store.py\nOut of bounds: the source of the command, the other functional tests and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_view_shows_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_view_shows_conflicts.py, the functional tests of the conflicts the view shows, those that fail today under one strict mark of an expected failure"
 created = 2026-12-29 17:20:16+00:00
+started = 2026-12-29 17:22:57+00:00
+completed = 2026-12-29 17:32:03+00:00
+commit = "9caccfbc29e3b250d6075c2a3d23425402a74311"
 
 [[tasks]]
 id = "T-0331"
-state = "backlog"
+state = "completed"
 title = "Add the reading of Google kept beside the store"
 description = "Add a module named after the word reading: the task lists and tasks of the account as a pull that met a conflict read them, kept whole in a file of its own beside the store. It gives the path of that file, named after the store file with the word google before its ending; the load, which gives none for a file that is missing, cannot be read or holds no store, and gives a reading for an account with no task list; the save, in the format of the store through the writer of the store, so the file is private and written whole or not at all, and given none it removes the file; and the conflicts that wait, which are those the merge of the store with the reading finds now, none with no reading. No conflict is written down. The effects reach it as callables, with the named types for keeping and loading a reading and the two that do nothing, for a run that is given no place. The tests are written first and seen failing.\nFiles it changes:\nsrc/punchlist/reading.py\ntests/reading/test_reading_file.py\ntests/reading/test_waiting_conflicts.py\nRead only: src/punchlist/store.py, src/punchlist/text_file.py\nOut of bounds: the format of the store file, the merge, the pull, the push and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/reading/test_reading_file.py tests/reading/test_waiting_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/reading.py, the reading of Google a pull keeps beside the store and the conflicts that wait between the two"
 created = 2026-12-29 17:20:27+00:00
+started = 2026-12-29 17:32:04+00:00
+completed = 2026-12-29 17:35:04+00:00
+commit = "e088973cd65f0e8f8c27645971464ee906d2cfbf"
 
 [[tasks]]
 id = "T-0332"
-state = "backlog"
+state = "completed"
 title = "Add the block of one conflict with its values whole"
 description = "Give the module of the lines of a conflict a block as data: the name of the task or the task list, the way of the conflict in words, and the rows, each a head with the mark, the name of the field and the side in columns of one width, and the value whole. A public function gives the block of one conflict. The lines a pull prints are made from the blocks and cut to 80 columns as before, so no printed line changes: the tests of those lines are run and not changed. The tests of the block are written first and seen failing.\nFiles it changes:\nsrc/punchlist/conflict.py\ntests/conflict/test_conflict_block.py\nRead only: tests/conflict/test_conflict_lines.py, src/punchlist/view.py, src/punchlist/side.py\nOut of bounds: the printed form of a conflict, the merge, the pull and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict/test_conflict_block.py tests/conflict/test_conflict_lines.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/conflict.py, the block of one conflict as its name, its way and its rows, nothing of it cut"
 created = 2026-12-29 17:20:39+00:00
+started = 2026-12-29 17:35:16+00:00
+completed = 2026-12-29 17:44:01+00:00
+commit = "81faff213db1defbf10f2bfa0a94c77e4b46453e"
 
 [[tasks]]
 id = "T-0333"
-state = "backlog"
+state = "completed"
 title = "Keep the reading in the run of the pull"
 description = "Give the run of the pull the effect that keeps a reading. A pull that stores nothing for a conflict gives it what Google lists; every other pull that read Google, one that merges, takes a side, replaces the store or finds nothing new, has the reading dropped, before the store is saved, so no reading outlives the store it was read against. Where that fails the pull does the rest as before, keeps its exit status and ends with one more line that says the version of Google kept for the view could not be written, or removed, and why. No other printed line changes. The entry binds the effect to the file beside the store. The docstrings of the module, of the run and of the entry say so. The tests are written first and seen failing: the run over fakes, and the real command against the stand-in for the file itself. No doc shows the new line yet; the last Task writes it in the readme.\nFiles it changes:\nsrc/punchlist/pull.py\nsrc/punchlist/cli.py\ntests/pull/test_keeps_reading.py\ntests/functional/test_pull_keeps_reading.py\nRead only: tests/pull/test_merges.py, tests/functional/google_standin.py, src/punchlist/store.py\nOut of bounds: the last line of a pull that meets a conflict, the options of the pull, the push and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_keeps_reading.py tests/functional/test_pull_keeps_reading.py tests/pull/test_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, a pull that keeps what Google lists while a conflict waits and drops it otherwise"
 created = 2026-12-29 17:20:51+00:00
+started = 2026-12-29 17:44:06+00:00
+completed = 2026-12-29 17:58:49+00:00
+commit = "d37f5eb7e4cefdc7eed12d62153f022e3d59f48e"
 
 [[tasks]]
 id = "T-0334"
-state = "backlog"
+state = "completed"
 title = "Drop the reading in the run of the push"
 description = "Give the run of the push the effect that keeps a reading, and have it drop the one kept right before the first request that writes: Google then holds again just what the last pull stored, so a reading that differs is out of date and would show conflicts that are none once the push has moved the base. A push refused, a dry run and a push with no change leave it. One that cannot be removed ends the push with nothing sent, one line that says so and the exit status 1. The entry binds the effect. The shared fake of the push records what it was given to keep, with the count of the requests sent before. The docstring of the run says so. The tests are written first and seen failing. No doc shows the new line yet; the last Task writes it in the readme.\nFiles it changes:\nsrc/punchlist/push.py\nsrc/punchlist/cli.py\ntests/push/push_fake.py\ntests/push/test_drops_reading.py\ntests/functional/test_push_drops_reading.py\nRead only: tests/push/test_run.py, tests/functional/google_standin.py, src/punchlist/pull.py\nOut of bounds: the plan of the push, its refusals and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_drops_reading.py tests/functional/test_push_drops_reading.py tests/push/test_run.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, a push that drops the reading a pull kept before it sends anything"
 created = 2026-12-29 17:21:02+00:00
+started = 2026-12-29 17:58:55+00:00
+completed = 2026-12-29 18:09:55+00:00
+commit = "f032455d81da96c27c029f8ad67a78b568a9f438"
 
 [[tasks]]
 id = "T-0335"
-state = "backlog"
+state = "completed"
 title = "Add the panel of the conflicts as a pure model"
 description = "Add a module of pure functions for the panel: the blocks of the conflicts that wait and the index of the one shown, none where none waits; the panel with the next one or the one before shown, kept on the last and on the first; its title, as Conflict 1 of 3; the rows of the one shown at a width, where a value longer than its row is wrapped under itself and never cut; and the words for the line under the columns, 1 conflict with Google waits: c shows it, or 3 conflicts with Google wait: c shows them, each with a full stop, empty for none. The tests are written first and seen failing.\nFiles it changes:\nsrc/punchlist/conflict_panel.py\ntests/conflict_panel/test_conflict_panel.py\nRead only: src/punchlist/store.py, src/punchlist/view.py\nOut of bounds: the app of the view, the keys and the module of the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict_panel/test_conflict_panel.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/conflict_panel.py, the conflicts that wait shown one at a time, their rows at a width and the words that count them"
 created = 2026-12-29 17:21:13+00:00
+started = 2026-12-29 18:09:56+00:00
+completed = 2026-12-29 18:11:56+00:00
+commit = "99e3ed846f20e3e48da4ad566851a0f19ce12dc4"
 
 [[tasks]]
 id = "T-0336"
-state = "backlog"
+state = "completed"
 title = "Show the conflicts that wait in the view"
 description = "Give the app of the view the reading a pull kept, loaded once as the view opens through a callable the entry binds. The line under the columns says after the sync how many conflicts wait, counted again after each change, so one made here or taken back is counted at once. The key c, bound like the other keys of the view, opens a second panel over the view with the first conflict, its count on the top edge and its keys on the bottom one; j and k show the next and the one before, Ctrl+d and Ctrl+u scroll one higher than the terminal, and c, Esc and q close it. It changes nothing. With no conflict c does nothing; it types its letter in the row at the bottom, and is used up after a first d and by the question of dd. The panel of the keys lists the four rows in a group of their own. The docstrings of the app, of the panel of the keys, which says it alone stands in front of the view, and of the entry are brought to say so, and the test that the view reaches nothing covers the modules it now runs through. The tests are written first and seen failing. The last Task changes the readme, which shows these words. After this Task and until the last one the marked functional tests pass under a strict mark, so the whole suite fails in them alone.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\nsrc/punchlist/cli.py\ntests/view_app/test_conflicts.py\ntests/package/test_view_reaches_nothing.py\nRead only: tests/keys/test_key_help.py, tests/functional/test_keys_panel.py, src/punchlist/side.py\nOut of bounds: the module of the view, the columns and their rows, the settling of a conflict and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_conflicts.py tests/keys/test_key_help.py tests/functional/test_keys_panel.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the count of the conflicts that wait under the columns and the panel that shows them"
 created = 2026-12-29 17:21:25+00:00
+started = 2026-12-29 18:12:13+00:00
+completed = 2026-12-29 18:19:15+00:00
+commit = "77ffc43c550afecf65b8a28a3d112efbfbec9ca9"
 
 [[tasks]]
 id = "T-0337"
-state = "backlog"
+state = "completed"
 title = "Document the conflicts in the view and remove the mark of their functional tests"
 description = "Remove the strict mark of an expected failure from the functional tests of the view that shows the conflicts, and add the tests of the readme, one phrase per test, written first and seen failing. The readme gains a section on the conflicts in the view, after the one on the pull: the line that counts them, the panel as example output, its keys, that a long value is wrapped and never cut, that every way of a conflict is shown, that the panel changes nothing and this version settles with the two options of the pull; that the view reaches no network, the file kept beside the store, when it is written, removed and left, and what is said when it cannot be written or removed. The section on the view says the line under the frame counts the conflicts; the section on the pull says what Google lists is kept; the section on the files names the file. Two sentences of the section on the keys are made false and rewritten: that the panel of the keys is the one screen in front of the view, and the list of its groups. No earlier test is made false. The lines this Task writes stay within 100 columns. The files of the earlier Tasks are listed so that a failure of the gate in one of them is fixed within this Task.\nFiles it changes:\n./README.md\ntests/functional/test_view_shows_conflicts.py\ntests/package/test_readme_conflicts_in_view.py\nsrc/punchlist/reading.py\nsrc/punchlist/conflict.py\nsrc/punchlist/pull.py\nsrc/punchlist/push.py\nsrc/punchlist/cli.py\nsrc/punchlist/conflict_panel.py\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\ntests/reading/test_reading_file.py\ntests/reading/test_waiting_conflicts.py\ntests/conflict/test_conflict_block.py\ntests/pull/test_keeps_reading.py\ntests/functional/test_pull_keeps_reading.py\ntests/push/push_fake.py\ntests/push/test_drops_reading.py\ntests/functional/test_push_drops_reading.py\ntests/conflict_panel/test_conflict_panel.py\ntests/view_app/test_conflicts.py\ntests/package/test_view_reaches_nothing.py\nRead only: tests/package/test_readme_panel_keys.py\nOut of bounds: the keys that settle a conflict, which are the next step, and the tour of the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_view_shows_conflicts.py tests/functional/test_pull_keeps_reading.py tests/functional/test_push_drops_reading.py tests/package/test_readme_conflicts_in_view.py tests/package/test_readme_panel_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, how the view shows the conflicts a pull met, with the panel as example output"
 created = 2026-12-29 17:21:39+00:00
+started = 2026-12-29 18:24:38+00:00
+completed = 2026-12-29 18:44:06+00:00
+commit = "fb6df841f60cc29fb8d16610d6ac51854482ad3c"

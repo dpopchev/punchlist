@@ -11,14 +11,25 @@ from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
 from textual.containers import Horizontal, VerticalScroll
 from textual.content import Content
+from textual.geometry import Size
 from textual.message import Message
 from textual.screen import ModalScreen
 from textual.widgets import Input, Static
 
 from punchlist.after_done import AfterDone
+from punchlist.conflict_panel import (
+    ConflictPanel,
+    conflict_panel_of,
+    moved_down_panel,
+    moved_up_panel,
+    panel_rows,
+    panel_title,
+    waiting_line,
+)
 from punchlist.detail import DetailField
 from punchlist.editor import EditorError, EditText, no_editor
 from punchlist.keys import key_help_lines
+from punchlist.reading import LoadReading, no_reading, waiting_conflicts
 from punchlist.store import SaveStore, Store, StoreError
 from punchlist.sync import Sync, sync_line
 from punchlist.view import (
@@ -284,11 +295,11 @@ class TitleRow(Input):
 class KeysScreen(ModalScreen[None]):
     """The panel of the keys of the view: one screen over the view, closed by ?, Esc or q.
 
-    It is the one place where a screen stands in front of another. The keys of the view, all but q,
-    are priority bindings of the app: they are looked up before those of the panel, and the check of
-    the actions refuses them while the panel is on top, so they touch nothing behind it. The keys of
-    the panel act, j and k scrolling it. The list is drawn whole in a box that scrolls, never taking
-    the focus, so no other key moves it.
+    It stands in front of the view, as the panel of the conflicts does, one of the two at a time.
+    The keys of the view, all but q, are priority bindings of the app: they are looked up before
+    those of the panel, and the check of the actions refuses them while the panel is on top, so they
+    touch nothing behind it. The keys of the panel act, j and k scrolling it. The list is drawn
+    whole in a box that scrolls, never taking the focus, so no other key moves it.
     """
 
     CSS = """
@@ -323,11 +334,105 @@ class KeysScreen(ModalScreen[None]):
         self.query_one("#keys-scroll", VerticalScroll).scroll_relative(y=rows, animate=False)
 
 
+class ConflictText(Static):
+    """The conflict the panel shows, as many rows high as it takes at the width it has."""
+
+    def __init__(self, panel: ConflictPanel) -> None:
+        super().__init__(id="conflict", markup=False)
+        self._panel = panel
+
+    @property
+    def panel(self) -> ConflictPanel:
+        """The panel as it stands, with the conflict shown."""
+        return self._panel
+
+    def show(self, panel: ConflictPanel) -> None:
+        """Draw the conflict the panel has selected, at the next paint."""
+        self._panel = panel
+        self.refresh(layout=True)
+
+    def get_content_height(self, container: Size, viewport: Size, width: int) -> int:
+        """The count of the rows the conflict takes at the width."""
+        return len(panel_rows(self._panel, width))
+
+    def render(self) -> Content:
+        """The rows of the conflict at the width the text has when it is painted."""
+        return Content("\n".join(panel_rows(self._panel, self.content_size.width)))
+
+
+class ConflictsScreen(ModalScreen[None]):
+    """The panel of the conflicts that wait: one screen over the view, closed by c, Esc or q.
+
+    It shows one conflict at a time, the version of this machine above the version of Google; j and
+    k show the next and the one before, and Ctrl+d and Ctrl+u scroll one that is higher than the
+    terminal. It changes nothing. The keys of the view are kept from acting behind it as behind
+    the panel of the keys.
+    """
+
+    CSS = """
+    ConflictsScreen { align: center middle; background: $background; }
+    #conflict-scroll {
+        width: 100; max-width: 100%; height: auto; max-height: 100%;
+        border: round $panel; padding: 0 1; background: $surface;
+        border-subtitle-align: left;
+    }
+    """
+
+    BINDINGS: ClassVar[list[BindingType]] = [
+        Binding("c", "close", "Close", show=False),
+        Binding("escape", "close", "Close", show=False),
+        Binding("q", "close", "Close", show=False),
+        Binding("j", "next", "Next", show=False),
+        Binding("k", "previous", "Previous", show=False),
+        Binding("ctrl+d", "scroll_half(1)", "Half down", show=False),
+        Binding("ctrl+u", "scroll_half(-1)", "Half up", show=False),
+    ]
+
+    def __init__(self, panel: ConflictPanel) -> None:
+        super().__init__()
+        self._first = panel
+
+    def compose(self) -> ComposeResult:
+        """Yield the box that scrolls, holding the first conflict, its count on the top edge and
+        the keys on the bottom one."""
+        scroll = VerticalScroll(id="conflict-scroll", can_focus=False)
+        scroll.border_title = panel_title(self._first)
+        scroll.border_subtitle = "j next, k previous, q closes"
+        with scroll:
+            yield ConflictText(self._first)
+
+    def _show(self, move: Callable[[ConflictPanel], ConflictPanel]) -> None:
+        """Show the conflict the move selects, from its first row."""
+        text = self.query_one(ConflictText)
+        text.show(move(text.panel))
+        scroll = self.query_one("#conflict-scroll", VerticalScroll)
+        scroll.border_title = panel_title(text.panel)
+        scroll.scroll_home(animate=False)
+
+    def action_next(self) -> None:
+        """Show the next conflict; the last stays."""
+        self._show(moved_down_panel)
+
+    def action_previous(self) -> None:
+        """Show the conflict before; the first stays."""
+        self._show(moved_up_panel)
+
+    def action_scroll_half(self, way: int) -> None:
+        """Scroll the conflict by half the height of the panel, down for 1 and up for -1."""
+        scroll = self.query_one("#conflict-scroll", VerticalScroll)
+        rows = max(scroll.content_size.height // 2, 1)
+        scroll.scroll_relative(y=way * rows, animate=False)
+
+    def action_close(self) -> None:
+        """Close the panel and give the view back as it was."""
+        self.dismiss()
+
+
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above", "help"}
     | {"edit", "enter", "delete", "undo", "left", "right", "quit", "indent", "outdent"}
-    | {"scroll_half_down", "scroll_half_up", "scroll_row_down", "scroll_row_up"}
+    | {"scroll_half_down", "scroll_half_up", "scroll_row_down", "scroll_row_up", "conflicts"}
 )
 
 
@@ -426,15 +531,17 @@ class ViewApp(App[None]):
     saved whole, and the view comes back as it was then; with no change left it does nothing and
     saves nothing, and while the row at the bottom is open it types its letter. A save that fails
     leaves the order, the status, the tasks, the fields or the change not taken back as they were.
-    ? opens, with the focus anywhere, a panel over the view that lists every key with what it does,
-    the one screen that stands in front of the view: ?, Esc and q close it, and the view comes back
-    as it was, with its selections and its focus; no other key acts on the view behind it, but
-    ctrl+q still leaves the app. The keys of the panel are in `punchlist.keys`. ? types its letter
-    while the row at the bottom is open, and, as any other key, is used up after a first d and by
-    the question of dd.
-    Under the columns one line
-    says which sync is set up, that the change could not be saved, or why a field was not edited;
-    the row at the bottom stands under it while it is typed.
+    ? opens, with the focus anywhere, a panel over the view that lists every key with what it does:
+    ?, Esc and q close it, and the view comes back as it was, with its selections and its focus; no
+    other key acts on the view behind it, but ctrl+q still leaves the app. The keys of the panel are
+    in `punchlist.keys`. ? types its letter while the row at the bottom is open, and, as any other
+    key, is used up after a first d and by the question of dd. c opens the same way, while a
+    conflict waits, the panel of the conflicts between the store and the reading of Google a pull
+    kept, one at a time with both versions; it changes nothing, c, Esc and q close it, and with no
+    conflict that waits c does nothing.
+    Under the columns one line says which sync is set up and how many conflicts wait, counted again
+    after each change, that the change could not be saved, or why a field was not edited; the row at
+    the bottom stands under it while it is typed.
     """
 
     CSS = """
@@ -467,6 +574,7 @@ class ViewApp(App[None]):
         Binding("enter", "enter", "Edit or right", show=False, priority=True),
         Binding("q", "quit", "Quit"),
         Binding("question_mark", "help", "Keys", priority=True),
+        Binding("c", "conflicts", "Conflicts", show=False, priority=True),
         Binding("ctrl+d", "scroll_half_down", "Half down", show=False, priority=True),
         Binding("ctrl+u", "scroll_half_up", "Half up", show=False, priority=True),
         Binding("ctrl+e", "scroll_row_down", "Row down", show=False, priority=True),
@@ -483,10 +591,12 @@ class ViewApp(App[None]):
         after_done: AfterDone = AfterDone.STAY,
         refusal_of_editor: RefusalOfEditor = no_refusal,
         show_completed: bool = True,
+        reading: Store | None = None,
     ) -> None:
         super().__init__()
         self._store = store
         self._sync = sync
+        self._reading = reading
         self._save = save
         self._new_id = new_id
         self._edit_notes = edit_notes
@@ -515,9 +625,15 @@ class ViewApp(App[None]):
                     id=column.value,
                     classes=_classes(self._view, column),
                 )
-        yield SyncLine(sync_line(self._sync), id="sync", markup=False)
+        yield SyncLine(self._standing_line(), id="sync", markup=False)
         yield Static("", id="ask", markup=False)
         yield TitleRow()
+
+    def _standing_line(self) -> str:
+        """The line under the columns while nothing else is said there: the sync that is set up
+        and, while conflicts wait, how many and the key that shows them."""
+        waiting = waiting_line(len(waiting_conflicts(self._store, self._reading)))
+        return " ".join(part for part in (sync_line(self._sync), waiting) if part)
 
     def _title(self, frame: Horizontal) -> None:
         """Put the titles of the view on the edges of the frame, whole; the frame cuts them.
@@ -566,7 +682,7 @@ class ViewApp(App[None]):
             self._past = recorded_change(self._past, before, arranged)
         self._store = arranged.store
         self._move(arranged.view)
-        self.query_one("#sync", Static).update(sync_line(self._sync))
+        self.query_one("#sync", Static).update(self._standing_line())
         return True
 
     async def on_event(self, event: events.Event) -> None:
@@ -593,6 +709,12 @@ class ViewApp(App[None]):
     def action_help(self) -> None:
         """Open the panel of the keys over the view."""
         self.push_screen(KeysScreen())
+
+    def action_conflicts(self) -> None:
+        """Open the panel of the conflicts over the view; with none that waits, do nothing."""
+        panel = conflict_panel_of(self._store, self._reading)
+        if panel is not None:
+            self.push_screen(ConflictsScreen(panel))
 
     def action_down(self) -> None:
         """Move the selection of the focused column down, or select the next field of the detail."""
@@ -834,6 +956,7 @@ def show_view(
     after_done: AfterDone = AfterDone.STAY,
     refusal_of_editor: RefusalOfEditor = no_refusal,
     show_completed: bool = True,
+    load_reading: LoadReading = no_reading,
 ) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
@@ -845,7 +968,9 @@ def show_view(
     what the editor saved; `after_done` says whether the selection stays on its row after x or goes
     with the task; `refusal_of_editor` gives the line that says why the editor cannot be started,
     None when it can, asked before the terminal is given to the editor; `show_completed` says
-    whether the completed tasks are shown, those Google marks hidden included.
+    whether the completed tasks are shown, those Google marks hidden included; `load_reading` gives
+    the reading of Google a pull that met a conflict kept, read once as the view opens, against
+    which the conflicts that wait are counted and shown.
     """
     ViewApp(
         store,
@@ -856,4 +981,5 @@ def show_view(
         after_done,
         refusal_of_editor=refusal_of_editor,
         show_completed=show_completed,
+        reading=load_reading(),
     ).run()

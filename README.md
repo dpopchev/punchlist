@@ -44,7 +44,8 @@ together at the top level, not indented, at the place that task would take among
 its position, in their own order, and `J` and `K` move one of them among them alone. A task list
 whose tasks are all not shown reads as one with no task: its column is empty, and `l` and `Enter`
 put the focus on it, where `o` adds the first task. The store keeps every task not shown as it was,
-`punch pull` included. The line that says which sync is set up stays under the frame. When a
+`punch pull` included. The line that says which sync is set up stays under the frame, and says how
+many conflicts wait after a pull that met some; see the conflicts in the view below. When a
 change cannot be saved, that line says instead that the change was not saved and that the store is
 as it was, and then the cause the system gives; the two facts stand first, so at 80 columns the cut
 takes from the cause alone. `h`, `l`, `Enter`, `J`, `K` and `q` act as before, and so do `j` and
@@ -214,7 +215,7 @@ rows. With the focus on it, `Ctrl+d` scrolls the rows down by half the column an
 half the column, `Ctrl+e` down by one row and `Ctrl+y` up by one row, each as far as the first row
 and as far as the last, where the status is the last row drawn. They scroll the detail and nothing
 else: with the focus on the task lists or on the tasks, with a detail that fits its column, while
-the row at the bottom is open and while the panel of the keys is over the view, they move no row
+the row at the bottom is open and while a panel is over the view, they move no row of the view
 and change nothing, and a scroll saves nothing.
 
 The field selected stays in view, at least one row of it. When a scroll takes every row of the field
@@ -263,11 +264,12 @@ again.
 ## The keys of the view
 
 `?`, with the focus on any column, opens a panel over the view that lists every key of the view with
-what it does, in groups: moving, the task lists, the tasks, the detail, undoing, quitting and the
-keys of the panel itself; the four scroll keys of the detail, `Ctrl+d`, `Ctrl+u`, `Ctrl+e` and
-`Ctrl+y`, have a row each. It is the one screen that stands in front of the view, and the columns
-stay as they were behind it. `?`, `Esc` and `q` close it; `q` there closes the panel and does not
-leave the view. `j` and `k` scroll it one row, as far as its first and its last row, for a terminal
+what it does, in groups: moving, the task lists, the tasks, the detail, the conflicts, undoing,
+quitting and the keys of the panel itself; the four scroll keys of the detail, `Ctrl+d`, `Ctrl+u`,
+`Ctrl+e` and `Ctrl+y`, have a row each. It stands in front of the view, as the panel of the
+conflicts does, one of the two at a time, and the columns stay as they were behind it. `?`, `Esc`
+and `q` close it; `q` there closes the panel and does not leave the view.
+`j` and `k` scroll it one row, as far as its first and its last row, for a terminal
 too small to show the whole list. No other key of the view does anything while it is open, but
 `Ctrl+q` still leaves the app and `Ctrl+p` opens the command palette of Textual: an arrow key, `x`,
 `d`, `u`, `o`, `J` and the rest move nothing, change nothing and save nothing. Once it is closed the
@@ -315,7 +317,8 @@ Later (task list): renamed on this machine and at Google
 It then ends with one line, `Nothing pulled: 1 task or task list was changed both on this machine
 and at Google since the last pull. Run punch pull --mine to keep the version of this machine, or
 punch pull --theirs to take the version of Google.`, with the count and `tasks or task lists were`
-for more than one, and exits with the status 1.
+for more than one, and exits with the status 1. What Google lists is then kept in a file beside the
+store, so `punch` shows the same conflicts; see the conflicts in the view below.
 
 `punch pull --mine` keeps the version of this machine for every conflict and `punch pull --theirs`
 takes the version of Google for every conflict. Both show the same blocks, merge the other changes
@@ -390,6 +393,45 @@ task list was added is refused before Google is read, with the line `Nothing pul
 on this machine since the last pull would be replaced. Run punch pull --force to pull anyway.` and
 the status 1, as before. A store pulled before the titles, the notes or the due dates were kept
 reads each of them as it stands, so a change made from then on is counted.
+
+## The conflicts in the view
+
+After a pull that met a conflict and stored nothing, `punch` says under the columns how many wait,
+`Sync: Google Tasks. 3 conflicts with Google wait: c shows them.`, and `c`, with the focus on any
+column, opens a panel over the view that shows them one at a time, the version of this machine above
+the version of Google, in the rows the pull prints:
+
+```text
+╭─ Conflict 1 of 3 ────────────────────────────────────────────────────────────╮
+│ Alpha (Errands): changed on this machine and at Google                       │
+│   ~ title      this machine  Alpha here                                      │
+│                Google        Alpha at Google                                 │
+│   ~ notes      this machine  (none)                                          │
+│                Google        Bring two bags                                  │
+╰─ j next, k previous, q closes ───────────────────────────────────────────────╯
+```
+
+`j` shows the next conflict and `k` the one before, as far as the last and the first. A value longer
+than its row is wrapped and never cut, and `Ctrl+d` and `Ctrl+u` scroll a conflict higher than the
+terminal by half the panel, down and up. `c`, `Esc` and `q` close the panel; `q` there does not
+leave the view, and no other key of the view acts while it is open. While the row at the bottom is
+open `c` types its letter; after a first `d`, and while the question of `dd` is open, it opens
+nothing. Every conflict a pull can meet is shown there, also those of a task or a task list deleted
+here, for which the columns have no row. The panel changes nothing: this version settles the
+conflicts with `punch pull --mine` or `punch pull --theirs` alone.
+
+The view reaches no network. What Google lists is kept by the pull in the file `store.google.json`
+beside the store file, and the conflicts are found anew between it and the store: one more is
+counted at once when a task Google changed is changed in the view, and one less when that change is
+taken back. The next pull that meets a conflict writes the file again, and a pull that leaves none,
+or a push that sends, removes it; a push refused and a dry run leave it. With no such file, one that
+cannot be read or no conflict left, the line under the columns names the sync alone and `c` does
+nothing.
+
+When the file cannot be written or removed, the pull does the rest as before, keeps its status and
+ends with one more line, `The version of Google kept for the view could not be written:` and the
+cause, or `could not be removed:` in its place; a push that cannot remove it sends nothing, says so
+in one line and exits with the status 1.
 
 ## The status of the changes made here
 
@@ -615,7 +657,8 @@ The stored login `token.json` is in the folder `punchlist` under `$XDG_STATE_HOM
 `store.json` of the pull is in the folder `punchlist` under `$XDG_DATA_HOME`
 (`~/.local/share/punchlist` when the variable is unset, empty or not an absolute path).
 `PUNCHLIST_TOKEN_PATH` and `PUNCHLIST_STORE_PATH`, or `token_path` and `store_path` in your config
-file, name other files.
+file, name other files. While conflicts wait, what Google lists is in a file of the same folder
+named after the store, `store.google.json` beside `store.json`, which only the user can read.
 
 A store left under the state folder by an earlier version is neither read nor written: run
 `punch pull` again to store your task lists.

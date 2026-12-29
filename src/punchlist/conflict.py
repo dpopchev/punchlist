@@ -8,7 +8,7 @@ above that of Google, whose row leaves the mark and the name blank; - for a side
 task, the task list or the parent of the task; + for a task one side holds under a task the other
 side deleted. In a task list deleted on one side the tasks changed on the other have a row each,
 and a task title Google holds in one deleted here is marked + with the title it had marked - below.
-Every line fits 80 columns.
+The block holds each value whole; every line a pull prints of it is cut to 80 columns.
 """
 
 from collections import Counter
@@ -77,20 +77,41 @@ def _title(text: str) -> str:
     return _on_one_line(text) or "(no title)"
 
 
-def _header(name: str, way: str) -> str:
-    """The header of a block; a name too long for the line is cut, so the way stays whole."""
-    tail = f": {way}"
-    return cut_row(name, _WIDTH - len(tail)) + tail
+@dataclass(frozen=True)
+class ConflictRow:
+    """One row of a block: its head, which is the mark, the name and the side in columns of one
+    width, and the value whole."""
+
+    head: str
+    value: str
 
 
-def _row(mark: Mark, name: ConflictField | _Whole, side: Side, value: str) -> str:
-    """One row of a block, cut to the width."""
-    return cut_row(f"  {mark} {name.value:<9}  {side.value:<12}  {value}", _WIDTH)
+@dataclass(frozen=True)
+class ConflictBlock:
+    """One conflict as it is shown, nothing of it cut: the name of the task or the task list, the
+    way of the conflict in words and the rows."""
+
+    name: str
+    way: str
+    rows: tuple[ConflictRow, ...]
 
 
-def _second_row(side: Side, value: str) -> str:
+def _printed(block: ConflictBlock) -> list[str]:
+    """The lines a pull prints for the block, each cut to the width; a name too long for the first
+    one is cut, so the way stays whole."""
+    tail = f": {block.way}"
+    header = cut_row(block.name, _WIDTH - len(tail)) + tail
+    return [header, *(cut_row(row.head + row.value, _WIDTH) for row in block.rows)]
+
+
+def _row(mark: Mark, name: ConflictField | _Whole, side: Side, value: str) -> ConflictRow:
+    """One row of a block."""
+    return ConflictRow(f"  {mark} {name.value:<9}  {side.value:<12}  ", value)
+
+
+def _second_row(side: Side, value: str) -> ConflictRow:
     """The second row of a field: its mark and its name blank, its value below the first one."""
-    return cut_row(f"{'':<15}{side.value:<12}  {value}", _WIDTH)
+    return ConflictRow(f"{'':<15}{side.value:<12}  ", value)
 
 
 def _differs(field: ConflictField, one: BaseTask, other: BaseTask) -> bool:
@@ -155,7 +176,7 @@ def _value(field: ConflictField, version: _Version) -> str:
             assert_never(field)
 
 
-def _changed_rows(field: ConflictField, values: Sequence[tuple[Side, str]]) -> list[str]:
+def _changed_rows(field: ConflictField, values: Sequence[tuple[Side, str]]) -> list[ConflictRow]:
     """The rows of a field that differs, one for each side that holds a version, the first with the
     mark and the name of the field."""
     return [
@@ -175,13 +196,13 @@ def _other_side(side: Side) -> Side:
             assert_never(side)
 
 
-def _field_rows(field: ConflictField, versions: Sequence[_Version]) -> list[str]:
+def _field_rows(field: ConflictField, versions: Sequence[_Version]) -> list[ConflictRow]:
     """The rows of one field; for the parent, where a version stands under a task the other side
     deleted, the task with its parent and below it the parent deleted."""
     under_deleted = [version for version in versions if version.parent_is_deleted]
     if field is not ConflictField.PARENT or not under_deleted:
         return _changed_rows(field, [(each.side, _value(field, each)) for each in versions])
-    rows: list[str] = []
+    rows: list[ConflictRow] = []
     for version in under_deleted:
         parent = _parent_title(version)
         held = f"{_title(version.task.title)}, under {parent}"
@@ -244,7 +265,7 @@ def _versions(stored: StoredList, now: StoredList, task_id: str) -> list[_Versio
     ]
 
 
-def _task_block(held: Store, read: Store, conflict: MergeConflict, task_id: str) -> list[str]:
+def _task_block(held: Store, read: Store, conflict: MergeConflict, task_id: str) -> ConflictBlock:
     """The block of a task, in a task list both sides hold."""
     stored = next(each for each in held.lists if each.task_list.id == conflict.list_id)
     now = next(each for each in read.lists if each.task_list.id == conflict.list_id)
@@ -252,17 +273,19 @@ def _task_block(held: Store, read: Store, conflict: MergeConflict, task_id: str)
     entry = next((each for each in stored.base or () if each.id == task_id), None)
     way = conflict.conflict
     name = _title(conflict.title if entry is None else entry.title)
-    lines = [_header(f"{name} ({_title(conflict.task_list or '')})", _task_way(way, versions))]
+    rows: list[ConflictRow] = []
     if way is Conflict.DELETED_HERE:
-        lines.append(_row(Mark.DELETED, _Whole.TASK, Side.HERE, _DELETED))
+        rows.append(_row(Mark.DELETED, _Whole.TASK, Side.HERE, _DELETED))
     for field in _shown_fields(way, versions, entry):
-        lines.extend(_field_rows(field, versions))
+        rows.extend(_field_rows(field, versions))
     if way is Conflict.DELETED_AT_GOOGLE:
-        lines.append(_row(Mark.DELETED, _Whole.TASK, Side.GOOGLE, _DELETED))
-    return lines
+        rows.append(_row(Mark.DELETED, _Whole.TASK, Side.GOOGLE, _DELETED))
+    return ConflictBlock(
+        f"{name} ({_title(conflict.task_list or '')})", _task_way(way, versions), tuple(rows)
+    )
 
 
-def _held_list_block(stored: StoredList, now: StoredList | None, way: Conflict) -> list[str]:
+def _held_list_block(stored: StoredList, now: StoredList | None, way: Conflict) -> ConflictBlock:
     """The block of a task list held here, `now` the one of Google, None for one deleted there:
     renamed on both sides, or its title and its tasks changed here."""
     title = stored.task_list.title if stored.base_title is None else stored.base_title
@@ -270,30 +293,30 @@ def _held_list_block(stored: StoredList, now: StoredList | None, way: Conflict) 
     here = _title(stored.task_list.title)
     if now is not None:
         values = ((Side.HERE, here), (Side.GOOGLE, _title(now.task_list.title)))
-        return [
-            _header(name, "renamed on this machine and at Google"),
-            *_changed_rows(ConflictField.TITLE, values),
-        ]
+        return ConflictBlock(
+            name,
+            "renamed on this machine and at Google",
+            tuple(_changed_rows(ConflictField.TITLE, values)),
+        )
     renamed = ((Side.HERE, here),) if list_is_renamed(stored) else ()
-    return [
-        _header(name, way.value),
+    rows = (
         *_changed_rows(ConflictField.TITLE, renamed),
         *(
             _row(change.mark, _Whole.TASK, Side.HERE, _title(change.title))
             for change in task_changes(stored.tasks, stored.base)
         ),
         _row(Mark.DELETED, _Whole.TASK_LIST, Side.GOOGLE, _DELETED),
-    ]
+    )
+    return ConflictBlock(name, way.value, rows)
 
 
-def _removed_list_block(gone: RemovedList, now: StoredList, way: Conflict) -> list[str]:
+def _removed_list_block(gone: RemovedList, now: StoredList, way: Conflict) -> ConflictBlock:
     """The block of a task list removed here: the title Google holds where it is another, then the
     task titles Google holds that the last pull did not bring and those it no longer holds."""
     title = now.task_list.title
     renamed = ((Side.GOOGLE, _title(title)),) if gone.title and title != gone.title else ()
     titles, kept = Counter(task.title for task in now.tasks), Counter(gone.task_titles)
-    return [
-        _header(f"{_title(gone.title)} (task list)", way.value),
+    rows = (
         _row(Mark.DELETED, _Whole.TASK_LIST, Side.HERE, _DELETED),
         *_changed_rows(ConflictField.TITLE, renamed),
         *(
@@ -301,10 +324,11 @@ def _removed_list_block(gone: RemovedList, now: StoredList, way: Conflict) -> li
             for mark, left in ((Mark.ADDED, titles - kept), (Mark.DELETED, kept - titles))
             for each in left.elements()
         ),
-    ]
+    )
+    return ConflictBlock(f"{_title(gone.title)} (task list)", way.value, rows)
 
 
-def _list_block(held: Store, read: Store, conflict: MergeConflict) -> list[str]:
+def _list_block(held: Store, read: Store, conflict: MergeConflict) -> ConflictBlock:
     """The block of a task list, held here or removed here."""
     listed = {each.task_list.id: each for each in read.lists}
     stored = next((each for each in held.lists if each.task_list.id == conflict.list_id), None)
@@ -314,21 +338,24 @@ def _list_block(held: Store, read: Store, conflict: MergeConflict) -> list[str]:
     return _removed_list_block(gone, listed[conflict.list_id], conflict.conflict)
 
 
-def conflict_lines(held: Store, read: Store, conflicts: Iterable[MergeConflict]) -> list[str]:
-    """The lines that show the conflicts of the merge of the store `held` with what Google lists,
-    `read`: one block for each, in the order given, none for no conflict.
+def conflict_block(held: Store, read: Store, conflict: MergeConflict) -> ConflictBlock:
+    """The block of one conflict of the merge of the store `held` with what Google lists, `read`,
+    nothing of it cut.
 
     A task or a task list is named by its title at the last pull, a task added since by the title
     it has. A field reads in words: the due date as its day, the status as open or done, the parent
     by its title, the place as below a task or at the top, and a missing value in brackets. The
     place is shown where the parent or the position differs, or where no other field does.
     """
+    if conflict.task_id is None:
+        return _list_block(held, read, conflict)
+    return _task_block(held, read, conflict, conflict.task_id)
+
+
+def conflict_lines(held: Store, read: Store, conflicts: Iterable[MergeConflict]) -> list[str]:
+    """The lines a pull prints for the conflicts of the merge of the store `held` with what Google
+    lists, `read`: the block of each (`conflict_block`), in the order given, each line cut to 80
+    columns; none for no conflict."""
     return [
-        line
-        for conflict in conflicts
-        for line in (
-            _list_block(held, read, conflict)
-            if conflict.task_id is None
-            else _task_block(held, read, conflict, conflict.task_id)
-        )
+        line for conflict in conflicts for line in _printed(conflict_block(held, read, conflict))
     ]

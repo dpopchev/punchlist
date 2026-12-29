@@ -23,7 +23,8 @@ from punchlist.client import ClientError, parse_client
 from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm, SendJson, WriteMethod
 from punchlist.overview import unread_store_line
-from punchlist.pull import PageError, read_account
+from punchlist.pull import PageError, read_account, unkept_line
+from punchlist.reading import KeepReading, reading_not_kept
 from punchlist.status import NO_CHANGE, change_line, status_lines
 from punchlist.store import (
     Change,
@@ -785,6 +786,7 @@ def run(
     now: Now,
     out: Out,
     dry_run: bool = False,
+    keep_reading: KeepReading = reading_not_kept,
 ) -> int:
     """Push the changes of the store to Google: return the exit status, 0 when all are sent.
 
@@ -799,9 +801,12 @@ def run(
     Google refuses ends with the line of `refused_line` and the status 1, sending nothing; a store
     that holds a task list removed here then has the default task list of Google read, and one of
     them being it ends with the line of `default_list_refusal` and the status 1, sending nothing,
-    a read that fails ending as the reading of Google does. Else each operation is sent with the
-    access part of the token and the store saved after each (`_sent_plan`). Nothing of the token,
-    the client secret or a task but the lines of the changes and the causes is given to `out`.
+    a read that fails ending as the reading of Google does. Else what a pull that met a conflict
+    kept of Google for the view is dropped with `keep_reading`, since Google holds again just what
+    the last pull stored; where it cannot be removed the push ends with one line and the status 1,
+    sending nothing. Then each operation is sent with the access part of the token and the store
+    saved after each (`_sent_plan`). Nothing of the token, the client secret or a task but the
+    lines of the changes and the causes is given to `out`.
     """
     try:
         stored = token_from_text(read_text(token_path))
@@ -872,6 +877,11 @@ def run(
         if default is not None:
             out(default)
             return 1
+    try:
+        keep_reading(None)
+    except OSError as error:
+        out(f"Nothing pushed. {unkept_line(None, str(error))}")
+        return 1
     return _sent_plan(
         store, api_url=api_url, bearer=token.access_token, send=send_json, save=save, out=out
     )

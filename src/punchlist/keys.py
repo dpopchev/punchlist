@@ -11,6 +11,7 @@ class KeyGroup(Enum):
     TASK_LISTS = "Task lists"
     TASKS = "Tasks"
     DETAIL = "Detail"
+    CONFLICTS = "Conflicts with Google, while one waits"
     UNDOING = "Undoing"
     QUITTING = "Quitting"
     PANEL = "This list"
@@ -48,6 +49,10 @@ _ROWS = (
     KeyHelp(KeyGroup.DETAIL, ("Ctrl+u",), "Scroll the detail up by half a column"),
     KeyHelp(KeyGroup.DETAIL, ("Ctrl+e",), "Scroll the detail down by one row"),
     KeyHelp(KeyGroup.DETAIL, ("Ctrl+y",), "Scroll the detail up by one row"),
+    KeyHelp(KeyGroup.CONFLICTS, ("c",), "Show the conflicts, one at a time, or close them"),
+    KeyHelp(KeyGroup.CONFLICTS, ("j", "k"), "Show the next or the previous conflict"),
+    KeyHelp(KeyGroup.CONFLICTS, ("Ctrl+d",), "Scroll a long conflict down by half the panel"),
+    KeyHelp(KeyGroup.CONFLICTS, ("Ctrl+u",), "Scroll a long conflict up by half the panel"),
     KeyHelp(KeyGroup.UNDOING, ("u",), "Take back the last change made in this run"),
     KeyHelp(KeyGroup.QUITTING, ("q",), "Leave punch"),
     KeyHelp(KeyGroup.PANEL, ("?",), "Show this list"),
