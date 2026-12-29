@@ -72,12 +72,13 @@ commit = "7868513292c26062b0dd59b7e80fd25eee009645"
 
 [[tasks]]
 id = "T-0353"
-state = "backlog"
+state = "started"
 title = "Describe the conflict of a task list deleted here and remove the mark of its functional tests"
 description = "Remove the strict mark of an expected failure from the functional tests of the Bug, and add the tests of the readme, one phrase per test, written first and seen failing. The readme names each change at Google in a task list deleted here that is a conflict, a status, a due date, notes, a move and a new parent beside a title; shows the block with the row of a changed task; says that a task list deleted by the first released version and not yet pushed is compared by titles alone, so such a change in it stays unseen; and says how the push counts a task retitled in such a task list. The lines this Task writes stay within 100 columns. The files of the earlier Tasks are listed so that a failure of the gate in one of them is fixed within this Task.\nFiles it changes:\n./README.md\ntests/package/test_readme_deleted_list_changed.py\ntests/functional/test_pull_deleted_list_changed.py\nsrc/punchlist/store.py\nsrc/punchlist/side.py\nsrc/punchlist/conflict.py\ntests/store/test_removed_base.py\ntests/store/test_removed_compared.py\ntests/conflict/test_removed_rows.py\ntests/store/test_edit_lists.py\ntests/store/test_sent_lists.py\ntests/side/test_settled_store.py\ntests/push/test_plan_lists.py\ntests/view/test_edit_task_lists.py\nRead only: tests/functional/google_standin.py\nOut of bounds: any behavior beyond the earlier Tasks, the other sections of the readme, and the tour of the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_deleted_list_changed.py tests/functional/test_pull_deleted_list_changed.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, which changes at Google in a task list deleted here are a conflict and how they are shown"
 created = 2026-12-29 23:30:31+00:00
+started = 2026-12-29 23:48:53+00:00
 
 [[knowledge]]
 kind = "finding"
