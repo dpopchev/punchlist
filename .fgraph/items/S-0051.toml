@@ -24,3 +24,15 @@ invariants = [
     "with the option --theirs it takes the version of Google for every conflict, keeps the other changes made here and ends with the exit status 0",
     "a task deleted on one side and edited on the other is a conflict too, shown and settled the same way",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The cases S-0050 leaves for S-0051, as the drafter opus-s0050 gave them on 2026-12-29: the eight ways a task or task list is changed on both sides that a pull of S-0050 answers by storing nothing (the same task changed differently here and at Google in any field, its place included; changed here and deleted at Google; deleted here and changed at Google; changed here in a task list deleted at Google; added or made a subtask here under a parent deleted at Google; added at Google under a task deleted here; a task list renamed on both sides to two titles; a task list deleted here whose title or task titles Google changed). Three more that are no conflict today and may need to be one: a change of the status or of the place of a task at Google inside a task list deleted here is not seen, the comparison reading titles alone, so the deletion here wins with no sign; a move here marks both tasks of the pair it exchanges as changed, so an edit at Google of the other task of the pair is a conflict though no person touched it here; a move whose answer from Google was lost reads as changed on both sides, the place at Google being on another scale than the place kept here. And one that no id can settle: a task or a task list whose insert Google took with its answer lost stands twice after a pull, once as made here and once as Google made it, and the next push makes a second at Google. Also seen: the store module says in the docstring of its test of a store never pulled that a store of task lists made here alone counts as never pulled, where the code counts it as pulled, which is the root of S-0041. The drafter of S-0051 takes these as its list; the coordinator ran none of them."
+noted = 2026-12-29 00:43:38+00:00
+mark = "open"
+side = "project"
+about = [
+    "conflict",
+    "pull",
+    "change",
+]
