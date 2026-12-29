@@ -90,13 +90,15 @@ commit = "d4919b2d742948dea7e776fbca66dc401fbb6ed3"
 
 [[tasks]]
 id = "T-0309"
-state = "started"
+state = "completed"
 title = "Document the conflicts a pull shows and remove the mark of their functional tests"
 description = "Remove the strict mark of an expected failure from the functional tests of the pull that shows the conflicts, and add their tests of the readme, one phrase per test, written first and seen failing. In the readme, the section on the pull and the changes made here shows the three conflicts as example output; it says that a conflict is named by the title the last pull brought, that each line is at most 80 columns with a longer value cut, and that this version lets no side be chosen yet; it keeps the line of the count. The section on the push says that the pull stores nothing and shows each conflict with both versions. The docstrings of the entry and of the pull say the same. Rewrite the earlier functional tests the change makes false: the test that the pull says in one line that one was changed on both sides becomes a test that it ends with that line, the line of the count being now the last of several; the test that this version shows no conflict and lets no side be chosen becomes a test that this version lets no side be chosen, the pull now showing the conflicts. The lines this Task writes in the readme stay within 100 columns. The files of the earlier Tasks are listed so that a failure of the gate in one of them is fixed within this Task.\nFiles it changes:\n./README.md\nsrc/punchlist/cli.py\nsrc/punchlist/pull.py\ntests/functional/test_pull_merges.py\ntests/functional/test_pull_shows_conflicts.py\nsrc/punchlist/task.py\ntests/task/test_merged_tasks.py\ntests/task/test_task_above.py\nsrc/punchlist/store.py\ntests/store/test_merged_store.py\nsrc/punchlist/conflict.py\ntests/conflict/test_conflict_lines.py\ntests/pull/test_merges.py\nRead only: tests/functional/test_push.py, tests/functional/google_standin.py\nOut of bounds: the options that choose a side, which are the next step, the help of the option force, and the status and the push."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_shows_conflicts.py tests/functional/test_pull_merges.py tests/functional/test_push.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, how a pull shows a conflict, with the three conflicts as example output"
 created = 2026-12-29 06:09:20+00:00
 started = 2026-12-29 06:56:46+00:00
+completed = 2026-12-29 07:16:54+00:00
+commit = "1348d08aa7251f8be9c80c22f17012008077344b"
 
 [[knowledge]]
 kind = "finding"
