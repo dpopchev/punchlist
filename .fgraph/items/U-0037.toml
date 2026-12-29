@@ -1,0 +1,19 @@
+id = "U-0037"
+state = "backlog"
+title = "The tests of the view app that paste into the row of a title give it a Paste event"
+description = "Filed during B-0022 by the coordinator on 2026-12-29 from the report of the drafter haiku-b0022, which named the places and touched none; the coordinator did not read the files. The tests of the view app on adding a task and on editing a title share a helper that takes a pasted text and gives it to the row through the insert of the input at the cursor, not through a Paste event. One test of each file asserts by that path that the row takes no text over the limit. After B-0022 a real paste over the limit is cut to the room left, so those two tests hold a behavior no key and no paste reaches, under a name that says paste. The step makes the helper give the row a Paste event and rewrites the two tests to what a paste does; the other tests that use the helper with a text within the limit keep passing. No behavior changes. Left out: the row itself, and the limit of a title."
+about = [
+    "view",
+    "task",
+]
+complexity = "low"
+created = 2026-12-29 04:06:04+00:00
+depends_on = [
+    "B-0022",
+]
+filed_during = "B-0022"
+
+[criterion]
+given = "a clone of main after make sync, with B-0022 landed"
+when = "make check runs"
+then = "it ends with all checks passed, and the tests of the view app that give the row of a title a pasted text give it a Paste event, as a terminal does, so that those of a text over the limit hold what B-0022 landed, the text cut to the room left, and none holds by the insert of the row that a text over the limit is not taken"
