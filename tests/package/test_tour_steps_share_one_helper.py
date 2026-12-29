@@ -1,4 +1,4 @@
-"""The functional tests of the tour steps for x, o and O, i and dd import one first-run helper."""
+"""The functional tests of the nine tour steps import one first-run helper, no copy of it."""
 
 import ast
 from pathlib import Path
@@ -14,6 +14,11 @@ TOUR_TESTS = [
     "test_add_task_tour.py",
     "test_edit_title_tour.py",
     "test_delete_task_tour.py",
+    "test_detail_edit_tour.py",
+    "test_keys_tour.py",
+    "test_nest_tour.py",
+    "test_task_list_tour.py",
+    "test_undo_tour.py",
 ]
 
 
