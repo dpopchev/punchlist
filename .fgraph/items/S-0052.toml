@@ -57,13 +57,15 @@ commit = "c21818261c9e92bb9e48282157df53f984d3bec2"
 
 [[tasks]]
 id = "T-0345"
-state = "started"
+state = "completed"
 title = "Add the choice of a version to the panel of the conflicts"
 description = "Give the module of the panel the choice as a function beside the changes of the view: for the conflict at an index and a side it gives the view and the store after the choice and calls the save it is given once, with the last conflict and its merge in one save; with no reading, past the last conflict and where the store stays as it was it saves nothing, and what the save raises goes to the caller. The panel keeps the panel as it stood before the last choice made in it, none when it is opened, so that taking the choice back shows it again; a pure function gives the panel after a choice, with the conflict that took the place of the one settled, or the last one, and none where none waits. The words of the keys on the bottom edge stand there too: m keeps mine, t takes theirs, u undoes, j next, k previous, q closes. The module of the view gains one pure function, the view over another store: it follows the selected task list and the selected task by their ids, leaves the row to what took it where one is gone, and moves the focus to the left where its column has nothing left to select. The model stays pure and the save is a callable. The tests are written first and seen failing. No doc shows these words until the last Task.\nFiles it changes:\nsrc/punchlist/conflict_panel.py\nsrc/punchlist/view.py\ntests/conflict_panel/test_chosen_version.py\nRead only: src/punchlist/side.py, src/punchlist/reading.py, src/punchlist/store.py, tests/conflict_panel/test_conflict_panel.py, tests/package/test_view_reaches_nothing.py\nOut of bounds: the app of the view, the keys, the cut of a row and the lines a pull prints."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict_panel/test_chosen_version.py tests/conflict_panel/test_conflict_panel.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/conflict_panel.py, the choice of a version for the conflict shown, saved once, and the panel after it"
 created = 2026-12-29 20:40:46+00:00
 started = 2026-12-29 21:11:17+00:00
+completed = 2026-12-29 21:12:57+00:00
+commit = "e8c6de0de74bb16e087c82ef02d79a7afd5bf3b6"
 
 [[tasks]]
 id = "T-0346"
