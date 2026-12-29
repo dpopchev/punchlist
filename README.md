@@ -296,9 +296,10 @@ position included, is changed on both sides, and so are a task changed here and 
 a task deleted here and changed at Google, a task changed here in a task list deleted at Google, a
 task added or made a subtask here under a task deleted at Google, a task added at Google under a
 task deleted here, a task list renamed here and at Google to two titles, and a task list deleted
-here whose title or task titles Google changed. A pull that meets one, with no side chosen, stores
-nothing, no task and no task list, and shows each of them, a conflict, with the version of this
-machine above the version of Google, as in
+here that Google gave another title, or in which Google added or deleted a task or gave one another
+title, other notes, another due date, another status, another parent or another position. A pull
+that meets one, with no side chosen, stores nothing, no task and no task list, and shows each of
+them, a conflict, with the version of this machine above the version of Google, as in
 
 ```text
 Alpha (Errands): changed on this machine and at Google
@@ -358,9 +359,22 @@ changed. A row stands for each field that differs, the title, the notes, the due
 the parent or the place, and the place reads as below a task or at the top: `~` marks a field that
 differs, `-` a side that deleted and `+` a task one side holds under a task the other side deleted.
 In a task list deleted on one side, each task changed on the other has a row of its own: a task
-changed here is marked as `punch status` marks it, and of a task list deleted here a task title
-Google holds now is marked `+` and one it no longer holds `-`. Each line is at most 80 columns, a
-longer value cut with `…`; the line of the count is longer.
+changed here is marked as `punch status` marks it, and of a task list deleted here a title Google
+gave a task is marked `+`, the title it had `-`, and a task that keeps its title with another
+status, due date, notes, parent or position there is marked `~`, as in
+
+```text
+Old (task list): deleted on this machine and changed at Google
+  - task list  this machine  deleted
+  ~ task       Google        Foxtrot
+```
+
+Each line is at most 80 columns, a longer value cut with `…`; the line of the count is longer.
+
+A task list deleted here by punch 0.1.0 and not yet pushed was remembered by its titles alone, so a
+pull and a push compare those: a title changed at Google and a task added or deleted there are
+seen, any other change of a task stays unseen and goes with the task list, and a task retitled there
+counts as two changes.
 
 A task or a task list that Google holds just as it stands here, as a push can leave it when Google
 took a change and its answer or the store was lost, is no conflict: the pull takes it, and it is no
@@ -551,8 +565,8 @@ takes the id Google gives it in the place of the id made on this machine, so its
 in the task list Google made, each as a task added here. A task list renamed here is sent with its
 title alone, before its tasks, and the store takes the title Google answers. A task list deleted
 here is deleted at Google with one request, after every other change, whatever the tasks it held,
-since the store keeps no id of its tasks to delete them one by one; `punch status` and the dry run
-list it and each of its tasks before it goes, and it counts as one change sent. A task list
+and not task by task; `punch status` and the dry run list it and each of its tasks before it goes,
+and it counts as one change sent. A task list
 renamed here and then deleted here is listed by the title it had at the last pull and is the same
 one deletion, not a rename Google is told of. A task list Google
 says is already gone, 404 or 410, is taken as deleted. A task list made here and deleted here again
@@ -570,7 +584,8 @@ changes and `changes` for more than one, and exit with the status 1, as git refu
 no fast-forward. A change at Google is a task given another title, other notes, another due date,
 another status, another parent or another position there, a task added or deleted there, a task
 list given another title there, and a task list added or deleted there with one more for each of
-its tasks; it counts whatever was done on this machine, so a task deleted on both sides counts one.
+its tasks; it counts whatever was done on this machine, so a task deleted on both sides counts one,
+and the tasks of a task list deleted here count as those of any other.
 A task Google hid when its completed tasks were cleared, and a completed time Google set, count
 none. `punch pull` then takes the changes of Google and keeps those made here, and the push after
 it sends them; where a task or a task list was changed on both sides the pull stores nothing and

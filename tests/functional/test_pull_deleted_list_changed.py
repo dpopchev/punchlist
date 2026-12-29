@@ -29,9 +29,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-# The expected does not hold yet; the last Task of the item takes the mark away.
-_not_yet = pytest.mark.xfail(strict=True, reason="B-0028: the change at Google is not seen")
-
 
 def _task(task_id: str, title: str, position: str) -> Task:
     """An invented open task."""
@@ -152,11 +149,9 @@ def _chosen_in_the_view(given: _Machine, key: str) -> None:
 
 
 class TestAPullOfAChangeInATaskListDeletedHere:
-    @_not_yet
     def test_it_shows_the_conflict(self, given: _Machine, name: str) -> None:
         assert _pulled(given).stdout.splitlines()[:-1] == _block(name)
 
-    @_not_yet
     def test_it_ends_with_the_status_1(self, given: _Machine) -> None:
         assert _pulled(given).returncode == 1
 
@@ -167,18 +162,15 @@ class TestAPullOfAChangeInATaskListDeletedHere:
 
 
 class TestAPushBeforeThePull:
-    @_not_yet
     def test_it_is_refused(self, given: _Machine) -> None:
         assert given.punch("push").stdout == _REFUSED
 
-    @_not_yet
     def test_it_writes_nothing_at_google(self, given: _Machine) -> None:
         given.punch("push")
         assert given.google.writes_made() == []
 
 
 class TestASideForTheConflict:
-    @_not_yet
     def test_mine_says_it_kept_the_version_of_this_machine(self, done: _Machine) -> None:
         assert (
             "Kept the version of this machine for 1 task or task list changed on both sides."
@@ -194,12 +186,10 @@ class TestASideForTheConflict:
         done.punch("push")
         assert done.punch("status").stdout == _NO_CHANGE
 
-    @_not_yet
     def test_theirs_brings_the_task_list_back_as_google_holds_it(self, done: _Machine) -> None:
         _pulled(done, "--theirs")
         assert done.statuses() == [("Foxtrot", "completed"), ("Golf", "needsAction")]
 
-    @_not_yet
     def test_theirs_leaves_a_push_that_writes_nothing(self, done: _Machine) -> None:
         _pulled(done, "--theirs")
         done.punch("push")
@@ -212,7 +202,6 @@ class TestASideForTheConflict:
 
 
 class TestTheConflictInTheView:
-    @_not_yet
     def test_c_shows_it(self, done: _Machine) -> None:
         _pulled(done)
         drawn, _ = run_view(done.folder, [(_WAITS, "c"), (_row("a status"), "qq")])
@@ -228,12 +217,10 @@ class TestTheConflictInTheView:
         done.punch("push")
         assert done.punch("status").stdout == _NO_CHANGE
 
-    @_not_yet
     def test_t_brings_the_task_list_back(self, done: _Machine) -> None:
         _chosen_in_the_view(done, "t")
         assert done.statuses() == [("Foxtrot", "completed"), ("Golf", "needsAction")]
 
-    @_not_yet
     def test_t_leaves_a_push_that_writes_nothing(self, done: _Machine) -> None:
         _chosen_in_the_view(done, "t")
         done.punch("push")
