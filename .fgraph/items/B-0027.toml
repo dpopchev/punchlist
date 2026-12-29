@@ -1,0 +1,19 @@
+id = "B-0027"
+state = "backlog"
+title = "A failure that is no HTTP error is told by its reason with no HTTP status"
+description = "Filed during B-0019 by the coordinator on 2026-12-29 from the report of the drafter haiku-b0019, which read the three texts in the code and ran none; the drafter of this Bug confirms each first with a failing test and corrects the observed where a run says otherwise. The exact wording of each cause is its to propose and the developer's to review. It waits for B-0020, which changes the same function. Left out: the cause of an answer Google refuses with a status, which B-0019 and B-0020 hold, and the lines around the cause."
+about = [
+    "sync",
+]
+complexity = "low"
+created = 2026-12-29 01:27:04+00:00
+depends_on = [
+    "B-0020",
+]
+filed_during = "B-0019"
+
+[criterion]
+observed = "Read in the HTTP module by the drafter haiku-b0019 and not run: a request that reaches no server gives the cause \"HTTP 0: \" followed by the reason of the system; an answer with the status 200 whose body is no JSON gives \"HTTP 200: the answer is not JSON\"; an answer whose JSON is no object gives \"HTTP 0: the answer is not a JSON object\". Each stands in the one line of the command that made the request, with the exit status 1."
+expected = "The same three failures give a cause with no HTTP status that Google did not send: the reason of the system alone for a request that reaches no server, and the words that the answer is not JSON, or is not a JSON object, with no status 0 and no status 200 before them; the exit status and the lines around the cause as today."
+steps = "The steps cannot be written as commands from an empty repository: each failure needs an address that no server answers, or a server on the loopback that answers with a body that is no JSON, and no command of punch makes one. A test reproduces each: the effect of the HTTP module that gets JSON called on an address of the loopback that nothing listens on, and on a server that answers 200 with a text, and with a JSON list; the text of the error it raises is the observed."
+seen_on = "c3ea13d"
