@@ -13,7 +13,7 @@ filed_during = "S-0048"
 [criterion]
 given = "a store pulled from an account and then changed by a task marked done and a task retitled"
 when = "punch pull runs"
-then = "it refuses with the line that names 2 changes, as today, and the tests of the changes of a task list read the list of the changes, the task module holding no function that only they call"
+then = "it says in one line that 2 changes made on this machine are kept, as today, and the tests of the changes of a task list read the list of the changes, the task module holding no function that only they call"
 
 [[tasks]]
 id = "T-0289"
