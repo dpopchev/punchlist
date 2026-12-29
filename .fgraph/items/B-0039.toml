@@ -1,0 +1,11 @@
+id = "B-0039"
+state = "backlog"
+title = "No at the verify of U-0047: Cut the slowest of a hundred answers of the view to a key that moves from 98 ms to under 50 ms"
+created = 2026-12-29 20:55:57+00:00
+amends = "U-0047"
+
+[criterion]
+observed = "The 99th of a hundred is not under 50 ms: it is 50 ms at the middle of five runs, under 50 in one run of five. Run by the runner sonnet-u0047 on 2026-12-29 in clones of main at f6fa583 and at its first parent db090cb, with the script of the item, alone on the machine, the load of one minute 1.4 to 1.9 at every run, none discarded; the coordinator read the kept file of the runs whole and the runner's report. Five runs in turns after one warm-up each, median, 95th and 99th in ms. At the parent: 29/46/113, 28/44/115, 30/65/90, 28/60/139, 29/63/118, the middle 99th 115 and the middle median 29. At f6fa583: 28/65/79, 23/33/43, 24/35/50, 26/50/62, 26/40/50, the middle 99th 50 and the middle median 26. So the slowest of a hundred answers fell from 115 to 50 ms, by more than half, and the median from 29 to 26, no higher than before; the target of under 50 is missed at its edge, the script printing whole milliseconds. Every run imported the program of its own clone. On a store of one task list of 2000 tasks, reported apart: the median 129 before and 63 after, the 99th 290 and 167. make check at f6fa583 ended with \"5182 passed in 329.52s\" and \"[DONE] all checks passed\". That every key does what it does and every row is drawn as before was not part of this run: the lane compared the frames of the real view with those of main, equal byte for byte, and the test of the cut holds the rows."
+expected = "the 99th of a hundred of the times from a key to the first byte that answers it is under 50 ms, where it was 98, the median no higher than the 27 ms of today, every key doing what it does today and every row drawn as today"
+steps = "punch runs and j and k are pressed 200 times in the column of the tasks"
+seen_on = "f6fa583"
