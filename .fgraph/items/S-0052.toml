@@ -1,5 +1,5 @@
 id = "S-0052"
-state = "started"
+state = "completed"
 title = "The conflicts left by a pull are settled one by one in the view"
 description = "Agreed by the developer on 2026-12-28 as the last step of F-0005. Open until its draft: the two keys, where the conflicts are drawn among the three columns, and whether the view reaches Google or reads what the pull kept aside; the criterion is rewritten in Backlog once the developer has seen the proposal. Left out: a merge of the two versions of one field by hand, and the tour of the demo."
 parent = "F-0005"
@@ -12,7 +12,9 @@ about = [
 complexity = "high"
 created = 2026-12-28 08:48:58+00:00
 started = 2026-12-29 20:55:59+00:00
+completed = 2026-12-29 22:18:57+00:00
 agent = "opus-s0052"
+commit = "2c9538b"
 depends_on = [
     "S-0051",
     "S-0063",
