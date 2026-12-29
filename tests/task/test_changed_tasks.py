@@ -7,8 +7,8 @@ from punchlist.task import (
     Task,
     TaskStatus,
     based_tasks,
-    changed_task_count,
     moved_down_tasks,
+    task_changes,
     toggled_tasks,
 )
 
@@ -42,38 +42,38 @@ class TestBasedTasks:
 
 class TestChangedTaskCount:
     def test_no_base_counts_none(self) -> None:
-        assert changed_task_count(toggled_tasks(_TASKS, 0), None) == 0
+        assert len(task_changes(toggled_tasks(_TASKS, 0), None)) == 0
 
     def test_tasks_as_they_were_count_none(self) -> None:
-        assert changed_task_count(_TASKS, based_tasks(_TASKS)) == 0
+        assert len(task_changes(_TASKS, based_tasks(_TASKS))) == 0
 
     def test_a_task_marked_done_counts_one(self) -> None:
-        assert changed_task_count(toggled_tasks(_TASKS, 0), based_tasks(_TASKS)) == 1
+        assert len(task_changes(toggled_tasks(_TASKS, 0), based_tasks(_TASKS))) == 1
 
     def test_a_task_made_open_counts_one(self) -> None:
-        assert changed_task_count(toggled_tasks(_TASKS, 3), based_tasks(_TASKS)) == 1
+        assert len(task_changes(toggled_tasks(_TASKS, 3), based_tasks(_TASKS))) == 1
 
     def test_a_task_marked_and_unmarked_again_counts_none(self) -> None:
         tasks = toggled_tasks(toggled_tasks(_TASKS, 0), 2)
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 0
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 0
 
     def test_a_completed_task_made_open_and_done_again_counts_none(self) -> None:
         tasks = toggled_tasks(toggled_tasks(_TASKS, 3), 1)
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 0
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 0
 
     def test_a_moved_pair_counts_two(self) -> None:
-        assert changed_task_count(moved_down_tasks(_TASKS, 0), based_tasks(_TASKS)) == 2
+        assert len(task_changes(moved_down_tasks(_TASKS, 0), based_tasks(_TASKS))) == 2
 
     def test_a_task_moved_and_moved_back_counts_none(self) -> None:
         tasks = moved_down_tasks(moved_down_tasks(_TASKS, 0), 0)
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 0
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 0
 
     def test_two_marked_tasks_count_two(self) -> None:
         tasks = toggled_tasks(toggled_tasks(_TASKS, 0), 0)
-        assert changed_task_count(tasks, based_tasks(_TASKS)) == 2
+        assert len(task_changes(tasks, based_tasks(_TASKS))) == 2
 
     def test_a_task_with_no_entry_counts_one(self) -> None:
-        assert changed_task_count((*_TASKS, _task("z", "99")), based_tasks(_TASKS)) == 1
+        assert len(task_changes((*_TASKS, _task("z", "99")), based_tasks(_TASKS))) == 1
 
     def test_a_base_with_no_task_counts_every_task(self) -> None:
-        assert changed_task_count(_TASKS, ()) == 4
+        assert len(task_changes(_TASKS, ())) == 4

@@ -13,11 +13,11 @@ from punchlist.task import (
     TaskStatus,
     added_tasks,
     based_tasks,
-    changed_task_count,
     indented_tasks,
     moved_down_tasks,
     moved_up_tasks,
     outdented_tasks,
+    task_changes,
     toggled_tasks,
 )
 
@@ -93,14 +93,14 @@ class TestMarkingATaskDone:
         assert _positions(toggled_tasks(_TASKS, 0)) == _positions(_TASKS)
 
     def test_the_change_counts_one(self) -> None:
-        assert changed_task_count(toggled_tasks(_TASKS, 0), based_tasks(_TASKS)) == 1
+        assert len(task_changes(toggled_tasks(_TASKS, 0), based_tasks(_TASKS))) == 1
 
     def test_the_grouping_alone_counts_none(self) -> None:
-        assert changed_task_count(_TASKS, based_tasks(_TASKS)) == 0
+        assert len(task_changes(_TASKS, based_tasks(_TASKS))) == 0
 
     def test_marking_done_and_open_again_counts_none(self) -> None:
         again = toggled_tasks(toggled_tasks(_TASKS, 0), 4)
-        assert changed_task_count(again, based_tasks(_TASKS)) == 0
+        assert len(task_changes(again, based_tasks(_TASKS))) == 0
 
 
 class TestMovesAmongTheOwnGroup:
@@ -134,7 +134,7 @@ class TestMovesAmongTheOwnGroup:
         assert moved_up_tasks(_TASKS, 4) == _TASKS
 
     def test_a_move_counts_two_changes(self) -> None:
-        assert changed_task_count(moved_down_tasks(_TASKS, 0), based_tasks(_TASKS)) == 2
+        assert len(task_changes(moved_down_tasks(_TASKS, 0), based_tasks(_TASKS))) == 2
 
 
 class TestTasksAddedAndNested:

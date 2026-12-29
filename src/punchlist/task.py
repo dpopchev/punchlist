@@ -797,15 +797,6 @@ def task_changes(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> tupl
     return (*added, *changed, *deleted)
 
 
-def changed_task_count(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> int:
-    """How many changes the tasks hold against the base: 0 for no base.
-
-    The number of the changes `task_changes` gives, so one per task and none for a change undone;
-    the count and the list of the changes are never two readings of the store.
-    """
-    return len(task_changes(tasks, base))
-
-
 class Conflict(StrEnum):
     """The closed set of the ways a task is changed on both sides since the last pull: changed
     here and at Google, changed here and deleted at Google, deleted here and changed at Google, and
