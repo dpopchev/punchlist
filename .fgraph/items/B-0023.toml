@@ -16,3 +16,15 @@ observed = "Reported by the drafter sonnet-s0057 from a model run of the functio
 expected = "J and K on such a subtask change nothing: the store file stays byte for byte as it was and punch status lists no change, as the key > already leaves such a task as it is."
 steps = "The steps cannot be written as commands from an empty repository: the state needs an open task that Google marks hidden holding a subtask, which no key of the view makes and only a store file written by hand or a pull from a stand-in holds. The first Task of this item writes that store in a test and shows the exchange with the view; until then the observed is a report and no fact."
 seen_on = "a7bb888"
+
+[[knowledge]]
+kind = "finding"
+text = "The exchange B-0023 reports is real and S-0053 as drafted ends it another way than the expected of B-0023 says. Seen by the drafter sonnet-s0053 on 2026-12-29 with the real punch at 80 by 24 on an invented store: J on a subtask whose parent is not shown exchanged its position, 15 among the subtasks of its parent, with the position 30 of the top-level task beside it. The Tasks of S-0053 (S-0053#1) make the siblings of such a subtask the other shown subtasks of the same parent, so J and K move it among them, exchanging positions Google orders them by, and change nothing at the first and the last; no top-level task is exchanged with it. The expected of B-0023, that J and K change nothing on such a subtask, then holds only for a parent with one shown subtask. Once S-0053 is landed and verified B-0023 has no defect left to fix as observed: the developer removes it, or keeps it rewritten for the stricter rule that such a subtask never moves. The coordinator leaves it in the Backlog and drafts no Task for it until then."
+noted = 2026-12-29 01:13:48+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "change",
+]
