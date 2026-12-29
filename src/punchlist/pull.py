@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from punchlist.client import ClientError, parse_client
+from punchlist.conflict import conflict_lines
 from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm
 from punchlist.store import (
@@ -194,12 +195,14 @@ def conflict_line(count: int) -> str:
 
 @dataclass(frozen=True)
 class PullOutcome:
-    """What a pull does once Google is read: the store it saves, None for none, its one line and
-    its exit status."""
+    """What a pull does once Google is read: the store it saves, None for none, its last line, its
+    exit status and the lines that show the conflicts before that line, none for a pull that met
+    none."""
 
     store: Store | None
     line: str
     status: int
+    shown: tuple[str, ...] = ()
 
 
 def pull_outcome(held: Store, read: Store, *, force: bool) -> PullOutcome:
@@ -209,9 +212,10 @@ def pull_outcome(held: Store, read: Store, *, force: bool) -> PullOutcome:
     replaced (`pulled_store`), as a store never pulled and the demo are. Else, with no change at
     Google that the last pull did not bring, by the count the push refuses by
     (`unpulled_change_count`), nothing is stored and the line says so with the status 0; with a
-    task or a task list changed on both sides (`merged_store`) nothing is stored and the line says
-    how many, one each, with the status 1; else the store saved is the merge, which keeps the
-    changes made here and takes those of Google, and the line counts the changes it kept.
+    task or a task list changed on both sides (`merged_store`) nothing is stored, each is shown
+    with the version of this machine and that of Google (`conflict_lines`) and the line says how
+    many, one each, with the status 1; else the store saved is the merge, which keeps the changes
+    made here and takes those of Google, and the line counts the changes it kept.
     """
     if force or not local_change_count(held):
         store = pulled_store(held, read)
@@ -220,7 +224,8 @@ def pull_outcome(held: Store, read: Store, *, force: bool) -> PullOutcome:
         return PullOutcome(None, unchanged_line(held), 0)
     merged = merged_store(held, read)
     if merged.conflicts:
-        return PullOutcome(None, conflict_line(len(merged.conflicts)), 1)
+        shown = tuple(conflict_lines(held, read, merged.conflicts))
+        return PullOutcome(None, conflict_line(len(merged.conflicts)), 1, shown)
     return PullOutcome(merged.store, stored_line(merged.store), 0)
 
 
@@ -251,8 +256,9 @@ def run(
     read and before any renewal. Else the token is renewed when it has expired, Google is read,
     the store is saved only where `pull_outcome` gives one -- replaced or merged -- and its line is
     printed and its status returned; where Google holds nothing new or a task or task list was
-    changed on both sides the store is left as it was. Nothing of the token, the client secret or
-    a task is given to `out`.
+    changed on both sides the store is left as it was. The lines that show each conflict, with
+    what the two versions of the task or task list hold, are printed before that line. Nothing of
+    the token or the client secret is given to `out`, and nothing of a task but in those lines.
     """
     try:
         stored = token_from_text(read_text(token_path))
@@ -305,5 +311,6 @@ def run(
         except (OSError, StoreError) as error:
             out(f"The store could not be written: {error}. The store is as it was.")
             return 1
-    out(outcome.line)
+    for line in (*outcome.shown, outcome.line):
+        out(line)
     return outcome.status
