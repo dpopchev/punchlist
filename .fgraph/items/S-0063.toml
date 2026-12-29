@@ -44,12 +44,13 @@ commit = "9caccfbc29e3b250d6075c2a3d23425402a74311"
 
 [[tasks]]
 id = "T-0331"
-state = "backlog"
+state = "started"
 title = "Add the reading of Google kept beside the store"
 description = "Add a module named after the word reading: the task lists and tasks of the account as a pull that met a conflict read them, kept whole in a file of its own beside the store. It gives the path of that file, named after the store file with the word google before its ending; the load, which gives none for a file that is missing, cannot be read or holds no store, and gives a reading for an account with no task list; the save, in the format of the store through the writer of the store, so the file is private and written whole or not at all, and given none it removes the file; and the conflicts that wait, which are those the merge of the store with the reading finds now, none with no reading. No conflict is written down. The effects reach it as callables, with the named types for keeping and loading a reading and the two that do nothing, for a run that is given no place. The tests are written first and seen failing.\nFiles it changes:\nsrc/punchlist/reading.py\ntests/reading/test_reading_file.py\ntests/reading/test_waiting_conflicts.py\nRead only: src/punchlist/store.py, src/punchlist/text_file.py\nOut of bounds: the format of the store file, the merge, the pull, the push and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/reading/test_reading_file.py tests/reading/test_waiting_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/reading.py, the reading of Google a pull keeps beside the store and the conflicts that wait between the two"
 created = 2026-12-29 17:20:27+00:00
+started = 2026-12-29 17:32:04+00:00
 
 [[tasks]]
 id = "T-0332"
