@@ -9,6 +9,11 @@ completed = 2026-12-29 18:10:40+00:00
 agent = "sonnet-u0043"
 commit = "bbe9239"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0043 on 2026-12-29 in clones of main at bbe9239 and at its first parent d496570, cut once by a usage limit and resumed, the timed runs all from before the cut; the coordinator read one kept file whole and the runner's report. The tests of the app of the view in one process, in turns: 479 passed at both commits in all eight runs; the wall time at bbe9239 against its parent in four pairs was 0.67, 0.38, 0.59 and 0.40, on a machine whose load of one minute moved between 1 and 14, two of the pairs with loads more than 5 apart, the fairest pair giving 0.67. The wait for one pressed key measured alone on a quiet machine, 100 keys on a minimal app of the library with its test pilot: 16.7 ms with the conftest of the tests loaded and 44.0 ms without. With the idle wait taken from the application module of the library by a plugin, a test run stopped with the exit status 4 and the one line \"ERROR: textual 8.2.8 no longer holds textual.app.wait_for_idle, which tests/conftest.py leans on to shorten the wait for each pressed key\". make check ended with \"5007 passed in 283.57s\" and \"[DONE] all checks passed\". Limits: the about 65 ms of the title was not seen by this run, which measured 44 ms on a minimal app where the draft measured 63 with its own script; the two thirds of the time rest on pairs run under a changing load; the same presses on the app of the view itself, with and without the step, were not timed."
+on = 2026-12-29 19:21:43+00:00
+
 [criterion]
 given = "a clone of main after make sync, on the machine of the developer with nothing else running"
 when = "the tests of the app of the view run in one process"
