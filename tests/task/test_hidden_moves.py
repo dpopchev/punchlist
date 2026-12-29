@@ -107,8 +107,8 @@ class TestASubtaskOfAHiddenTask:
         _task("c", "4"),
     )
 
-    def test_it_is_a_sibling_of_the_top_level_tasks(self) -> None:
-        assert _drawn(moved_down_tasks(self._TASKS, 0)) == ["hc", "a", "c"]
+    def test_it_is_no_sibling_of_the_top_level_tasks(self) -> None:
+        assert _drawn(moved_down_tasks(self._TASKS, 0)) == ["c", "hc", "a"]
 
     def test_its_hidden_parent_keeps_its_position(self) -> None:
         assert _position(moved_down_tasks(self._TASKS, 0), "h") == "2"
