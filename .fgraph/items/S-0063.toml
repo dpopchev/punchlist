@@ -104,12 +104,13 @@ commit = "99e3ed846f20e3e48da4ad566851a0f19ce12dc4"
 
 [[tasks]]
 id = "T-0336"
-state = "backlog"
+state = "started"
 title = "Show the conflicts that wait in the view"
 description = "Give the app of the view the reading a pull kept, loaded once as the view opens through a callable the entry binds. The line under the columns says after the sync how many conflicts wait, counted again after each change, so one made here or taken back is counted at once. The key c, bound like the other keys of the view, opens a second panel over the view with the first conflict, its count on the top edge and its keys on the bottom one; j and k show the next and the one before, Ctrl+d and Ctrl+u scroll one higher than the terminal, and c, Esc and q close it. It changes nothing. With no conflict c does nothing; it types its letter in the row at the bottom, and is used up after a first d and by the question of dd. The panel of the keys lists the four rows in a group of their own. The docstrings of the app, of the panel of the keys, which says it alone stands in front of the view, and of the entry are brought to say so, and the test that the view reaches nothing covers the modules it now runs through. The tests are written first and seen failing. The last Task changes the readme, which shows these words. After this Task and until the last one the marked functional tests pass under a strict mark, so the whole suite fails in them alone.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\nsrc/punchlist/cli.py\ntests/view_app/test_conflicts.py\ntests/package/test_view_reaches_nothing.py\nRead only: tests/keys/test_key_help.py, tests/functional/test_keys_panel.py, src/punchlist/side.py\nOut of bounds: the module of the view, the columns and their rows, the settling of a conflict and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_conflicts.py tests/keys/test_key_help.py tests/functional/test_keys_panel.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the count of the conflicts that wait under the columns and the panel that shows them"
 created = 2026-12-29 17:21:25+00:00
+started = 2026-12-29 18:12:13+00:00
 
 [[tasks]]
 id = "T-0337"
