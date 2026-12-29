@@ -45,12 +45,13 @@ commit = "d67e9011ea1a9e952690f0bb03efe2c38014f120"
 
 [[tasks]]
 id = "T-0344"
-state = "backlog"
+state = "started"
 title = "Add the choice of a side for one conflict"
 description = "Give the module of the sides one more pure function: the store after the version of one side is chosen for one conflict. It settles that conflict with the function that settles one and makes the merge once. While another conflict waits it gives the settled store, with no other change of Google in it; with none left it gives the store the merge leaves, so the other changes of Google are in it. It never tries again, so a conflict that stayed one would wait on and the view could not run without end. The settling of all conflicts by a pull does not change. The docstring of the module says that the view settles one at a time with a side for each. The tests are written first and seen failing: for each of the eight ways of a conflict, for the two forms of a task under a parent the other side deleted and for a task that is a conflict itself with a task added here under it, one side chosen for each conflict in turn leaves the store a pull with that side leaves and no change of Google to pull; with two conflicts the other alone waits on and nothing else is merged yet; a different side for each keeps its own; and a task added here under a task that was a conflict itself waits once the version of Google is taken for its parent. No printed line changes.\nFiles it changes:\nsrc/punchlist/side.py\ntests/side/test_chosen_store.py\nRead only: src/punchlist/store.py, src/punchlist/task.py, tests/side/test_settled_store.py\nOut of bounds: the merge, the settling of all conflicts by a pull, the reading and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/side/test_chosen_store.py tests/side/test_settled_store.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/side.py, the store after the version of one side is chosen for one conflict, merged once none is left"
 created = 2026-12-29 20:40:36+00:00
+started = 2026-12-29 21:09:25+00:00
 
 [[tasks]]
 id = "T-0345"
