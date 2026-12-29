@@ -44,3 +44,14 @@ about = [
     "view",
     "setting",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0027 handed U-0027 back on 2026-12-29 with its one Task completed at one commit, 76dead4, by the developer's name and with no attribution; it landed at fc66472. The coordinator read the log of the branch, the one changed line of the app of the view, the whole new test of the package and the change of the test file of the settings; the other eight test files change one import line each by the summary of the commit, not read. The change: the app of the view and nine test files import the enum of after_done from its own module; the settings module is untouched and keeps the name for its field. The new test reads the from-imports of every source file of the package and every test file through the syntax tree and asserts that none takes the enum from the settings module. The lane's checks: red 1 failed, naming the app of the view alone, with the nine test imports already changed; green 1 passed; 4628 tests collected after, one more than before, counted by leaving the new test out and not on main; ruff, the format check and pyright clean; the folders of the settings, the view, the app of the view and the package with the two functional files 1281 passed. No difference from the draft. Kept for the developer to review, as U-0027#1 says: the test sees the from-import form alone. The landing printed no governed line. Words that are no term: enum, app."
+noted = 2026-12-29 05:00:34+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "setting",
+]
