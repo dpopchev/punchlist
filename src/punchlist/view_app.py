@@ -14,15 +14,18 @@ from textual.containers import Horizontal, VerticalScroll
 from textual.content import Content
 from textual.geometry import Size
 from textual.message import Message
-from textual.screen import ModalScreen
+from textual.screen import ModalScreen, Screen
 from textual.widgets import Input, Static
 
 from punchlist.after_done import AfterDone
 from punchlist.conflict_panel import (
+    PANEL_KEYS,
     ConflictPanel,
+    chosen_version,
     conflict_panel_of,
     moved_down_panel,
     moved_up_panel,
+    panel_after_choice,
     panel_rows,
     panel_title,
     waiting_line,
@@ -31,6 +34,7 @@ from punchlist.detail import DetailField
 from punchlist.editor import EditorError, EditText, no_editor
 from punchlist.keys import key_help_lines
 from punchlist.reading import LoadReading, no_reading, waiting_conflicts
+from punchlist.side import Side
 from punchlist.store import SaveStore, Store, StoreError
 from punchlist.sync import Sync, sync_line
 from punchlist.view import (
@@ -372,13 +376,26 @@ class ConflictText(Static):
         return Content("\n".join(panel_rows(self._panel, self.content_size.width)))
 
 
+# Chooses the version of a side for the conflict a panel shows, saved at once, and gives the panel
+# after it, None where it closes: with no conflict left, or a choice that could not be saved.
+Choose = Callable[[ConflictPanel, Side], ConflictPanel | None]
+
+# Takes back the last choice made in a panel, saved at once, and gives the panel after it, None
+# where it closes since that could not be saved; the panel as it is with no choice to take back.
+TakeBack = Callable[[ConflictPanel], ConflictPanel | None]
+
+
 class ConflictsScreen(ModalScreen[None]):
     """The panel of the conflicts that wait: one screen over the view, closed by c, Esc or q.
 
     It shows one conflict at a time, the version of this machine above the version of Google; j and
     k show the next and the one before, and Ctrl+d and Ctrl+u scroll one that is higher than the
-    terminal. It changes nothing. The keys of the view are kept from acting behind it as behind
-    the panel of the keys.
+    terminal. m keeps the version of this machine for the conflict shown and t takes the version of
+    Google, through the callable `choose`; the next one is then shown, and after the last the panel
+    closes. u takes back the last choice made since the panel was opened, through `take_back`. A
+    choice, or one taken back, that cannot be saved closes the panel, so the line under the columns
+    that says so is seen. The keys of the view are kept from acting behind it as behind the panel
+    of the keys.
     """
 
     CSS = """
@@ -396,30 +413,52 @@ class ConflictsScreen(ModalScreen[None]):
         Binding("q", "close", "Close", show=False),
         Binding("j", "next", "Next", show=False),
         Binding("k", "previous", "Previous", show=False),
+        Binding("m", "keep_mine", "Keep mine", show=False),
+        Binding("t", "take_theirs", "Take theirs", show=False),
+        Binding("u", "take_back", "Undo", show=False),
         Binding("ctrl+d", "scroll_half(1)", "Half down", show=False),
         Binding("ctrl+u", "scroll_half(-1)", "Half up", show=False),
     ]
 
-    def __init__(self, panel: ConflictPanel) -> None:
+    def __init__(self, panel: ConflictPanel, choose: Choose, take_back: TakeBack) -> None:
         super().__init__()
         self._first = panel
+        self._choose = choose
+        self._take_back = take_back
 
     def compose(self) -> ComposeResult:
         """Yield the box that scrolls, holding the first conflict, its count on the top edge and
         the keys on the bottom one."""
         scroll = VerticalScroll(id="conflict-scroll", can_focus=False)
         scroll.border_title = panel_title(self._first)
-        scroll.border_subtitle = "j next, k previous, q closes"
+        scroll.border_subtitle = PANEL_KEYS
         with scroll:
             yield ConflictText(self._first)
 
-    def _show(self, move: Callable[[ConflictPanel], ConflictPanel]) -> None:
-        """Show the conflict the move selects, from its first row."""
+    def _show(self, change: Callable[[ConflictPanel], ConflictPanel | None]) -> None:
+        """Show the conflict of the panel the change gives, from its first row; close the panel
+        where it gives none."""
         text = self.query_one(ConflictText)
-        text.show(move(text.panel))
+        panel = change(text.panel)
+        if panel is None:
+            self.dismiss()
+            return
+        text.show(panel)
         scroll = self.query_one("#conflict-scroll", VerticalScroll)
-        scroll.border_title = panel_title(text.panel)
+        scroll.border_title = panel_title(panel)
         scroll.scroll_home(animate=False)
+
+    def action_keep_mine(self) -> None:
+        """Keep the version of this machine for the conflict shown, saved at once."""
+        self._show(lambda panel: self._choose(panel, Side.HERE))
+
+    def action_take_theirs(self) -> None:
+        """Take the version of Google for the conflict shown, saved at once."""
+        self._show(lambda panel: self._choose(panel, Side.GOOGLE))
+
+    def action_take_back(self) -> None:
+        """Take back the last choice made in this panel, saved at once; with none, do nothing."""
+        self._show(self._take_back)
 
     def action_next(self) -> None:
         """Show the next conflict; the last stays."""
@@ -567,8 +606,13 @@ class ViewApp(App[None]):
     in `punchlist.keys`. ? types its letter while the row at the bottom is open, and, as any other
     key, is used up after a first d and by the question of dd. c opens the same way, while a
     conflict waits, the panel of the conflicts between the store and the reading of Google a pull
-    kept, one at a time with both versions; it changes nothing, c, Esc and q close it, and with no
-    conflict that waits c does nothing.
+    kept, one at a time with both versions. There m keeps the version of this machine for the one
+    shown and t takes the version of Google, saved at once as any change of the run: the conflict
+    leaves the panel, and with the last one settled the other changes of Google are taken from the
+    reading in the same save and the panel closes. u there takes back the last choice made since
+    the panel was opened, and u in the view takes it back too; a choice that cannot be saved closes
+    the panel and is said in the line under the columns. The reading is left where it is. c, Esc
+    and q close the panel, and with no conflict that waits c does nothing.
     Under the columns one line says which sync is set up and how many conflicts wait, counted again
     after each change, that the change could not be saved, or why a field was not edited; the row at
     the bottom stands under it while it is typed.
@@ -680,17 +724,23 @@ class ViewApp(App[None]):
         frame.border_title = Content(edges.top) if edges.top else None
         frame.border_subtitle = Content(edges.bottom) if edges.bottom else None
 
+    @property
+    def _behind(self) -> Screen[object]:
+        """The screen of the view, the first of the stack, which a panel may stand in front of."""
+        return self.screen_stack[0]
+
     def _move(self, view: View, *, scrolled: bool = False) -> None:
         """Keep the view and draw it: titles, rows, the highlight, and `focused` on the focus.
 
         Any key but a scroll key draws the detail from the field selected, so the top a scroll
-        key set is dropped unless the view is `scrolled`.
+        key set is dropped unless the view is `scrolled`. A choice made in the panel of the
+        conflicts draws the view behind it.
         """
         view = view if scrolled else replace(view, detail_top=None)
         self._view = view
-        self._title(self.query_one("#frame", Horizontal))
+        self._title(self._behind.query_one("#frame", Horizontal))
         for column in Column:
-            widget = self.query_one(f"#{column.value}", ColumnText)
+            widget = self._behind.query_one(f"#{column.value}", ColumnText)
             widget.show(
                 _rows_at(view, self._store, column),
                 _highlighted(view, column),
@@ -712,13 +762,13 @@ class ViewApp(App[None]):
         try:
             arranged = move(self._view, self._store, self._save)
         except (OSError, StoreError) as error:
-            self.query_one("#sync", Static).update(unsaved_line(error))
+            self._say(unsaved_line(error))
             return False
         if recorded:
             self._past = recorded_change(self._past, before, arranged)
         self._store = arranged.store
         self._move(arranged.view)
-        self.query_one("#sync", Static).update(self._standing_line())
+        self._say(self._standing_line())
         return True
 
     async def on_event(self, event: events.Event) -> None:
@@ -750,7 +800,29 @@ class ViewApp(App[None]):
         """Open the panel of the conflicts over the view; with none that waits, do nothing."""
         panel = conflict_panel_of(self._store, self._reading)
         if panel is not None:
-            self.push_screen(ConflictsScreen(panel))
+            self.push_screen(ConflictsScreen(panel, self._choose, self._take_back))
+
+    def _choose(self, panel: ConflictPanel, side: Side) -> ConflictPanel | None:
+        """Choose the version of the side for the conflict the panel shows, saved at once as any
+        change, and give the panel after it, None where it closes."""
+        before = self._store
+        arranged = self._arrange(
+            lambda view, store, save: chosen_version(
+                view, store, save, self._reading, panel.selected, side
+            )
+        )
+        if not arranged:
+            return None
+        if self._store == before:
+            return panel
+        return panel_after_choice(panel, conflict_panel_of(self._store, self._reading))
+
+    def _take_back(self, panel: ConflictPanel) -> ConflictPanel | None:
+        """Take back the last choice made in the panel, the last change of the run, and give the
+        panel as it stood before it, None where that could not be saved."""
+        if panel.before is None:
+            return panel
+        return panel.before if self._undo() else None
 
     def action_down(self) -> None:
         """Move the selection of the focused column down, or select the next field of the detail."""
@@ -844,11 +916,17 @@ class ViewApp(App[None]):
 
     def action_undo(self) -> None:
         """Take back the last change made in this run, saved at once; with none left, do nothing."""
+        self._undo()
+
+    def _undo(self) -> bool:
+        """Take back the last change of the run, saved at once; whether the save went through."""
         past = self._past
-        if self._arrange(
+        undone = self._arrange(
             lambda view, store, save: undone_change(view, store, save, past), recorded=False
-        ):
+        )
+        if undone:
             self._past = without_last_change(past)
+        return undone
 
     def _open_title(self, *, below: bool) -> None:
         """Open the row at the bottom for the title of a task, or with the focus on the task lists
@@ -897,7 +975,7 @@ class ViewApp(App[None]):
 
     def _say(self, line: str) -> None:
         """Show one line under the columns, until the next change."""
-        self.query_one("#sync", Static).update(line)
+        self._behind.query_one("#sync", Static).update(line)
 
     def _edited_in_editor(self, notes: str) -> None:
         """Give the notes to the editor and save what it saved, against the view it opened on.
@@ -999,14 +1077,14 @@ def show_view(
     `save` is given the whole store each time the order of the task lists or of the tasks, the
     status of a task, the title of a task or task list, the notes or the due date of a task, the
     parent of a task, or the tasks of a task list, changes, a task deleted included, a task list
-    added or deleted, and the store as it was before each change taken back with u; `new_id` names
-    each task and each task list added, and `edit_notes` is given the notes to edit and gives back
-    what the editor saved; `after_done` says whether the selection stays on its row after x or goes
-    with the task; `refusal_of_editor` gives the line that says why the editor cannot be started,
-    None when it can, asked before the terminal is given to the editor; `show_completed` says
-    whether the completed tasks are shown, those Google marks hidden included; `load_reading` gives
-    the reading of Google a pull that met a conflict kept, read once as the view opens, against
-    which the conflicts that wait are counted and shown.
+    added or deleted, a version is chosen for a conflict, and the store as it was before each change
+    taken back with u; `new_id` names each task and each task list added, and `edit_notes` is given
+    the notes to edit and gives back what the editor saved; `after_done` says whether the selection
+    stays on its row after x or goes with the task; `refusal_of_editor` gives the line that says why
+    the editor cannot be started, None when it can, asked before the terminal is given to the
+    editor; `show_completed` says whether the completed tasks are shown, those Google marks hidden
+    included; `load_reading` gives the reading of Google a pull that met a conflict kept, read once
+    as the view opens, against which the conflicts that wait are counted, shown and settled.
 
     Once the first frame is shown, the objects alive are collected once and frozen
     (`freeze_the_start`), so no later full collection stalls a key.
