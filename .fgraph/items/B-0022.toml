@@ -15,6 +15,11 @@ agent = "haiku-b0022"
 commit = "b8712b0"
 filed_during = "U-0014"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0022 on 2026-12-29 with the real punch in tmux at 80 by 24, in a clone of b8712b0 and of its first parent ce5b870, each on a home folder with no store file, so the demo opened; the coordinator read three kept frames and the runner's report. Run 1 at b8712b0: o with the focus on the task lists, one bracketed paste of an invented text of 1030 characters; the row under the columns shows the pasted text; Enter adds a task list selected after Start here, its title on the top edge of the frame cut with the mark; the title in the store file is 1024 characters long and equal to the first 1024 of the paste; q, exit status 0. Run 2 at b8712b0: a paste of 20 characters is shown whole, Enter saves a task list whose stored title is those 20 characters; exit status 0. Run 3 at ce5b870: after the same paste of 1030 characters the row still reads \"Title of the new task list: Enter saves, Esc cancels\", Enter adds no task list and the store holds the four of the demo alone, which is the observed of the item. No Traceback in any run. Limit: the row of a new task list alone was run with the real command; the rows of a new task, of a title on i and of a due date are held by the tests of the row class they share, and the lengths were read by the runner from the store file, not by the coordinator."
+on = 2026-12-29 04:30:53+00:00
+
 [criterion]
 observed = "In the view app driven by the test driver of Textual, with the focus on the task lists, o opens the row of the title of a new task list; a paste of 1030 characters into the row leaves the row empty, its value 0 characters long, and Enter then saves no task list: the whole paste is dropped with no line that says so. A paste of 1000 characters followed by 30 typed keys saves a title of exactly 1024 characters."
 expected = "A paste that passes the limit of a title leaves in the row the text up to the limit, 1024 characters, as typed keys do, and Enter saves a task list under that title; a paste within the limit is taken whole as today."
