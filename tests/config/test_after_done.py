@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from punchlist.config import AfterDone, ConfigError, get_settings
+from punchlist.after_done import AfterDone
+from punchlist.config import ConfigError, get_settings
 
 pytestmark = pytest.mark.edge  # config is an adapter over local files and the environment
 

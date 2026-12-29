@@ -19,7 +19,8 @@ from pathlib import Path
 import pytest
 from textual.widgets import Static
 
-from punchlist.config import AfterDone, get_settings
+from punchlist.after_done import AfterDone
+from punchlist.config import get_settings
 from punchlist.outline import outline_tasks
 from punchlist.store import Store, StoredList
 from punchlist.sync import Sync

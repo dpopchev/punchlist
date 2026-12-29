@@ -6,7 +6,7 @@ from collections.abc import Sequence
 import pytest
 from textual.widgets import Static
 
-from punchlist.config import AfterDone
+from punchlist.after_done import AfterDone
 from punchlist.store import Store, StoredList
 from punchlist.sync import Sync
 from punchlist.task import Task, TaskStatus
