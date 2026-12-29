@@ -67,3 +67,15 @@ about = [
     "task",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The three leftovers of U-0021 still stand on main and the four Tasks T-0283 to T-0286 were filed from the draft of the drafter haiku-u0021, made in a clone of main at c50f97f on 2026-12-29; the coordinator read its report and the patch of the README Task, and no other patch. On main: the README says \"the hidden ones too\" for dd on a task list and for the angle key on a task with subtasks, \"the hidden ones among them\" for dd on a task, and \"a hidden task is never it\" for the task above; seven docstrings of the module of the task say a hidden task is never reached, never one or never it; the example environment file has no line for PUNCHLIST_AFTER_DONE. The first invariant, a behavior kept, was run by the drafter with the real punch in tmux at 80 by 24 on an invented store with the setting show_completed false: an open parent with a completed subtask that is not drawn, the keys l, j, d, d and q, the column then Alpha and Bravo, exit 0, and the store after q holding neither the parent nor its subtask. No earlier test holds it with the setting false, so the first Task is a guard, a test of the model of the removal; the store file is shown by that run alone. Four Tasks, since an expected output names one file: the guard, the README (10 failed then 10 passed), the example file (4 failed then 4 passed), the docstrings (8 failed then 8 passed); make check landing on the combined sample passed with 4570 tests. The README Task also rewords the sentence on a subtask drawn at the top level because its parent is not shown, which S-0053 left: it now says the subtask stands with the other subtasks of that parent at its place, and keeps saying that it keeps its parent and that the angle keys leave it. The wording \"as at Google\" about a task opened again is left: S-0049#2, which holds the question, is open until a run on a real account (R-0003). Filed apart in the same turn, as an Upkeep: the same old sense of hidden in the docstrings of the view and of its app, in the docstrings of the module of the task on the tasks below a task, in the README sections on J and K and on the count of a pull, and the docstring of the tests of the model of S-0053 that names three parents. Limits: a test of a phrase holds the wording, not its truth; the per-Task red runs were made in order in one clone. Words that are no term: subtask and parent as S-0053#1 holds them; not shown -- of a task the view leaves out, an open one Google marks hidden or a completed one while the setting show_completed is false; angle key -- one of the two keys that make a task a subtask or a top-level task again. Slips of the drafter: a first tmux session that died on a quoting error before punch started, redone; git add with the intent flag in its clone."
+noted = 2026-12-29 02:24:23+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "setting",
+]
