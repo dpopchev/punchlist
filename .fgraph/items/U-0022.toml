@@ -34,3 +34,16 @@ about = [
     "change",
     "pull",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The Then of U-0022 reads since 2026-12-29 that punch pull says in one line that 2 changes made on this machine are kept, as today, in place of a refusal with the line that names 2 changes: S-0050 made such a pull end with the exit status 0 and the line \"Nothing new at Google since the last pull; 2 changes made on this machine are kept.\", so the Then as written on 2026-12-28 could not hold. The Given, the When and the rest of the Then are unchanged, and the one Task T-0289 stays as filed: it removes the counter of the changed tasks that no source module calls and moves its 47 calls in seven test modules to the length of the list of the changes, every test kept, with one new test that the task module holds no such name; on the sample of the drafter haiku-u0022 at 5643c13, 1 failed and 118 passed before and 119 passed after. Still for the developer to review: three tests repeat a case another test of the list of the changes holds, kept in place. Not taken: a start on the Then as written. Decided by the developer on 2026-12-29 with the word amend, to the rewrite the coordinator proposed."
+noted = 2026-12-29 06:06:01+00:00
+side = "project"
+about = [
+    "change",
+    "pull",
+]
+supersedes = [
+    "U-0022#1",
+]
