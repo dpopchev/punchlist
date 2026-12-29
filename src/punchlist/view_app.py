@@ -118,6 +118,17 @@ class ColumnText(Static):
         self._selected_at = selected_at
         self._set_top = top
         self._top = 0
+        self._built: tuple[RowsAt, int, list[str]] | None = None
+
+    def _rows(self, width: int) -> list[str]:
+        """The rows at the width, asked for once for each `rows_at` given and each width.
+
+        `rows_at` draws from the view and the store it was made of, which never change, so the
+        rows of the same one at the same width are the same.
+        """
+        if self._built is None or self._built[:2] != (self._rows_at, width):
+            self._built = (self._rows_at, width, self._rows_at(width))
+        return self._built[2]
 
     @property
     def top(self) -> int:
@@ -154,7 +165,7 @@ class ColumnText(Static):
         shown from the top.
         """
         width = self.content_size.width
-        rows = self._rows_at(width)
+        rows = self._rows(width)
         selected = self._selected if self._selected_at is None else self._selected_at(width)
         row = self._row if self._selected_at is None or self._row is None else selected
         if selected is None:
