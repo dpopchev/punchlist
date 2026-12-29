@@ -22,13 +22,15 @@ then = "it passes with the same tests and the same behavior of punch, and no fil
 
 [[tasks]]
 id = "T-0294"
-state = "started"
+state = "completed"
 title = "Take the enum of after_done in the app of the view and the tests from its own module"
 description = "The app of the view takes the enum of the two words of the setting after_done from the small module that holds that enum and nothing else, as the module of the view already does, and the nine tests that take the enum from the settings module take it from there too. The settings module keeps the name for its own field and is not changed. A new test reads the source of the package and the tests with the syntax tree module of the standard library and asserts that no file imports the enum from the settings module, so it fails while the app of the view or one of the nine tests still takes it from there. No earlier test fails under this change. The setting, its values, its variable, its key in the config file and every line punch prints stay as they are.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/config/test_after_done.py\ntests/functional/test_completed_below.py\ntests/functional/test_show_completed.py\ntests/package/test_after_done_taken_from_its_own_module.py\ntests/view/test_after_done.py\ntests/view/test_focus_empty_tasks.py\ntests/view/test_show_completed.py\ntests/view/test_toggle_selected.py\ntests/view/test_undo.py\ntests/view_app/test_after_done.py\nRead only: src/punchlist/after_done.py, tests/package/test_view_reads_no_settings.py\nOut of bounds: the settings module and its field, the module of the view, the entry module, the shipped config file, the readme, and the enum of the log level and of any other setting."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_after_done_taken_from_its_own_module.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "tests/package/test_after_done_taken_from_its_own_module.py, the one test that reads the package and the tests and passes only when no file takes the enum of after_done from the settings module"
 created = 2026-12-29 04:46:05+00:00
 started = 2026-12-29 04:46:46+00:00
+completed = 2026-12-29 04:54:20+00:00
+commit = "76dead4a55dc2431047226b111d630c0e2e77f17"
 
 [[knowledge]]
 kind = "finding"
