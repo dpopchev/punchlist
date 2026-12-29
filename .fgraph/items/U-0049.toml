@@ -1,0 +1,18 @@
+id = "U-0049"
+state = "backlog"
+title = "Cut the time to the first frame of punch from about 700 ms to about 650 ms"
+description = "Agreed by the developer on 2026-12-29 with the word go as the small item for the start, beside U-0047: the profile U-0047#1 measured the first frame of the installed command at about 0.7 seconds, 0.56 to 0.87, of which the import of the entry is 554 to 812 ms, and in it the modules of the login, of the pull, of the push and of their requests, which the view does not need, 40 to 60 ms. The step loads them where a command runs them. Its drafter measures the start again on main as it is, on a quiet machine and with the bytecode of the interpreter warm, and brings numbers that moved to the developer; a gain it cannot show is said, and the item then has nothing to do. Not taken, by the decision U-0047#2: half a second, which would need another settings library, 137 to 229 ms of the start, against the configuration every project of the developer uses. Also seen by the profile and left: the first run through uv after each new commit rebuilds the install, about 2 seconds, which the installed command avoids. No behavior changes."
+about = [
+    "view",
+    "login",
+    "pull",
+    "push",
+]
+complexity = "low"
+created = 2026-12-29 16:19:49+00:00
+filed_during = "U-0047"
+
+[criterion]
+given = "the installed command and a store of 20 task lists of 100 tasks each, on a machine with nothing else running"
+when = "punch runs"
+then = "the first frame is drawn about 50 ms sooner than today at the median of five runs, the modules of the login, of the pull and of the push being loaded only by the commands that run them, and punch login, punch pull, punch push, punch status and punch logout do what they do today"
