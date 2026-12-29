@@ -432,7 +432,7 @@ def due_of_day(day: date) -> str:
     return f"{day.isoformat()}T00:00:00.000Z"
 
 
-def _subtree_ids(tasks: Iterable[Task], root: str) -> set[str]:
+def subtree_ids(tasks: Iterable[Task], root: str) -> set[str]:
     """The id of the task `root` and the ids of every task below it, by the parent each names.
 
     A hidden task is one below it as well as a shown one, whatever stands between them.
@@ -464,7 +464,7 @@ def removed_tasks(
     arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
         return tuple(tasks)
-    gone = _subtree_ids(tasks, arranged[index].id)
+    gone = subtree_ids(tasks, arranged[index].id)
     return tuple(task for task in tasks if task.id not in gone)
 
 
