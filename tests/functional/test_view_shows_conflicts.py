@@ -5,23 +5,17 @@ The real command runs in a subprocess with HOME and every path inside a temporar
 invented store, a token and a client file, its addresses pointed at the stand-in on the loopback of
 `google_standin`. The account is that of the tests of the pull that shows the conflicts. A change
 here is made with the functions of the store and a change at Google in what the stand-in holds
-before `punch pull` runs. The view of the real command then reads its keys from a pipe, one write
-at a time, each sent once the text the one before it brings is drawn; what it drew is read from its
-standard error with the escape sequences taken out. No test reaches Google or opens a browser.
+before `punch pull` runs. The view of the real command then reads its keys from a pipe, as
+`piped_view` runs it. No test reaches Google or opens a browser.
 """
 
-import os
-import re
-import subprocess
-import sys
-import threading
-import time
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 from google_standin import Google, Punch, machine, serving
+from piped_view import run_view
 
 from punchlist.store import (
     Store,
@@ -39,9 +33,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-_ESCAPES = re.compile(r"\x1b\[[0-9;?>=]*[ -/]*[@-~]|\x1b[=>]")
-# The most seconds the view takes to draw a first part, and those with nothing more that end a wait.
-_DRAWN_WITHIN, _QUIET_AFTER = 20.0, 2.0
 _LINE = "Sync: Google Tasks."
 
 
@@ -72,69 +63,6 @@ def _pulled_store() -> Store:
     return pulled_store(Store(), read)
 
 
-def _view(folder: Path, steps: Sequence[tuple[str, str]]) -> tuple[list[bool], int]:
-    """Run `punch` over the store of the folder: for each step wait until its text is drawn after
-    the keys of the step before, then send its keys. Whether each text was drawn, and the exit
-    status; the wait ends early once a text was not drawn."""
-    state = folder / "state"
-    env = {
-        "PATH": os.environ.get("PATH", ""),
-        "HOME": str(folder),
-        "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
-        "PUNCHLIST_TOKEN_PATH": str(state / "token.json"),
-        "PUNCHLIST_STORE_PATH": str(state / "store.json"),
-    }
-    process = subprocess.Popen(
-        [sys.executable, "-c", "from punchlist.cli import main; main([])"],
-        cwd=folder,
-        env=env,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-        bufsize=0,
-    )
-    if process.stdin is None or process.stderr is None:
-        raise RuntimeError("the view has no pipes")
-    read, chunks = process.stderr.read, list[bytes]()
-
-    def collect() -> None:
-        while chunk := read(65536):
-            chunks.append(chunk)
-
-    reader = threading.Thread(target=collect, daemon=True)
-    reader.start()
-
-    def is_drawn(text: str, since: int) -> bool:
-        ends = time.monotonic() + _DRAWN_WITHIN
-        count = since
-        while time.monotonic() < ends:
-            if len(chunks) > count:
-                count, ends = len(chunks), time.monotonic() + _QUIET_AFTER
-            drawn = b"".join(chunks[since:]).decode("utf-8", errors="replace")
-            if text in _ESCAPES.sub("", drawn):
-                return True
-            time.sleep(0.02)
-        return False
-
-    seen: list[bool] = []
-    since = 0
-    try:
-        for text, keys in steps:
-            seen.append(is_drawn(text, since))
-            if not seen[-1]:
-                break
-            since = len(chunks)
-            process.stdin.write(keys.encode())
-        status = process.wait(timeout=_DRAWN_WITHIN) if all(seen) else -1
-    finally:
-        process.kill()
-        process.wait()
-        reader.join()
-        process.stdin.close()
-        process.stderr.close()
-    return seen, status
-
-
 @dataclass
 class _Pulled:
     """A machine after a `punch pull`: its folder, the way to run `punch` there and the status the
@@ -150,7 +78,7 @@ class _Pulled:
 
     def drawn(self, *steps: tuple[str, str]) -> list[bool]:
         """Whether the view drew the text of each step, sent the keys of the one before it."""
-        return _view(self.folder, steps)[0]
+        return run_view(self.folder, steps)[0]
 
 
 def _pulled(
@@ -242,7 +170,7 @@ class TestWhatHoldsBeforeTheStepToo:
         assert given.punch("push").returncode == 1
 
     def test_the_view_leaves_with_the_status_0(self, given: _Pulled) -> None:
-        assert _view(given.folder, [(_LINE, "q")])[1] == 0
+        assert run_view(given.folder, [(_LINE, "q")])[1] == 0
 
 
 @pytest.fixture
@@ -257,7 +185,7 @@ class TestWithNoConflictWaiting:
         assert none_waiting.drawn((f"{_LINE}  ", "q")) == [True]
 
     def test_c_opens_nothing_so_one_q_leaves(self, none_waiting: _Pulled) -> None:
-        assert _view(none_waiting.folder, [(_LINE, "cq")]) == ([True], 0)
+        assert run_view(none_waiting.folder, [(_LINE, "cq")]) == ([True], 0)
 
 
 def _retitle_at_google(list_id: str, index: int, title: str) -> Callable[[Google], None]:
