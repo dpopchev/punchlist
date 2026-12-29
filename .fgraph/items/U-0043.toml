@@ -27,7 +27,7 @@ commit = "ed46c5876ecd74791615859d2397bc0936ae3375"
 
 [[tasks]]
 id = "T-0329"
-state = "started"
+state = "completed"
 title = "Refuse a textual that lacks a part of the key wait"
 description = "The shorter wait leans on private parts of the library: the idle wait that its application module imported, the call of that wait in the key press routine of the application class, and the call of that routine by the press of the test pilot. A run now reads the three parts at its start and, where one is gone, stops with one usage error line that names the part and the version of the library, so an upgrade never leaves a run silently slow. The new tests take each part away in a fake of their own, and once start a test run with a part removed by a plugin written into a temporary folder; they are written first and seen failing before the refusal is there, by a run the lane makes by hand. The files of the library are never changed. One assert per test. No doc shows the line.\nFiles it changes:\ntests/conftest.py\ntests/package/test_key_wait_refusal.py\ntests/package/test_short_key_wait.py\nRead only: ./conftest.py, ./pyproject.toml\nOut of bounds: the tests of the application, the source of the program, the files of the library."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_key_wait_refusal.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -35,6 +35,8 @@ guard = true
 expected_output = "tests/conftest.py, a test run stopped at its start with one line naming the missing part and the version"
 created = 2026-12-29 16:43:10+00:00
 started = 2026-12-29 16:57:39+00:00
+completed = 2026-12-29 17:05:38+00:00
+commit = "8e9d4fc481d4ca59bf9fd0b81ebb02deb3d62026"
 
 [[knowledge]]
 kind = "finding"
