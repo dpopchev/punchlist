@@ -26,3 +26,14 @@ description = "The docstring of the module of the store says that a push writes 
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_store_docstring.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the docstring of the module that names a task moved among those whose entry of the base a push writes"
 created = 2026-12-30 20:56:45+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0046 holds on main at 18ff699 and its one Task was filed from the draft of the drafter haiku-u0046, built and run in a clone on 2026-12-30. The docstring of the module of the store says a push writes the base entry of each task it sent or made and names no task moved, while the function of the store that the push calls after a move writes that entry, the parent and the position of the task. The clause drafted reads: a push writes the base entry of each task it sent, made or moved. A new test of that docstring failed before the change, 1 failed, and passed after it, 1 passed; the two neighbouring tests of docstrings passed; the linter and the type check were clean on the two files. No other docstring and no line of the README holds the sentence; the docstring of the function of the push that sends an operation and the README say of a move the same fact in other words and need no change. Limit: the whole suite was not run for the draft, the gate of the lane runs it. The Then of the item also asks that the move is sent and punch status then lists no change, as today, which the criterion run on main shows against a stand-in."
+noted = 2026-12-30 20:56:48+00:00
+mark = "open"
+side = "project"
+about = [
+    "store",
+    "push",
+]
