@@ -1,5 +1,5 @@
 id = "B-0027"
-state = "backlog"
+state = "started"
 title = "A failure that is no HTTP error is told by its reason with no HTTP status"
 description = "Filed during B-0019 by the coordinator on 2026-12-29 from the report of the drafter haiku-b0019, which read the three texts in the code and ran none; the drafter of this Bug confirms each first with a failing test and corrects the observed where a run says otherwise. The exact wording of each cause is its to propose and the developer's to review. It waits for B-0020, which changes the same function. Left out: the cause of an answer Google refuses with a status, which B-0019 and B-0020 hold, and the lines around the cause."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-29 01:27:04+00:00
+started = 2026-12-30 07:39:51+00:00
+agent = "haiku-b0027"
 depends_on = [
     "B-0020",
 ]
