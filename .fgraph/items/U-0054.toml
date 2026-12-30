@@ -1,0 +1,15 @@
+id = "U-0054"
+state = "backlog"
+title = "make check refuses a file that the formatter would change, and no file on main is one"
+description = "Filed during U-0023 by the coordinator on 2026-12-30 from the hand-back of the lane sonnet-u0023, which reported and did not run again for the coordinator: the test module of the counts in the line of a pull, landed with B-0026 at ce59ca1, is not as the formatter of the project writes it at its line 22, and make check landing passes with it, so the gate does not check the format. The coordinator did not repeat either reading; the drafter of this item runs the formatter in its checking mode over the repository first, lists every file it would change, and says whether the lint of the Makefile is meant to check the format, which the Python layer of the project decides. Left out: any change of a rule of the linter, and the files of the record."
+about = [
+    "task",
+]
+complexity = "low"
+created = 2026-12-30 07:47:07+00:00
+filed_during = "U-0023"
+
+[criterion]
+given = "a clone of main after make sync, with one test file changed so that the formatter of the project would rewrite it"
+when = "make check runs"
+then = "it ends with a failure that names the file, where today it passes, and on main as it stands it passes with every test that ran before"
