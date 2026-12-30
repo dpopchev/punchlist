@@ -435,7 +435,7 @@ def due_of_day(day: date) -> str:
 def subtree_ids(tasks: Iterable[Task], root: str) -> set[str]:
     """The id of the task `root` and the ids of every task below it, by the parent each names.
 
-    A hidden task is one below it as well as a shown one, whatever stands between them.
+    A task not shown is one below it as well as a shown one, whatever stands between them.
     """
     children: dict[str, list[str]] = {}
     for task in tasks:
@@ -457,7 +457,7 @@ def removed_tasks(
     """The tasks without the one in the row at `index` and every task below it.
 
     The row is a row of the shown tasks, so a task not shown is never reached, but its subtasks are
-    those of the parent they name: the hidden ones below the task go with it, so no task is left
+    those of the parent they name: the ones not shown below the task go with it, so no task is left
     naming a parent that is gone. The other tasks keep their order and every field, the positions
     of the siblings included. A row past the last and a negative one leave the tasks as they were.
     """
@@ -543,11 +543,11 @@ def indented_tasks(
     The row is a row of the shown tasks. The task above is the shown top-level sibling just before
     the task in the order of the rows, open ones first, whatever row it stands in, so a subtask of
     that task drawn between them is passed and a task not shown is never it. The task takes the id
-    of that task as its parent and a position after every subtask it holds, the hidden ones too,
-    made by `position_between`; no other task changes.
-    Google keeps one level, so the tasks come back as they were for a row that is not there, a task
-    that has a parent, a task that has a subtask, hidden ones too, the first shown sibling, which
-    has no task above it, a task above that has a parent itself, and a place that is none.
+    of that task as its parent and a position after every subtask it holds, the ones not shown too,
+    made by `position_between`; no other task changes. Google keeps one level, so the tasks come
+    back as they were for a row that is not there, a task that has a parent, a task that has a
+    subtask, the ones not shown too, the first shown sibling, which has no task above it, a task
+    above that has a parent itself, and a place that is none.
     """
     arranged = [task for task, _ in arranged_tasks(tasks, show_completed=show_completed)]
     if not 0 <= index < len(arranged):
