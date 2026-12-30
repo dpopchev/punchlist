@@ -96,6 +96,36 @@ class TestWhenGoogleHoldsTheTokenInvalid:
         assert effects.status == 0
 
 
+_NAMED_OTHER = (
+    '{"error": "invalid_client", "error_description": "invalid_token is named in this text only."}'
+)
+_XFAIL_BY_NAME = pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="the logout decides by the text of the error; the fix decides by its name",
+)
+
+
+class TestWhenGoogleNamesAnotherErrorWithTheWordInItsText:
+    @pytest.fixture
+    def effects(self) -> _Effects:
+        return _Effects(post_error=HttpError(400, _NAMED_OTHER, error_name="invalid_client")).run()
+
+    def test_the_file_is_removed(self, effects: _Effects) -> None:
+        assert effects.removed == [_PATH]
+
+    @_XFAIL_BY_NAME
+    def test_the_lines_tell_how_to_end_the_access(self, effects: _Effects) -> None:
+        assert effects.lines == [
+            "The access could not be revoked at Google.",
+            "Remove punch under the third-party access of the Google account to end it.",
+        ]
+
+    @_XFAIL_BY_NAME
+    def test_the_status_is_1(self, effects: _Effects) -> None:
+        assert effects.status == 1
+
+
 class TestWhenGoogleRefusesForAnotherReason:
     @pytest.fixture
     def effects(self) -> _Effects:
