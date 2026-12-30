@@ -70,3 +70,13 @@ about = [
     "login",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-u0034 handed U-0034 back on 2026-12-30 with its three Tasks completed at three commits, 7a387dc, 231d736 and 0624aca, by the identity of the developer with no attribution line, and it landed at f875c2d. Checked by the coordinator before the landing: the log of the branch against the Tasks; the diff of the token module and of the HTTP module read whole, the decision being the status 400 with the named error invalid_grant, the error of the HTTP module carrying that name beside its unchanged text and keeping the argument that leaves the status out; a trial merge with main with no conflict. The lane saw the check of the second Task fail with six failed and pass with seven, and that of the third fail with five failed once the tests were rewritten and the marks off with the token module unchanged, and pass with 197; make check landing passed with 5507 tests in the gate of its last commit. Its two runs of the real pull with an expired invented token against a token endpoint on the loopback: an answer naming invalid_grant printed the line that the login is needed again with the four lines of when Google refuses, exit 1, the token file removed; an answer naming invalid_client whose description holds the word printed the one line that the renewal of the login failed with its cause, exit 1, the token file kept; each sent the one request of the renewal. Beyond the draft: the name is read from a body decoded as the cause is, so a refusal with a bad byte in its description stays a refusal, and three more unit tests hold a body that is no object, that bad byte, and a 400 that holds the word and names no error. It reported again the test file the formatter would change, which U-0054 holds. The landing printed no governed line and the lane proposed no term."
+noted = 2026-12-30 08:41:10+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
