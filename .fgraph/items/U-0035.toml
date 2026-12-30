@@ -34,12 +34,13 @@ commit = "45c3aac325a9b300ccac29844627e8d083ac0de4"
 
 [[tasks]]
 id = "T-0371"
-state = "backlog"
+state = "started"
 title = "Say the tasks not shown in the docstrings of the view on dd"
 description = "The two docstrings of the view module that say what dd takes with a task, and when a task list holds tasks, name the tasks the view leaves out as the tasks not shown, where they said the hidden ones too. A small test module reads the two docstrings and asserts the new words and the absence of the old ones, one assert each, seen failing first. Only the sentences that hold the words change: no line of code, no other docstring, and no reflow beyond the sentence itself.\nFiles it changes:\nsrc/punchlist/view.py\ntests/view/test_docstrings_dd_not_shown.py\nOut of bounds: every line of code, every other docstring of the view module, among them those on a task list whose tasks are all not shown."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_docstrings_dd_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, its two docstrings on what dd takes saying the tasks not shown where they said the hidden ones"
 created = 2026-12-30 08:46:31+00:00
+started = 2026-12-30 08:50:53+00:00
 
 [[tasks]]
 id = "T-0372"
