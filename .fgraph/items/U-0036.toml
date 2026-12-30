@@ -35,13 +35,14 @@ commit = "3a745042dd649e46becf656c86dafc22ebad5d01"
 
 [[tasks]]
 id = "T-0381"
-state = "backlog"
+state = "started"
 title = "Remove the unused renumbering option of the shared stand-in"
 description = "The shared stand-in of the functional tests drops the option that renumbers the positions of the tasks after a write: its field, its function, its two uses and the parameter of the function that serves the stand-in. No test passes the option, and the README speaks of the real Google alone. Every other answer of the stand-in stays as it is, and every functional test passes as before, the count of the tests unchanged. The check refuses the file while the word of the option stands in it, so it fails before the change, and then runs the whole folder of the functional tests. As the last Task of the item it names the file of the Task before it, so a failure of the gate there is fixed and committed here.\nFiles it changes:\ntests/functional/google_standin.py\ntests/functional/test_status.py\nOut of bounds: every other functional test, the README, the store and the status module."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && ! grep -q renumber tests/functional/google_standin.py && uv run --locked pytest tests/functional -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/google_standin.py, the shared stand-in holding no option that renumbers the positions of the tasks"
 created = 2026-12-30 15:18:17+00:00
+started = 2026-12-30 15:23:23+00:00
 
 [[knowledge]]
 kind = "finding"
