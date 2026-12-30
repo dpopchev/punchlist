@@ -16,22 +16,28 @@ seen_on = "e8a3db1"
 
 [[tasks]]
 id = "T-0394"
-state = "backlog"
+state = "completed"
 title = "Add the tests of the uninstall over a long tool list"
 description = "Add two tests of the recipe of the uninstall in the wheel layer of the make tree. Each runs make uninstall with the tool command replaced, through the make variable of that command given on the command line, by a stand-in script written in the temporary folder of the test that prints a tool list of twenty thousand lines holding no tool of the package; no real tool folder is listed or changed. One test holds the exit status 0 and one the words that the package is not installed. Both pass today; they hold the branch of nothing installed before the check of the recipe changes. One assert per test.\nFiles it changes:\ntests/wheel/test_uninstall.py\nRead only: mk/wheel.mk\nOut of bounds: the recipe of the uninstall, the recipes of the install and of the release, every other test and every line the recipes print."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/wheel/test_uninstall.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/wheel/test_uninstall.py, the tests of the recipe of the uninstall run over a stand-in of the tool command that prints a long list"
 created = 2026-12-30 20:51:25+00:00
+started = 2026-12-30 20:52:23+00:00
+completed = 2026-12-30 20:54:19+00:00
+commit = "3eb3af6474d815dd3b5264e93cac350bc16a622d"
 
 [[tasks]]
 id = "T-0395"
-state = "backlog"
+state = "completed"
 title = "Replace the pipe of the uninstall check with a here-string"
 description = "The recipe of the uninstall in the wheel layer of the make tree asks whether the package is installed by reading the captured tool list through a here-string, in place of a printf piped into a reader that ends at its first match: under the pipe the writer could die of the closed pipe, the pipe then counted as failed and the recipe took the branch of nothing installed, leaving the command installed. Every line the recipe prints stays as it is. One test is added first and seen failing: over a stand-in of the tool command that prints a list longer than a pipe holds, with the tool of the package in it, the uninstall of that tool is called. It fails for certain before the change, since the writer is still writing when the reader ends.\nFiles it changes:\nmk/wheel.mk\ntests/wheel/test_uninstall.py\nOut of bounds: the recipes of the install and of the release, the other recipes of the make tree, the functional tests of the install and every line the recipes print."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/wheel/test_uninstall.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "mk/wheel.mk, the recipe of the uninstall whose check of the tool list has no writer that can die before it is read"
 created = 2026-12-30 20:51:27+00:00
+started = 2026-12-30 20:54:28+00:00
+completed = 2026-12-30 21:09:24+00:00
+commit = "cc828db7a68d749cd0c64c2b88ba5bc0f621eee3"
 
 [[knowledge]]
 kind = "finding"
