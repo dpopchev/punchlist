@@ -23,3 +23,15 @@ invariants = [
     "it prints one line per change that punch pull counts in that store, marked + for a task or task list added, - for one deleted and ~ for a task marked done, in place of the line that there is nothing to compare with, and ends with the exit status 0",
     "the demo left alone keeps the line that says there is nothing to compare with, and no run of the status changes the store file or reaches an address",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A demo whose every task list was deleted here, with nothing added, is replaced by the first pull with no question, while the README since S-0041 says that a task list deleted in the demo makes the first pull refuse. Read from the code by the lane sonnet-s0041 on 2026-12-30 and not run: the count against the demo applies only while the store still holds a task list of the demo, so a store emptied of them keeps the old count of nothing. Nothing made here is lost by it. S-0064, which gives the pull and the status one rule for a store never pulled, settles whether that case is refused or the sentence of the README is narrowed; its drafter runs it first. Not taken: a work item of its own for one sentence."
+noted = 2026-12-30 05:59:38+00:00
+mark = "open"
+side = "project"
+about = [
+    "demo",
+    "pull",
+    "store",
+]
