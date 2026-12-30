@@ -22,7 +22,7 @@ seen_on = "c3ea13d"
 
 [[tasks]]
 id = "T-0365"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the cause of a failure with no HTTP status"
 description = "Add the functional test module of the cause a pull prints when its request fails with no status from Google: ten tests of one assert each, through the real pull command with invented token, client and store files and the address of the tasks on the loopback alone. The cases: an address nothing listens on, a server that answers 200 with a text, and a server that answers 200 with a JSON list, each tested for the exit status 1, for a cause that holds no HTTP status, and for the words of the cause; and a server that answers 500, whose cause keeps its status. The six tests that fail today each carry a strict mark of an expected failure that accepts an assertion error alone; the four that pass today carry none, so the file passes on main. Every server of the tests listens on the loopback and no test reaches another address.\nFiles it changes:\ntests/functional/test_pull_failure_cause.py\nRead only: src/punchlist/cli.py, src/punchlist/http_json.py\nOut of bounds: the HTTP module, the lines of the pull, the push, the login and the logout around the cause, the token module, the module of the conflicts and its tests, and the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_failure_cause.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -30,6 +30,8 @@ guard = true
 expected_output = "tests/functional/test_pull_failure_cause.py, the functional tests of the expected of the Bug, those that fail today each under a strict mark of an expected failure"
 created = 2026-12-30 07:39:24+00:00
 started = 2026-12-30 07:40:55+00:00
+completed = 2026-12-30 07:44:38+00:00
+commit = "3e195204343ad77c4ee88e8d6fd5b224580ecc35"
 
 [[tasks]]
 id = "T-0366"
