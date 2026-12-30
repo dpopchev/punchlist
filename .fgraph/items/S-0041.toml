@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0029"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0041 on 2026-12-30 with the real command of a clone of main at dc52bec, the view driven by its keys in a terminal of 80 by 24, against the stand-in on 127.0.0.1 with invented token, client and store files; two of its three kept files read by the coordinator. On a fresh demo of a first run each: a task added with o, a task list added with o, a task marked done with x and a task deleted with dd. For each of the four, punch pull printed the one line \"Nothing pulled: 1 change made on this machine would be replaced, and the store holds no pull to merge against. Run punch pull --force to pull anyway.\", exit 1, no request at the stand-in, the sha256 of the store file equal before and after; punch pull --force then printed \"Stored 1 task lists and 1 tasks.\", exit 0, two reads, the store replaced by the account. The demo left alone: stored, exit 0. At the parent 6f42ecf the demo with a task added was stored over with exit 0 and the added task was gone, the loss this item ends. A store pulled once and then changed by x: \"Nothing new at Google since the last pull; 1 change made on this machine is kept.\", exit 0, checksum equal. make check: 5444 passed, all checks passed; the brief predicted 5439, the count of the branch, and main holds five more since U-0033 landed beside it. No Traceback. Limits: each case held one change, so the count of the line above one was not seen in a run; a task list renamed or deleted in the demo and the other changes of a task, a retitle, notes, a due date, a move, are held by the tests of the item and not by this run; the listing the runner printed of the store after a pull shows the one task of the account on two lines, most likely the task and the entry of its base, which nobody checked; nothing was run against the real Google."
+on = 2026-12-30 06:17:15+00:00
+
 [criterion]
 given = "a store never pulled, the demo of a first run, to which a task was added with o in the view, with a token and a client file in place"
 when = "punch pull runs"
