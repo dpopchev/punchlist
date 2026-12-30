@@ -21,13 +21,14 @@ seen_on = "9e35c94"
 
 [[tasks]]
 id = "T-0375"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of a conflict whose long values differ beyond the row"
 description = "Add the functional test module of the expected of the Bug: the real pull against the stand-in on the loopback, over a store pulled from it in which one task has here a title of 90 characters and at the stand-in a title that holds the same first 80 characters and another ending, and the same for long notes and for a difference near character 70. One assert each: the exit status 1; the two versions of each long value print rows that differ; the whole of each value stands in the printed lines; no row is wider than 80 columns; nothing is written to the stand-in and the store is unchanged. The tests that fail today each carry a strict mark of an expected failure that accepts an assertion error alone, removed by the Task that makes them pass; those that pass today carry none, so the file passes on main.\nFiles it changes:\ntests/functional/test_pull_shows_differing_long_values.py\nRead only: tests/functional/google_standin.py, tests/functional/test_pull_shows_conflicts.py, src/punchlist/conflict.py\nOut of bounds: the module of the lines of a conflict, the panel of the conflicts in the view, the existing tests of the pull and the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_shows_differing_long_values.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_pull_shows_differing_long_values.py, the functional tests of the expected of the Bug, those that fail today each under a strict mark of an expected failure"
 created = 2026-12-30 09:14:55+00:00
+started = 2026-12-30 09:16:14+00:00
 
 [[tasks]]
 id = "T-0376"
