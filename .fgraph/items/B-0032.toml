@@ -15,6 +15,11 @@ agent = "sonnet-b0032"
 commit = "dd787a6"
 filed_during = "S-0061"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0032 on 2026-12-30 with the real punch pull of a clone of main at dd787a6 and of its parent ba066d2, against the stand-in of the functional tests on the loopback, an invented token and client file; one kept output was read by the coordinator, the first three cases whole. For each case a store was pulled, one task changed here and at the stand-in, and the pull run again. At dd787a6 every second pull ended with the exit status 1, no write at the stand-in, the checksum of the store equal before and after, nothing on the error stream, and the whole of both values in the printed rows: a title of 90 characters that differs first at character 81 printed two rows per side, the endings in view on the second, widest row 78 cells; notes of 301 characters that differ in the last word printed six rows per side, widest row 80; a title that differs at character 70 printed two rows per side; notes that hold two line breaks printed two rows per side, the line breaks printed as spaces and the rows broken by the width; a title of 100 characters with no space printed two rows per side broken inside the word, widest row 80; a short title printed one row per side as before. Each further row leaves the mark, the field and the side blank. At the parent the title of 90 characters and the long notes each printed two rows that read alike, cut with the mark of a cut, the fault. make check at dd787a6 ended with 5561 passed and all checks passed. Limits: one conflict of one task per run, a title or notes alone, no task list, no place and no wide character; a line break of the notes reads as a space in the rows, so whether two notes that differ only in a line break print alike was not run; nothing was run against the real Google."
+on = 2026-12-30 15:24:26+00:00
+
 [criterion]
 observed = "punch pull prints the two rows of the title with the same text, each cut at 80 columns with the mark of a cut, so the block shows two versions that read alike; exit status 1"
 expected = "punch pull prints the two rows of the title so that a reader sees they differ, the part where they differ in view on at least one of them; exit status 1"
