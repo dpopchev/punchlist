@@ -1,5 +1,5 @@
 id = "B-0030"
-state = "started"
+state = "completed"
 title = "The detail of the selected task is drawn from its first row once the focus has left it"
 description = "Seen by the runner sonnet-s0058 on 2026-12-29 during the criterion run of S-0058, in the frames it kept, and not looked into: after a scroll with the notes as the focused field, h moved the focus to the tasks and the detail stood at the first row of the notes. The expected is the reading of the coordinator, that a detail nobody is reading in starts at its title; the developer confirms it or says the row of the focused field is meant to stay. The drafter of this item first says by a run whether it needs a scroll at all, or shows after j and k alone on any detail longer than its column. No theory of the cause is recorded. Left out: the scroll keys themselves and the tour of the demo."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-29 07:22:06+00:00
 started = 2026-12-30 19:38:01+00:00
+completed = 2026-12-30 20:25:31+00:00
 agent = "haiku-b0030"
+commit = "b0a18df"
 filed_during = "S-0058"
 
 [criterion]
