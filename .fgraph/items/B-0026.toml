@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "S-0050"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0026 on 2026-12-30 on a copy of main at ce59ca1, against the stand-in of the functional tests on the loopback with an invented client file, an invented token not expired and no store file; the two kept outputs of the pulls were read by the coordinator. The pull printed, each with the exit status 0 and nothing on the error stream: for one task list with one task \"Stored 1 task list and 1 task.\"; one task list with two tasks \"Stored 1 task list and 2 tasks.\"; two task lists with one task \"Stored 2 task lists and 1 task.\"; one task list with no task \"Stored 1 task list and 0 tasks.\"; two task lists with two tasks \"Stored 2 task lists and 2 tasks.\". At the parent 2b237e8 the same account of one task list with one task printed \"Stored 1 task lists and 1 tasks.\", exit 0. make check at ce59ca1 ended with 5451 passed and all checks passed, on its second try: the first stopped at the lint because the copy held no git history for the version of the package, a fault of the harness. Limits: the pull was run as the entry function of the command line of the copy with its own interpreter, not as an installed command; the words of the expected, with other counts the line is as today, are read as each noun following its own count, so two task lists with one task now read \"1 task\", which is the reading of the coordinator noted in B-0026#1 and open for the developer; the line of a pull that keeps changes, the case of B-0042, was run by the lane and the drafter and not in this run; nothing was run against the real Google."
+on = 2026-12-30 07:28:57+00:00
+
 [criterion]
 observed = "with an account that holds one task list with one task, punch pull prints \"Stored 1 task lists and 1 tasks.\" and ends with the exit status 0"
 expected = "punch pull prints \"Stored 1 task list and 1 task.\" and ends with the exit status 0; with other counts the line is as today"
