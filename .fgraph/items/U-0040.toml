@@ -14,6 +14,11 @@ agent = "haiku-u0040"
 commit = "2dc52e6"
 filed_during = "S-0058"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0040 on 2026-12-30 in a clone of main at 2dc52e6 after make sync. make check: 5616 passed in 375s, tests passed, all checks passed, exit 0. The README of the clone holds in its paragraph on the scroll of the detail the sentence that a scroll holds while a key with no action is pressed, such as z, Escape or a lone d, and ends with the first key that acts, with x and J named among the keys that end it, and no longer the sentence that a scroll holds until another key is pressed; the three tests of the new test of the README passed. The view of the clone, through the test driver of Textual with the probe the drafter kept, on a task whose notes are 60 lines: after Ctrl+d the first row drawn of the detail is the ninth row of the notes; z, a lone d and Escape each leave it there with nothing saved; x and J each bring it back to the row Notes:, the field selected, with nothing saved and no task changed. Read by the coordinator in the kept files: the last lines of make check and the rows the probe printed for each of the five keys; the lines of the test of the README as the runner reported them. Limit: the keys were seen through the test driver, not in a terminal. That x and J end a scroll where they do nothing else is held by B-0048."
+on = 2026-12-30 19:14:52+00:00
+
 [criterion]
 given = "a clone of main after make sync"
 when = "make check runs"
