@@ -118,7 +118,7 @@ class TestAHappyRun:
         assert pull.status == 0
 
     def test_the_counts_line_is_given(self, pull: Pull) -> None:
-        assert pull.lines == ["Stored 1 task lists and 2 tasks."]
+        assert pull.lines == ["Stored 1 task list and 2 tasks."]
 
     def test_the_bearer_of_the_token_is_used(self, pull: Pull) -> None:
         assert set(pull.bearers) == {"ACCESS-1"}

@@ -132,7 +132,7 @@ class TestTheRealCommand:
         assert ran.result.returncode == 0
 
     def test_the_counts_line_is_on_stdout(self, ran: _Run) -> None:
-        assert ran.result.stdout == "Stored 1 task lists and 2 tasks.\n"
+        assert ran.result.stdout == "Stored 1 task list and 2 tasks.\n"
 
     def test_the_store_holds_the_tasks_of_the_server(self, ran: _Run) -> None:
         store = load_store(ran.store_path, read_text=read_text_file)
