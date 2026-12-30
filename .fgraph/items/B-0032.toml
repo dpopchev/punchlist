@@ -82,3 +82,13 @@ about = [
 governs = [
     "src/punchlist/conflict.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0032 handed B-0032 back on 2026-12-30 with its three Tasks completed at three commits, b9a4174, 2160cc7 and f17049c, by the identity of the developer with no attribution line, and it landed at dd787a6, which completed the Feature F-0005. Its Tasks were filed by the coordinator from the draft of B-0032#1 once the developer chose the wrap (B-0032#2), with one change to the draft: the rewrite of the earlier tests that pin the cut and the removal of the marks of the guard stand in the Task of the change, so no commit fails the suite. Checked by the coordinator before the landing: the log of the branch against the Tasks; the diff of the module of the lines of a conflict and of the README read whole, the rows of a value alone changing shape, the header of a block keeping its cut, the line of the count and the pull module untouched; a trial merge with main with no conflict. The lane's runs: the guard 12 passed and 9 under the mark; the change red with 20 failed and 61 passed, green with 81 passed; the README test red with 3 failed, green with 3 passed; make check landing passed with 5558 tests in the gate of its last commit. Its real pull against the stand-in on the loopback, two titles of 90 characters that share their first 80: four rows, each title on two, the endings Monday and Friday in view, the widest row 78 columns, the line of the count not cut, the exit status 1, no write at the stand-in. Said by the lane: the panel of the conflicts in the view takes its blocks from the same module through the function that gives the values whole, which was not changed, so its frames are as they were; the name of the field stays padded to 9 columns as S-0051#5 gives it, the brief of the coordinator having said 10 by mistake; one test of the conflicts a pull shows compares the example of the README, so the second Task held the old example in the test and the third removed it; the break of the draft came one word early and was corrected to the last space that fits. Read by the coordinator in the diff and not seen in a run: how a value that holds a line break, as notes may, is wrapped; the run of the criterion on main is asked to show it. The run of the lane was cut once by an error of the service and went on from its commits. The lane proposed no term and edited no file its briefs do not name."
+noted = 2026-12-30 15:17:52+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
