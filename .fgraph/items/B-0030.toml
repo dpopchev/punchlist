@@ -20,7 +20,7 @@ seen_on = "6299c03"
 
 [[tasks]]
 id = "T-0390"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the detail the focus has left"
 description = "Add the functional tests of the expected of the Bug. They drive the app of the view through its test driver in a terminal of 80 by 24 with an invented store: a task whose notes are longer than the column of the detail and a task whose detail fits. Two tests move the focus onto the detail and then away with h, one after j, j and k with no scroll key and one after a scroll with Ctrl+d, and expect the title as the first row the column of the detail draws; both fail today and carry a strict mark of an expected failure, which the next Task removes. Three tests hold what runs today: the detail after j then h, a detail that fits its column after h, and the notes as the first row drawn while the focus stays on the detail after j, j and k. One assert per test.\nFiles it changes:\ntests/functional/test_detail_left_by_focus.py\nOut of bounds: every source module, the readme, the other tests, the keys and the window of each column."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_detail_left_by_focus.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -28,6 +28,8 @@ guard = true
 expected_output = "tests/functional/test_detail_left_by_focus.py, the functional tests of the detail the focus has left, the two that fail today under a strict mark of an expected failure"
 created = 2026-12-30 19:37:38+00:00
 started = 2026-12-30 19:39:20+00:00
+completed = 2026-12-30 19:41:02+00:00
+commit = "2e090d77c5aaf11c499db77af674623acae8d2df"
 
 [[tasks]]
 id = "T-0391"
