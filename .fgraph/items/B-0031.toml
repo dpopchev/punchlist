@@ -32,12 +32,13 @@ commit = "2e86528681143e2413bdfa39be8b442721a0e1dc"
 
 [[tasks]]
 id = "T-0393"
-state = "backlog"
+state = "started"
 title = "Keep the error of a failed write when the staged file cannot be removed"
 description = "The writer of the store removes its staged file after a failed write through a helper that keeps an error of that removal to itself, and then raises the error of the write again alone, so the caller gets the error that made the save fail and the file at the path is as it was. The writer is the one function that the save of the store and the save of the reading kept beside the store both call, so the change is made there and nowhere else. The strict marks of the three tests of the earlier Task are removed here, the tests seen failing first with the marks gone. No line a command prints changes and the format of the store file stays as it is.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_write_staged_folder.py\nRead only: tests/store/test_store_file.py\nOut of bounds: the wording of the line of a failed save, the view, the readme, the write of the token, which has no such removal, and the format of the store file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_store_file.py tests/store/test_write_staged_folder.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the writer of the store that raises the error of the failed write whatever the removal of the staged file does"
 created = 2026-12-30 20:04:23+00:00
+started = 2026-12-30 20:08:34+00:00
 
 [[knowledge]]
 kind = "finding"
