@@ -630,6 +630,9 @@ class ViewApp(App[None]):
     #ask { dock: bottom; height: 1; padding: 0 1; display: none; }
     """
 
+    # Textual's command palette is off: ctrl+p is bound to nothing in the view, see the readme.
+    ENABLE_COMMAND_PALETTE: ClassVar[bool] = False
+
     BINDINGS: ClassVar[list[BindingType]] = [
         Binding("j", "down", "Down", priority=True),
         Binding("k", "up", "Up", priority=True),

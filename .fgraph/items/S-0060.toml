@@ -25,22 +25,28 @@ invariants = [
 
 [[tasks]]
 id = "T-0387"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of Ctrl+p and Ctrl+q in the view"
 description = "Adds the functional tests of the criterion of the Story: through the test driver of the view, the keys pressed one at a time with a fake save. Ctrl+p in the columns, over the panel of the keys and over the row of a title: no screen opens and nothing is saved, and the row keeps its text; the three tests that no screen opens fail today and carry a strict mark of an expected failure, which the next Task removes. Ctrl+q in the columns and over the panel: the app leaves with the status 0; Ctrl+q over the row: it is refused and the row keeps its text. Of its 13 tests 10 pass today and guard what already holds. One assert per test.\nFiles it changes:\ntests/functional/test_palette_and_quit_keys.py\nRead only: src/punchlist/view_app.py\nOut of bounds: the view module, the readme and every other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_palette_and_quit_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_palette_and_quit_keys.py, the two invariants of S-0060 as functional tests through the test driver of the view, those that fail today under a strict mark of an expected failure"
 created = 2026-12-30 18:36:27+00:00
+started = 2026-12-30 18:37:42+00:00
+completed = 2026-12-30 18:39:17+00:00
+commit = "4275682bbcbb6120df3bd88333a3948636ed0b48"
 
 [[tasks]]
 id = "T-0388"
-state = "backlog"
+state = "completed"
 title = "Turn off the command palette of the view"
 description = "Turns off the command palette of Textual in the view with the switch of the library itself on the class of the app, the class attribute ENABLE_COMMAND_PALETTE set to False, so Ctrl+p opens nothing in the columns, over the panel of the keys or over the row of a title, and saves nothing. The readme sentence on Ctrl+p in the paragraph of the panel says that it does nothing, a paragraph is added that says where Ctrl+q leaves the app and where it is refused and that Ctrl+p does nothing anywhere in the view, and the test of the readme that reads them is rewritten first and seen failing, one assert per test. The strict marks of an expected failure of the Task before are removed, since the criterion holds. No other key changes, Ctrl+q behaves as before, and no printed text changes.\nFiles it changes:\nsrc/punchlist/view_app.py\n./README.md\ntests/functional/test_palette_and_quit_keys.py\ntests/package/test_readme_panel_keys.py\nOut of bounds: the other keys of the view, the keys of the editor of the notes, the docstrings of the app of the view and of the check of its actions, the panel of the keys and every other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_palette_and_quit_keys.py tests/package/test_readme_panel_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the app of the view with the command palette of the library switched off"
 created = 2026-12-30 18:36:37+00:00
+started = 2026-12-30 18:39:21+00:00
+completed = 2026-12-30 18:54:17+00:00
+commit = "8654ffb76c1f61c21c6713710e9228b237b87ef5"
 
 [[knowledge]]
 kind = "decision"
