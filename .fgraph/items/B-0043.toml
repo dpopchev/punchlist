@@ -60,3 +60,13 @@ about = [
     "account",
     "login",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0043 handed B-0043 back on 2026-12-30 with its two Tasks completed at two commits, fc360f1 and 34ddc3a, by the identity of the developer with no attribution line, and it landed at 2ad8c73. Checked by the coordinator before the landing: the log of the branch against the Tasks; the diff of the account module and of the unit tests of the logout read whole, the decision of a token already invalid now reading the name of the error with the status 400, two comments reworded, no printed line and no other line of the module changed; a trial merge with main with no conflict. The lane saw the two new tests fail with the marks removed and the fix not made, 2 failed and 26 passed, printing the line that the account is disconnected and the status 0, and pass after it, 28 passed; make check landing passed with 5530 tests in the gate of its last commit, run through the command of fgraph with invented user folders. The start of the second Task warned that its check already passed, the two marks of the guard hiding the red, as the brief said it would. The real punch logout and punch login were not run. The lane proposed no term and edited no file its briefs do not name."
+noted = 2026-12-30 09:28:54+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
