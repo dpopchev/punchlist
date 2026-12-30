@@ -1,5 +1,5 @@
 id = "S-0041"
-state = "backlog"
+state = "started"
 title = "punch pull refuses to replace a store never pulled that holds a change made here, until the option force is given"
 description = "Filed during S-0029 by the coordinator on 2026-12-27 from the report of the drafter sonnet-s0029: in a store never pulled, which holds no base, a task added counted 0 and a task list added counted 1, so the first pull refused for the one and replaced everything with no word for the other, while the README said that a store never pulled is replaced with no question. The Then first written took the side of the README. The developer chose the other way on 2026-12-29: every change made in a store never pulled counts, so the first pull refuses until the option force is given, which protects the task lists and tasks of someone who worked on this machine before the first login and fits a program that is local first. Its drafter says first, by a run on main as it is now, what a pull does today for each kind of change, since S-0050 changed the pull since this was filed, and what the README and the docstrings say of it. Left out: a merge of a store never pulled with the account, which would keep what was made here beside what Google holds; the push; and any change of what a pull does with a store that was pulled."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-27 06:34:39+00:00
+started = 2026-12-30 05:01:57+00:00
+agent = "sonnet-s0041"
 depends_on = [
     "S-0029",
 ]
