@@ -1,0 +1,17 @@
+id = "B-0049"
+state = "backlog"
+title = "punch push sends the move of a subtask to another task before the move that makes its former parent a subtask"
+description = "Seen by the drafter sonnet-b0033 on 2026-12-30 with the real command against the stand-in, on main at 3347445, the changes made through the functions of the store that the view calls and not by keys. No deletion is part of it, so the order drafted for B-0033 does not cover it: the two moves stand at the same depth, where the position alone orders them, and positions under two parents do not say which must go first. A second form with one parent was seen too: Alpha, and Bravo with Bravo Sub; Bravo Sub made top level, moved up once and made a subtask of Alpha; Bravo made a subtask of Alpha and moved up. The answer 400 Not Moved is the stand-in's own; the reference of Google does not say what Google answers (B-0033#1). Left out: the deletion of a subtask before the move of its parent, which is B-0033."
+about = [
+    "push",
+    "change",
+]
+complexity = "medium"
+created = 2026-12-30 21:58:56+00:00
+filed_during = "B-0033"
+
+[criterion]
+observed = "punch push prints the lines of the changes, then a line that begins Push stopped and names HTTP 400: Not Moved for the task made a subtask, and ends with the exit status 1; the next punch push prints the same and ends the same"
+expected = "punch push sends every move in an order Google takes, the move of the subtask out of its parent before the move that makes that parent a subtask, ends with the exit status 0, and punch status then prints No change since the last pull."
+steps = "In words, since the state needs the stand-in for Google that the functional tests of the push hold and no command of the program builds: pull a store of one task list that holds Alpha, Xray with one subtask Xray Sub, and Bravo with one subtask Bravo Sub; in the view make Bravo Sub a top-level task, move it up twice and make it a subtask, so that it stands under Alpha; make Bravo a subtask, so that it stands under Xray; run punch push against the stand-in, twice."
+seen_on = "3347445"
