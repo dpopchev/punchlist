@@ -16,6 +16,11 @@ agent = "sonnet-u0023"
 commit = "44fe900"
 filed_during = "S-0054"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0023 on 2026-12-30 with the real command of a clone of main at 44fe900 and of its parent cdb8e4e, the token address of the invented client file and the address of the tasks both on the loopback and checked before each case; the two kept outputs, 78 lines each, were read whole by the coordinator and are equal line for line. For punch push --dry-run and for punch pull alike, over a store pulled from the stand-in with one change made here: no token file printed \"No login is stored. Run punch login first.\", exit 1, no request; no client file printed the line that the client file is missing or unusable, exit 1, no request, the token file unchanged; a renewal refused printed the line that the login is needed again and the four lines of when Google refuses, exit 1, the one request of the renewal, the token file removed; an expired token renewed gave exit 0, the renewal then the two reads, the token file rewritten, the dry run printing its one line of the change and the pull \"Nothing new at Google since the last pull; 1 change made on this machine is kept.\"; a token still valid gave the same lines, exit 0, the two reads, the token file unchanged. The store file kept its checksum in every run, no request left the loopback, no Traceback. make check at 44fe900 ended with 5477 passed and all checks passed. One home: the pull module and the push module import from the token module the two calls of the step and call each once, and neither holds the old lines, the names they used or the texts that moved. Limits: at the parent the renewal was answered by a local server of the harness, since the stand-in answers it only from this landing on; the renewal that fails with a cause was not among the cases and is held by the unit tests; nothing was run against the real Google."
+on = 2026-12-30 08:05:34+00:00
+
 [criterion]
 given = "a store pulled from an account, a stored token that has expired, a client file, and a stand-in for Google on the loopback"
 when = "punch push --dry-run runs"
