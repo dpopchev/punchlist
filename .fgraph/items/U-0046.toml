@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "U-0031"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0046 on 2026-12-30 in a clone pinned at c44c1a5 after make sync, with the real command against the stand-in for Google on 127.0.0.1, the three addresses printed and on the loopback before the first run, an invented token and client, and a store built by the helpers of the functional tests with the task Alpha moved below Bravo. punch push printed \"~ Alpha (Errands)\", \"~ Bravo (Errands)\" and \"Sent 1 change to Google.\", exit 0, nothing on the error stream; the stand-in recorded two reads and one write, the move of Alpha after Bravo. punch status then printed \"No change since the last pull.\", exit 0. The docstring of the module of the store, printed from the clone, reads \"a push writes the base entry of each task it sent, made or moved and takes away that of each task it deleted\". The test of the docstring passed, 1 passed, and the functional tests of the moves of a push passed, 34 passed. Read by the coordinator: the kept output of the push and the status with the recorded requests, and the kept docstring. Noted beside the criterion and no part of it: the push lists the neighbour Bravo as changed though it sends nothing for it, which is the fault already kept as an open follow-up of F-0005, a move that marks the task it changed places with. Limit: the move was made through the function of the store, not by a key in the view, and nothing ran against Google itself; the whole suite was not run again, the landing gate having run it at the merge."
+on = 2026-12-30 21:54:13+00:00
+
 [criterion]
 given = "a store pulled from an account, with a task moved here, and a stand-in for Google on this machine"
 when = "punch push runs"
