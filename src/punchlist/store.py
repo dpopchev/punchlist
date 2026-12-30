@@ -5,8 +5,8 @@ date, the making of a task a subtask or a top-level task again, the adding and t
 task, and the adding and the removing of a task list; a pull writes its base, whole where it
 replaces the store and for what it takes of Google where it merges the changes of both sides,
 keeping the task lists removed here that Google still holds, and a push writes the base entry of
-each task it sent or made and takes away that of each task it deleted, the base title of each task
-list it made or renamed, and forgets each task list removed that it deleted.
+each task it sent, made or moved and takes away that of each task it deleted, the base title of
+each task list it made or renamed, and forgets each task list removed that it deleted.
 """
 
 import json
