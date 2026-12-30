@@ -22,13 +22,14 @@ then = "it ends with all checks passed and as many tests as before, the function
 
 [[tasks]]
 id = "T-0380"
-state = "backlog"
+state = "started"
 title = "Serve the functional tests of the status from the shared stand-in"
 description = "The functional test module of the status drops its own server class, its request handler and the function that serves them, and serves the account from the stand-in that the functional tests of the push share, which records each request; its fixtures, and its check that the server saw no request, read that record. Every test stays, with its name and its one assert, so the module collects as many tests as before and each still runs the real command against the loopback alone. The stand-in itself is not changed here.\nFiles it changes:\ntests/functional/test_status.py\nRead only: tests/functional/google_standin.py, tests/functional/test_push.py\nOut of bounds: the stand-in, the status module, the other functional tests and the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_status.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_status.py, the functional tests of the status holding no server of their own"
 created = 2026-12-30 15:18:09+00:00
+started = 2026-12-30 15:19:04+00:00
 
 [[tasks]]
 id = "T-0381"
