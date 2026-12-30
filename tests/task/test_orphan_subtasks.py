@@ -1,7 +1,7 @@
 """The subtasks of a task that is not shown: where they stand, and the moves among them.
 
 Invented tasks whose title is their id; the positions are text, as Google gives them. The
-subtasks of a parent a, b or c are positions among the subtasks of that parent, which say nothing
+subtasks of a parent p or q are positions among the subtasks of that parent, which say nothing
 against the position of a top-level task.
 """
 
