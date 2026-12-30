@@ -13,6 +13,7 @@ import json
 import os
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
+from contextlib import suppress
 from dataclasses import dataclass, replace
 from enum import Enum
 from functools import partial
@@ -1226,13 +1227,21 @@ def _stage(staged: Path, text: str) -> None:
     store_from_text(read_text_file(staged))
 
 
+def _remove_staged(staged: Path) -> None:
+    """Remove the staged file where one is; an error of the removal is not raised, so the error
+    of the write that failed is the one its caller gets.
+    """
+    with suppress(OSError):
+        staged.unlink(missing_ok=True)
+
+
 def write_store_text(path: Path, text: str) -> None:
     """Write the text at `path` with the mode 0600, all or nothing.
 
     The text goes to a sibling file, is read back and validated as a store, and only then
-    replaces `path` in one move. On any failure the staged file is removed and the error
-    raised again, StoreError for text that is no store and OSError otherwise; the file at
-    `path` is then as it was.
+    replaces `path` in one move. On any failure the staged file is removed where it can be, and
+    the error of the failed write is raised again, StoreError for text that is no store and
+    OSError otherwise; the file at `path` is then as it was.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     staged = path.with_name(path.name + ".tmp")
@@ -1240,5 +1249,5 @@ def write_store_text(path: Path, text: str) -> None:
         _stage(staged, text)
         staged.replace(path)
     except BaseException:
-        staged.unlink(missing_ok=True)
+        _remove_staged(staged)
         raise

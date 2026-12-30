@@ -37,19 +37,12 @@ class TestAFolderAtTheStagedName:
             write_store_text(tmp_path / "store.json", store_to_text(_STORE))
         assert raised.value.filename == str(tmp_path / "store.json.tmp")
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason="the removal of the staged file raises while the write's error is handled",
-    )
     def test_the_writer_raises_its_error_with_no_other_handled(self, tmp_path: Path) -> None:
         (tmp_path / "store.json.tmp").mkdir()
         with pytest.raises(IsADirectoryError) as raised:
             write_store_text(tmp_path / "store.json", store_to_text(_STORE))
         assert raised.value.__context__ is None
 
-    @pytest.mark.xfail(
-        strict=True, reason="the save of the store passes on the removal's error the same way"
-    )
     def test_a_save_of_the_store_raises_its_error_with_no_other_handled(
         self, tmp_path: Path
     ) -> None:
@@ -58,9 +51,6 @@ class TestAFolderAtTheStagedName:
             save_store(tmp_path / "store.json", _STORE, write_text=write_store_text)
         assert raised.value.__context__ is None
 
-    @pytest.mark.xfail(
-        strict=True, reason="the kept reading passes on the removal's error the same way"
-    )
     def test_a_kept_reading_raises_its_error_with_no_other_handled(self, tmp_path: Path) -> None:
         (tmp_path / "store.google.json.tmp").mkdir()
         with pytest.raises(IsADirectoryError) as raised:
