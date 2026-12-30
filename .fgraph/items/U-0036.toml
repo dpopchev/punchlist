@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "U-0025"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0036 on 2026-12-30 in a clone of main at 652dfb9, after make sync, with every user folder invented; the three kept files were read whole by the coordinator. make check: \"5561 passed in 249.20s\", \"[DONE] tests passed\", \"[DONE] all checks passed\", exit 0. As many tests as before: 5561 collected at 652dfb9 and 5561 at its first parent fa61292. The test file of the status holds no BaseHTTPRequestHandler and no ThreadingHTTPServer and imports Google and serving from the shared stand-in at its line 18; the stand-in holds no word renumber. Limit: nothing here was run against Google, and no test now covers a Google that renumbers siblings after a write, which the README says it may (U-0036#2)."
+on = 2026-12-30 16:43:08+00:00
+
 [criterion]
 given = "a clone of main after make sync, with U-0025 landed"
 when = "make check runs"
