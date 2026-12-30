@@ -43,3 +43,13 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A fifth and a sixth test failed once under load on 2026-12-30 and passed alone. The drafter haiku-b0031, in a full run of 917 seconds beside other runs, saw tests/functional/test_pull_deleted_list_changed.py::TestTheConflictInTheView::test_m_leaves_a_push_that_deletes_the_task_list fail with an empty list of requests where one deletion was expected; its file alone gave 39 passed. The lane haiku-s0060 saw tests/functional/test_install.py::TestUninstall::test_with_nothing_installed_it_says_so fail once in its gate, noted on B-0036. A full run took from 375 to 917 seconds that day where it takes about 250 on a quiet machine. Three gate or draft runs were repeated for such a test in one day, so the item pays early in the order of the Backlog."
+noted = 2026-12-30 20:04:40+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
