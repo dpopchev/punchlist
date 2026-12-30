@@ -27,3 +27,17 @@ about = [
     "conflict",
     "pull",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A value of a conflict that is too long for its row is wrapped in the lines a pull prints: it goes on under its first row, broken at the last space that fits, each further row with the mark, the name of the field and the side left blank, every row counted in terminal cells and at most 80 columns wide, so the whole of both versions is printed and a difference is in view wherever it lies. Why: two long values that share their beginning printed alike when each row was cut at 80 columns (B-0032), and a conflict is the one place where both versions must be read whole. It replaces, for the rows of a value alone, the sentence of S-0051#4 that every row is cut at 80 columns with the mark of a cut; the rest of the printed form that S-0051#3 decides stays, the header of a block keeps its cut, which B-0040 holds, and the line of the count is not cut. Its cost is taller blocks, some forty rows per side for notes of 2000 characters. Not taken: one row per side cut in the middle, which hides a difference between the start and the end in view; one row cut from the start, which hides a difference near the start; leaving the rows cut. Decided by the developer on 2026-12-30 with the word wrap, to the three options the coordinator showed."
+noted = 2026-12-30 09:14:46+00:00
+mark = "standing"
+side = "project"
+about = [
+    "conflict",
+    "pull",
+]
+governs = [
+    "src/punchlist/conflict.py",
+]
