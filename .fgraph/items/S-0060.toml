@@ -68,3 +68,13 @@ side = "project"
 about = [
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-s0060 handed S-0060 back on 2026-12-30 with its two Tasks completed at two commits, 4275682 and 8654ffb, by the identity of the developer and with no attribution line, and it landed at 31d0ab1. Checked by the coordinator before the landing: the log of the branch, the whole diff of the module of the app of the view, of the README and of the test of the README, and a merge with main that met no conflict; the 160 lines of the new functional tests were not read. The source change is one class attribute of the app that switches the command palette of the library off, with one comment line; the README holds the corrected sentence of the panel and the new paragraph on Ctrl+q and Ctrl+p as drafted. The lane saw the check of T-0388 fail first, 7 failed and 11 passed, then 18 passed; its gate passed with 5613 tests at its second run, the first having failed once in a test of make uninstall under load, noted on B-0036. The start of T-0388 warned that its check already passed, the tests of the guard counting as passed under their marks; the completion took the commit."
+noted = 2026-12-30 19:01:05+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
