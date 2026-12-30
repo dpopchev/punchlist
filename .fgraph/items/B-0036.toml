@@ -57,3 +57,13 @@ text = "The observed of B-0036 holds on main at 75084d3, both of its faces have 
 noted = 2026-12-30 20:51:45+00:00
 mark = "open"
 side = "project"
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0036 handed B-0036 back on 2026-12-30 with its two Tasks completed at two commits, 3eb3af6 and cc828db, by the identity of the developer and with no attribution line, and it landed at 2d4216a. Checked by the coordinator before the landing: the log of the branch, the whole diff of the wheel layer of the make tree and of the new test file, and a merge with main that met no conflict. The change is one line of the recipe of the uninstall: the captured tool list is read through a here-string in place of a printf piped into the reader; no line it prints changed. The three tests run make uninstall with the tool command replaced by a stand-in script of the test, given through the make variable on the command line, over a list of twenty thousand lines; no real tool folder is read. The lane saw the new test fail before the change, 1 failed and 2 passed, the recipe having taken the branch of nothing installed, then 3 passed; its gate passed with 5634 tests at its first run. The lane completed its first Task through the tool of the session in place of the command line, so that one check ran in the temporary folder of the session; nothing else differed. The landing was held for a release tag of the developer for about half an hour and made when none came, as the coordinator had told him."
+noted = 2026-12-30 21:44:19+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
