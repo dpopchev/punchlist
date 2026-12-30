@@ -97,3 +97,17 @@ about = [
     "change",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0028 handed B-0028 back on 2026-12-30 with its five Tasks completed at five commits, 519c87e, 6d5eca9, 9cfde7c, 7868513 and 1746d6a, by the identity of the developer with no attribution line, and it landed at b7a39bb; the coordinator checked each Task against its commit, read the whole diff of the three source files and no test, and saw the trial merge into main give no conflict. The landing printed no governed line. What the lane reported and the coordinator did not run again: each Task red then green, the guard with 26 failing on their assert once its mark was lifted; ruff, the format check and pyright clean; make check landing passing with 5407 tests. Its run of the real command against the stand-in for the steps of the Bug: the pull printed the block of the task list deleted on this machine and changed at Google with the row of the task marked with the tilde, exit 1, three reads; the push was refused, exit 1, no write; settled with the option mine the push sent one DELETE of the task list and the status then listed no change; settled with the option theirs the task list came back, the push sent nothing and the stand-in still held it. Where the lane left the draft: five more functional tests, of the push after each way of settling; a test of two tasks that swap titles counting 2; tests of the rows for a changed parent and for a task added beside one deleted; the write-back of a whole old store compared byte for byte; the readme saying which changes a task list deleted by the first release still shows and that a task retitled there counts 2; and one sentence of the readme in the section on the push that the work made false, that the store keeps no id of the tasks of such a task list, reworded. Found and filed in the same turn: the line of a pull that stored one task list and one task names them in the plural (B-0042). For the developer to review: nothing beyond the choices B-0028#1 lists. A slip of the lane: one redirect of a log into its worktree, refused by the guard before anything ran. The word it proposes, no term: base, as B-0028#1 gives it."
+noted = 2026-12-30 00:13:44+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "push",
+    "conflict",
+    "change",
+    "store",
+]
