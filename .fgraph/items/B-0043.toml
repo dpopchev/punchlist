@@ -1,0 +1,21 @@
+id = "B-0043"
+state = "backlog"
+title = "punch logout treats a refusal of the revocation as a token already invalid only when the answer names that error"
+description = "Filed during U-0034 by the coordinator on 2026-12-30 from the report of its drafter haiku-u0034, which showed it by a call of the function with a stand-in and kept its probe beside the checkout in the scratch folder, under kept, U-0034-by-task; the coordinator did not repeat the call. The cause the drafter read: the logout tells a token already invalid by a search of the whole text of the error for one word, the fault U-0034 mends for the renewal. It waits for U-0034, which makes the error of the HTTP module carry the name of the error the answer gives, so this fix decides by that name. Its drafter confirms the observed first with a failing test. Left out: any change of the lines the logout prints, and of what a logout does when the revocation succeeds."
+about = [
+    "token",
+    "account",
+    "login",
+]
+complexity = "low"
+created = 2026-12-30 08:26:07+00:00
+depends_on = [
+    "U-0034",
+]
+filed_during = "U-0034"
+
+[criterion]
+observed = "a revocation that Google refuses with the status 400 and an error other than invalid_token, whose description only holds the word invalid_token, is taken as a token already invalid: the logout prints \"The account is disconnected.\", removes the token file and ends with the exit status 0"
+expected = "such an answer is told as a revocation that failed, as any other refusal is today, with the line that the access could not be revoked at Google; an answer that names the error invalid_token is taken as a token already invalid, as today"
+steps = "The steps cannot be written as commands from an empty repository: the logout sends its revocation to the fixed address of Google, and no command of punch makes an answer of that address. In words: call the function of the account module that disconnects an account with a stored token and a stand-in for the posting of a form that raises the error of the HTTP module with the status 400 and a body that names the error invalid_client and holds the word invalid_token in its description; read the lines it prints, its status, and whether the token file is still there."
+seen_on = "5b105f7"
