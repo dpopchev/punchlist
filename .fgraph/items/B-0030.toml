@@ -33,12 +33,13 @@ commit = "2e090d77c5aaf11c499db77af674623acae8d2df"
 
 [[tasks]]
 id = "T-0391"
-state = "backlog"
+state = "started"
 title = "Draw the detail the focus has left from its first row"
 description = "The module of the view gains a pure function that gives the row the window of a column follows: the selected row, except for the detail while the focus is not on it, where it is the first row, so that a detail the focus has left is drawn from its title. The module of the app of the view uses it for the window of every column. With the focus on the detail nothing changes: the window follows the field selected, and the scroll keys act as today; the columns of the task lists and of the tasks are drawn as today. The unit tests of the fields of the detail gain the tests of that function, written first and seen failing. The two functional tests of the earlier Task lose their strict marks, and the test of the scroll of the detail that expected the notes as the first row after h now expects the title. The readme changes in its paragraph on the scroll of the detail, with the test of the readme that reads it: the sentence that the field selected stays in view now opens with the words that say it holds while the focus is on the detail, and the clause on h now says that h leaves the detail, which is then drawn from its first row, its title, as it is before the focus first moves onto it; the words of that paragraph on a key with no action and on x and J stay as they are.\nFiles it changes:\n./README.md\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\ntests/functional/test_detail_left_by_focus.py\ntests/functional/test_scroll_detail.py\ntests/package/test_readme_scroll_detail.py\ntests/view/test_detail_fields.py\nOut of bounds: the keys, the scroll keys themselves, the windows of the task lists and of the tasks, the demo and its tour, the saving, and the other tests of the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_detail_left_by_focus.py tests/functional/test_scroll_detail.py tests/view/test_detail_fields.py tests/package/test_readme_scroll_detail.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view.py, the function that gives the row the window of a column follows, the first row for a detail the focus is not on"
 created = 2026-12-30 19:37:41+00:00
+started = 2026-12-30 19:41:07+00:00
 
 [[knowledge]]
 kind = "decision"
