@@ -31,21 +31,23 @@ SendJson = Callable[[WriteMethod, str, str, Mapping[str, object]], Mapping[str, 
 
 class HttpError(RuntimeError):
     """An answer outside 2xx, or none, or a 2xx body that is not JSON; it holds the status and
-    the error text, no secret."""
+    the error text, no secret. Its text starts with the status only where Google sent one, so a
+    request that reaches no server, or a 2xx body that is not JSON, gives its cause alone."""
 
-    def __init__(self, status: int, text: str) -> None:
-        super().__init__(f"HTTP {status}: {text}" if text.strip() else f"HTTP {status}")
+    def __init__(self, status: int, text: str, *, with_status: bool = True) -> None:
+        shown = f"HTTP {status}: {text}" if text.strip() else f"HTTP {status}"
+        super().__init__(shown if with_status else text)
         self.status = status
 
 
 def _object_of(body: bytes, status: int) -> dict[str, object]:
-    """Parse the body of a 2xx answer as a JSON object, or raise HttpError with its status."""
+    """Parse the body of a 2xx answer as a JSON object, or raise HttpError with the cause alone."""
     try:
         parsed = json.loads(body)
     except ValueError:
-        raise HttpError(status, "the answer is not JSON") from None
+        raise HttpError(status, "the answer is not JSON", with_status=False) from None
     if not isinstance(parsed, dict):
-        raise HttpError(0, "the answer is not a JSON object")
+        raise HttpError(0, "the answer is not a JSON object", with_status=False)
     return parsed
 
 
@@ -73,7 +75,7 @@ def _json_of(request: urllib.request.Request) -> dict[str, object]:
     except urllib.error.HTTPError as error:
         raise HttpError(error.code, _cause_of(error.read())) from None
     except urllib.error.URLError as error:
-        raise HttpError(0, str(error.reason)) from None
+        raise HttpError(0, str(error.reason), with_status=False) from None
     if not body.strip():
         return {}
     return _object_of(body, status)
