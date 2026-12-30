@@ -119,6 +119,7 @@ about = [
 kind = "deviation"
 text = "T-0223 gains tests of the README in the functional tests of the status. Why: its check as filed runs the functional tests alone, and those pass on the commit before it once their mark is gone, since the command exists from T-0222; so the check did not observe the expected output of the Task, the section of the README, and fgraph complete refused the Task at e00e2f1 for a check that exits 0 before its first work commit. The check itself is not changed, and the work of e00e2f1 stays. Not taken: a change of the check of a started Task, which is a halt for the developer; marking the Task a guard, which fgraph takes in Backlog alone; completing it with no red. The slip is the coordinator's, who filed the check on 2026-12-28 from the draft without seeing that it named no test of the README."
 noted = 2026-12-28 13:45:59+00:00
+side = "process"
 
 [[knowledge]]
 kind = "finding"
