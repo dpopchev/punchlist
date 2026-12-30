@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "S-0050"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0033 on 2026-12-30 in a clone of main at 6f42ecf after make sync, its two kept files read by the coordinator. The docstring of the removal of a task list in the store module, printed from the clone, says \"so punch status lists it and each task of it\", \"a pull that merges keeps it removed while Google holds it as the store keeps it, and a push deletes it at Google and forgets it\", and no longer holds \"so the guard of the pull counts it\". The landing changed, under the source and the tests, the store module by 7 lines and the new test module of 35 lines alone. make check: 5412 passed in 516.61s, all checks passed, exit 0, no Traceback, one run with no rerun. Limit: the criterion is of a text, so the run reads it and does not prove what the pull, the status and the push do, which their own items hold."
+on = 2026-12-30 06:06:33+00:00
+
 [criterion]
 given = "a clone of main after make sync, with S-0050 landed"
 when = "make check runs"
