@@ -29,3 +29,19 @@ about = [
     "push",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of U-0023 is complete and its four Tasks were filed from it, built and run in a clone of main at 05ea4e2 by the drafter sonnet-u0023 on 2026-12-30, which finished what the drafter haiku-u0023 began, and agreed by the coordinator for the review of the developer; the item starts once B-0026 has landed, both changing the pull module. The premise holds: the pull module and the push module each hold the same 31 lines that read the stored token and the client file and renew the token with its lines. The shared step is two calls in the token module, since both commands check the held store between the read and the renewal and renewing first would send a request where a command refuses today. Order of the Tasks: first a guard, a functional test of an expired token for the pull and for the dry run of the push against the stand-in, whose token address is the loopback one of the invented client file, the stand-in gaining an answer to the renewal and one switch that refuses it; then the step with its unit tests, seen failing first; then the pull and the push routed through it, each a guard, every line and every request being the same by design. Proof by runs of the real commands on main and with all four patches, five cases each for the pull and the dry run of the push: no token (exit 1, no request), no client file (exit 1, no request), a renewal refused (exit 1, the one request of the renewal, the token file removed), a token renewed (exit 0, the renewal then the two reads, the token file rewritten), a token still valid (exit 0, the two reads); the two outputs are identical and the store file was unchanged in every run. make check landing passed with all patches, 5470 tests where main has 5444. Measure: the token module from 189 to 256 lines, the pull module from 405 to 383, the push module from 887 to 864, the three together 22 lines longer, each caller holding 14 lines for the step where it held 31. Limits the draft names: the dry run of a push renews only when the store holds a change made here, which the Given does not say, so the test store holds one; that the step stands in one home is read in the diff and shown by no command. Choice of the coordinator: the value that holds the stored token and the client is not named by the bare word login, which in the record is the flow through the browser. Smells read and left: the login module and the logout repeat the reads and are left out by the item; the docstring of the stand-in says it serves the tests of the push alone. Words with no term, none added: renewal, stand-in. The four patches and the two run outputs are kept beside the checkout in the scratch folder, under kept, U-0023-by-task, final."
+noted = 2026-12-30 06:57:08+00:00
+mark = "open"
+side = "project"
+about = [
+    "login",
+    "token",
+    "push",
+    "pull",
+]
+supersedes = [
+    "U-0023#1",
+]
