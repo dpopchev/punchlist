@@ -23,3 +23,13 @@ side = "project"
 about = [
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A full run of the suite under load on 2026-12-30 printed one warning of an exception pytest could not raise, a keyboard interrupt inside the closing of an event loop, near its end, with all 5477 tests passed. Seen by the lane sonnet-u0023 in the gate of its last commit on the branch of U-0023, while another lane ran the suite on the same machine; the test that caused it was not looked for, and the coordinator did not see the line itself. It may share its cause with the tests that fail only under load, which this item holds, or be a view test that ends its app late; the drafter of this item looks for it."
+noted = 2026-12-30 07:47:09+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
