@@ -33,8 +33,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-_TODAY = pytest.mark.xfail(strict=True, reason="B-0029: the task moved to follow is not placed")
-
 
 def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
     """An invented task, its position as wide as the ones Google gives."""
@@ -259,11 +257,9 @@ class TestAPushStoppedBetweenTheMoveOfATaskAndTheMoveOfTheTaskBelowIt:
     ) -> None:
         assert item.status_between.stdout == "~ Alpha one (Errands)\n~ Bravo (Errands)\n"
 
-    @_TODAY
     def test_the_view_still_draws_the_task_moved_below_the_task_moved(self, item: _Run) -> None:
         assert item.drawn_between == _ONE_DRAWN
 
-    @_TODAY
     def test_the_push_run_again_names_the_task_moved_as_the_sibling_the_move_follows(
         self, item: _Run
     ) -> None:
@@ -277,7 +273,6 @@ class TestAPushStoppedBetweenTheMoveOfATaskAndTheMoveOfTheTaskBelowIt:
     def test_the_push_run_again_ends_with_the_status_zero(self, item: _Run) -> None:
         assert item.again.returncode == 0
 
-    @_TODAY
     def test_google_then_holds_the_tasks_where_the_view_drew_them(self, item: _Run) -> None:
         assert item.google.titles_under("l1", None) == _ONE_DRAWN
 
@@ -286,19 +281,16 @@ class TestAPushStoppedBetweenTheMoveOfATaskAndTheMoveOfTheTaskBelowIt:
 
 
 class TestAPullThatMergesBetweenTheStopAndTheNextPush:
-    @_TODAY
     def test_the_view_still_draws_the_task_moved_below_the_task_moved(
         self, pulled_between: _Run
     ) -> None:
         assert pulled_between.drawn_between == _ONE_DRAWN
 
-    @_TODAY
     def test_the_push_run_again_names_the_task_moved_as_the_sibling_the_move_follows(
         self, pulled_between: _Run
     ) -> None:
         assert pulled_between.queries_of_the_second_push() == [{"previous": ["a"]}]
 
-    @_TODAY
     def test_google_then_holds_the_tasks_where_the_view_drew_them(
         self, pulled_between: _Run
     ) -> None:
@@ -306,11 +298,9 @@ class TestAPullThatMergesBetweenTheStopAndTheNextPush:
 
 
 class TestAPushStoppedWithATaskAddedBelowTheTaskMovedToFollow:
-    @_TODAY
     def test_the_view_still_draws_all_three_in_order(self, added_below: _Run) -> None:
         assert added_below.drawn_between == ["Bravo", "Alpha", "Alpha one", "Golf", "Charlie"]
 
-    @_TODAY
     def test_the_push_run_again_makes_each_right_after_the_one_above_it(
         self, added_below: _Run
     ) -> None:
@@ -319,7 +309,6 @@ class TestAPushStoppedWithATaskAddedBelowTheTaskMovedToFollow:
             {"previous": ["a1"]},
         ]
 
-    @_TODAY
     def test_google_then_holds_the_tasks_where_the_view_drew_them(self, added_below: _Run) -> None:
         assert added_below.google.titles_under("l1", None) == [
             "Bravo",
@@ -331,11 +320,9 @@ class TestAPushStoppedWithATaskAddedBelowTheTaskMovedToFollow:
 
 
 class TestAPushStoppedAfterTheMoveOfATaskWithTwoTasksMovedInARowBelowIt:
-    @_TODAY
     def test_the_view_still_draws_them_in_order(self, two_followers: _Run) -> None:
         assert two_followers.drawn_between == _TWO_DRAWN
 
-    @_TODAY
     def test_the_push_run_again_moves_each_right_after_the_one_above_it(
         self, two_followers: _Run
     ) -> None:
@@ -344,7 +331,6 @@ class TestAPushStoppedAfterTheMoveOfATaskWithTwoTasksMovedInARowBelowIt:
             {"previous": ["a1"]},
         ]
 
-    @_TODAY
     def test_google_then_holds_them_in_order(self, two_followers: _Run) -> None:
         assert two_followers.google.titles_under("l1", None) == _TWO_DRAWN
 
@@ -353,33 +339,27 @@ class TestAPushStoppedAfterTheMoveOfATaskWithTwoTasksMovedInARowBelowIt:
 
 
 class TestAPushStoppedAfterTheFirstOfTwoTasksMovedBelowATaskMoved:
-    @_TODAY
     def test_the_view_still_draws_the_second_below_the_first(self, one_follower_left: _Run) -> None:
         assert one_follower_left.drawn_between == _TWO_DRAWN
 
-    @_TODAY
     def test_the_push_run_again_names_the_first_as_the_sibling_the_second_follows(
         self, one_follower_left: _Run
     ) -> None:
         assert one_follower_left.queries_of_the_second_push() == [{"previous": ["a1"]}]
 
-    @_TODAY
     def test_google_then_holds_them_in_order(self, one_follower_left: _Run) -> None:
         assert one_follower_left.google.titles_under("l1", None) == _TWO_DRAWN
 
 
 class TestAPushStoppedBeforeTheMoveOfATaskThatKeptItsParent:
-    @_TODAY
     def test_the_view_still_draws_the_tasks_in_order(self, by_position: _Run) -> None:
         assert by_position.drawn_between == ["Bravo", "Delta", "Alpha", "Charlie"]
 
-    @_TODAY
     def test_the_push_run_again_names_the_task_moved_as_the_sibling_the_move_follows(
         self, by_position: _Run
     ) -> None:
         assert by_position.queries_of_the_second_push() == [{"previous": ["a"]}]
 
-    @_TODAY
     def test_google_then_holds_the_tasks_where_the_view_drew_them(self, by_position: _Run) -> None:
         assert by_position.google.titles_under("l1", None) == [
             "Bravo",
