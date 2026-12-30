@@ -24,40 +24,52 @@ then = "it stores nothing, says in one line that the store holds a change made o
 
 [[tasks]]
 id = "T-0354"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the pull over a store never pulled"
 description = "Add the criterion of the item as functional tests of the pull, one assert each: the demo of a first run changed the way the view changes it, by a task added, a task marked done, a task deleted and a task list added, then the pull with and without the option force, and the demo left alone and an empty store, which are replaced with no question. The tests that fail today, a task added, marked done or deleted not refused and the line not naming the missing pull, stand under one strict mark of an expected failure, so the file passes on main.\nFiles it changes:\ntests/functional/test_pull_never_pulled.py\nRead only: src/punchlist/pull.py, src/punchlist/store.py, src/punchlist/demo.py, src/punchlist/token.py\nOut of bounds: every source module, the format of the store file, the module of the conflicts and its tests, and the other functional tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_never_pulled.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_pull_never_pulled.py, the functional tests of the criterion, those that fail today under one strict mark of an expected failure"
 created = 2026-12-30 05:01:28+00:00
+started = 2026-12-30 05:03:22+00:00
+completed = 2026-12-30 05:04:07+00:00
+commit = "4ca136aaf07ba66ffe9679885821acf19c56d48f"
 
 [[tasks]]
 id = "T-0355"
-state = "backlog"
+state = "completed"
 title = "Count the changes of a store never pulled against the demo"
 description = "The pull module counts the changes of a store that holds no pull and holds a task list of the demo against that demo: a task added, marked done or deleted there, and a task list added, renamed or deleted there, each count. A store with no task list of the demo keeps the count it had, so an untouched store built by code with no base is still replaced with no question. The line of the refusal keeps its words in this Task. The unit tests of the refusal get the cases of the demo, one assert each, and their changed store is built on the demo. The lint and the type check pass at this commit, the order of the imports included.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_refuses.py\nRead only: src/punchlist/demo.py, src/punchlist/store.py, src/punchlist/task.py\nOut of bounds: the store module and the task module, so no format of the store file changes; the words of the line; the status and the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_refuses.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the count of the changes of a store that holds no pull, taken against the demo of a first run"
 created = 2026-12-30 05:01:36+00:00
+started = 2026-12-30 05:04:07+00:00
+completed = 2026-12-30 05:17:10+00:00
+commit = "0100e064489f5133cb08483a7c8ac3b5482d0a4a"
 
 [[tasks]]
 id = "T-0356"
-state = "backlog"
+state = "completed"
 title = "Name the missing pull in the line that refuses the pull"
 description = "The line with which the pull refuses to replace a store never pulled says that the store holds no pull to merge against, in place of the words since the last pull: \"Nothing pulled: 1 change made on this machine would be replaced, and the store holds no pull to merge against. Run punch pull --force to pull anyway.\", the count and its noun following the number of changes. The sentence of the README that quotes the line changes with it, since a test of the README reads it. The unit tests and the two functional modules that quote the line take the new words, and one unit test is added that the line names the missing pull.\nFiles it changes:\nsrc/punchlist/pull.py\n./README.md\ntests/pull/test_refuses.py\ntests/pull/test_takes_a_side.py\ntests/functional/test_pull_merges.py\nRead only: src/punchlist/store.py\nOut of bounds: every other line the pull prints, the status, the format of the store file, and the module of the conflicts and its tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_refuses.py tests/pull/test_takes_a_side.py tests/functional/test_pull_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the line of the refusal that says the store holds no pull to merge against"
 created = 2026-12-30 05:01:45+00:00
+started = 2026-12-30 05:17:10+00:00
+completed = 2026-12-30 05:33:36+00:00
+commit = "37fdd1d140c8ac86c7c6c587952c6aa86be7a3e1"
 
 [[tasks]]
 id = "T-0357"
-state = "backlog"
+state = "completed"
 title = "Remove the mark of the expected failure and document the refusal of a changed demo"
 description = "Remove the strict mark of an expected failure from the functional tests of the criterion, which pass once the count and the line are in. Add to the README the sentence that a task added, marked done or deleted in the demo of a first run, and a task list added, renamed or deleted there, makes the first pull refuse with the line the README quotes, and a new module of README tests that reads each of those words, one assert each. Bring the docstring of the entry module that says which store never pulled is refused in line with the new rule, a task added there being refused too. As the last Task of the item it names the files of the Tasks before it, so a failure of the gate in one of them is fixed and committed here.\nFiles it changes:\n./README.md\ntests/functional/test_pull_never_pulled.py\ntests/package/test_readme_never_pulled.py\nsrc/punchlist/cli.py\nsrc/punchlist/pull.py\ntests/pull/test_refuses.py\ntests/pull/test_takes_a_side.py\ntests/functional/test_pull_merges.py\nRead only: src/punchlist/demo.py, src/punchlist/store.py\nOut of bounds: the format of the store file, the words the status prints, and the module of the conflicts and its tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_never_pulled.py tests/package/test_readme_never_pulled.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the sentence that says which changes of the demo of a first run make the first pull refuse"
 created = 2026-12-30 05:01:54+00:00
+started = 2026-12-30 05:33:36+00:00
+completed = 2026-12-30 05:57:35+00:00
+commit = "9db2b4d716152ed8861dd64a976dfcc81010ce0d"
 
 [[knowledge]]
 kind = "finding"

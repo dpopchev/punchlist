@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from punchlist.demo import demo_store
 from punchlist.pull import pull_refusal, run
 from punchlist.store import (
     Store,
@@ -15,6 +16,8 @@ from punchlist.store import (
     with_added_list,
     with_added_task,
     with_removed_list,
+    with_removed_task,
+    with_retitled_list,
     with_toggled_task,
 )
 from punchlist.task import Task, TaskStatus, based_tasks
@@ -40,12 +43,12 @@ _CLIENT_TEXT = json.dumps(
 )
 _FRESH = Token("access-1", "refresh-1", _NOW + 60)
 _ONE = (
-    "Nothing pulled: 1 change made on this machine since the last pull would be replaced. "
-    "Run punch pull --force to pull anyway."
+    "Nothing pulled: 1 change made on this machine would be replaced, and the store holds no pull "
+    "to merge against. Run punch pull --force to pull anyway."
 )
 _TWO = (
-    "Nothing pulled: 2 changes made on this machine since the last pull would be replaced. "
-    "Run punch pull --force to pull anyway."
+    "Nothing pulled: 2 changes made on this machine would be replaced, and the store holds no pull "
+    "to merge against. Run punch pull --force to pull anyway."
 )
 
 
@@ -57,8 +60,40 @@ def _task(id: str, position: str) -> Task:
 _TASKS = (_task("a", "1"), _task("b", "2"))
 _PULLED = Store((StoredList(TaskList("l1", "One", ""), _TASKS, based_tasks(_TASKS)),))
 _NO_PULL = Store((StoredList(TaskList("l1", "One", ""), _TASKS),))
-_ONE_CHANGE = with_added_list(_NO_PULL, 0, title="Fresh", list_id="local-fresh", below=True)
+_DEMO = demo_store()
+_ONE_CHANGE = with_added_list(_DEMO, 0, title="Fresh", list_id="local-fresh", below=True)
 _TWO_CHANGES = with_added_task(_ONE_CHANGE, 1, 0, title="Golf", task_id="local-g", below=True)
+
+
+class TestPullRefusalOfTheDemo:
+    def test_an_untouched_demo_gives_none(self) -> None:
+        assert pull_refusal(_DEMO, force=False) is None
+
+    def test_a_task_added_gives_the_line(self) -> None:
+        changed = with_added_task(_DEMO, 0, 0, title="Golf", task_id="local-g", below=True)
+        assert pull_refusal(changed, force=False) == _ONE
+
+    def test_a_task_marked_done_gives_the_line(self) -> None:
+        assert pull_refusal(with_toggled_task(_DEMO, 0, 0), force=False) == _ONE
+
+    def test_a_task_marked_done_and_marked_back_gives_none(self) -> None:
+        last_row = len(_DEMO.lists[0].tasks) - 1  # a task marked done is drawn below the open ones
+        changed = with_toggled_task(with_toggled_task(_DEMO, 0, 0), 0, last_row)
+        assert pull_refusal(changed, force=False) is None
+
+    def test_a_task_deleted_gives_the_line(self) -> None:
+        assert pull_refusal(with_removed_task(_DEMO, 0, 0), force=False) == _ONE
+
+    def test_a_task_list_renamed_gives_the_line(self) -> None:
+        assert pull_refusal(with_retitled_list(_DEMO, 0, "Golf"), force=False) == _ONE
+
+    def test_a_task_list_deleted_counts_it_and_each_of_its_tasks(self) -> None:
+        line = pull_refusal(with_removed_list(_DEMO, 0), force=False) or ""
+        count = 1 + len(_DEMO.lists[0].tasks)
+        assert line.startswith(f"Nothing pulled: {count} changes made on this machine")
+
+    def test_a_store_with_no_task_list_of_the_demo_and_no_base_keeps_its_count(self) -> None:
+        assert pull_refusal(with_toggled_task(_NO_PULL, 0, 0), force=False) is None
 
 
 class TestPullRefusal:
@@ -67,6 +102,9 @@ class TestPullRefusal:
 
     def test_one_change_gives_the_line_in_the_singular(self) -> None:
         assert pull_refusal(_ONE_CHANGE, force=False) == _ONE
+
+    def test_the_line_says_the_store_holds_no_pull_to_merge_against(self) -> None:
+        assert "holds no pull to merge against" in (pull_refusal(_ONE_CHANGE, force=False) or "")
 
     def test_two_changes_give_the_line_in_the_plural(self) -> None:
         assert pull_refusal(_TWO_CHANGES, force=False) == _TWO

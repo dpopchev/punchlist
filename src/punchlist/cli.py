@@ -140,7 +140,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     `--mine` keeps the version of this machine of each of them and
     `--theirs` takes that of Google, the other changes merged and the status 0, and `--force`
     replaces the store by the account; no two of the three go together. A store never pulled that
-    holds a task list added is refused before any request, unless `--force` is given. `punch
+    holds a task list added, or the demo with a task or a task list added, changed or deleted, is
+    refused before any request, unless `--force` is given. `punch
     status` prints one line for each of those changes, marked + for an added task or task list, ~
     for a changed one and - for a deleted one, or one line that says there is none or no pull to
     compare with, and exits 0; it reads the store alone, writes nothing and sends nothing. `punch

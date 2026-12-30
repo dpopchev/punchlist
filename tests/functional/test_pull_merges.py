@@ -113,8 +113,8 @@ _CONFLICT = (
     "all.\n"
 )
 _REFUSED_BEFORE = (
-    "Nothing pulled: 1 change made on this machine since the last pull would be replaced. "
-    "Run punch pull --force to pull anyway.\n"
+    "Nothing pulled: 1 change made on this machine would be replaced, and the store holds no pull "
+    "to merge against. Run punch pull --force to pull anyway.\n"
 )
 
 
