@@ -1,0 +1,17 @@
+id = "B-0047"
+state = "backlog"
+title = "A task whose only subtask was deleted here is pushed as a subtask of another task"
+description = "Another cause than the order after a stop: a push sends its deletions last, so the move that makes a task a subtask is sent while its own subtask still stands at Google, and the stand-in refuses a task with subtasks as a subtask. The refusal is how the stand-in reads the rule of Google, one level of subtasks; nobody has shown that Google answers so, and the drafter of this item says what the reference of Google says before it builds. If Google refuses as the stand-in does, the push never gets through by running it again and the way out today is to undo one of the two changes. Left out: the order of the other writes of a push."
+about = [
+    "push",
+    "change",
+]
+complexity = "medium"
+created = 2026-12-30 17:32:11+00:00
+filed_during = "B-0029"
+
+[criterion]
+observed = "Seen by the drafter sonnet-b0029 with the real command against the shared stand-in on the loopback, on main at acdbbe8: the store pulled with Alpha, and Bravo with one subtask; the subtask deleted, then Bravo made a subtask of Alpha. punch push prints: Push stopped: 0 changes sent, 2 not sent, the first of them ~ Bravo (Errands): HTTP 400: Not Moved. Run punch push again to send the rest. and exits with the status 1, and every later punch push prints the same line and exits with the status 1. The stand-in keeps Alpha and Bravo as top-level tasks and the subtask under Bravo."
+expected = "punch push exits with the status 0; the stand-in holds no subtask of Bravo and holds Bravo as a subtask of Alpha; punch status then says there is no change since the last pull."
+steps = "The steps cannot be written as plain commands from an empty repository: they need a stand-in for Google Tasks on the loopback, an invented token and client file, and changes of the store made through the functions of the store, which no command of the shell holds. In words: pull one task and a second task with one subtask from the stand-in, delete the subtask, make the second task a subtask of the first, and run punch push twice. The first Task of this item writes them as a functional test on the shared stand-in."
+seen_on = "acdbbe8"
