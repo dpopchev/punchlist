@@ -40,3 +40,10 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of B-0036 holds on main at 75084d3, both of its faces have the one cause, and its two Tasks T-0394 and T-0395 were filed from the draft of the drafter haiku-b0036, built and run in a clone on 2026-12-30. The loop of the steps missed 21 times in 3000 turns on the busy machine with the check as it stands, a printf piped into a reader that ends at its first match under pipefail, and 0 times in 3000 with the captured list read through a here-string. The second face, B-0036#1, comes from the first: the fixture of that test runs make install, make uninstall and make uninstall; when the first uninstall misses, the tool stays, the second uninstall then removes it and prints the line of a removal and the closing line that no tool of the package is installed, with no line that it is not installed, which the test looks for. Replayed with a stand-in of the tool command that keeps its state: so on main, and with the fix the first uninstall removes the tool and the second says that the package is not installed. The test pins the right behavior and is not changed. The fix is one line of the recipe; every line it prints stays. A test that fails for certain was found for it: a stand-in that prints a list longer than a pipe holds, so the writer is still writing when the reader ends. One other recipe holds a pipe into a reader that ends early, that of the release, filed as an Upkeep in the same turn; the recipes of the install, the help and the checks do not, by the reading of the drafter. With the draft the suite goes to 5634 tests and the landing gate passed in the clone at its one full run. Limits: the red and the green of the new test were each seen once; the drafter cleared its own temporary folders with another command after one removal was refused by a check of the harness, which the coordinator tells the developer. The patches and the counts of the loop are kept under the kept folder of the scratch folder, by task."
+noted = 2026-12-30 20:51:45+00:00
+mark = "open"
+side = "project"
