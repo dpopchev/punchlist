@@ -58,3 +58,13 @@ about = [
     "push",
     "sync",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0036 handed U-0036 back on 2026-12-30 with its two Tasks completed at two commits, 3a74504 and b6c3b2e, by the identity of the developer and with no attribution line, and it landed at 652dfb9. Checked by the coordinator before the landing: the log of the branch, the whole diff of the two test files, and a merge with main that met no conflict. The tests of the status lost their own server, 54 lines, and take the shared stand-in; their test that no request was sent reads the requests of the stand-in, which records a read as well as a write, so it holds what it held. The stand-in lost its renumbering option, 17 lines. The lane counted 5561 tests before and after and its gate passed. The description of T-0381 named the test file of the status among the files it changes, which only T-0380 changed: a slip of the coordinator in the Task text, with no effect on the commits. The removal of the renumbering option is the reading of the coordinator of \"no option that no test uses\", open for the review of the developer: the README still says Google may renumber siblings and no test covers it."
+noted = 2026-12-30 16:35:59+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
