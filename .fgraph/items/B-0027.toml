@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "B-0019"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0027 on 2026-12-30 with the real punch pull of a clone of main at 94175f1 and of its parent 7263350, an invented token not expired, an invented client file, no store file and the address of the tasks on the loopback; the two kept outputs of the pulls were read whole by the coordinator. At 94175f1, each on stdout with the exit status 1, no Traceback and no store file after: a port nothing listens on printed \"The task lists and tasks could not be read: [Errno 111] Connection refused. The store is as it was.\"; a server answering 200 with a text printed the line with the cause \"the answer is not JSON\"; a server answering 200 with a JSON list the cause \"the answer is not a JSON object\"; a server answering 500 kept \"HTTP 500: internal failure\". At the parent the first three read \"HTTP 0: [Errno 111] Connection refused\", \"HTTP 200: the answer is not JSON\" and \"HTTP 0: the answer is not a JSON object\", and the fourth was the same, each exit 1. make check at 94175f1 ended with 5487 passed and all checks passed. Limits: the pull alone was run; the push and the login print the same cause through the one module and were not run; a renewal that reaches no server was not run; nothing was run against the real Google."
+on = 2026-12-30 08:11:28+00:00
+
 [criterion]
 observed = "Read in the HTTP module by the drafter haiku-b0019 and not run: a request that reaches no server gives the cause \"HTTP 0: \" followed by the reason of the system; an answer with the status 200 whose body is no JSON gives \"HTTP 200: the answer is not JSON\"; an answer whose JSON is no object gives \"HTTP 0: the answer is not a JSON object\". Each stands in the one line of the command that made the request, with the exit status 1."
 expected = "The same three failures give a cause with no HTTP status that Google did not send: the reason of the system alone for a request that reaches no server, and the words that the answer is not JSON, or is not a JSON object, with no status 0 and no status 200 before them; the exit status and the lines around the cause as today."
