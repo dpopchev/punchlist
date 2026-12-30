@@ -1,0 +1,17 @@
+id = "B-0044"
+state = "backlog"
+title = "A conflict whose notes differ only in a line break shows the notes of both sides and that they differ"
+description = "Seen on 2026-12-30 by the runner sonnet-b0032 in three further cases of the run of B-0032, with the real pull against the stand-in on the loopback, the output kept beside the checkout in the scratch folder under kept, run-b0032, as its fourth file, read whole by the coordinator. The pull is right to tell a conflict, the notes of the two sides not being equal; the fault is in what the block shows: a line break of the notes reads as a space in a row, so the notes of the two sides read alike, the row of the notes is left out as a field that reads the same, and the row of the place is shown so that no block is empty (S-0051#4), with the same value on both sides. A reader cannot tell what differs, and the panel of the conflicts in the view may show the same, which was not run. A title with two spaces here and one at Google prints two rows that differ, so the title is not part of it. How the difference is shown is the choice of the draft and of the developer: a line break drawn by a mark of its own in the row, each line of the notes on a row of its own, or a row that says the notes differ in their line breaks alone; the form of B-0032#2 and of S-0051#4 stays for every other value. Not known and for its drafter to show: whether Google itself changes a line break or the spaces at the end of notes when it stores them, which would make such a conflict appear with no edit at Google. Left out: the choice of a side, which works on the whole task, and the cut of the header."
+about = [
+    "conflict",
+    "pull",
+]
+complexity = "low"
+created = 2026-12-30 15:25:52+00:00
+filed_during = "B-0032"
+
+[criterion]
+observed = "punch pull prints the block \"Alpha (Errands): changed on this machine and at Google\" with the two rows \"  ~ place      this machine  at the top\" and \"               Google        at the top\", no row of the notes, then the line \"Nothing pulled: 1 task or task list was changed both on this machine and at Google since the last pull. ...\"; exit status 1; no write at the stand-in; the store file unchanged"
+expected = "punch pull prints the block with a row of the notes for each side, the two rows not reading alike so a reader sees that the notes differ and where, and no row of the place whose value is the same on both sides; exit status 1; no write; the store file unchanged"
+steps = "In words, since the state needs a stand-in for Google that the functional tests of the pull hold and no command of the program builds: pull a store from the stand-in with one task list and one task; give the task here the notes of two sentences with a line break between them; give the same task at the stand-in the same two sentences with a space between them; run punch pull against the stand-in and read the rows of the block. The same is seen with notes that end with a line break here and do not at the stand-in."
+seen_on = "dd787a6"
