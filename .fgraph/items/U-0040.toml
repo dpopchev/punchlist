@@ -15,6 +15,15 @@ given = "a clone of main after make sync"
 when = "make check runs"
 then = "it ends with all checks passed, and the README says how long a scroll of a detail longer than its column holds as the view shows it: it holds while keys that do nothing are pressed and ends with the first key that acts, a test of the README holding the sentence"
 
+[[tasks]]
+id = "T-0389"
+state = "backlog"
+title = "Rewrite the README sentence on how long a scroll of the detail holds"
+description = "The readme says in its paragraph on the scroll of the detail that a scroll holds until another key is pressed, which the view does not do: it holds while a key with no action is pressed, such as z, Escape or a lone d, and ends with the first key that acts. The sentence is rewritten to say so, keeping what it says of j and k, of i and Enter, of h and of another task, and adding that x and J end a scroll too and bring the selected field into view, as the view does today. A new test of the readme, written first and seen failing, holds three things with one assert each: the new sentence, the words on x and J, and that the old sentence is gone; it reads the readme with its words joined, as the neighbouring tests of the readme do, and its names hold no capital letter, which the linter refuses. A text alone: no behavior changes.\nFiles it changes:\n./README.md\ntests/package/test_readme_scroll_holds.py\nOut of bounds: every source module and its docstrings, the scroll keys themselves, the tour of the demo and the other tests of the readme."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_scroll_holds.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "./README.md, the sentence that a scroll of the detail holds while a key with no action is pressed and ends with the first key that acts"
+created = 2026-12-30 18:49:28+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "A scroll of a detail holds while keys that do nothing are pressed and ends with the first key that acts: the view stays as it is and the readme is brought to say so, as U-0040 is filed. Why: a key with no action has no reason to move what a person is reading. Not taken: changing the view so that any key ends a scroll, as the readme says today. Decided by the developer on 2026-12-29 with the words keep all, to the lean the coordinator showed."
