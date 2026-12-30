@@ -19,13 +19,14 @@ seen_on = "803ecf6"
 
 [[tasks]]
 id = "T-0392"
-state = "backlog"
+state = "started"
 title = "Add the tests of a failed write with a folder at the name of the staged file"
 description = "Add the tests of a write of the store, of a save of the store and of a save of the reading kept beside the store, each made while a folder stands at the name of the staged file, built on disk in a temporary folder with no stand-in. Two tests pass today: the file at the path is as it was, and the error names the staged file. Three tests hold the expected of the Bug, that the error raised was not raised while another error was being handled, one for each of the three callers; they fail today and carry a strict mark of an expected failure, which the next Task removes. One assert per test.\nFiles it changes:\ntests/store/test_write_staged_folder.py\nOut of bounds: the module of the store, the module of the reading kept beside the store, the view, the readme and the wording of the line of a failed save."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_write_staged_folder.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/store/test_write_staged_folder.py, the tests of a write of the store that fails with a folder at the name of its staged file, the three that fail today under a strict mark of an expected failure"
 created = 2026-12-30 20:04:20+00:00
+started = 2026-12-30 20:05:22+00:00
 
 [[tasks]]
 id = "T-0393"
