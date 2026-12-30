@@ -13,3 +13,12 @@ filed_during = "U-0023"
 given = "a clone of main after make sync, with one test file changed so that the formatter of the project would rewrite it"
 when = "make check runs"
 then = "it ends with a failure that names the file, where today it passes, and on main as it stands it passes with every test that ran before"
+
+[[knowledge]]
+kind = "finding"
+text = "On main at acdbbe8 the formatter would change two test files and not one, the test of the count words of the pull and the unit tests of the run of the pull, seen by the drafter sonnet-b0029 on 2026-12-30 with the format check of the linter; make check still runs no format check."
+noted = 2026-12-30 17:32:12+00:00
+side = "process"
+about = [
+    "task",
+]
