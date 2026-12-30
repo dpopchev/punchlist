@@ -20,6 +20,16 @@ given = "a store never pulled, the demo of a first run, to which a task was adde
 when = "punch pull runs"
 then = "it stores nothing, says in one line that the store holds a change made on this machine and no pull to merge it against, names the option --force, and exits with the status 1; the same holds for a task list added, a task marked done and a task deleted there, and a store never pulled that holds no change is replaced with no question, as today"
 
+[[tasks]]
+id = "T-0354"
+state = "backlog"
+title = "Add the functional tests of the pull over a store never pulled"
+description = "Add the criterion of the item as functional tests of the pull, one assert each: the demo of a first run changed the way the view changes it, by a task added, a task marked done, a task deleted and a task list added, then the pull with and without the option force, and the demo left alone and an empty store, which are replaced with no question. The tests that fail today, a task added, marked done or deleted not refused and the line not naming the missing pull, stand under one strict mark of an expected failure, so the file passes on main.\nFiles it changes:\ntests/functional/test_pull_never_pulled.py\nRead only: src/punchlist/pull.py, src/punchlist/store.py, src/punchlist/demo.py, src/punchlist/token.py\nOut of bounds: every source module, the format of the store file, the module of the conflicts and its tests, and the other functional tests."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_never_pulled.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/functional/test_pull_never_pulled.py, the functional tests of the criterion, those that fail today under one strict mark of an expected failure"
+created = 2026-12-30 05:01:28+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Which way a store never pulled is guarded is not decided: S-0041 as filed makes an added task list count nothing there, as an added task does, so the first pull replaces everything with no word; the other way is that every change made in a store never pulled counts, so the first pull refuses until the option force is given, which protects the task lists and tasks of someone who worked on this machine before the first login and fits a local-first app. The lean of the coordinator is the other way, the guard, once the sync is planned, and the Then of S-0041 is rewritten in Backlog if the developer picks it. Decided by the developer when the item is ordered. Noted by the coordinator on 2026-12-27."
