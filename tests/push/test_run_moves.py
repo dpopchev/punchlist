@@ -15,6 +15,8 @@ import pytest
 from push_fake import API as _API
 from push_fake import CLIENT_PATH, CLIENT_TEXT, STORE_PATH, TOKEN_PATH, FakePush, Sent
 from push_fake import NOW as _NOW
+from push_tasks import SET_AT_GOOGLE
+from push_tasks import invented_task as _task
 
 from punchlist.http_json import WriteMethod
 from punchlist.store import (
@@ -38,21 +40,6 @@ from punchlist.token import Token, token_to_text
 pytestmark = pytest.mark.command
 
 _LIST = f"{_API}/lists/l1/tasks"
-_MADE_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
-
-
-def _task(
-    id: str,
-    title: str,
-    position: str,
-    parent: str | None = None,
-    status: TaskStatus = TaskStatus.NEEDS_ACTION,
-    hidden: bool = False,
-) -> Task:
-    """An invented task."""
-    return Task(id, title, "", status, None, None, "", parent, position, hidden, ())
-
-
 _TASKS = (
     _task("a", "Alpha", "10"),
     _task("b", "Bravo", "20"),
@@ -120,7 +107,7 @@ class Push(FakePush):
                 held,
                 parent=query.get("parent", [None])[0],
                 position="0" if previous is None else self.google[previous].position + "5",
-                updated=_MADE_AT_GOOGLE,
+                updated=SET_AT_GOOGLE,
             )
             self.google[moved.id] = moved
             return task_to_json(moved)
@@ -131,7 +118,7 @@ class Push(FakePush):
             return {}
         parent = query.get("parent", [None])[0]
         made = _task(f"made-{count}", str(body["title"]), f"P-{count}", parent)
-        return task_to_json(replace(made, updated=_MADE_AT_GOOGLE))
+        return task_to_json(replace(made, updated=SET_AT_GOOGLE))
 
     def _get_json(self, url: str, bearer: str) -> dict[str, object]:
         if url.partition("?")[0] == f"{_API}/users/@me/lists":
