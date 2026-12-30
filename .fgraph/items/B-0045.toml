@@ -1,0 +1,18 @@
+id = "B-0045"
+state = "backlog"
+title = "A task added to follow a task moved keeps its place when a task not shown stands after them and the push stops between the two"
+description = "The cause of B-0021, B-0024 and B-0029 on a fourth path, named by the drafter sonnet-b0029 and not run by the coordinator: the step that places the followers of a task Google made or moved stops at the first task that is not a follower, and a task not shown that stands between counts as one. In its trial, passing over the tasks not shown took away all 15 of the wrong orders of followers alone that were left in 27297 random stopped pushes. The readme says a task added to follow a task moved stays where the view drew it, which this case contradicts. Only the order is touched. Left out: a push that runs through, and a store file already left in another order."
+about = [
+    "push",
+    "change",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-30 17:32:07+00:00
+filed_during = "B-0029"
+
+[criterion]
+observed = "Seen by the drafter sonnet-b0029 with the real command against the shared stand-in on the loopback, the same on main at acdbbe8 and with the fix drafted for B-0029: the store pulled with Alpha, a completed task Google marks hidden, and Bravo; Bravo moved up and Golf added below it, so the tasks stand Bravo, Golf, Alpha; the stand-in answering the second write with the status 500. The first punch push prints: Push stopped: 1 change sent, 1 not sent, the first of them ~ Alpha (Errands): HTTP 500: Backend Error. Run punch push again to send the rest. and exits with the status 1. The store then holds the order Bravo, Alpha, Golf. The second punch push prints: Sent 1 change to Google. and exits with the status 0, and the stand-in ends in the order Bravo, Alpha, Golf."
+expected = "After the stop the store holds the order Bravo, Golf, Alpha, as before the push; the second punch push exits with the status 0 and the stand-in ends in the order Bravo, Golf, Alpha."
+steps = "The steps cannot be written as plain commands from an empty repository: they need a stand-in for Google Tasks on the loopback that answers one chosen write with the status 500, an invented token and client file, and changes of the store made through the functions of the store, which no command of the shell holds. In words: pull a completed task Google marks hidden and one open task from the stand-in, move the open task above the hidden one, add a task below it, make the stand-in fail the second write, run punch push, then let the stand-in answer and run punch push again. The first Task of this item writes them as a functional test on the shared stand-in."
+seen_on = "acdbbe8"
