@@ -595,12 +595,11 @@ def deleted_task(view: View, store: Store, save: SaveStore) -> Arrangement:
     """Delete the selected task with every task below it: change, save whole, follow the row.
 
     Only where `deletes_task`; elsewhere nothing changes and nothing is saved. The task goes with
-    its subtasks, the hidden ones too. The selection stays at the row, where the task that took it
-    stands, and goes to the last one when the last task was deleted, or to the first row when none
-    is left; the title of the detail is selected, and the focus and the selected task list are
-    kept.
-    Raises what `save` raises, StoreError or OSError; the caller then goes on with the view and the
-    store it had.
+    its subtasks, the tasks not shown too. The selection stays at the row, where the task that took
+    it stands, and goes to the last one when the last task was deleted, or to the first row when
+    none is left; the title of the detail is selected, and the focus and the selected task list are
+    kept. Raises what `save` raises, StoreError or OSError; the caller then goes on with the view
+    and the store it had.
     """
     if not deletes_task(view, store):
         return Arrangement(view, store)
@@ -678,8 +677,8 @@ def deletes_list(view: View, store: Store) -> bool:
 def list_deletion_question(view: View, store: Store) -> str | None:
     """The line the bottom row asks before dd deletes a task list that holds tasks, else None.
 
-    A task list holds tasks when its tuple does, the hidden ones too, since they go with it; the
-    line gives their number. A task list with no task, and a view where dd deletes none, ask
+    A task list holds tasks when its tuple does, the tasks not shown too, since they go with it;
+    the line gives their number. A task list with no task, and a view where dd deletes none, ask
     nothing.
     """
     stored = _stored_list(view, store)

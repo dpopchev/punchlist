@@ -93,17 +93,17 @@ position is written for it, so the order at Google is not changed by it.
 
 With the focus on the tasks, `J` moves the selected task one place down and `K` one place up among
 the tasks of its own group, open or completed, under the same parent that are shown: the top-level
-tasks of the task list, or the subtasks of one task. A hidden task, or a task of the other group, in
-the way is passed in the same press: the moved task exchanges its position with the next task of its
-group, and the others keep their own. Its subtasks move with it, it stays selected, and the order is
-saved to the store at once, so it holds after `q` and a new run. On the last open task `J` changes
-nothing, nor `K` on the first completed task, and nothing is saved then; the same holds for the
-first and the last task of a group under a parent. A task never leaves its group, its parent or its
-task list by them; `>` and `<` change the parent. A move exchanges the positions of the two tasks,
-which is how the column orders each group. `punch pull` keeps a task moved here, and the task it
-exchanged its position with, until a push sends the move, while Google changes neither; `punch pull
---force` takes the tasks as Google gives them and so puts them back in the order of Google. With the
-focus on the detail `J` and `K` do nothing.
+tasks of the task list, or the subtasks of one task. A task not shown, or a task of the other group,
+in the way is passed in the same press: the moved task exchanges its position with the next task of
+its group, and the others keep their own. Its subtasks move with it, it stays selected, and the
+order is saved to the store at once, so it holds after `q` and a new run. On the last open task `J`
+changes nothing, nor `K` on the first completed task, and nothing is saved then; the same holds for
+the first and the last task of a group under a parent. A task never leaves its group, its parent or
+its task list by them; `>` and `<` change the parent. A move exchanges the positions of the two
+tasks, which is how the column orders each group. `punch pull` keeps a task moved here, and the
+task it exchanged its position with, until a push sends the move, while Google changes neither;
+`punch pull --force` takes the tasks as Google gives them and so puts them back in the order of
+Google. With the focus on the detail `J` and `K` do nothing.
 
 ## Subtasks
 
@@ -390,13 +390,14 @@ of its title, its notes and its due date changed, and none once each is given ba
 counts as two since it exchanges its position with another, a task made a subtask or a top-level
 task again counts one, its parent and its position changed together, and the two keys one after the
 other leave one, since the position it takes is not the one it had, and a task deleted counts one,
-each of its subtasks, the hidden ones too, one more; a task list added counts one, and one more for
-each task added to it, and a task list deleted counts one and one for each task it held at the last
-pull, whatever was changed in it before, since the store remembers it as deleted apart from its task
-lists. A task marked and marked back, moved and moved back, or given its title back, is none, a task
-added counts one however it is changed after, and none once it is deleted, a task list added and
-then deleted is none, and a task list moved is not one, since a pull keeps its place. `punch pull
---force` replaces the store by the account and drops the changes made here, a task added included,
+each of its subtasks, the tasks not shown too, one more; a task list added counts one, and one more
+for each task added to it, and a task list deleted counts one and one for each task it held at the
+last pull, whatever was changed in it before, since the store remembers it as deleted apart from its
+task lists. A task marked and marked back, moved and moved back, or given its title back, is none, a
+task added counts one however it is changed after, and none once it is deleted, a task list added
+and then deleted is none, and a task list moved is not one, since a pull keeps its place. `punch
+pull --force` replaces the store by the account and drops the changes made here, a task added
+included,
 which is gone after it while no push has sent it, a task list added, which is gone too, a title,
 notes or due date changed, which is Google's again, and a task or a task list deleted, which is
 back, a task list last among those the store holds; it prints `Stored 5 task lists and 9 tasks.`
