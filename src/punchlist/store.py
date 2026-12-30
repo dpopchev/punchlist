@@ -552,9 +552,10 @@ def with_removed_list(store: Store, list_index: int) -> Store:
     """The store with the task list at `list_index` removed, with its tasks.
 
     A task list a pull wrote is remembered as removed, with the number of tasks its base held, its
-    title, their titles and that base, so the guard of the pull counts it and each task of it, the
-    list of the changes names them and the base can be compared with what Google lists; one made
-    on this machine and one a pull never wrote leave no trace. The title kept is the base title,
+    title, their titles and that base, so punch status lists it and each task of it, and the base
+    can be compared with what Google lists; a pull that merges keeps it removed while Google holds
+    it as the store keeps it, and a push deletes it at Google and forgets it. One made on this
+    machine and one a pull never wrote leave no trace. The title kept is the base title,
     the one of the last pull, whatever the task list was renamed to here since, so a task list
     renamed and removed here is not read as one Google renamed; where no base title is stored it
     is the title the task list holds. The order of the other task lists is kept. An index that is
