@@ -1,5 +1,5 @@
 id = "U-0036"
-state = "started"
+state = "completed"
 title = "The functional tests of the status run against the shared stand-in, which holds no option that no test uses"
 description = "Filed during U-0025 by the coordinator on 2026-12-29 from the report of the drafter haiku-u0025, which named each place and touched none; the coordinator did not read the files. Two leftovers of test code, neither a behavior: the functional file of the status keeps a server class, a handler and a function that serves it, as the file of the dry run did before U-0025; the shared stand-in holds an option that renumbers the positions of the tasks and no test passes it. Its drafter reads main first and says which still stand, and whether the option that renumbers is kept for a test still to come, the readme saying that Google may renumber. A third part, the unit tests of the run of the push taking their fake of what was sent from one place, was cut on the word of the developer on 2026-12-29 (trim U-0036): it repeated U-0026, landed at 688bb0b and verified, a doubling the coordinator made at the filing. Left out: the functional files of the pull that use a fake transport in the process, the attributes and constants of the stand-in that no test reads, and the time the functional files take."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-29 03:51:00+00:00
 started = 2026-12-30 15:18:23+00:00
+completed = 2026-12-30 16:35:40+00:00
 agent = "haiku-u0036"
+commit = "652dfb9"
 depends_on = [
     "U-0025",
 ]
