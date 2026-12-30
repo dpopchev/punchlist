@@ -53,7 +53,6 @@ class Google:
     lists: dict[str, str]
     tasks: dict[str, list[dict[str, object]]]
     failing_write: int | None = None
-    renumbering: bool = False
     failing_answer: str | None = "Backend Error"
     requests: list[tuple[str, str, object]] = field(default_factory=list)
     queries: list[dict[str, list[str]]] = field(default_factory=list)
@@ -281,16 +280,6 @@ def _list_deleted(google: Google, list_id: str) -> int:
     return 204
 
 
-def _renumbered(google: Google, list_id: str, parent: object) -> None:
-    """Give the tasks of a task list under a parent evenly spaced positions in their order, as
-    Google may after a write, which the reference does not say; the answer of the task already
-    built is changed in place, since it is the dict the stand-in holds."""
-    under = [task for task in google.tasks[list_id] if task.get("parent") == parent]
-    width = len(str(under[0]["position"])) if under else 8
-    for number, task in enumerate(sorted(under, key=lambda task: str(task["position"])), 1):
-        task["position"] = str(number * 1000).zfill(width)
-
-
 def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         def _send(self, status: int, answer: object) -> None:
@@ -368,13 +357,9 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
                 return
             if path.endswith("/move"):
                 status, moved = _moved(google, path, query)
-                if moved is not None and google.renumbering:
-                    _renumbered(google, path.split("/")[4], moved.get("parent"))
                 self._send(status, moved if moved is not None else "Not Moved")
                 return
             made = _inserted(google, path, query, body)
-            if made is not None and google.renumbering:
-                _renumbered(google, path.split("/")[4], made.get("parent"))
             self._send(200, made) if made is not None else self._send(404, "Not Found")
 
         def do_DELETE(self) -> None:
@@ -403,7 +388,6 @@ def serving(
     lists: dict[str, str],
     tasks: dict[str, tuple[Task, ...]],
     failing_write: int | None = None,
-    renumbering: bool = False,
     failing_answer: str | None = "Backend Error",
     failing_read: int | None = None,
 ) -> Iterator[Google]:
@@ -417,7 +401,6 @@ def serving(
         dict(lists),
         {key: [task_to_json(task) for task in held] for key, held in tasks.items()},
         failing_write,
-        renumbering,
         failing_answer,
         failing_read=failing_read,
     )

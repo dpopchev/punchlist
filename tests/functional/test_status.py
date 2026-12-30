@@ -1,22 +1,21 @@
 """The criterion of S-0048: punch status lists what changed on this machine since the last pull.
 
 The real command runs in a subprocess with HOME and every path inside tmp_path over an invented
-store; the only address it can reach is the loopback one of the test, which records each path it
-is asked. No test reaches Google or opens a browser.
+store; the only address it can reach is the loopback one of the stand-in of `google_standin`, which
+records each request it is sent. No test reaches Google or opens a browser.
 """
 
 import json
 import os
 import subprocess
 import sys
-import threading
 import time
 from collections.abc import Iterator
-from dataclasses import dataclass, field
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
+from google_standin import Google, serving
 
 from punchlist.demo import demo_store
 from punchlist.store import (
@@ -74,32 +73,8 @@ def _changed_store() -> Store:
 
 
 @dataclass
-class _Server:
-    """A loopback server that answers nothing and records each path asked."""
-
-    paths: list[str] = field(default_factory=list)
-    port: int = 0
-
-
-def _handler(server: _Server) -> type[BaseHTTPRequestHandler]:
-    class Handler(BaseHTTPRequestHandler):
-        def do_GET(self) -> None:
-            server.paths.append(self.path.split("?")[0])
-            self.send_response(404)
-            self.end_headers()
-
-        def do_POST(self) -> None:
-            self.do_GET()
-
-        def log_message(self, format: str, *args: object) -> None:
-            return
-
-    return Handler
-
-
-@dataclass
 class _Run:
-    server: _Server
+    google: Google
     store_path: Path
     before: str
     result: subprocess.CompletedProcess[str]
@@ -113,16 +88,16 @@ class _Run:
     @property
     def sent_no_request(self) -> bool:
         """Whether the command ran with the status 0 and the server was asked nothing."""
-        return self.result.returncode == 0 and self.server.paths == []
+        return self.result.returncode == 0 and self.google.requests == []
 
 
-def _status(server: _Server, folder: Path, store: Store, *, with_token: bool) -> _Run:
+def _status(google: Google, folder: Path, store: Store, *, with_token: bool) -> _Run:
     """Run `punch status` over the store, with a token and a client file stored or with none."""
     client = folder / "config" / "client.json"
     token = folder / "state" / "token.json"
     path = folder / "state" / "store.json"
     path.parent.mkdir()
-    base = f"http://127.0.0.1:{server.port}"
+    base = f"http://127.0.0.1:{google.port}"
     if with_token:
         client.parent.mkdir()
         client.write_text(json.dumps({"installed": {"client_id": "id-1"}}), encoding="utf-8")
@@ -146,28 +121,14 @@ def _status(server: _Server, folder: Path, store: Store, *, with_token: bool) ->
         timeout=60,
         check=False,
     )
-    return _Run(server, path, before, result)
-
-
-def _serving() -> Iterator[_Server]:
-    server = _Server()
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), _handler(server))
-    server.port = httpd.server_address[1]
-    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
-    thread.start()
-    try:
-        yield server
-    finally:
-        httpd.shutdown()
-        httpd.server_close()
-        thread.join()
+    return _Run(google, path, before, result)
 
 
 class TestAStoreWithChanges:
     @pytest.fixture(params=[True, False], ids=["with a token", "with no token"])
     def ran(self, request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving():
-            yield _status(server, tmp_path, _changed_store(), with_token=request.param)
+        for google in serving({}, {}):
+            yield _status(google, tmp_path, _changed_store(), with_token=request.param)
 
     def test_it_prints_one_line_per_change_marked_with_its_title_and_task_list(
         self, ran: _Run
@@ -187,8 +148,8 @@ class TestAStoreWithChanges:
 class TestAStoreWithNoChange:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving():
-            yield _status(server, tmp_path, _pulled_store(), with_token=True)
+        for google in serving({}, {}):
+            yield _status(google, tmp_path, _pulled_store(), with_token=True)
 
     def test_it_prints_one_line_that_says_so(self, ran: _Run) -> None:
         assert ran.result.stdout == _NO_CHANGE
@@ -226,8 +187,8 @@ class TestTheReadmeHoldsTheSectionOnTheStatus:
 class TestAStoreNeverPulled:
     @pytest.fixture
     def ran(self, tmp_path: Path) -> Iterator[_Run]:
-        for server in _serving():
-            yield _status(server, tmp_path, demo_store(), with_token=False)
+        for google in serving({}, {}):
+            yield _status(google, tmp_path, demo_store(), with_token=False)
 
     def test_it_prints_one_line_that_says_there_is_nothing_to_compare_with(self, ran: _Run) -> None:
         assert ran.result.stdout == _NEVER_PULLED
