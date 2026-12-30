@@ -10,6 +10,11 @@ agent = "haiku-b0036"
 commit = "2d4216a"
 filed_during = "U-0043"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0036 on 2026-12-30 in a clone pinned at 2d4216a after make sync, with the tool folders of uv and the folder of the commands set inside its run directory, so the installed punch of the developer was never listed or touched. Five turns of make install, make uninstall and a test that the command is gone: every uninstall printed \"Uninstalled 1 executable: punch\" and \"[DONE] no punchlist tool is installed\" and ended with the exit status 0, and the command was gone after each. make uninstall with nothing installed printed \"[WARN] punchlist is not installed -- nothing to uninstall\", then the same done line, exit 0. The check of the recipe as it stands, the captured list read through a here-string, missed 0 times in 3000 turns under pipefail; the shape of the commit before, a printf piped into the reader, missed 19 times in 3000 turns on the same machine. The three tests of the uninstall passed, and the fifteen functional tests of the install passed in 62.69s. Read by the coordinator: the first turn of the kept output and the two counts; the other four turns, the run with nothing installed and the test lines are as the runner reported them. Limit: five turns of the real install cannot show a fault seen about once in 150 runs; that it is gone rests on the loop of the check and on the cause being removed. The whole suite was not run again, the landing gate having run it at the merge."
+on = 2026-12-30 21:52:48+00:00
+
 [criterion]
 observed = "about once in 150 runs under load, make uninstall over an installed punch prints the warning that nothing is installed and exits 0, and the command punch is still installed"
 expected = "make uninstall over an installed punch removes it, prints that it was uninstalled and exits 0, every time; with nothing installed it prints the warning and exits 0, as today"
