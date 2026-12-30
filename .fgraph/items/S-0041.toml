@@ -49,12 +49,13 @@ commit = "0100e064489f5133cb08483a7c8ac3b5482d0a4a"
 
 [[tasks]]
 id = "T-0356"
-state = "backlog"
+state = "started"
 title = "Name the missing pull in the line that refuses the pull"
 description = "The line with which the pull refuses to replace a store never pulled says that the store holds no pull to merge against, in place of the words since the last pull: \"Nothing pulled: 1 change made on this machine would be replaced, and the store holds no pull to merge against. Run punch pull --force to pull anyway.\", the count and its noun following the number of changes. The sentence of the README that quotes the line changes with it, since a test of the README reads it. The unit tests and the two functional modules that quote the line take the new words, and one unit test is added that the line names the missing pull.\nFiles it changes:\nsrc/punchlist/pull.py\n./README.md\ntests/pull/test_refuses.py\ntests/pull/test_takes_a_side.py\ntests/functional/test_pull_merges.py\nRead only: src/punchlist/store.py\nOut of bounds: every other line the pull prints, the status, the format of the store file, and the module of the conflicts and its tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_refuses.py tests/pull/test_takes_a_side.py tests/functional/test_pull_merges.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the line of the refusal that says the store holds no pull to merge against"
 created = 2026-12-30 05:01:45+00:00
+started = 2026-12-30 05:17:10+00:00
 
 [[tasks]]
 id = "T-0357"
