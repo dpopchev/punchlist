@@ -17,6 +17,11 @@ depends_on = [
 filed_during = "U-0028"
 amends = "S-0030"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0060 on 2026-12-30 with the real punch of a clone at 31d0ab1 in a terminal of 80 by 24 (tmux on its own socket), on the demo store of an invented home folder, each case a fresh punch with the frame kept before and after the key and the checksum of the store file read. Invariant 1: Ctrl+p in the columns, over the panel of the keys and over the row of a title holding a typed text left the frame text identical and the store file unchanged, no palette drawn; over the row the styled frames differed in one cell of the last line, read by the runner as the cursor of the row. Invariant 2: Ctrl+q ended punch with the status 0 from the columns and from the panel, with no Traceback; over the row it was refused, punch kept running and the row kept its text; the README of the clone holds both sentences on Ctrl+q and Ctrl+p. Control at the parent d822a12: Ctrl+p in the columns drew the command palette of the library with its entries Keys, Quit, Screenshot and Theme. make check at 31d0ab1: 5613 passed in 378s, all checks passed, exit 0. Read by the coordinator in the kept files: the frames and checksums of Ctrl+p in the columns, of Ctrl+q in the columns, the frame of the panel before Ctrl+q with its status 0, the palette at the parent and the last lines of make check; the other cases as the runner reported them. Limit: the refusal of Ctrl+q over the row shows no message, as before the change."
+on = 2026-12-30 19:13:50+00:00
+
 [criterion]
 given = "a store with a task list and a task"
 when = "punch runs and Ctrl+p or Ctrl+q is pressed in the columns, with the panel of the keys open and with the row of a title open"
