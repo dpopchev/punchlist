@@ -9,7 +9,8 @@ task, the task list or the parent of the task; + for a task one side holds under
 side deleted. In a task list deleted on one side the tasks changed on the other have a row each:
 in one deleted here a title Google gave a task is marked +, the title it had marked -, and a task
 with its title and another status, due date, notes or place is marked ~.
-The block holds each value whole; every line a pull prints of it is cut to 80 columns.
+The block holds each value whole. A pull prints every line of it at most 80 terminal cells wide: a
+header cut to them, and a value too long for its row wrapped into further rows under its first one.
 """
 
 from collections import Counter
@@ -97,12 +98,42 @@ class ConflictBlock:
     rows: tuple[ConflictRow, ...]
 
 
+def _fitting(text: str, room: int) -> str:
+    """The longest start of a text wider than `room` cells that fits them.
+
+    The two spaces added make the text too wide for one cell more, so it is cut there and the mark
+    of the cut, taken off again, stands right after `room` cells.
+    """
+    return cut_row(text + "  ", room + 1)[:-1]
+
+
+def _parts(value: str, room: int) -> list[str]:
+    """The value in parts of at most `room` cells: broken at the last space that fits, and inside a
+    word only where no space fits; the spaces at a break are dropped."""
+    parts: list[str] = []
+    rest = value
+    while cut_row(rest, room) != rest:
+        start = _fitting(rest, room)
+        space = rest.rfind(" ", 0, len(start) + 1)
+        end = space if space > 0 and rest[:space].strip(" ") else max(len(start), 1)
+        parts.append(rest[:end].rstrip(" "))
+        rest = rest[end:].lstrip(" ")
+    return [*parts, rest] if rest or not parts else parts
+
+
+def _wrapped(row: ConflictRow) -> list[str]:
+    """The lines of one row: its head before the first part of the value, and blanks as wide as the
+    head before each further part."""
+    first, *others = _parts(row.value, _WIDTH - len(row.head))
+    return [row.head + first, *(" " * len(row.head) + part for part in others)]
+
+
 def _printed(block: ConflictBlock) -> list[str]:
-    """The lines a pull prints for the block, each cut to the width; a name too long for the first
-    one is cut, so the way stays whole."""
+    """The lines a pull prints for the block: the header, a name too long for it cut so the way
+    stays whole, then the lines of each row."""
     tail = f": {block.way}"
     header = cut_row(block.name, _WIDTH - len(tail)) + tail
-    return [header, *(cut_row(row.head + row.value, _WIDTH) for row in block.rows)]
+    return [header, *(line for row in block.rows for line in _wrapped(row))]
 
 
 def _row(mark: Mark, name: ConflictField | _Whole, side: Side, value: str) -> ConflictRow:
@@ -388,7 +419,7 @@ def conflict_block(held: Store, read: Store, conflict: MergeConflict) -> Conflic
 
 def conflict_lines(held: Store, read: Store, conflicts: Iterable[MergeConflict]) -> list[str]:
     """The lines a pull prints for the conflicts of the merge of the store `held` with what Google
-    lists, `read`: the block of each (`conflict_block`), in the order given, each line cut to 80
+    lists, `read`: the block of each (`conflict_block`), in the order given, each line at most 80
     columns; none for no conflict."""
     return [
         line for conflict in conflicts for line in _printed(conflict_block(held, read, conflict))

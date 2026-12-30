@@ -7,8 +7,6 @@ invented store, a token and a client file; the address of the tasks and the addr
 point at the stand-in on the loopback of `google_standin`. The task of the store is held here with
 one value, and the stand-in holds the same task with another. No test reaches Google or opens a
 browser.
-
-A test marked as an expected failure fails while each row is cut at 80 columns from its end.
 """
 
 from collections.abc import Iterator
@@ -27,12 +25,6 @@ _HEAD = 29  # the columns of a row before its value
 _SHARED = "Pack the car for the long drive to the lake house and the cabin up north, and so"
 _HERE = f"{_SHARED} on Monday"
 _AT_GOOGLE = f"{_SHARED} on Friday"
-
-_cut = pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="B-0032: a row cut at 80 columns hides where values differ",
-)
 
 
 def _task(title: str, notes: str = "") -> Task:
@@ -119,18 +111,15 @@ def test_the_exit_status_is_one(pulled: _Pulled) -> None:
     assert pulled.status == 1
 
 
-@_cut
 def test_the_two_versions_print_rows_that_differ(pulled: _Pulled) -> None:
     here, at_google = pulled.values()
     assert here != at_google
 
 
-@_cut
 def test_the_value_of_this_machine_stands_whole(pulled: _Pulled) -> None:
     assert pulled.values()[0] == pulled.case.values[0]
 
 
-@_cut
 def test_the_value_at_google_stands_whole(pulled: _Pulled) -> None:
     assert pulled.values()[1] == pulled.case.values[1]
 
