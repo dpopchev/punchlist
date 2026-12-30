@@ -1,0 +1,25 @@
+id = "S-0064"
+state = "backlog"
+title = "punch status lists the changes made in a store never pulled that a first pull refuses to replace"
+description = "Filed by the coordinator on 2026-12-30 from the report of the drafter haiku-s0041: once S-0041 lands, punch pull refuses to replace the demo of a first run that holds a task added, marked done or deleted, while punch status says of that store that there is nothing to compare with and lists no change, so the user is told of a change no command shows. A task list of the demo deleted here is counted by the pull and has no trace the status could show. The pull and the status also tell a store never pulled by two different rules, one in the pull module and one in the store module; this item gives both one rule. Its drafter shows by a run what each prints once S-0041 is on main. Left out: a merge of a store never pulled with the account, the push, and any change of the status of a store that was pulled."
+about = [
+    "change",
+    "store",
+    "demo",
+    "pull",
+]
+complexity = "medium"
+created = 2026-12-30 05:01:19+00:00
+depends_on = [
+    "S-0041",
+]
+filed_during = "S-0041"
+amends = "S-0048"
+
+[criterion]
+given = "a store never pulled, the demo of a first run, to which a task was added with o in the view"
+when = "punch status runs"
+invariants = [
+    "it prints one line per change that punch pull counts in that store, marked + for a task or task list added, - for one deleted and ~ for a task marked done, in place of the line that there is nothing to compare with, and ends with the exit status 0",
+    "the demo left alone keeps the line that says there is nothing to compare with, and no run of the status changes the store file or reaches an address",
+]
