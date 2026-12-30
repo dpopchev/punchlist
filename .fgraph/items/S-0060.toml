@@ -48,3 +48,13 @@ side = "project"
 about = [
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The two Tasks T-0387 and T-0388 of S-0060 were filed from the draft of the drafter haiku-s0060, built and run in a clone of main at bbb75b6 on 2026-12-30. Seen there through the test driver of Textual 8.2.8 at 80 by 24: today Ctrl+p opens the command palette in the columns, over the panel of the keys and over the row of a title, with nothing saved and the row kept; Ctrl+q leaves with the return code 0 from the columns and from the panel and is refused over the row. With the draft Ctrl+p changes nothing in the three places and Ctrl+q is as before. The switch is the class attribute of the app that the installed library reads where it adds the binding of Ctrl+p, read by the drafter in the source of the installed package and in no online page. The readme sentence of the panel says Ctrl+p does nothing, and a paragraph is added on where Ctrl+q leaves and is refused. The suite grows from 5597 to 5613 tests and the landing gate passed in the clone. Limits: the draft saw the keys through the test driver alone, the real punch in a terminal was not run, and the status 0 is the return code of the app; the run of the criterion on main uses a real terminal. One full run of the suite on main failed once in a test of the view that settles conflicts and passed alone and in the two runs after, noted on U-0052. The patches and the runs are kept under the kept folder of the scratch folder, by task."
+noted = 2026-12-30 18:36:46+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+]
