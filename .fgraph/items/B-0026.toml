@@ -1,5 +1,5 @@
 id = "B-0026"
-state = "backlog"
+state = "started"
 title = "punch pull says 1 task list and 1 task in the singular"
 description = "Filed during S-0050 by the coordinator on 2026-12-29 from the report of the drafter opus-s0050, which read it in the line of the pull and did not run it with the count 1; the drafter of this item runs it first and corrects the observed where the run says otherwise. The same holds for the new lines of S-0050 that count task lists and tasks; its lines that count changes are already in the singular for 1. Left out: the lines of the push and of the status."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-29 00:43:24+00:00
+started = 2026-12-30 06:53:42+00:00
+agent = "haiku-b0026"
 depends_on = [
     "S-0050",
 ]
