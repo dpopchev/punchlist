@@ -24,7 +24,7 @@ seen_on = "ce5b870"
 
 [[tasks]]
 id = "T-0383"
-state = "started"
+state = "completed"
 title = "Add the functional tests of a push stopped between tasks moved in a row"
 description = "Writes the expected of B-0029 as functional tests that run the real command against the shared stand-in for Google Tasks on the loopback, with an invented token, client file and store made by the functions of the store module that the view calls, the tests that fail today under one strict mark of an expected failure defined once at the top of the file, which the next Task removes. The stand-in is not changed. Scenarios, each run once per class: the item itself, Alpha moved below Bravo and its subtask made a top-level task below it, stopped at the second write; the same with a pull between the stop and the push run again; a task added below the task moved to follow; two subtasks made top-level tasks below the moved task, stopped at the second write and at the third; a follower that keeps its parent and changes its position alone; and the item and the two followers pushed with no failure, which record the writes a push that runs through sends. Of its 29 tests 18 fail today and are marked; 11 pass today and guard what already holds. One assert per test. No command prints another text and no doc shows a line it changes.\nFiles it changes:\ntests/functional/test_push_stop_between_moves.py\nRead only: tests/functional/google_standin.py, tests/functional/test_push_stop_after_move.py, src/punchlist/push.py, src/punchlist/store.py, src/punchlist/task.py\nOut of bounds: every source module, the stand-in module, the readme and the other tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_stop_between_moves.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -32,6 +32,8 @@ guard = true
 expected_output = "tests/functional/test_push_stop_between_moves.py, the expected of B-0029 as functional tests of the real command against the shared stand-in, those that fail today under one strict mark of an expected failure"
 created = 2026-12-30 17:32:22+00:00
 started = 2026-12-30 17:33:19+00:00
+completed = 2026-12-30 17:36:03+00:00
+commit = "92ce4d7f10d47861322ebdb5c69db3f7f265a7f2"
 
 [[tasks]]
 id = "T-0384"
