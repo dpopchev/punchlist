@@ -26,3 +26,14 @@ about = [
     "push",
     "account",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of B-0033 holds on main at 3347445 and its draft is partial: the drafter sonnet-b0033 showed on 2026-12-30, with the real command against the shared stand-in on 127.0.0.1, both pushes stopped with HTTP 400: Not Moved and the exit status 1, three requests each, the move of Bravo under Alpha sent while the stand-in still held Bravo Sub under Bravo; the fix was designed by reading and neither built nor run, a check of the session having refused the one command that would have edited its clone, which the drafter did not retry another way. The cause: the plan of a push sends, task list by task list, the inserts and the moves first, then the changes, then every deletion. The rule proposed and not yet run: the deletion of an entry whose parent in the base is a task goes right before the move that makes that task a subtask, every other operation keeping its place and the list of punch status unchanged; it is right whichever way Google answers, since deleting the subtask first is a valid request either way. Eight mirror cases were run on main: four that hold a deletion under a task then nested stop the same way, four others pass today. B-0047 is the same fault by its steps and its observed line, and one fix covers both. A move that must wait for another move is not covered and is filed as a Bug of its own. Kept under gtasks.scratch, kept, B-0033-by-task: the pushes before and the script of the cases. No Task is filed until the draft is built and run."
+noted = 2026-12-30 21:59:11+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+    "push",
+]
