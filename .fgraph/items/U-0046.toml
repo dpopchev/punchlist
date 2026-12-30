@@ -22,12 +22,15 @@ then = "the move is sent and punch status then lists no change, as today, and th
 
 [[tasks]]
 id = "T-0396"
-state = "backlog"
+state = "completed"
 title = "Name a task moved in the docstring of the store module"
 description = "The docstring of the module of the store says that a push writes the entry of the base of each task it sent or made and takes away that of each task it deleted; it leaves out the entry a push writes for a task it moved. The clause is changed to name a task sent, made or moved, the lines rewrapped within the width of the linter, and nothing else of the docstring changes. A new test reads the docstring of the module with its words joined by single spaces, in the form of the neighbouring tests of docstrings of the store, written first and seen failing, with one assert on the clause. A text alone: no function changes.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_store_docstring.py\nOut of bounds: every function of the store, the other docstrings of the module, the module of the push, the readme and the other tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_store_docstring.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the docstring of the module that names a task moved among those whose entry of the base a push writes"
 created = 2026-12-30 20:56:45+00:00
+started = 2026-12-30 20:57:48+00:00
+completed = 2026-12-30 21:12:31+00:00
+commit = "f92cb84864b7e9d6a19a0a8141f4b72ac2486349"
 
 [[knowledge]]
 kind = "finding"
