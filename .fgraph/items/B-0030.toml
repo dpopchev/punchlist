@@ -65,3 +65,13 @@ about = [
     "detail",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0030 handed B-0030 back on 2026-12-30 with its two Tasks completed at two commits, 2e090d7 and 48af0ce, by the identity of the developer and with no attribution line, and it landed at b0a18df. Checked by the coordinator before the landing: the log of the branch, the whole diff of the two modules of the view, of the README and of the two rewritten tests, and a merge with main that met no conflict; the 97 lines of the new functional tests and the four new unit tests were not read. The source change is one pure function of the module of the view, which gives the first row for a detail the focus is not on and the selected row otherwise, and its use in the app of the view. The README holds the two sentences as drafted, the clause on h fitted into the sentence U-0040 left, with the whole paragraph rewrapped. The lane saw the check of T-0391 fail first on the import of the function that did not exist yet, then 68 passed; its gate passed with 5626 tests at its second run, the first having failed once in a test of the panel of the conflicts under load, noted on U-0052."
+noted = 2026-12-30 20:25:54+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
