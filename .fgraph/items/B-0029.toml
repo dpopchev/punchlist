@@ -1,5 +1,5 @@
 id = "B-0029"
-state = "backlog"
+state = "started"
 title = "A task moved to follow a task moved keeps its place when a push stops between them and is run again"
 description = "The same cause as B-0021 and B-0024 on a third path, read by the coordinator in the report of the drafter sonnet-b0024 and not in a run of its own: the task moved first takes the position Google answered, and the task moved to follow it keeps a position made here that sorts before it as text. The step of B-0021 and B-0024 places only the tasks with no entry in the base that directly follow, and a moved follower has an entry, so the step stops at it. The drafter tried no fix and named one way: to count as a follower each task whose position or parent differs from its entry. The readme says of this case, since B-0024, that a task moved to follow a task moved may stay at another place than the view drew it; the fix takes that sentence away with its test. Only the order is touched: no title, note, date, status or deletion. Left out: a push that runs through, and a store file already left in another order by a push before the fix."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-29 05:17:52+00:00
+started = 2026-12-30 17:32:45+00:00
+agent = "sonnet-b0029"
 depends_on = [
     "B-0024",
 ]
