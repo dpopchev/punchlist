@@ -21,13 +21,14 @@ then = "it renews the token and prints the lines and gives the exit status it ga
 
 [[tasks]]
 id = "T-0361"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of an expired token against the stand-in"
 description = "A functional test runs the real dry run of the push and the real pull, each on a machine whose stored token has expired, against the stand-in for Google on the loopback. The token address is the one of the invented client file, which the machine helper of the stand-in already points at the loopback, so no renewal can leave the machine. The stand-in gains an answer to the renewal and one switch that refuses it, and does not count the renewal as a write. The cases, one assert each and each for both commands: with the token renewed, the lines and the exit status, the renewal requested once and before the reads, and the renewed token stored; with the renewal refused, the lines and the exit status, nothing read afterwards, and the token removed; with no stored token and with no client file, the lines and the exit status, and no request. The store of the push holds one change made here, since a dry run with none ends before the renewal. The file passes on the source as it is and holds the behavior still while the later Tasks move the code.\nFiles it changes:\ntests/functional/test_expired_token.py\ntests/functional/google_standin.py\nRead only: src/punchlist/pull.py, src/punchlist/push.py, src/punchlist/token.py, src/punchlist/config.py, tests/functional/test_push.py\nOut of bounds: every source module, the lines any command prints, the format of the token file and of the store file, the module of the conflicts and the functional test of the conflicts a pull shows."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_expired_token.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_expired_token.py, the functional tests of the pull and of the dry run of the push with a stored token that has expired"
 created = 2026-12-30 06:57:08+00:00
+started = 2026-12-30 07:17:09+00:00
 
 [[tasks]]
 id = "T-0362"
