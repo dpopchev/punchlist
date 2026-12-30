@@ -1,0 +1,12 @@
+id = "U-0056"
+state = "backlog"
+title = "The recipe of make release reads its plan with no pipe into a reader that ends early"
+description = "Named by the drafter haiku-b0036 on 2026-12-30 on main at 75084d3 from reading the recipe of the release in the wheel layer of the make tree, and not run: it pipes a printf of the plan through sed into head that takes one line, under pipefail, the shape that makes make uninstall take the wrong branch (B-0036). As the drafter read it the reader can end early only when the plan holds two or more lines that match, and the result would then be a loud failure of the recipe and no wrong version; neither was shown by a run, and the coordinator did not read the recipe. Its drafter first shows by a run whether the fault can happen at all, and says so if it cannot. No other recipe of the make tree holds the shape, by the same reading. No term of the record names the packaging. Left out: what make release prints, and any tag."
+complexity = "low"
+created = 2026-12-30 20:51:42+00:00
+filed_during = "B-0036"
+
+[criterion]
+given = "a clone of main after make sync, with a stand-in of the record command that prints a plan"
+when = "make release runs"
+then = "it prints the plan and the tag command and ends as today, and the recipe finds the version of the plan with no writer piped into a reader that ends at its first line, so a plan of any length gives the same answer, a test holding it with a plan longer than a pipe holds"
