@@ -88,19 +88,9 @@ class TestARenewalFailedWithAnotherErrorNamedInItsDescription:
             google.refusal_answer = _OTHER_ANSWER
             yield _pull(google, tmp_path)
 
-    @pytest.mark.xfail(
-        strict=True,
-        raises=AssertionError,
-        reason="the renewal reads the word invalid_grant in the text and tells a refused refresh",
-    )
     def test_it_says_the_renewal_failed_with_its_cause(self, ran: _Run) -> None:
         assert ran.shown() == (_FAILED, 1)
 
-    @pytest.mark.xfail(
-        strict=True,
-        raises=AssertionError,
-        reason="the renewal reads the word invalid_grant in the text and removes the token",
-    )
     def test_the_stored_token_is_kept(self, ran: _Run) -> None:
         assert ran.token_is_kept()
 

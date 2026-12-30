@@ -92,11 +92,13 @@ def test_the_renewed_token_is_stored() -> None:
 
 def test_a_refusal_raises_the_refused_error() -> None:
     with pytest.raises(RenewalRefusedError):
-        Effects(HttpError(400, '{"error": "invalid_grant"}')).valid_token(_EXPIRED)
+        Effects(
+            HttpError(400, '{"error": "invalid_grant"}', error_name="invalid_grant")
+        ).valid_token(_EXPIRED)
 
 
 def test_a_refusal_removes_the_stored_token() -> None:
-    effects = Effects(HttpError(400, '{"error": "invalid_grant"}'))
+    effects = Effects(HttpError(400, '{"error": "invalid_grant"}', error_name="invalid_grant"))
     with pytest.raises(RenewalRefusedError):
         effects.valid_token(_EXPIRED)
     assert effects.removed == [_PATH]

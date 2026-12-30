@@ -248,7 +248,7 @@ class TestARefusedRenewal:
     def pull(self) -> Pull:
         return Pull(
             files={_CLIENT_PATH: _CLIENT_TEXT, _TOKEN_PATH: _EXPIRED},
-            renewal=HttpError(400, '{"error": "invalid_grant"}'),
+            renewal=HttpError(400, '{"error": "invalid_grant"}', error_name="invalid_grant"),
         )
 
     def test_the_status_is_one(self, pull: Pull) -> None:
@@ -287,7 +287,7 @@ class TestARenewalThatFailsForAnotherReason:
 def test_no_secret_and_no_word_of_a_note_is_given_to_the_console() -> None:
     pull = Pull(
         files={_CLIENT_PATH: _CLIENT_TEXT, _TOKEN_PATH: _EXPIRED},
-        renewal=HttpError(400, '{"error": "invalid_grant"}'),
+        renewal=HttpError(400, '{"error": "invalid_grant"}', error_name="invalid_grant"),
     )
-    text = "\n".join([*pull.lines, *Pull().lines])
+    text ="\n".join([*pull.lines, *Pull().lines])
     assert not any(word in text for word in ("SECRET-CLIENT", "ACCESS", "REFRESH", _NOTE))
