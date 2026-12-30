@@ -33,3 +33,13 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A full run of the suite on main at bbb75b6 under the load of other runs, on 2026-12-30 by the drafter haiku-s0060, failed in one test, tests/functional/test_view_settles_conflicts.py::TestAChoiceTakenBack::test_u_in_the_panel_shows_the_conflict_again, with a plain assert False; the file passed alone, 35 passed, and the two full runs after passed. The same day a make check took 559 seconds where it takes about 250 on a quiet machine. A fourth test for the list of U-0052, a test of the view through its driver."
+noted = 2026-12-30 18:36:52+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
