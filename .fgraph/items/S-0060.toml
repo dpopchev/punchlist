@@ -38,12 +38,13 @@ commit = "4275682bbcbb6120df3bd88333a3948636ed0b48"
 
 [[tasks]]
 id = "T-0388"
-state = "backlog"
+state = "started"
 title = "Turn off the command palette of the view"
 description = "Turns off the command palette of Textual in the view with the switch of the library itself on the class of the app, the class attribute ENABLE_COMMAND_PALETTE set to False, so Ctrl+p opens nothing in the columns, over the panel of the keys or over the row of a title, and saves nothing. The readme sentence on Ctrl+p in the paragraph of the panel says that it does nothing, a paragraph is added that says where Ctrl+q leaves the app and where it is refused and that Ctrl+p does nothing anywhere in the view, and the test of the readme that reads them is rewritten first and seen failing, one assert per test. The strict marks of an expected failure of the Task before are removed, since the criterion holds. No other key changes, Ctrl+q behaves as before, and no printed text changes.\nFiles it changes:\nsrc/punchlist/view_app.py\n./README.md\ntests/functional/test_palette_and_quit_keys.py\ntests/package/test_readme_panel_keys.py\nOut of bounds: the other keys of the view, the keys of the editor of the notes, the docstrings of the app of the view and of the check of its actions, the panel of the keys and every other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_palette_and_quit_keys.py tests/package/test_readme_panel_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the app of the view with the command palette of the library switched off"
 created = 2026-12-30 18:36:37+00:00
+started = 2026-12-30 18:39:21+00:00
 
 [[knowledge]]
 kind = "decision"
