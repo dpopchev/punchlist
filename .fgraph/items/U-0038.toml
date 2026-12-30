@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "U-0026"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0038 on 2026-12-30 in a clone of main at 6823f5a, after make sync, with every user folder invented; the three kept files were read whole by the coordinator. make check: \"5561 passed in 247.36s\", \"[DONE] tests passed\", \"[DONE] all checks passed\", exit 0. The same tests as before: 5561 names at 6823f5a and 5561 at its first parent acdbbe8, the diff of the sorted names empty. None of the four unit test files of the run of the push defines a function _task; each imports SET_AT_GOOGLE and invented_task, under the name _task, from the helper module push_tasks of their folder. Limit: the helper is a new module beside the module of the fake of the push, the choice of the coordinator kept open in U-0038#1."
+on = 2026-12-30 17:05:43+00:00
+
 [criterion]
 given = "a clone of main after make sync, with U-0026 landed"
 when = "make check runs"
