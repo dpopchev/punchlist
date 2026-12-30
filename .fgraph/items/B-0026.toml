@@ -56,3 +56,13 @@ side = "project"
 about = [
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0026 handed B-0026 back on 2026-12-30 with its two Tasks completed at two commits, ded0240 and 4d43f3d, by the identity of the developer with no attribution line, and it landed at ce59ca1. Checked by the coordinator before the landing: the log of the branch against the Tasks; the diff of the pull module and of the two rewritten tests read whole, one helper that words a count and three lines in the function that builds the line of what a pull stored, nothing near the reading of the login; a trial merge with main with no conflict. The lane saw the check of the second Task fail with seven failed once the marks were off and the source unchanged, and pass with 44 after the fix; make check landing passed with 5451 tests in the gate of its last commit, made with the command of fgraph so the gate ran with invented user folders. Its two runs of the real pull against the stand-in: one task list with one task printed \"Stored 1 task list and 1 task.\", two task lists with one task \"Stored 2 task lists and 1 task.\", each exit 0. The landing printed no governed line. The lane proposed no term and reported no file outside its briefs."
+noted = 2026-12-30 07:16:08+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
