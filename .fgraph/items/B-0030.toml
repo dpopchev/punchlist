@@ -14,6 +14,11 @@ agent = "haiku-b0030"
 commit = "b0a18df"
 filed_during = "S-0058"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0030 on 2026-12-30 with the real punch of a clone at b0a18df in a terminal of 80 by 24 (tmux on its own socket), on an invented store: a task list Workshop with a task Kettle of 60 lines of notes and a due date, and a task Pliers of one line. Run 1, l l j j k h with no scroll key: before h the first row of the column of the detail is Notes:, after h it is Title: Kettle, then Notes: and the first rows of the notes. Run 2, l l Ctrl+d h: before h the first row is the ninth row of the notes, after h it is Title: Kettle. Run 3, l l j j k with the focus kept on the detail: the first row is Notes:, as it should be. Run 4, the short task, l j l j h: the detail is drawn from Title: Pliers. At the parent 9f58dda, run 1 again: after h the first row is Notes: and no row of the title is in the column, the observed of the Bug. make check at b0a18df: 5626 passed in 460s, all checks passed, exit 0, no rerun. Read by the coordinator in the kept files: the three frames of run 1 at b0a18df and the three of the same run at the parent; runs 2 to 4 and the lines of make check as the runner reported them."
+on = 2026-12-30 20:41:25+00:00
+
 [criterion]
 observed = "with the focus on the tasks after h, the column of the detail of the same task draws \"Notes:\" as its first row; the row \"Title:\" is not drawn, and stays out of view until another task is selected"
 expected = "with the focus on the tasks after h, the column of the detail draws the task from its first row, \"Title:\" with its title, as it does before the focus first moves onto the detail"
