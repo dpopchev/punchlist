@@ -22,12 +22,13 @@ then = "it passes, and the docstrings of the view and of its app on dd, the docs
 
 [[tasks]]
 id = "T-0370"
-state = "backlog"
+state = "started"
 title = "Say the tasks not shown in the README on J and K and on the count of a pull"
 description = "The paragraph of the README on J and K names a task the view leaves out that stands in the way as a task not shown, and its sentence on the count of a pull counts the subtasks not shown below a deleted task, where each said hidden. The word hidden stays wherever it means the mark Google sets. Two small test modules beside the tests of the package read the README and assert the new words and the absence of the old ones in those two places, one assert each, seen failing first. Only the two sentences change: no other paragraph is reflowed.\nFiles it changes:\n./README.md\ntests/package/test_readme_j_k_not_shown.py\ntests/package/test_readme_count_not_shown.py\nRead only: tests/package/test_readme_tasks_not_shown.py\nOut of bounds: every other paragraph of the README, and the code."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_j_k_not_shown.py tests/package/test_readme_count_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, its paragraph on J and K and its sentence on the count of a pull saying a task not shown where they said a hidden one"
 created = 2026-12-30 08:46:22+00:00
+started = 2026-12-30 08:47:38+00:00
 
 [[tasks]]
 id = "T-0371"
