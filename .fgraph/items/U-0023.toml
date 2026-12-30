@@ -1,5 +1,5 @@
 id = "U-0023"
-state = "backlog"
+state = "started"
 title = "The pull and the push read the login and the client file and renew the token through one shared step"
 description = "Seen at the hand-back of S-0054 on 2026-12-28, by the drafter of S-0049 and by the coordinator in the diff: the push module repeats what the pull module does before it reads Google, the reading of the stored token and of the client file, the renewal of an expired token and the lines of a renewal refused or failed, and the lane found no functional test of a push with an expired token, that case being covered through fakes alone. Every behavior that runs stays as it is. Best done before the steps of the push that send, or after S-0049, never beside a step that changes the push module. Left out: any change of a line the commands print, and the login module."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-28 17:04:53+00:00
+started = 2026-12-30 07:16:09+00:00
+agent = "sonnet-u0023"
 filed_during = "S-0054"
 
 [criterion]
