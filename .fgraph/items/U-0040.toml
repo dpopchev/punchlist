@@ -33,3 +33,14 @@ about = [
     "detail",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of U-0040 holds on main at ddf0baf and its one Task T-0389 was filed from the draft of the drafter haiku-u0040, built and run in a clone on 2026-12-30. Seen through the test driver of Textual at 80 by 24, with a task whose notes are 60 lines and the detail scrolled with Ctrl+d: z, a lone d and Escape leave the rows where they were; x and J bring the first row drawn back to the field selected, with no task changed and nothing saved. The readme says at its line 225 that a scroll holds until another key is pressed. The sentence drafted says it holds while a key with no action is pressed and ends with the first key that acts, and names x and J among the keys that end it, since the readme is to say what the view does. That x and J end a scroll where they do nothing else is against the reason of U-0040#1 and is filed as B-0048; three docstrings of the view that repeat the old sentence are filed as U-0055. With the draft the suite goes from 5597 to 5600 tests and the landing gate passed in the clone, after a test name with a capital letter that the linter refused was renamed. Limit: the keys were seen through the test driver, not in a terminal. The patch and the runs are kept under the kept folder of the scratch folder, by task."
+noted = 2026-12-30 18:49:58+00:00
+mark = "open"
+side = "project"
+about = [
+    "detail",
+    "view",
+]
