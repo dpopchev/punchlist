@@ -1,0 +1,16 @@
+id = "R-0005"
+state = "backlog"
+title = "A later release changes the demo, and the first pull over a demo left alone is refused"
+description = "Reported by the lane sonnet-s0041 on 2026-12-30: since S-0041 the pull counts the changes of a store never pulled against the demo as the running version builds it, so a demo written by a version whose demo differed reads as changed. Nothing breaks today: the demo module is unchanged since v0.1.0, and the lane found the demo text of the tag equal byte for byte to the current one."
+about = [
+    "demo",
+    "pull",
+    "store",
+]
+created = 2026-12-30 05:59:37+00:00
+filed_during = "S-0041"
+
+[criterion]
+trigger = "punch pull over a demo that an earlier release wrote and nobody touched prints that changes made on this machine would be replaced, and ends with the status 1"
+impact = "a user who changed nothing is told of changes that are not theirs and must give the option force for the first pull; nothing is lost"
+response = "any item that changes the demo keeps the demos of the released versions to compare with, or a test fails when the text of the demo changes without them; watched at each item that adds a step to the tour"
