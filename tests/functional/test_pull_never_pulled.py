@@ -3,8 +3,7 @@ made here, until the option force is given.
 
 Through the run of the pull, never main(); every effect is a fake over invented data, so no test
 reaches Google, opens a browser or binds a port. The store is the demo of a first run, changed with
-the functions the view uses. The tests that fail on main carry the strict mark of an expected
-failure; the mark is removed where the behavior lands.
+the functions the view uses.
 """
 
 import json
@@ -53,10 +52,6 @@ _PAGES: dict[str, dict[str, object]] = {
 }
 _NOTHING_PULLED = "Nothing pulled:"
 _FORCE = "Run punch pull --force to pull anyway."
-_NOT_YET = pytest.mark.xfail(
-    strict=True,
-    reason="S-0041: a changed task of the demo is replaced, and no line names the missing pull",
-)
 _DEMO = demo_store()
 _TASK_ADDED = with_added_task(_DEMO, 0, 0, title="Invented task", task_id="made-1", below=True)
 _LIST_ADDED = with_added_list(_DEMO, 0, title="Invented list", list_id="made-list-1", below=True)
@@ -132,21 +127,18 @@ def _machine_holding(store: Store) -> _Machine:
     )
 
 
-@_NOT_YET
 def test_a_task_added_to_the_demo_is_refused() -> None:
     machine = _machine_holding(_TASK_ADDED)
     machine.pull()
     assert machine.statuses == [1]
 
 
-@_NOT_YET
 def test_a_task_marked_done_in_the_demo_is_refused() -> None:
     machine = _machine_holding(_TASK_DONE)
     machine.pull()
     assert machine.statuses == [1]
 
 
-@_NOT_YET
 def test_a_task_deleted_in_the_demo_is_refused() -> None:
     machine = _machine_holding(_TASK_DELETED)
     machine.pull()
@@ -183,7 +175,6 @@ def test_the_refusal_names_the_option_force() -> None:
     assert machine.lines[0].endswith(_FORCE)
 
 
-@_NOT_YET
 def test_the_refusal_says_the_store_holds_no_pull_to_merge_against() -> None:
     machine = _machine_holding(_LIST_ADDED)
     machine.pull()

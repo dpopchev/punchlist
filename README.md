@@ -403,12 +403,14 @@ back, a task list last among those the store holds; it prints `Stored 5 task lis
 and the store then holds no change. With no change made here a pull replaces the store the same
 way, as before. A change taken back with `u` counts none, as the store comes back whole. A store
 that was never pulled, the demo and a store written before this one count no change, so the first
-`punch pull` replaces it with no question, as it replaces the demo; a store never pulled to which a
-task list was added is refused before Google is read, with the line `Nothing pulled: 1 change made
-on this machine would be replaced, and the store holds no pull to merge against. Run punch pull
---force to pull anyway.` and the status 1, as before. A store pulled before the titles, the notes
-or the due dates were kept reads each of them as it stands, so a change made from then on is
-counted.
+`punch pull` replaces it with no question, as it replaces the demo, unless the demo was changed
+here: a task added, marked done or deleted there, or changed there in any other way, or a task
+list added, renamed or deleted there, makes the first pull refuse. A task list added to any store
+never pulled does so too. The pull is then refused before Google is read, with the line `Nothing
+pulled: 1 change made on this machine would be replaced, and the store holds no pull to merge
+against. Run punch pull --force to pull anyway.` and the status 1. A store pulled before the
+titles, the notes or the due dates were kept reads each of them as it stands, so a change made
+from then on is counted.
 
 ## The conflicts in the view
 
