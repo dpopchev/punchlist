@@ -591,8 +591,8 @@ class ViewApp(App[None]):
     focus on the tasks, deletes the selected task with its subtasks and saves the change at once;
     the selection goes to the task that took its row, or to the last one. With the focus on the task
     lists dd deletes the selected task list the same way when it holds no task; when it holds
-    tasks, the hidden ones too, the row at the bottom asks once, y deletes it with its tasks and any
-    other key, Esc included, keeps it and does nothing else. The first d shows nothing and any
+    tasks, the tasks not shown too, the row at the bottom asks once, y deletes it with its tasks and
+    any other key, Esc included, keeps it and does nothing else. The first d shows nothing and any
     other key, Esc included, ends it and does nothing else; with the focus on the detail, on a task
     list that shows no task, in a store with no task list, and while the row at the bottom is open,
     d arms nothing. u, with the focus anywhere, takes back the last change made in this run, one
