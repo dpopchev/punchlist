@@ -13,6 +13,11 @@ agent = "haiku-b0031"
 commit = "4e2d478"
 filed_during = "S-0059"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-b0031 on 2026-12-30 with the steps of the Bug: a folder made at the name of the staged file beside the store file in a temporary folder, the writer of the store called on that store file with a valid store text, the traceback read uncaught. At 4e2d478: one IsADirectoryError that names the staged file, raised in the staging, no line \"During handling of the above exception, another exception occurred\", exit 1; with a store file of 130 bytes in place before the write, its sha256 and its size were the same after. At the parent: the same error in the staging, then the line \"During handling of the above exception, another exception occurred\", then the same error again from the removal in the writer, exit 1. The tests of the new file and of the file of the store file at 4e2d478: 26 passed. make check was not run by the runner: the gate of the landing ran the whole suite at the merge, and the lane's gate gave 5621 passed. Read by the coordinator in the kept files: both tracebacks whole and the checksums. Limits: the runner took the source of each commit from an export of that commit and ran it with the python of the virtual environment of the checkout, the import path printed in each run, in place of a clone after make sync; and the error of the removal reads the same as the error of the write in every case that could be produced, so no line a person reads changed."
+on = 2026-12-30 20:39:10+00:00
+
 [criterion]
 observed = "the write of the store raises the error of the removal of the staged file: the traceback shows the error of the staging, then \"During handling of the above exception, another exception occurred\", then the error raised by the removal, which is the one the caller gets"
 expected = "the write of the store raises the error that made the save fail, and a removal of the staged file that fails too does not replace it"
