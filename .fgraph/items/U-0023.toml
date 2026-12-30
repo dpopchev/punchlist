@@ -16,3 +16,16 @@ filed_during = "S-0054"
 given = "a store pulled from an account, a stored token that has expired, a client file, and a stand-in for Google on the loopback"
 when = "punch push --dry-run runs"
 then = "it renews the token and prints the lines and gives the exit status it gave before the change, as punch pull does, and the reading of the login and of the client file with the renewal and its lines stands in one home that the pull module and the push module both call, covered once by a functional test of an expired token against the stand-in"
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0023 holds on main at 6fa7f63, but its first draft, by the drafter haiku-u0023 on 2026-12-30, is not complete, so no Task is filed from it and a second drafter one model up finishes it. What it showed: the pull module and the push module each hold the same 31 lines, 13 that read the stored token and the client file with their two lines and 18 that renew the token with the lines of a renewal refused or failed, differing only in that the line for no login is a literal in the one and a constant in the other. The shared step cannot be one call, since both commands check the held store between the read and the renewal, and renewing first would send a request where the command refuses today; it is two calls. Measure of its sample: the token module from 189 to 255 lines, the pull module from 405 to 383, the push module from 887 to 865, the three together 22 lines longer, each caller holding 14 lines for the step where it held 31, so unlike U-0024 the callers do get shorter. With the sample the tests of the pull, the push and the token passed and make check landing passed with 5444 tests. What it did not do: the runs of the real pull and push against the stand-in before and after, with no token, no client file, a renewal refused and a token renewed; and the functional test of an expired token against the stand-in that the Then of the item asks for, which it did not write, not knowing how the stand-in answers a renewal. The login module and the logout repeat the reads as well and are left out by the item. The complexity of the item was set from low to medium by the coordinator, the change touching the renewal of the token in three modules. Its three patches are kept beside the checkout in the scratch folder, under kept, U-0023-by-task."
+noted = 2026-12-30 06:32:59+00:00
+mark = "open"
+side = "project"
+about = [
+    "login",
+    "token",
+    "push",
+    "pull",
+]
