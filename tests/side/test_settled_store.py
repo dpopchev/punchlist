@@ -270,7 +270,8 @@ class TestATaskListDeletedHereAndChangedAtGoogle:
 
     def test_kept_deleted_it_is_remembered_as_google_holds_it(self) -> None:
         settled = settled_store(self._HERE, self._THERE, Side.HERE)
-        assert settled.store.removed == (RemovedList("l2", 2, "Later there", ("D", "b")),)
+        base = based_tasks(self._THERE.lists[1].tasks)
+        assert settled.store.removed == (RemovedList("l2", 2, "Later there", ("D", "b"), base),)
 
     def test_taken_from_google_it_comes_back_whole(self) -> None:
         settled = settled_store(self._HERE, self._THERE, Side.GOOGLE)

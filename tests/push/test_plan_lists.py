@@ -159,7 +159,8 @@ class TestATaskListDeletedHere:
         return push_plan(with_removed_list(_PULLED, 2))
 
     def test_it_is_one_delete_whatever_the_tasks_it_held(self, plan: PushPlan) -> None:
-        assert plan.operations == (DeleteList(RemovedList("l3", 2, "Old", ("Charlie", "Delta"))),)
+        gone = RemovedList("l3", 2, "Old", ("Charlie", "Delta"), _PULLED.lists[2].base)
+        assert plan.operations == (DeleteList(gone),)
 
     def test_its_line_is_the_line_of_the_task_list_deleted(self, plan: PushPlan) -> None:
         assert _lines(plan) == ["- Old (task list)"]

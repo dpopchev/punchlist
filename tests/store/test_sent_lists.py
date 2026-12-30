@@ -144,7 +144,8 @@ class TestATaskListDeletedAtGoogle:
         return with_deleted_list(_REMOVED, "l3")
 
     def test_it_is_no_longer_kept_as_removed(self, store: Store) -> None:
-        assert store.removed == (RemovedList("l2", 1, "Later", ("Bravo",)),)
+        gone = RemovedList("l2", 1, "Later", ("Bravo",), _PULLED.lists[1].base)
+        assert store.removed == (gone,)
 
     def test_the_store_holds_no_change_of_it(self, store: Store) -> None:
         assert local_changes(store) == (

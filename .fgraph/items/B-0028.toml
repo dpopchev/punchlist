@@ -23,49 +23,64 @@ seen_on = "ddda1cc"
 
 [[tasks]]
 id = "T-0349"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of a change at Google in a task list deleted here"
 description = "Add the functional tests of the expected of the Bug. They run the real command against the shared stand-in of Google: a pull, a task list deleted here, then a status, a due date, notes, a move or a new parent given at the stand-in to a task of that task list. For each of the five the pull names the task list as deleted on this machine and changed at Google with the row of the task, stores nothing and ends with the status 1, and a push before it is refused and writes nothing. They also cover the choice of a side for all with each option of the pull, the panel of the view that shows the conflict and settles it with each key, and a store written by the first released version, whose removed task list holds no base and is read and compared as before. The tests that fail today stand under one strict mark of an expected failure, defined once at the top of the file, which the last Task removes; those that pass today stand outside it. One assert per test.\nFiles it changes:\ntests/functional/test_pull_deleted_list_changed.py\nRead only: tests/functional/google_standin.py, tests/functional/piped_view.py, src/punchlist/store.py\nOut of bounds: the source of the command, the stand-in, the other functional tests and the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_deleted_list_changed.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_pull_deleted_list_changed.py, the functional tests of the expected of the Bug, those that fail today under one strict mark of an expected failure"
 created = 2026-12-29 23:30:21+00:00
+started = 2026-12-29 23:32:49+00:00
+completed = 2026-12-29 23:43:23+00:00
+commit = "519c87e376857d4f95405055bbfee9d81cb3a05d"
 
 [[tasks]]
 id = "T-0350"
-state = "backlog"
+state = "completed"
 title = "Keep the base of a removed task list"
 description = "A removed task list keeps the base of its tasks, beside its id, its count, its title and the titles of its tasks. The base is written in the store file under the entry of the removed task list and read back. An entry with no base, as the first released version wrote it, reads as having none and is written back as it was, byte for byte; the number of the format stays. Keeping the version of this machine for a removed task list takes as its base what Google holds. What the pull and the push compare does not change in this Task, and no doc shows the base. The new tests are written first and seen failing. Six earlier tests compare a whole removed entry and are made false; they are rewritten here: two of the store that edits task lists, one of the store after a task list deleted at Google, one of the store settled with a side, one of the plan of the push for task lists, and one of the view that edits task lists.\nFiles it changes:\nsrc/punchlist/store.py\nsrc/punchlist/side.py\ntests/store/test_removed_base.py\ntests/store/test_edit_lists.py\ntests/store/test_sent_lists.py\ntests/side/test_settled_store.py\ntests/push/test_plan_lists.py\ntests/view/test_edit_task_lists.py\nRead only: src/punchlist/task.py\nOut of bounds: what the pull and the push compare, the lines of a conflict, the number of the format of the store file."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_removed_base.py tests/store/test_edit_lists.py tests/store/test_sent_lists.py tests/side/test_settled_store.py tests/push/test_plan_lists.py tests/view/test_edit_task_lists.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the base of the tasks of each removed task list, kept, written and read back"
 created = 2026-12-29 23:30:23+00:00
+started = 2026-12-29 23:43:34+00:00
+completed = 2026-12-29 23:46:04+00:00
+commit = "6d5eca99cabea5aaf03a66521d297c44549b9d50"
 
 [[tasks]]
 id = "T-0351"
-state = "backlog"
+state = "completed"
 title = "Compare the tasks of a removed task list field by field"
 description = "The tasks Google lists in a task list removed here are held against the base of that task list, field by field, as those of a task list held: a status, a due date, notes, a position or a parent changed at Google is a change not yet pulled, so the merge of the pull meets a conflict and the push is refused. A task is told apart by its id and no longer by its title, so two tasks that swap titles are seen, and a task retitled counts as one change. A removed task list with no base is compared by its title and the titles of its tasks, as before. The tests are written first and seen failing. The count the push prints is shown in the readme, which the last Task changes.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_removed_compared.py\nRead only: src/punchlist/pull.py, src/punchlist/push.py, src/punchlist/task.py\nOut of bounds: the lines of a conflict, the store file, the pull and the push themselves."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_removed_compared.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the count of the changes of Google in a removed task list, every field of its base compared"
 created = 2026-12-29 23:30:26+00:00
+started = 2026-12-29 23:46:05+00:00
+completed = 2026-12-29 23:47:16+00:00
+commit = "9cfde7caea0309612d93d0609a6b07b7fa85936a"
 
 [[tasks]]
 id = "T-0352"
-state = "backlog"
+state = "completed"
 title = "Mark each task changed in a task list deleted here"
 description = "The block of a task list removed here and changed at Google gains one row for each task that keeps its title and has another status, due date, notes, parent or position at Google: the row is marked with the tilde, names the word task and the side of Google, and gives the title of the task, in the printed form the record keeps for a conflict, with no field and no value named. A task added at Google and a task deleted there are marked as before, now told apart by the task and not by its title; a task both retitled and changed otherwise shows its two rows of the title alone. The panel of the view draws the same block and needs no change. The tests are written first and seen failing. The readme shows this block, and the last Task changes it.\nFiles it changes:\nsrc/punchlist/conflict.py\ntests/conflict/test_removed_rows.py\nRead only: src/punchlist/conflict_panel.py, src/punchlist/store.py\nOut of bounds: the blocks of the other conflicts, the cut of a row, the panel of the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/conflict/test_removed_rows.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/conflict.py, the row of each task Google changed in a removed task list"
 created = 2026-12-29 23:30:28+00:00
+started = 2026-12-29 23:47:17+00:00
+completed = 2026-12-29 23:48:52+00:00
+commit = "7868513292c26062b0dd59b7e80fd25eee009645"
 
 [[tasks]]
 id = "T-0353"
-state = "backlog"
+state = "completed"
 title = "Describe the conflict of a task list deleted here and remove the mark of its functional tests"
 description = "Remove the strict mark of an expected failure from the functional tests of the Bug, and add the tests of the readme, one phrase per test, written first and seen failing. The readme names each change at Google in a task list deleted here that is a conflict, a status, a due date, notes, a move and a new parent beside a title; shows the block with the row of a changed task; says that a task list deleted by the first released version and not yet pushed is compared by titles alone, so such a change in it stays unseen; and says how the push counts a task retitled in such a task list. The lines this Task writes stay within 100 columns. The files of the earlier Tasks are listed so that a failure of the gate in one of them is fixed within this Task.\nFiles it changes:\n./README.md\ntests/package/test_readme_deleted_list_changed.py\ntests/functional/test_pull_deleted_list_changed.py\nsrc/punchlist/store.py\nsrc/punchlist/side.py\nsrc/punchlist/conflict.py\ntests/store/test_removed_base.py\ntests/store/test_removed_compared.py\ntests/conflict/test_removed_rows.py\ntests/store/test_edit_lists.py\ntests/store/test_sent_lists.py\ntests/side/test_settled_store.py\ntests/push/test_plan_lists.py\ntests/view/test_edit_task_lists.py\nRead only: tests/functional/google_standin.py\nOut of bounds: any behavior beyond the earlier Tasks, the other sections of the readme, and the tour of the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_deleted_list_changed.py tests/functional/test_pull_deleted_list_changed.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, which changes at Google in a task list deleted here are a conflict and how they are shown"
 created = 2026-12-29 23:30:31+00:00
+started = 2026-12-29 23:48:53+00:00
+completed = 2026-12-30 00:00:02+00:00
+commit = "1746d6afefde7f4988983f12ad5d9a82110c7017"
 
 [[knowledge]]
 kind = "finding"

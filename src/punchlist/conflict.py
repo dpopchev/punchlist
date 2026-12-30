@@ -6,8 +6,9 @@ or the words `task list` for a task list itself, and the way of the conflict; th
 is a mark, a name, the side and the value: ~ for a field that differs, the version of this machine
 above that of Google, whose row leaves the mark and the name blank; - for a side that deleted the
 task, the task list or the parent of the task; + for a task one side holds under a task the other
-side deleted. In a task list deleted on one side the tasks changed on the other have a row each,
-and a task title Google holds in one deleted here is marked + with the title it had marked - below.
+side deleted. In a task list deleted on one side the tasks changed on the other have a row each:
+in one deleted here a title Google gave a task is marked +, the title it had marked -, and a task
+with its title and another status, due date, notes or place is marked ~.
 The block holds each value whole; every line a pull prints of it is cut to 80 columns.
 """
 
@@ -310,19 +311,52 @@ def _held_list_block(stored: StoredList, now: StoredList | None, way: Conflict) 
     return ConflictBlock(name, way.value, rows)
 
 
+def _marked_titles(gone: RemovedList, tasks: Sequence[Task]) -> list[tuple[Mark, str]]:
+    """The tasks Google changed in a task list removed here, each as its mark and its title.
+
+    Against the base kept of it, + is the title of a task Google added or gave that title, - the
+    one a task it deleted or retitled had, and ~ that of a task with its title and another status,
+    due date, notes, parent or position. With no base kept, + and - are the titles Google holds
+    more or fewer of than the store keeps.
+    """
+    if gone.base is None:
+        titles, kept = Counter(task.title for task in tasks), Counter(gone.task_titles)
+        return [
+            *((Mark.ADDED, each) for each in (titles - kept).elements()),
+            *((Mark.DELETED, each) for each in (kept - titles).elements()),
+        ]
+    before = {entry.id: entry for entry in gone.base}
+    now = {entry.id: entry for entry in based_tasks(tasks)}
+    return [
+        *(
+            (Mark.ADDED, each.title)
+            for key, each in now.items()
+            if key not in before or before[key].title != each.title
+        ),
+        *(
+            (Mark.DELETED, each.title)
+            for key, each in before.items()
+            if key not in now or now[key].title != each.title
+        ),
+        *(
+            (Mark.CHANGED, each.title)
+            for key, each in now.items()
+            if key in before and before[key].title == each.title and before[key] != each
+        ),
+    ]
+
+
 def _removed_list_block(gone: RemovedList, now: StoredList, way: Conflict) -> ConflictBlock:
-    """The block of a task list removed here: the title Google holds where it is another, then the
-    task titles Google holds that the last pull did not bring and those it no longer holds."""
+    """The block of a task list removed here: the title Google holds where it is another, then a
+    row for each task Google changed in it (`_marked_titles`)."""
     title = now.task_list.title
     renamed = ((Side.GOOGLE, _title(title)),) if gone.title and title != gone.title else ()
-    titles, kept = Counter(task.title for task in now.tasks), Counter(gone.task_titles)
     rows = (
         _row(Mark.DELETED, _Whole.TASK_LIST, Side.HERE, _DELETED),
         *_changed_rows(ConflictField.TITLE, renamed),
         *(
             _row(mark, _Whole.TASK, Side.GOOGLE, _title(each))
-            for mark, left in ((Mark.ADDED, titles - kept), (Mark.DELETED, kept - titles))
-            for each in left.elements()
+            for mark, each in _marked_titles(gone, now.tasks)
         ),
     )
     return ConflictBlock(f"{_title(gone.title)} (task list)", way.value, rows)
