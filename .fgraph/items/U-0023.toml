@@ -46,7 +46,7 @@ commit = "434e371c048a27fc71702c2da8dc32b5a9b607f3"
 
 [[tasks]]
 id = "T-0363"
-state = "started"
+state = "completed"
 title = "Route the pull through the shared step of the stored login"
 description = "The pull module reads the stored token and the client file through the first call of the step and renews through the second, and its own copy of those lines goes. The check of the held store stays between the two calls, so a pull that is refused still sends no request. No printed line changes. A guard: the unit tests of the pull and the functional test of an expired token pass before and after, every line and every request being the same by design.\nFiles it changes:\nsrc/punchlist/pull.py\nRead only: src/punchlist/token.py, tests/pull/test_run.py, tests/pull/test_refuses.py, tests/functional/test_pull.py, tests/functional/test_expired_token.py\nOut of bounds: the push module, the login module, the merge of the pull, the line of what a pull stored, the module of the conflicts and the functional test of the conflicts a pull shows."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_run.py tests/pull/test_refuses.py tests/functional/test_expired_token.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -54,6 +54,8 @@ guard = true
 expected_output = "src/punchlist/pull.py, the pull reading the stored token and the client file and renewing the token through the token module"
 created = 2026-12-30 06:57:27+00:00
 started = 2026-12-30 07:27:16+00:00
+completed = 2026-12-30 07:32:58+00:00
+commit = "07408f908555ac59dbc36a078468a452dff6d077"
 
 [[tasks]]
 id = "T-0364"
