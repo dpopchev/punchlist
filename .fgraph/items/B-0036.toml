@@ -22,6 +22,15 @@ guard = true
 expected_output = "tests/wheel/test_uninstall.py, the tests of the recipe of the uninstall run over a stand-in of the tool command that prints a long list"
 created = 2026-12-30 20:51:25+00:00
 
+[[tasks]]
+id = "T-0395"
+state = "backlog"
+title = "Replace the pipe of the uninstall check with a here-string"
+description = "The recipe of the uninstall in the wheel layer of the make tree asks whether the package is installed by reading the captured tool list through a here-string, in place of a printf piped into a reader that ends at its first match: under the pipe the writer could die of the closed pipe, the pipe then counted as failed and the recipe took the branch of nothing installed, leaving the command installed. Every line the recipe prints stays as it is. One test is added first and seen failing: over a stand-in of the tool command that prints a list longer than a pipe holds, with the tool of the package in it, the uninstall of that tool is called. It fails for certain before the change, since the writer is still writing when the reader ends.\nFiles it changes:\nmk/wheel.mk\ntests/wheel/test_uninstall.py\nOut of bounds: the recipes of the install and of the release, the other recipes of the make tree, the functional tests of the install and every line the recipes print."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/wheel/test_uninstall.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "mk/wheel.mk, the recipe of the uninstall whose check of the tool list has no writer that can die before it is read"
+created = 2026-12-30 20:51:27+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "A landing gate under the load of other runs failed once on 2026-12-30 in tests/functional/test_install.py::TestUninstall::test_with_nothing_installed_it_says_so, seen by the lane haiku-s0060 in the worktree of S-0060: the test looked for the words not installed in an output that ended with the words no punchlist tool is installed. The test passed alone and the gate passed when run again. It is another face of make uninstall under load than the one B-0036 names, the command left installed: here nothing is installed and the line that says so reads otherwise than the test expects, so the drafter of B-0036 looks at both."
