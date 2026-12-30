@@ -110,3 +110,13 @@ about = [
     "store",
     "demo",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0041 handed S-0041 back on 2026-12-30 with its four Tasks completed at four commits, 4ca136a, 0100e06, 37fdd1d and 9db2b4d, by the identity of the developer with no attribution line, and it landed at dc52bec. Checked by the coordinator before the landing: the log of the branch against the Tasks; the diff of the pull module, the entry module and the README read whole, a store that holds a pull going the way it went and the new count applying only to a store that holds no pull and a task list of the demo; a trial merge with main with no conflict. The lane saw each check fail before and pass after, and make check landing pass with 5439 tests in the gate of its last commit; an earlier run of its own failed in one test of the command with a limit of 15 seconds at a load of 15 to 25, which passed alone (U-0052). Its four runs of the real command against the stand-in: the demo with a task added is refused with the new line, exit 1, no request, the checksum of the store file equal; with the option force it stores, exit 0; the demo left alone stores, exit 0; a store pulled and then changed says the change is kept, exit 0, the same as with the source of main. A store written by the code of the tag v0.1.0 is read with no loss and its demo text equals the current one byte for byte. Beyond the draft the lane added the words \"or changed there in any other way\" to the README with a test, since a retitle, notes, a due date or a move count too, and tests for a task list renamed and deleted, a task marked done and marked back, the empty store and the option force for each change. The two middle commits are red on the full suite, since the strict mark of the first Task stayed on tests that pass from the second: a fault of the plan of the coordinator, the mark belonging to the Task that makes the tests pass. The lane made its last commit with the command of fgraph in place of the tool, so the gate ran with invented user folders. It left its probe script under the ignored local folder of its worktree. Filed from its report: R-0005 and the finding S-0064#1. The landing printed no governed line. The lane proposed no term."
+noted = 2026-12-30 06:06:34+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
