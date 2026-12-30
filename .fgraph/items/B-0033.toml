@@ -15,3 +15,14 @@ observed = "punch push prints \"Push stopped: 0 changes sent, 2 not sent, the fi
 expected = "punch push sends both changes, the deletion of the subtask and the move of its parent, in an order Google takes, prints that it sent 2 changes and ends with the exit status 0, and punch status then prints \"No change since the last pull.\""
 steps = "In words, since the state needs the stand-in for Google that the functional tests of the push hold and no command of the program builds: pull a store of one task list that holds Alpha, and Bravo with one subtask, Bravo Sub; delete Bravo Sub here; make Bravo a subtask of Alpha here; run punch push against the stand-in, twice."
 seen_on = "de7d426"
+
+[[knowledge]]
+kind = "finding"
+text = "The public reference of Google Tasks does not say how many levels of subtasks an account holds, nor that a task with subtasks is refused as a subtask: read on 2026-12-30 by a fetch agent on four pages of developers.google.com (the move and the insert of a task, the resource of a task, the parameters). What the page of the move does say: assigned and repeating tasks cannot be set as parent tasks or be moved under a parent task; a task that is both completed and hidden cannot be nested and can only be moved to the first position; the task set as parent or as previous must exist in the task list and cannot be hidden; a task holds up to 2,000 subtasks. No page gives a status or a message for a move or an insert that is refused. So the answer 400 Not Moved of the stand-in for a task with a subtask made a subtask is the stand-in's own and is not shown for Google; that Google keeps one level is what its own programs show, not what its reference says. The order of a push drafted for B-0033 must hold whichever way Google answers, and the first push of the developer against his account with such a change is what settles it (R-0004)."
+noted = 2026-12-30 21:52:49+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "account",
+]
