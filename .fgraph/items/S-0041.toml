@@ -45,3 +45,15 @@ about = [
 supersedes = [
     "S-0041#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The criterion of S-0041 does not hold on main at b7a39bb for a task added, marked done or deleted in the demo, and its four Tasks were filed from the draft of the drafter haiku-s0041, built and run in a clone on 2026-12-30 and agreed by the coordinator for the review of the developer. Runs of the real command against the stand-in, each on an invented store: the demo with a task added, marked done or deleted is stored over with exit 0 and two reads of Google; the demo with a task list added is refused in one line with exit 1 and no request, but the line speaks of a last pull that never was; the demo left alone, an empty store and every run with the option force store with exit 0. Cause: the refusal of the pull counts the changes of the store, and a task list of the demo holds no base, so a change of its tasks counts nothing, while a task list added holds an empty base and counts one. The fix counts a store that holds no pull and holds a task list of the demo against the demo itself, and rewords the line to say that the store holds no pull to merge against; after it each of the four changes is refused with exit 1, no request and the store file unchanged, and the others are as before. It touches no format of the store file, by the diff, which holds the pull module, the README and tests only; no store file of the released version was run through it. Choices of the draft for the developer: the line reads \"Nothing pulled: 1 change made on this machine would be replaced, and the store holds no pull to merge against. Run punch pull --force to pull anyway.\"; a store whose task lists hold no base and none of which is of the demo keeps its old count, so a task changed there is still replaced with no word, since such a store cannot tell a changed task from its content and comes from code alone, never from the view; an intermediate rule that counted every task of a store with no base refused ten tests of untouched stores and was not taken. The suite goes from 5407 to 5430 tests and make check landing passed in the clone. The complexity of the item was set from low to medium by the coordinator, the change being a rule of the pull over seven files. Seen beside it and filed: punch status says of the same store that there is nothing to compare with, so the pull refuses a change the status does not list (S-0064). Words the draft used with no term, none added: held store, first run, no base. Patches and run outputs are kept beside the checkout in the scratch folder, under kept, S-0041-by-task."
+noted = 2026-12-30 05:01:18+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "store",
+    "demo",
+]
