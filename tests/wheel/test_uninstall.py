@@ -64,3 +64,13 @@ def test_a_long_list_without_punch_ends_with_status_0(nothing_listed: _Uninstall
 
 def test_a_long_list_without_punch_says_it_is_not_installed(nothing_listed: _Uninstall) -> None:
     assert "not installed" in nothing_listed.said
+
+
+@pytest.fixture(scope="module")
+def punch_listed(tmp_path_factory: pytest.TempPathFactory) -> _Uninstall:
+    """make uninstall where the long tool list holds the punchlist tool first."""
+    return _uninstall_over(tmp_path_factory.mktemp("listed"), "punchlist v0.2.0\n" + OTHER_TOOLS)
+
+
+def test_a_long_list_with_punch_removes_the_tool(punch_listed: _Uninstall) -> None:
+    assert punch_listed.uninstalls == "punchlist\n"

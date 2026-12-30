@@ -44,7 +44,7 @@ install: wheel ## Install the punch command of the built wheel
 .PHONY: uninstall
 uninstall: ## Remove the installed punch command
 	@installed=$$($(UV) tool list); \
-	if printf '%s\n' "$$installed" | grep -q '^$(PKG) '; then \
+	if grep -q '^$(PKG) ' <<< "$$installed"; then \
 	  $(UV) tool uninstall $(PKG); \
 	else \
 	  $(call _log_line,$(YELLOW),WARN,$(PKG) is not installed -- nothing to uninstall) \
