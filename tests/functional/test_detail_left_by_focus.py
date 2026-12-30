@@ -3,8 +3,7 @@
 Through ViewApp with the test driver of Textual in a terminal of 80 by 24, pressing keys, with a
 fake save, never main(); the data is invented. The task list Errands holds Golf, with 60 lines of
 notes and a due date (64 rows in its detail, longer than the 21 rows the frame leaves it), and
-Bravo, with one line of notes. The tests that fail today are strict xfail marks, which the Task
-that draws the detail from its first row removes.
+Bravo, with one line of notes.
 """
 
 import asyncio
@@ -20,10 +19,6 @@ from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
 
 pytestmark = pytest.mark.functional
-
-_FAILS_TODAY = pytest.mark.xfail(
-    strict=True, reason="B-0030: the detail the focus has left starts at the field selected"
-)
 
 
 def _task(id: str, title: str, notes: str, due: str, position: str) -> Task:
@@ -79,11 +74,9 @@ def _detail_rows(keys: list[str]) -> list[str]:
 
 
 class TestTheDetailTheFocusHasLeft:
-    @_FAILS_TODAY
     def test_h_after_j_j_k_draws_the_title_as_the_first_row(self) -> None:
         assert _detail_rows([*_TO_GOLF, "j", "j", "k", "h"])[0] == "Title: Golf"
 
-    @_FAILS_TODAY
     def test_h_after_a_scroll_draws_the_title_as_the_first_row(self) -> None:
         assert _detail_rows([*_TO_GOLF, "j", "k", _HALF_DOWN, "h"])[0] == "Title: Golf"
 

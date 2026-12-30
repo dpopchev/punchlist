@@ -218,16 +218,17 @@ else: with the focus on the task lists or on the tasks, with a detail that fits 
 the row at the bottom is open and while a panel is over the view, they move no row of the view
 and change nothing, and a scroll saves nothing.
 
-The field selected stays in view, at least one row of it. When a scroll takes every row of the field
-selected out of the column, the field of the row now first shown is selected after a scroll down,
-and the field of the row now last shown after a scroll up; the status and the links belong to the
-due date for this. The row drawn in reverse is the first row of the field selected, so it is not
-drawn while that row is out of the column. A scroll holds while a key with no action is
-pressed, such as `z`, `Escape` or a lone `d`, and ends with the first key that acts: `j` and `k`
-select a field and bring its first row into view as before, `i` and `Enter` edit it, `h` leaves
-the detail with the field selected brought back into view, `x` and `J` end it too and bring the
-selected field into view, and another task shows its detail from its title. A detail that fits its
-column is drawn from its first row, as before.
+While the focus is on the detail, the field selected stays in view, at least one row of it. When a
+scroll takes every row of the field selected out of the column, the field of the row now first shown
+is selected after a scroll down, and the field of the row now last shown after a scroll up; the
+status and the links belong to the due date for this. The row drawn in reverse is the first row of
+the field selected, so it is not drawn while that row is out of the column. A scroll holds while a
+key with no action is pressed, such as `z`, `Escape` or a lone `d`, and ends with the first key that
+acts: `j` and `k` select a field and bring its first row into view as before, `i` and `Enter` edit
+it, `h` leaves the detail, which is then drawn from its first row, its title, as it is before the
+focus first moves onto it, `x` and `J` end it too and bring the selected field into view, and
+another task shows its detail from its title. A detail that fits its column is drawn from its first
+row, as before.
 
 ## Deleting a task
 

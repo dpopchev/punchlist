@@ -40,7 +40,17 @@ def test_the_readme_says_the_scroll_keys_act_on_the_detail_alone() -> None:
 
 
 def test_the_readme_says_the_selected_field_stays_in_view() -> None:
-    assert "The field selected stays in view, at least one row of it." in _README
+    assert (
+        "While the focus is on the detail, the field selected stays in view,"
+        " at least one row of it." in _README
+    )
+
+
+def test_the_readme_says_h_leaves_the_detail_drawn_from_its_first_row() -> None:
+    assert (
+        "`h` leaves the detail, which is then drawn from its first row, its title, as it is before"
+        " the focus first moves onto it" in _README
+    )
 
 
 def test_the_readme_says_the_keys_panel_has_a_row_for_each() -> None:
