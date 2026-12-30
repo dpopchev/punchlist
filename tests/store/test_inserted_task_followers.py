@@ -1,6 +1,7 @@
-"""The store after a task added here is made at Google while tasks added right after it are still
-to send (B-0021): the position Google gave is on another scale than the positions made here, so
-those tasks take positions after it, before the next sibling, and are drawn after it still."""
+"""The store after a task added here is made at Google while tasks added or moved right after it
+are still to send (B-0021, B-0029): the position Google gave is on another scale than the positions
+made here, so those tasks take positions after it, before the next sibling, and are drawn after it
+still."""
 
 from dataclasses import replace
 
@@ -15,6 +16,8 @@ from punchlist.store import (
     with_added_task,
     with_indented_task,
     with_inserted_task,
+    with_moved_down_task,
+    with_outdented_task,
 )
 from punchlist.task import Mark, Task, TaskStatus, arranged_tasks
 from punchlist.task_list import TaskList
@@ -196,3 +199,17 @@ class TestATaskInsertedWithNoTaskAddedAfterIt:
     def test_it_holds_no_change_but_the_ones_it_held(self) -> None:
         store = _added(("Golf",))
         assert local_changes(with_inserted_task(store, "l1", "local-golf", _GOLF)) == ()
+
+
+class TestATaskInsertedWithAMovedTaskRightAfterIt:
+    def test_the_column_draws_the_task_moved_after_the_task_made(self) -> None:
+        tasks = (_task("a1", "Alpha one", "00000000000000000010", "a"), *_TASKS)
+        store = pulled_store(Store(), Store((StoredList(TaskList("l1", "Errands", ""), tasks),)))
+        store = with_added_task(
+            store, 0, _row(store, "a"), title="Golf", task_id="local-golf", below=True
+        )
+        # The subtask made a top-level task stands above Golf, and is moved down below it.
+        store = with_outdented_task(store, 0, _row(store, "a1"))
+        store = with_moved_down_task(store, 0, _row(store, "a1"))
+        sent = with_inserted_task(store, "l1", "local-golf", _GOLF)
+        assert _drawn(sent) == ["Alpha", "Golf", "Alpha one", "Bravo"]

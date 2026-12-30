@@ -1,6 +1,7 @@
-"""The store after a task moved here is moved at Google while tasks added right after it are still
-to send (B-0024): the position Google answered is on another scale than the positions made here, so
-those tasks take positions after it, before the next sibling, and are drawn after it still."""
+"""The store after a task moved here is moved at Google while tasks added or moved right after it
+are still to send (B-0024, B-0029): the position Google answered is on another scale than the
+positions made here, so those tasks that would sort before it take positions after it, before the
+next sibling, and are drawn after it still."""
 
 from dataclasses import replace
 
@@ -16,6 +17,7 @@ from punchlist.store import (
     with_indented_task,
     with_moved_down_task,
     with_moved_task,
+    with_moved_up_task,
     with_outdented_task,
 )
 from punchlist.task import Mark, Task, TaskStatus, arranged_tasks
@@ -183,26 +185,87 @@ class TestATaskMovedWithNoTaskAddedAfterIt:
         ]
 
 
+def _with_subtasks(*titles: str) -> Store:
+    """Alpha with a subtask of each title, moved below Bravo, then each subtask made a top-level
+    task below Alpha, the last one first, so they are drawn below it in the order given."""
+    ids = [f"a{number}" for number in range(1, len(titles) + 1)]
+    under = tuple(
+        _task(task_id, title, f"{number:018d}00", "a")
+        for number, (task_id, title) in enumerate(zip(ids, titles, strict=True), start=1)
+    )
+    pulled = pulled_store(
+        Store(), Store((StoredList(TaskList("l1", "Errands", ""), (*under, *_TASKS)),))
+    )
+    store = with_moved_down_task(pulled, 0, _row(pulled, "a"))
+    for task_id in reversed(ids):
+        store = with_outdented_task(store, 0, _row(store, task_id))
+    return store
+
+
 class TestATaskMovedWithAMovedTaskRightAfterIt:
-    """The run of tasks that follow ends at a task that has an entry, one moved here included, so
-    a task moved to follow a task moved keeps the position made here: the task moved is not placed
-    again by the answer for the task before it."""
+    """A task moved to follow a task moved takes a position after the one Google answered."""
 
     @pytest.fixture
     def moved(self) -> Store:
-        # Alpha has a subtask, made a top-level task below Alpha after Alpha moved below Bravo.
-        tasks = (_task("a1", "Alpha one", "00000000000000000010", "a"), *_TASKS)
-        pulled = pulled_store(Store(), Store((StoredList(TaskList("l1", "Errands", ""), tasks),)))
-        down = with_moved_down_task(pulled, 0, _row(pulled, "a"))
-        return with_outdented_task(down, 0, _row(down, "a1"))
+        return _with_subtasks("Alpha one")
 
-    def test_the_task_moved_after_it_keeps_the_position_made_here(self, moved: Store) -> None:
+    def test_the_column_draws_the_task_moved_after_the_task_moved(self, moved: Store) -> None:
         sent = with_moved_task(moved, "l1", _ANSWERED)
-        assert _position(sent, "a1") == _position(moved, "a1")
+        assert _drawn(sent) == ["Bravo", "Alpha", "Alpha one", "Charlie"]
 
-    def test_the_task_added_after_the_task_moved_after_it_keeps_its_position(
+    def test_the_task_moved_after_it_sorts_after_the_position_google_answered(
         self, moved: Store
     ) -> None:
-        added = _added(moved, "a1", "Golf")
-        sent = with_moved_task(added, "l1", _ANSWERED)
-        assert _position(sent, "local-golf") == _position(added, "local-golf")
+        sent = with_moved_task(moved, "l1", _ANSWERED)
+        assert _position(sent, "a1") > _ANSWERED.position
+
+    def test_the_task_moved_after_it_sorts_before_the_next_sibling(self, moved: Store) -> None:
+        sent = with_moved_task(moved, "l1", _ANSWERED)
+        assert _position(sent, "a1") < "00000000000000000030"
+
+    def test_the_task_added_after_the_task_moved_after_it_is_drawn_after_it(
+        self, moved: Store
+    ) -> None:
+        sent = with_moved_task(_added(moved, "a1", "Golf"), "l1", _ANSWERED)
+        assert _drawn(sent) == ["Bravo", "Alpha", "Alpha one", "Golf", "Charlie"]
+
+    def test_the_changes_left_are_those_held_before_but_the_task_moved(self, moved: Store) -> None:
+        sent = with_moved_task(moved, "l1", _ANSWERED)
+        assert local_changes(sent) == tuple(
+            change for change in local_changes(moved) if change.title != "Alpha"
+        )
+
+    def test_a_task_that_sorts_after_the_position_google_answered_keeps_its_position(
+        self, moved: Store
+    ) -> None:
+        early = replace(_ANSWERED, position="00000000000000000015")
+        sent = with_moved_task(moved, "l1", early)
+        assert _position(sent, "a1") == _position(moved, "a1")
+
+
+class TestATaskMovedWithTwoMovedTasksInARowAfterIt:
+    def test_the_column_draws_them_in_the_order_they_were_put(self) -> None:
+        sent = with_moved_task(_with_subtasks("Alpha one", "Alpha two"), "l1", _ANSWERED)
+        assert _drawn(sent) == ["Bravo", "Alpha", "Alpha one", "Alpha two", "Charlie"]
+
+
+class TestATaskMovedWithATaskOfTheSameParentMovedAfterIt:
+    def test_the_column_draws_them_in_the_order_they_were_put(self) -> None:
+        tasks = (*_TASKS, _task("d", "Delta", "00000000000000000040"))
+        store = pulled_store(Store(), Store((StoredList(TaskList("l1", "Errands", ""), tasks),)))
+        # Bravo to the top, then Delta up twice: Bravo, Delta, Alpha, Charlie.
+        store = with_moved_up_task(store, 0, _row(store, "b"))
+        store = with_moved_up_task(store, 0, _row(store, "d"))
+        store = with_moved_up_task(store, 0, _row(store, "d"))
+        answered = replace(tasks[0], position="00000000000000000045", updated=_SET_AT_GOOGLE)
+        sent = with_moved_task(store, "l1", answered)
+        assert _drawn(sent) == ["Bravo", "Delta", "Alpha", "Charlie"]
+
+
+class TestATaskMovedWithATaskAddedThatSortsAfterTheAnswer:
+    def test_the_task_added_after_it_keeps_its_position(self) -> None:
+        store = _added(_moved(), "a", "Golf")
+        early = replace(_ANSWERED, position="00000000000000000015")
+        assert _position(with_moved_task(store, "l1", early), "local-golf") == _position(
+            store, "local-golf"
+        )
