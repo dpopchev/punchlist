@@ -17,3 +17,14 @@ filed_during = "U-0025"
 given = "a clone of main after make sync, with U-0025 landed"
 when = "make check runs"
 then = "it ends with all checks passed and as many tests as before, the functional tests of the status running against the stand-in the functional tests of the push share and holding no server of their own, and that stand-in holding no option that no test uses"
+
+[[knowledge]]
+kind = "finding"
+text = "Both leftovers of U-0036 stand on main at 7368199 and its two Tasks were filed from the draft of the drafter haiku-u0036, built and run in a clone on 2026-12-30 and agreed by the coordinator for the review of the developer; the coordinator read its report and no patch. The functional tests of the status keep a server class, a handler and a function that serves it, where the functional tests of the push share one stand-in; the draft serves the status from the shared stand-in and reads its record of the requests for the check that none was sent. The shared stand-in holds an option that renumbers the positions of the tasks after a write, a field, a function, two uses and a parameter, and no test passes it. One choice made by the coordinator, the developer's to turn: the option is removed, since the Then asks for a stand-in that holds no option no test uses; the README says that the real Google may give other siblings new positions after a move or a task made, which no test shows, and a test of that would bring its own option. Runs of the draft: 5527 tests collected before and after; the 20 tests of the status passed before and after; the 605 tests of the 22 functional modules that use the stand-in passed before and after; make check landing passed. Both Tasks change tests alone and are guards. Smells the drafter saw and left, none filed: the functional tests of the status still write their store by hand where the stand-in has a helper for it; the stand-in repeats one default text in two places and answers a kind of request no test names; the Makefile defines the target of the landing in two of its modules. The patches and the logs are kept beside the checkout in the scratch folder, under kept, U-0036-by-task. The run of the drafter was cut once by an error of the service and went on from its clone."
+noted = 2026-12-30 15:18:08+00:00
+mark = "open"
+side = "process"
+about = [
+    "push",
+    "sync",
+]
