@@ -1,5 +1,5 @@
 id = "U-0046"
-state = "backlog"
+state = "started"
 title = "The docstring of the store module says that a push writes the entry of the base of a task it moved"
 description = "Seen by the drafter haiku-u0031 on 2026-12-29, a reading of the store module on main at f9fa50e: the docstring of the module says a push writes the entry of the base of each task it sent or made and takes away that of each task it deleted, and leaves out the entry it writes for a task moved, which S-0057 added. The behavior is as wanted; the wording is off. Its drafter reads the docstring on main as it stands then, U-0031 having landed, and says whether it is still so. Left out: any change of a function of the store, and the docstring U-0031 rewrites."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-29 08:25:13+00:00
+started = 2026-12-30 20:56:53+00:00
+agent = "haiku-u0046"
 depends_on = [
     "U-0031",
 ]
