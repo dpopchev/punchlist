@@ -35,12 +35,13 @@ commit = "7a387dcbabf703e30d06cbbcfb3d6f3b95e21474"
 
 [[tasks]]
 id = "T-0368"
-state = "backlog"
+state = "started"
 title = "Carry the name of the error in the error of the HTTP module"
 description = "The error the HTTP module raises for an answer outside the success range carries, beside its status and its text, the word the body of the answer gives as its error, so that the token module can decide a refusal by it. A body that is no JSON object, one that names no error, and an error object as Google Tasks gives it, whose error is no text, carry the empty word. The text of every error stays as it is, and the argument that leaves the status out of the text is kept. Unit tests seen failing first, one assert each. Nothing reads the name yet, so no line any command prints changes.\nFiles it changes:\nsrc/punchlist/http_json.py\ntests/http_json/test_error_name.py\nRead only: tests/http_json/test_error_object.py, tests/http_json/test_not_json_answer.py\nOut of bounds: the token module and every caller of the HTTP module, and every line a command prints."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/http_json/test_error_name.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/http_json.py, the error of a request holding the name of the error the body of the answer gives"
 created = 2026-12-30 08:26:33+00:00
+started = 2026-12-30 08:28:45+00:00
 
 [[tasks]]
 id = "T-0369"
