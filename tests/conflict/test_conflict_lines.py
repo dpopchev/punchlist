@@ -231,15 +231,21 @@ class TestATaskListChangedOnBothSides:
 
 
 class TestARowOf80Columns:
-    def test_a_longer_value_is_cut_with_the_mark_of_the_view(self) -> None:
+    def test_a_longer_value_is_wrapped_under_its_first_row(self) -> None:
         here = _here((replace(_ALPHA, title="x" * 100), _BRAVO))
         there = _google((replace(_ALPHA, title="Alpha at Google"), _BRAVO))
-        assert _shown(here, there)[1] == f"  ~ title      this machine  {'x' * 50}\u2026"
+        assert _shown(here, there)[1:3] == [
+            f"  ~ title      this machine  {'x' * 51}",
+            f"{' ' * 29}{'x' * 49}",
+        ]
 
     def test_a_wide_character_counts_two_columns(self) -> None:
         here = _here((replace(_ALPHA, title="\u6f22" * 40), _BRAVO))
         there = _google((replace(_ALPHA, title="Alpha at Google"), _BRAVO))
-        assert _shown(here, there)[1] == f"  ~ title      this machine  {'\u6f22' * 25}\u2026"
+        assert _shown(here, there)[1:3] == [
+            f"  ~ title      this machine  {'\u6f22' * 25}",
+            f"{' ' * 29}{'\u6f22' * 15}",
+        ]
 
     def test_a_long_title_in_the_header_is_cut_and_the_way_stays_whole(self) -> None:
         long = replace(_ALPHA, title="x" * 100)

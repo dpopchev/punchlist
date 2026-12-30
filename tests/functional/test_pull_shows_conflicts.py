@@ -144,7 +144,8 @@ def _given_at_google(google: Google) -> None:
 
 _THREE_CONFLICTS = [
     "Alpha (Errands): changed on this machine and at Google",
-    "  ~ title      this machine  Alpha here with a title long enough to pass the ei\u2026",
+    "  ~ title      this machine  Alpha here with a title long enough to pass the",
+    "                             eighty columns of a row",
     "               Google        Alpha at Google",
     "  ~ notes      this machine  (none)",
     "               Google        Bring two bags",
@@ -178,13 +179,13 @@ class TestAPullWithThreeConflicts:
         assert three_conflicts.lines()[:-1] == _THREE_CONFLICTS
 
     def test_no_line_of_a_conflict_is_wider_than_80_columns(self, three_conflicts: _Pulled) -> None:
-        assert [len(line) <= 80 for line in three_conflicts.lines()[:-1]] == [True] * 11
+        assert [len(line) <= 80 for line in three_conflicts.lines()[:-1]] == [True] * 12
 
-    def test_a_title_too_long_for_its_row_ends_in_the_mark_of_a_cut(
+    def test_no_line_of_a_conflict_is_cut_with_the_mark_of_a_cut(
         self, three_conflicts: _Pulled
     ) -> None:
         cut = [line for line in three_conflicts.lines() if line.endswith("\u2026")]
-        assert [len(line) for line in cut] == [80]
+        assert cut == []
 
     def test_the_last_line_counts_the_conflicts_and_names_the_two_options(
         self, three_conflicts: _Pulled
@@ -412,8 +413,8 @@ class TestTheReadmeSaysHowAPullShowsAConflict:
     def test_that_a_conflict_is_named_by_the_title_the_last_pull_brought(self) -> None:
         assert "A conflict is named by the title the last pull brought" in _README
 
-    def test_that_each_line_is_at_most_80_columns_with_a_longer_value_cut(self) -> None:
-        assert "Each line is at most 80 columns, a longer value cut with `\u2026`" in _README
+    def test_that_each_line_is_at_most_80_columns_with_a_longer_value_wrapped(self) -> None:
+        assert "Each line is at most 80 columns: a value too long for its row is wrapped" in _README
 
     def test_what_the_three_marks_say(self) -> None:
         assert (

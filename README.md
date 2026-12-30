@@ -303,7 +303,8 @@ them, a conflict, with the version of this machine above the version of Google, 
 
 ```text
 Alpha (Errands): changed on this machine and at Google
-  ~ title      this machine  Alpha here with a title long enough to pass the ei…
+  ~ title      this machine  Alpha here with a title long enough to pass the
+                             eighty columns of a row
                Google        Alpha at Google
   ~ notes      this machine  (none)
                Google        Bring two bags
@@ -369,7 +370,9 @@ Old (task list): deleted on this machine and changed at Google
   ~ task       Google        Foxtrot
 ```
 
-Each line is at most 80 columns, a longer value cut with `…`; the line of the count is longer.
+Each line is at most 80 columns: a value too long for its row is wrapped under its first row, so
+both versions are read whole, and a longer header of a block is cut with `…`; the line of the count
+is longer.
 
 A task list deleted here by punch 0.1.0 and not yet pushed was remembered by its titles alone, so a
 pull and a push compare those: a title changed at Google and a task added or deleted there are
