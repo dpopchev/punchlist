@@ -1,0 +1,16 @@
+id = "B-0042"
+state = "backlog"
+title = "The line of a pull that stored one task list or one task names it in the singular"
+description = "Seen by the lane sonnet-b0028 on 2026-12-30 in its run of the real command against the stand-in on its branch at 1746d6a; the line is one the work of B-0028 did not touch, so main prints it too, which its drafter first shows. The coordinator did not repeat the run and did not look whether another line of the pull, the push or the status counts in the same way: its drafter reads each line that holds a count and names those that share the fault. Left out: the words of every line that holds no count."
+about = [
+    "pull",
+]
+complexity = "low"
+created = 2026-12-30 00:07:26+00:00
+filed_during = "B-0028"
+
+[criterion]
+observed = "punch pull --mine prints the line \"Stored 1 task lists and 1 tasks, keeping 2 changes made on this machine.\"; exit status 0"
+expected = "punch pull --mine prints the line \"Stored 1 task list and 1 task, keeping 2 changes made on this machine.\"; exit status 0"
+steps = "In words, since the state needs a stand-in for Google that the functional tests of the pull hold and no command of the program builds: pull an account that holds two task lists of one task each from the stand-in; delete one task list in the view with dd and y; mark its task done at the stand-in; run punch pull --mine against the stand-in and read the line that begins with Stored."
+seen_on = "1746d6a"
