@@ -35,13 +35,15 @@ commit = "3e195204343ad77c4ee88e8d6fd5b224580ecc35"
 
 [[tasks]]
 id = "T-0366"
-state = "started"
+state = "completed"
 title = "Drop the HTTP status from the cause of a failure Google did not answer"
 description = "Change the error of the HTTP module so that its text holds the status only where Google answered with one: the three places that raise it for a request that reached no server, for an answer whose body is no JSON and for an answer whose JSON is no object give the reason or the words alone, with no status before them. The status the error holds stays as it is, since the token module and the logout compare it, and an answer of Google with a status keeps that status in its text. Remove the six marks of an expected failure from the test module of the criterion, which this change makes pass. No line around the cause changes in any command, and no test on main quotes a text that changes. As the last Task of the item it names the file of the Task before it.\nFiles it changes:\nsrc/punchlist/http_json.py\ntests/functional/test_pull_failure_cause.py\nRead only: src/punchlist/cli.py, tests/http_json/test_empty_answer.py, tests/http_json/test_error_object.py, tests/http_json/test_error_without_text.py, tests/http_json/test_not_json_answer.py\nOut of bounds: the pull module, the push module, the login module, the token module, the logout, the module of the conflicts and its tests, and the README."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_failure_cause.py tests/http_json/test_empty_answer.py tests/http_json/test_error_object.py tests/http_json/test_error_without_text.py tests/http_json/test_not_json_answer.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/http_json.py, the error of a request telling its cause with no status where Google sent none"
 created = 2026-12-30 07:39:45+00:00
 started = 2026-12-30 07:44:42+00:00
+completed = 2026-12-30 07:59:12+00:00
+commit = "c71fa855e5d548c17e2b9c86d3c55b1ae9a88e89"
 
 [[knowledge]]
 kind = "finding"
