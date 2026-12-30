@@ -100,3 +100,13 @@ about = [
 supersedes = [
     "U-0023#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-u0023 handed U-0023 back on 2026-12-30 with its four Tasks completed at four commits, 1554b9e, 434e371, 07408f9 and b1b9aeb, by the identity of the developer with no attribution line, and it landed at 44fe900. Checked by the coordinator before the landing: the log of the branch against the Tasks; the diff of the token module, the pull module and the push module read whole, the step holding word for word the lines the two commands held, the check of the held store standing between the read and the renewal in both, the login module and the logout untouched; a trial merge with main with no conflict. The value of the step is named StoredLogin, its two calls read_stored_login and renewed_token, and the line for no stored login moved from the push module to the token module. The red of the second Task was an error at the import of the new test file, not a failed assert; the other three are guards. make check landing passed with 5477 tests in the gate of the last commit. The lane ran the five cases of the draft for the pull and for the dry run of the push with the command of its worktree against the stand-in, both addresses on the loopback, and the output equalled the one kept from main before the change. Measure on the branch: the token module from 189 to 257 lines, the pull module from 412 to 392, the push module from 887 to 866, the three together 27 lines longer. Filed from its hand-back: U-0054 for a test file the formatter would change, and a line on U-0052 for one warning at the end of the gate run. The landing printed no governed line and the lane proposed no term."
+noted = 2026-12-30 07:57:09+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
