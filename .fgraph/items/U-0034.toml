@@ -1,5 +1,5 @@
 id = "U-0034"
-state = "started"
+state = "completed"
 title = "The renewal of the token tells a refused refresh by the error the answer names, not by a word found in its text"
 description = "Filed during B-0020 by the coordinator on 2026-12-29 from the report of the drafter haiku-b0020, which read it in the token module and did not touch it: a refused refresh is told by a search of the whole text of the error for the word invalid_grant, so the meaning rests on the wording of a cause that B-0019 and B-0020 change. Read in the code by the drafter and not by the coordinator, and not run: its own drafter confirms it first with a failing test, and says so if the search cannot go wrong. It waits for B-0020, which changes how the cause is built. Left out: any change of the lines printed, of the login, and of what a refused refresh does with the stored token."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-29 01:54:22+00:00
 started = 2026-12-30 08:26:45+00:00
+completed = 2026-12-30 08:40:55+00:00
 agent = "sonnet-u0034"
+commit = "f875c2d"
 depends_on = [
     "B-0020",
 ]
