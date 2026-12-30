@@ -46,13 +46,15 @@ commit = "2160cc7d40c3df56a90609397b19bc0154af15a6"
 
 [[tasks]]
 id = "T-0377"
-state = "started"
+state = "completed"
 title = "Say in the README that a long value of a conflict is wrapped"
 description = "The paragraph of the README on the conflicts a pull shows says that a value too long for its row is wrapped under its first row so both versions are read whole, where it said that a row is cut at 80 columns; the header of a block is still said to be cut. A small test module beside the tests of the package reads the README and asserts the new words and the absence of the old claim for the rows, one assert each, seen failing first. Only the sentences on the width of a row change, with no reflow beyond them. As the last Task of the item it names the files of the Tasks before it, so a failure of the gate in one of them is fixed and committed here.\nFiles it changes:\n./README.md\ntests/package/test_readme_pull_rows_wrapped.py\nsrc/punchlist/conflict.py\ntests/conflict/test_conflict_rows_wrapped.py\ntests/conflict/test_conflict_lines.py\ntests/functional/test_pull_shows_conflicts.py\ntests/functional/test_pull_shows_differing_long_values.py\nRead only: tests/package/test_readme_tasks_not_shown.py\nOut of bounds: every other paragraph of the README, the panel of the conflicts in the view, and the pull module."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_pull_rows_wrapped.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, its paragraph on the conflicts a pull shows saying that a long value is wrapped under its first row"
 created = 2026-12-30 09:15:14+00:00
 started = 2026-12-30 09:28:26+00:00
+completed = 2026-12-30 15:06:50+00:00
+commit = "f17049c8ffe19aecd196f394afabdbe735e38059"
 
 [[knowledge]]
 kind = "finding"
