@@ -22,7 +22,7 @@ from push_fake import FakePush
 from punchlist.demo import demo_store
 from punchlist.http_json import HttpError, WriteMethod
 from punchlist.overview import STORE_NOT_READ
-from punchlist.push import NEVER_PULLED, NO_LOGIN, push_refusal
+from punchlist.push import NEVER_PULLED, push_refusal
 from punchlist.status import NO_CHANGE
 from punchlist.store import (
     Store,
@@ -35,7 +35,7 @@ from punchlist.store import (
 )
 from punchlist.task import Task, TaskStatus, task_to_json
 from punchlist.task_list import TaskList
-from punchlist.token import REFUSAL_CAUSES, Token, token_from_text, token_to_text
+from punchlist.token import NO_LOGIN, REFUSAL_CAUSES, Token, token_from_text, token_to_text
 
 pytestmark = pytest.mark.command
 

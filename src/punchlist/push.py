@@ -19,7 +19,6 @@ from pathlib import Path
 from typing import assert_never
 from urllib.parse import quote, urlencode
 
-from punchlist.client import ClientError, parse_client
 from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm, SendJson, WriteMethod
 from punchlist.overview import unread_store_line
@@ -61,18 +60,13 @@ from punchlist.task import (
 from punchlist.task_list import TaskList, TaskListError, task_list_from_json
 from punchlist.text_file import ReadText
 from punchlist.token import (
-    REFUSAL_CAUSES,
     Now,
     RemoveToken,
-    RenewalError,
-    RenewalRefusedError,
-    TokenError,
     WriteToken,
-    token_from_text,
-    valid_token,
+    read_stored_login,
+    renewed_token,
 )
 
-NO_LOGIN = "No login is stored. Run punch login first."
 NEVER_PULLED = (
     "Nothing pushed: no pull is recorded in this store to compare with. Run punch pull first."
 )
@@ -808,18 +802,10 @@ def run(
     saved after each (`_sent_plan`). Nothing of the token, the client secret or a task but the
     lines of the changes and the causes is given to `out`.
     """
-    try:
-        stored = token_from_text(read_text(token_path))
-    except FileNotFoundError, TokenError:
-        out(NO_LOGIN)
-        return 1
-    try:
-        client = parse_client(read_text(client_path))
-    except FileNotFoundError, ClientError:
-        out(
-            f"The client file is missing or unusable: {client_path}. "
-            "Run punch login to see how to make one."
-        )
+    login = read_stored_login(
+        token_path=token_path, client_path=client_path, read_text=read_text, out=out
+    )
+    if login is None:
         return 1
     try:
         store = load_store(store_path, read_text=read_text)
@@ -832,23 +818,16 @@ def run(
     if not local_changes(store):
         out(NO_CHANGE)
         return 0
-    try:
-        token = valid_token(
-            client,
-            stored,
-            token_path=token_path,
-            post_form=post_form,
-            write_token=write_token,
-            remove_token=remove_token,
-            now=now,
-        )
-    except RenewalRefusedError:
-        out("The login is needed again: Google refused to renew it. Run punch login.")
-        for cause in REFUSAL_CAUSES:
-            out(cause)
-        return 1
-    except RenewalError as error:
-        out(f"The renewal of the login failed: {error}")
+    token = renewed_token(
+        login,
+        token_path=token_path,
+        post_form=post_form,
+        write_token=write_token,
+        remove_token=remove_token,
+        now=now,
+        out=out,
+    )
+    if token is None:
         return 1
     try:
         read = read_account(api_url=api_url, access_token=token.access_token, get_json=get_json)
