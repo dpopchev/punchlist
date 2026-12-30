@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "B-0020"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0034 on 2026-12-30 with the real punch pull of a clone of main at f875c2d and of its parent bc5864c, an expired invented token, an invented client file whose token address was a server of the run on the loopback, both addresses confirmed before each pull and the connections traced: the only address connected to was 127.0.0.1 and the only request the one of the renewal. The two kept outputs were read whole by the coordinator. At f875c2d, each with the exit status 1 and nothing on the error stream: an answer of 400 naming invalid_grant printed \"The login is needed again: Google refused to renew it. Run punch login.\" and the four lines of when Google refuses, the token file removed, as before; an answer of 400 naming invalid_client whose description holds the word invalid_grant printed the one line \"The renewal of the login failed: HTTP 400: \" with the body of the answer, the token file kept with its checksum; an answer of 400 whose body is no JSON and holds the word printed the line of a failed renewal, the token file kept; an answer of 401 naming invalid_grant printed the line of a failed renewal, the token file kept. At the parent the first answer did the same and the second printed the lines of a refusal and removed the token file, the fault. make check at f875c2d ended with 5507 passed and all checks passed. Limits: the Then speaks of one line that says to run punch login again, and the pull prints its line as it did before, \"Run punch login.\" followed by the four lines of reasons, the word again standing in the line of the login alone; the push and the login take the same decision through the same function and were not run; nothing was run against the real Google, so that Google names the error of a refused refresh invalid_grant rests on its reference and not on a run."
+on = 2026-12-30 08:47:59+00:00
+
 [criterion]
 given = "a stored token that has expired, and a token endpoint that refuses its refresh as Google does, with the error invalid_grant"
 when = "punch pull runs"
