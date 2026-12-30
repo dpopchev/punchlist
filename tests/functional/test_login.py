@@ -366,7 +366,7 @@ class TestWhenTheRefreshIsRefused:
         effects = _Effects(
             client_text=_CLIENT_TEXT,
             token_text=_stored(500.0),
-            post_error=HttpError(400, '{"error": "invalid_grant"}'),
+            post_error=HttpError(400, '{"error": "invalid_grant"}', error_name="invalid_grant"),
         )
         effects.status = effects.run()
         return effects

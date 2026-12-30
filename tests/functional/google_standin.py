@@ -17,9 +17,9 @@ with no body, a task list it holds none of with 404 and the default task list wi
 an assumption, since the reference does not say what Google answers. The write numbered
 `failing_write`, counted from 1, is answered 500 and changes nothing. The read numbered
 `failing_read`, counted from 1 over the reads, is answered 500 too. A POST to `/token` is the
-renewal of the token: it is answered the access part `RENEWED_ACCESS`, or 400 with invalid_grant
-while `refusing_renewal` is set, and it is not counted as a write. No test reaches Google or
-opens a browser.
+renewal of the token: it is answered the access part `RENEWED_ACCESS`, or, while `refusing_renewal`
+is set, 400 with the answer `refusal_answer`, which is invalid_grant unless a test gives another;
+it is not counted as a write. No test reaches Google or opens a browser.
 """
 
 import json
@@ -64,6 +64,7 @@ class Google:
     failing_read: int | None = None
     reads: int = 0
     refusing_renewal: bool = False
+    refusal_answer: dict[str, object] = field(default_factory=lambda: {"error": "invalid_grant"})
 
     def patches(self, since: int = 0) -> list[str]:
         """The paths of the PATCH requests from the request numbered `since`."""
@@ -350,7 +351,7 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
             form = parse_qs(self.rfile.read(length).decode())
             self._record({key: values[0] for key, values in form.items()})
             if google.refusing_renewal:
-                self._send(400, {"error": "invalid_grant"})
+                self._send(400, google.refusal_answer)
                 return
             self._send(200, {"access_token": RENEWED_ACCESS, "expires_in": 3600})
 

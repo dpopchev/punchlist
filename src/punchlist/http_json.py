@@ -32,12 +32,17 @@ SendJson = Callable[[WriteMethod, str, str, Mapping[str, object]], Mapping[str, 
 class HttpError(RuntimeError):
     """An answer outside 2xx, or none, or a 2xx body that is not JSON; it holds the status and
     the error text, no secret. Its text starts with the status only where Google sent one, so a
-    request that reaches no server, or a 2xx body that is not JSON, gives its cause alone."""
+    request that reaches no server, or a 2xx body that is not JSON, gives its cause alone.
+    `error_name` is the word the `error` key of a refused answer gives (invalid_grant), empty
+    where the answer gives none."""
 
-    def __init__(self, status: int, text: str, *, with_status: bool = True) -> None:
+    def __init__(
+        self, status: int, text: str, *, with_status: bool = True, error_name: str = ""
+    ) -> None:
         shown = f"HTTP {status}: {text}" if text.strip() else f"HTTP {status}"
         super().__init__(shown if with_status else text)
         self.status = status
+        self.error_name = error_name
 
 
 def _object_of(body: bytes, status: int) -> dict[str, object]:
@@ -66,6 +71,17 @@ def _cause_of(body: bytes) -> str:
     return message if isinstance(message, str) else ""
 
 
+def _error_name_of(body: bytes) -> str:
+    """The word the `error` key of a refused answer gives; empty when the body is no JSON object
+    or its `error` is no text."""
+    try:
+        parsed = json.loads(body.decode("utf-8", "replace"))
+    except ValueError:
+        return ""
+    name = parsed.get("error") if isinstance(parsed, dict) else None
+    return name if isinstance(name, str) else ""
+
+
 def _json_of(request: urllib.request.Request) -> dict[str, object]:
     """Send the request; return the JSON object of the answer or raise HttpError."""
     try:
@@ -73,7 +89,10 @@ def _json_of(request: urllib.request.Request) -> dict[str, object]:
             status = answer.status
             body = answer.read()
     except urllib.error.HTTPError as error:
-        raise HttpError(error.code, _cause_of(error.read())) from None
+        refused = error.read()
+        raise HttpError(
+            error.code, _cause_of(refused), error_name=_error_name_of(refused)
+        ) from None
     except urllib.error.URLError as error:
         raise HttpError(0, str(error.reason), with_status=False) from None
     if not body.strip():

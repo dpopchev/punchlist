@@ -101,8 +101,9 @@ Now = Callable[[], float]
 
 
 def _is_refusal(error: HttpError) -> bool:
-    """True for the answer of Google that refuses a refresh: status 400 with invalid_grant."""
-    return error.status == 400 and "invalid_grant" in str(error)
+    """True for the answer of Google that refuses a refresh: status 400 and the error it names is
+    invalid_grant; a word of its text does not count."""
+    return error.status == 400 and error.error_name == "invalid_grant"
 
 
 def valid_token(

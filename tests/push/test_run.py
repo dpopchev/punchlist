@@ -404,7 +404,9 @@ class TestAnExpiredToken:
 class TestARenewalGoogleRefuses:
     @pytest.fixture
     def push(self) -> Push:
-        return Push(token=_EXPIRED, renewal=HttpError(400, "invalid_grant"))
+        return Push(
+            token=_EXPIRED, renewal=HttpError(400, "invalid_grant", error_name="invalid_grant")
+        )
 
     def test_it_says_the_login_is_needed_again_with_the_causes(self, push: Push) -> None:
         assert push.lines == [

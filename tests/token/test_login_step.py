@@ -97,7 +97,7 @@ def test_renewed_token_prints_the_refusal_lines_when_google_refuses() -> None:
     lines: list[str] = []
 
     def refuse(url: str, form: Mapping[str, str]) -> dict[str, object]:
-        raise HttpError(400, "invalid_grant")
+        raise HttpError(400, "invalid_grant", error_name="invalid_grant")
 
     token = renewed_token(
         StoredLogin(_STORED, parse_client(_CLIENT_TEXT)),
