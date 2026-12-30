@@ -30,6 +30,15 @@ guard = true
 expected_output = "tests/functional/test_pull_never_pulled.py, the functional tests of the criterion, those that fail today under one strict mark of an expected failure"
 created = 2026-12-30 05:01:28+00:00
 
+[[tasks]]
+id = "T-0355"
+state = "backlog"
+title = "Count the changes of a store never pulled against the demo"
+description = "The pull module counts the changes of a store that holds no pull and holds a task list of the demo against that demo: a task added, marked done or deleted there, and a task list added, renamed or deleted there, each count. A store with no task list of the demo keeps the count it had, so an untouched store built by code with no base is still replaced with no question. The line of the refusal keeps its words in this Task. The unit tests of the refusal get the cases of the demo, one assert each, and their changed store is built on the demo. The lint and the type check pass at this commit, the order of the imports included.\nFiles it changes:\nsrc/punchlist/pull.py\ntests/pull/test_refuses.py\nRead only: src/punchlist/demo.py, src/punchlist/store.py, src/punchlist/task.py\nOut of bounds: the store module and the task module, so no format of the store file changes; the words of the line; the status and the view."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_refuses.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/pull.py, the count of the changes of a store that holds no pull, taken against the demo of a first run"
+created = 2026-12-30 05:01:36+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Which way a store never pulled is guarded is not decided: S-0041 as filed makes an added task list count nothing there, as an added task does, so the first pull replaces everything with no word; the other way is that every change made in a store never pulled counts, so the first pull refuses until the option force is given, which protects the task lists and tasks of someone who worked on this machine before the first login and fits a local-first app. The lean of the coordinator is the other way, the guard, once the sync is planned, and the Then of S-0041 is rewritten in Backlog if the developer picks it. Decided by the developer when the item is ordered. Noted by the coordinator on 2026-12-27."
