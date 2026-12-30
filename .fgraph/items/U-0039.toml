@@ -13,3 +13,13 @@ filed_during = "U-0030"
 given = "a clone of main after make sync"
 when = "make check runs"
 then = "it ends with all checks passed, and the docstring of the function of the settings that reads the variable EDITOR and the names of its tests say the same thing of when the variable is read, which is what a run of punch does: EDITOR changed during a run changes nothing of that run"
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0039 does not hold on main at bbb75b6, so no Task was drafted and the item waits for the word of the developer on its removal. Shown by the drafter haiku-u0039 on 2026-12-30 by runs: the function of the settings that reads the variable EDITOR reads the environment at each call, the entry point calls it only while it wires the view, before the run starts, and a probe with the view stubbed kept the editor of the start after the variable was changed during the run. The docstring already says so, \"The entry point calls it when it wires the view, at the start of a run, and no edit calls it again, so a run keeps the editor it started with.\", since U-0019 landed at 9d9821f, with a test that holds the docstring free of the words read at each call; the test named for the read at each call is true of the function. The two texts do not disagree. Not taken: a rename of that test to name the function as its subject, which the Then does not need. Limit: the real view was not driven in the probe."
+noted = 2026-12-30 18:19:40+00:00
+mark = "open"
+side = "project"
+about = [
+    "setting",
+]
