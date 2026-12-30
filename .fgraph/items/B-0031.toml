@@ -53,3 +53,13 @@ side = "project"
 about = [
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0031 handed B-0031 back on 2026-12-30 with its two Tasks completed at two commits, 2e86528 and 5cc8ed9, by the identity of the developer and with no attribution line, and it landed at 4e2d478. Checked by the coordinator before the landing: the log of the branch, the whole diff of the module of the store and of the new test file, and a merge with main, which then held B-0030, that met no conflict. The source change is a helper of the writer of the store that removes the staged file and keeps an error of that removal to itself, called in place of the bare removal before the error of the write is raised again, with the docstring of the writer brought to say so; the format of the store file is untouched. The five tests build a folder at the name of the staged file on disk and hold that the store file is as it was, that the error names the staged file, and for the writer, the save of the store and the save of the reading kept beside it that the error raised carries no other error handled before it. The lane saw 3 failed with the marks removed, then 26 passed; its gate passed with 5621 tests at its first run."
+noted = 2026-12-30 20:36:20+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
