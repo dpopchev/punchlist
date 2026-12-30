@@ -24,7 +24,7 @@ seen_on = "5b105f7"
 
 [[tasks]]
 id = "T-0378"
-state = "started"
+state = "completed"
 title = "Add the tests of a logout that another error refuses"
 description = "Add to the unit tests of the logout a class of cases where the revocation is refused with the status 400, the error named is invalid_client and the text of the error holds the word invalid_token, given by a stand-in for the posting of a form; no request is sent. Its test that the token file is removed is a plain test, since that holds today for every refused revocation. Its two tests, of the lines that say the access could not be revoked and of the status 1, each carry a strict mark of an expected failure that accepts an assertion error alone, since they fail today; the mark is removed by the Task that makes them pass. One assert each. No line of the logout changes.\nFiles it changes:\ntests/account/test_logout.py\nRead only: src/punchlist/account.py, src/punchlist/http_json.py\nOut of bounds: the account module, the HTTP module, the token module, and every line the logout prints."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/account/test_logout.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -32,6 +32,8 @@ guard = true
 expected_output = "tests/account/test_logout.py, the cases of a refused revocation that names another error and holds the word in its text, the two that fail today each under a strict mark of an expected failure"
 created = 2026-12-30 09:15:55+00:00
 started = 2026-12-30 09:16:29+00:00
+completed = 2026-12-30 09:16:58+00:00
+commit = "fc360f1a868cab3b98a5f37933be3871bd300146"
 
 [[tasks]]
 id = "T-0379"
