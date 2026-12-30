@@ -33,3 +33,13 @@ description = "The writer of the store removes its staged file after a failed wr
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_store_file.py tests/store/test_write_staged_folder.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the writer of the store that raises the error of the failed write whatever the removal of the staged file does"
 created = 2026-12-30 20:04:23+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of B-0031 holds on main at 4c1a158, no case where a person reads another line exists, and its two Tasks T-0392 and T-0393 were filed from the draft of the drafter haiku-b0031, built and run in a clone on 2026-12-30. With a folder at the name of the staged file the writer of the store raises the error of its staging, and the removal of the staged file in its cleanup raises again while that error is handled, so the caller gets the second. Nine cases were run to make the two errors differ, among them a parent folder with no write permission, a name too long, a size limit and a folder at the store path: in each the two errors read the same or only one is raised, since the cleanup repeats the first removal of the same name. So the fix changes the chain of the errors and no line a command prints. The fix drafted: the removal after a failed write keeps its own error to itself and the error of the write is raised again alone; it sits in the one writer that the save of the store and the save of the reading kept beside the store share. The write of the token has no such cleanup and does not share the fault. The format of the store file is unchanged. With the draft the suite goes from 5616 to 5621 tests. Limit: the one full run of the draft, under the load of other runs, took 917 seconds and failed in one functional test of the pull that passed alone, noted on U-0052; the landing target passed when run by itself, and the gate of the lane decides. The patches and the tracebacks before and after are kept under the kept folder of the scratch folder, by task."
+noted = 2026-12-30 20:04:37+00:00
+mark = "open"
+side = "project"
+about = [
+    "store",
+]
