@@ -28,3 +28,15 @@ about = [
     "task",
     "change",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of B-0023 does not hold on main at 0c67a2e, so no Task was drafted and the item waits for the word of the developer on its removal. Run by the drafter haiku-b0023 on 2026-12-30 with the real command in a terminal of 80 by 24 on three invented stores of one task list whose task Parent is hidden: with one subtask of Parent drawn at the top level, between two top-level tasks or just before one, J and K leave the frame and the checksum of the store file as they were, which is the expected of the Bug; with two subtasks of Parent shown, J exchanges the two with each other and with no top-level task, which is the move among siblings that S-0053#2 gives and not the defect. The exchange with a top-level task that the Bug reported was not seen in any run. Read beside it and not filed: the section of the README on subtasks still says that J and K keep a subtask under its parent as before for a subtask whose parent is not shown, which reads against S-0053#2; U-0035 holds the wording of that section. Frames, checksums and the three stores are kept beside the checkout in the scratch folder, under kept, B-0023-by-task. Not taken: a guard test of the expected, which the tests of S-0053 may already hold and nobody checked."
+noted = 2026-12-30 05:05:29+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "task",
+    "column",
+]
