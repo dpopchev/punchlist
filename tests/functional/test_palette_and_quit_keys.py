@@ -7,9 +7,6 @@ with Alpha and Bravo, and Cleared with no task. The three places are the columns
 keys, opened with the key question mark, and the row of a title, opened with o. What is read after
 the keys is the names of the screens stacked, whether the app still runs and its return code, the
 text of the row at the bottom, the Input with the id title of the first screen, and the saves.
-
-The tests that fail on main carry a strict xfail mark: the Task that stops the command palette of
-Textual removes it, so the mark is left on no test once the criterion holds.
 """
 
 import asyncio
@@ -51,10 +48,6 @@ _PLACES: dict[str, tuple[str, ...]] = {
     "panel": ("question_mark",),
     "row": ("o",),
 }
-
-_PALETTE_OPENS = pytest.mark.xfail(
-    strict=True, reason="ctrl+p opens the command palette of Textual until S-0060 stops it"
-)
 
 
 @dataclass(frozen=True)
@@ -104,7 +97,6 @@ def _run(place: str, keys: tuple[str, ...]) -> _Seen:
 
 
 class TestCtrlPInColumns:
-    @_PALETTE_OPENS
     def test_it_opens_no_screen(self) -> None:
         seen = _run("columns", ("ctrl+p",))
         assert seen.after == seen.before
@@ -114,7 +106,6 @@ class TestCtrlPInColumns:
 
 
 class TestCtrlPWithThePanelOpen:
-    @_PALETTE_OPENS
     def test_it_opens_no_screen(self) -> None:
         seen = _run("panel", ("ctrl+p",))
         assert seen.after == seen.before
@@ -124,7 +115,6 @@ class TestCtrlPWithThePanelOpen:
 
 
 class TestCtrlPWithTheRowOpen:
-    @_PALETTE_OPENS
     def test_it_opens_no_screen(self) -> None:
         seen = _run("row", ("ctrl+p",))
         assert seen.after == seen.before

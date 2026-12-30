@@ -271,13 +271,17 @@ conflicts does, one of the two at a time, and the columns stay as they were behi
 and `q` close it; `q` there closes the panel and does not leave the view.
 `j` and `k` scroll it one row, as far as its first and its last row, for a terminal
 too small to show the whole list. No other key of the view does anything while it is open, but
-`Ctrl+q` still leaves the app and `Ctrl+p` opens the command palette of Textual: an arrow key, `x`,
+`Ctrl+q` still leaves the app and `Ctrl+p` does nothing: an arrow key, `x`,
 `d`, `u`, `o`, `J` and the rest move nothing, change nothing and save nothing. Once it is closed the
 view is as it was, with the same task list, task and field selected and the same focus. While the
 row at the bottom is open, `?` types its letter and opens nothing; a `?` after a first `d` is the
 key that ends it, and a `?` while the question of `dd` is open closes the question and keeps the
 task list, so neither opens the panel. No row of hints stays on the screen: the list shows only
 when asked. The same list is the one source of the panel, so a key added to the view has its row.
+`Ctrl+q` leaves the app from the columns and from the panel of the keys, with the status 0; while
+the row at the bottom is open it is refused, and the row keeps its text. `Ctrl+p` does nothing
+anywhere in the view, in the columns, over the panel of the keys and over the row at the bottom, and
+saves nothing.
 
 ## The pull and the changes made here
 
