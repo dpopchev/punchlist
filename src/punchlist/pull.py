@@ -20,6 +20,7 @@ from urllib.parse import quote, urlencode
 from punchlist.client import ClientError, parse_client
 from punchlist.conflict import conflict_lines
 from punchlist.console import Out
+from punchlist.demo import demo_store
 from punchlist.http_json import GetJson, HttpError, PostForm
 from punchlist.reading import KeepReading, reading_not_kept
 from punchlist.side import Side, settled_store
@@ -152,17 +153,53 @@ def _holds_a_pull(store: Store) -> bool:
     )
 
 
+def _differing_tasks(was: tuple[Task, ...], now: tuple[Task, ...]) -> int:
+    """How many tasks differ: one for each id on one side alone, and one for each id on both whose
+    tasks are not the same."""
+    before = {task.id: task for task in was}
+    after = {task.id: task for task in now}
+    return len(before.keys() ^ after.keys()) + sum(
+        1 for key in before.keys() & after.keys() if before[key] != after[key]
+    )
+
+
+def _never_pulled_changes(held: Store) -> int:
+    """How many changes a store that holds no pull has.
+
+    One that holds a task list of the demo of a first run is counted against that demo: a task list
+    added counts one and each of its tasks one more, a task list whose title differs counts one,
+    each task that differs counts one, and a task list of the demo that is gone counts one and one
+    for each of its tasks. Any other has no demo to compare with, so it counts what
+    `local_change_count` counts.
+    """
+    demo = {stored.task_list.id: stored for stored in demo_store().lists}
+    listed = {stored.task_list.id: stored for stored in held.lists}
+    if demo.keys().isdisjoint(listed):
+        return local_change_count(held)
+    count = sum(1 + len(was.tasks) for key, was in demo.items() if key not in listed)
+    for key, stored in listed.items():
+        was = demo.get(key)
+        if was is None:
+            count += 1 + len(stored.tasks)
+            continue
+        renamed = int(was.task_list.title != stored.task_list.title)
+        count += renamed + _differing_tasks(was.tasks, stored.tasks)
+    return count
+
+
 def pull_refusal(held: Store, *, force: bool) -> str | None:
     """The one line that refuses the pull before any request, None when it may go on.
 
-    The pull is refused when the held store holds a change made on this machine and no pull to
-    merge it against -- no task list a pull wrote and none removed, as the demo with a task list
-    added, whose way S-0041 has not decided -- and it is not asked to go on; the line says how
-    many changes would be replaced and how to pull anyway. A store that holds a pull is merged
-    (`pull_outcome`) and one with no change is replaced, so neither is refused here.
+    The pull is refused when the held store holds no pull to merge its changes against -- no task
+    list a pull wrote and none removed -- it holds a change made on this machine, counted by
+    `_never_pulled_changes`, and it is not asked to go on; the line says how many changes would be
+    replaced and how to pull anyway. A store that holds a pull is merged (`pull_outcome`), and a
+    store never pulled with no change is replaced, so neither is refused here.
     """
-    count = local_change_count(held)
-    if force or count == 0 or _holds_a_pull(held):
+    if force or _holds_a_pull(held):
+        return None
+    count = _never_pulled_changes(held)
+    if count == 0:
         return None
     return (
         f"Nothing pulled: {_changes(count)} made on this machine since the last pull would be "
