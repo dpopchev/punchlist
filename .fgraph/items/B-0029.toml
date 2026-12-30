@@ -60,3 +60,13 @@ about = [
     "change",
     "store",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0029 handed B-0029 back on 2026-12-30 with its two Tasks completed at two commits, 92ce4d7 and f64f129, by the identity of the developer and with no attribution line, and it landed at 377546a. Checked by the coordinator before the landing: the log of the branch, the whole diff of the store module and of the README, and a merge with main that met no conflict; the test files, about 500 changed lines, were not read. The change is the rule of B-0029#1 in the one private function the two changes of the store share, which now takes the base; the format of the store file, the push module and the task module are untouched, and the README loses the sentence on a task moved to follow a task moved. The lane saw the tests of T-0384 fail first, 25 failed and 46 passed, then 252 passed, and its gate passed with 5597 tests. Its run of the steps with the real command against the stand-in ended in the order Bravo, Alpha, Alpha one, Charlie at the stand-in, the second push naming Alpha as the previous sibling. It found nothing to correct in the draft and no new finding."
+noted = 2026-12-30 17:59:34+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
