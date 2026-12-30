@@ -56,8 +56,9 @@ def _seen(
 ) -> _Seen:
     """Run the app with a fake save and a counting id, press the keys, and read the screen.
 
-    With `full` the first save fails, as a disk that is full does. The text `pasted` is inserted
-    in the row, as a paste does, after the keys, and the keys `then` are pressed after it.
+    With `full` the first save fails, as a disk that is full does. The text `pasted` is given to the
+    row as one Paste event, as a terminal gives a paste, after the keys, and the keys `then` are
+    pressed after it.
     """
     saved: list[Store] = []
     numbers = count(1)
@@ -74,7 +75,8 @@ def _seen(
             await pilot.press(*keys)
             row = app.query_one(TitleRow)
             if pasted:
-                row.insert_text_at_cursor(pasted)
+                app.post_message(events.Paste(pasted))
+                await pilot.pause()
             await pilot.press(*then)
             await pilot.pause()
             return _Seen(
@@ -214,8 +216,9 @@ class TestWhileTheTitleIsTyped:
     def test_the_row_takes_a_text_of_the_limit_of_a_title(self) -> None:
         assert len(_seen([*_TO_A, "o"], pasted="a" * TITLE_LIMIT).row_value) == TITLE_LIMIT
 
-    def test_the_row_does_not_take_a_text_over_the_limit(self) -> None:
-        assert _seen([*_TO_A, "o"], pasted="a" * (TITLE_LIMIT + 1)).row_value == ""
+    def test_a_paste_over_the_limit_fills_the_row_to_the_limit(self) -> None:
+        seen = _seen([*_TO_A, "o"], pasted="a" * (TITLE_LIMIT + 1))
+        assert len(seen.row_value) == TITLE_LIMIT
 
     def test_the_row_takes_no_letter_over_the_limit(self) -> None:
         seen = _seen([*_TO_A, "o", "x"], pasted="a" * (TITLE_LIMIT - 1))
