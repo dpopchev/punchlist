@@ -34,13 +34,15 @@ commit = "1554b9eb2ae298c4aba54140eb3330030dbc89db"
 
 [[tasks]]
 id = "T-0362"
-state = "started"
+state = "completed"
 title = "Add the shared step of the stored login to the token module"
 description = "The token module gains the step in two calls, because the pull and the push both check the held store between them, and renewing first would send a request where a command refuses today. The first call reads the stored token and the client file and prints the one line for whichever is missing or unusable, sending nothing. The second renews an expired token and prints the lines of a renewal refused or failed. The line for no stored login gets its home in the token module. The value that holds the stored token and the client is named for a stored login and not by the bare word login, which in the record is the flow through the browser. The docstring of the token module names the step. Unit tests, seen failing first, one assert each: each file missing, both read, a token not expired kept with no request, a renewal refused and a renewal failed. Nothing calls the step yet, and no line a command prints changes.\nFiles it changes:\nsrc/punchlist/token.py\ntests/token/test_login_step.py\nRead only: src/punchlist/pull.py, src/punchlist/push.py, src/punchlist/client.py, src/punchlist/console.py, src/punchlist/http_json.py, tests/token/test_valid_token.py\nOut of bounds: the pull module, the push module, the login module, the logout, the renewal function that exists, the format of the token file, and every printed line."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/token/test_login_step.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/token.py, the step in two calls that reads the stored token and the client file and renews an expired token, with the lines of each refusal"
 created = 2026-12-30 06:57:18+00:00
 started = 2026-12-30 07:22:29+00:00
+completed = 2026-12-30 07:27:07+00:00
+commit = "434e371c048a27fc71702c2da8dc32b5a9b607f3"
 
 [[tasks]]
 id = "T-0363"
