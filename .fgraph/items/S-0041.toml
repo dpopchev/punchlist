@@ -61,13 +61,15 @@ commit = "37fdd1d140c8ac86c7c6c587952c6aa86be7a3e1"
 
 [[tasks]]
 id = "T-0357"
-state = "started"
+state = "completed"
 title = "Remove the mark of the expected failure and document the refusal of a changed demo"
 description = "Remove the strict mark of an expected failure from the functional tests of the criterion, which pass once the count and the line are in. Add to the README the sentence that a task added, marked done or deleted in the demo of a first run, and a task list added, renamed or deleted there, makes the first pull refuse with the line the README quotes, and a new module of README tests that reads each of those words, one assert each. Bring the docstring of the entry module that says which store never pulled is refused in line with the new rule, a task added there being refused too. As the last Task of the item it names the files of the Tasks before it, so a failure of the gate in one of them is fixed and committed here.\nFiles it changes:\n./README.md\ntests/functional/test_pull_never_pulled.py\ntests/package/test_readme_never_pulled.py\nsrc/punchlist/cli.py\nsrc/punchlist/pull.py\ntests/pull/test_refuses.py\ntests/pull/test_takes_a_side.py\ntests/functional/test_pull_merges.py\nRead only: src/punchlist/demo.py, src/punchlist/store.py\nOut of bounds: the format of the store file, the words the status prints, and the module of the conflicts and its tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_never_pulled.py tests/package/test_readme_never_pulled.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the sentence that says which changes of the demo of a first run make the first pull refuse"
 created = 2026-12-30 05:01:54+00:00
 started = 2026-12-30 05:33:36+00:00
+completed = 2026-12-30 05:57:35+00:00
+commit = "9db2b4d716152ed8861dd64a976dfcc81010ce0d"
 
 [[knowledge]]
 kind = "finding"
