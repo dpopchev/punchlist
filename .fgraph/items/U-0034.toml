@@ -22,7 +22,7 @@ then = "it ends as today, with the one line that says to run punch login again a
 
 [[tasks]]
 id = "T-0367"
-state = "started"
+state = "completed"
 title = "Add the functional tests of a renewal that another error refuses"
 description = "A guard of the criterion, made of six functional tests of the pull of one assert each. The real command runs with a stored token that has expired, against the stand-in on the loopback, whose token address is the loopback one of the invented client file, so no renewal leaves the machine. A refusal that names invalid_grant is told as a refresh refused with its lines, with the exit status 1 and the stored token removed; these tests pass today. An answer that names invalid_client and holds the word invalid_grant only in its description is to be told as a failed renewal with its cause, keeping the stored token; these two tests fail today and each carries a strict mark of an expected failure that accepts an assertion error alone, removed by the Task that makes them pass. The stand-in gains one field, the answer it gives while it refuses a renewal, naming invalid_grant unless a test gives another.\nFiles it changes:\ntests/functional/test_pull_renewal_error.py\ntests/functional/google_standin.py\nRead only: src/punchlist/token.py, tests/functional/test_expired_token.py\nOut of bounds: the token module, the HTTP module, the login module, the logout, and every line a command prints."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_renewal_error.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -30,6 +30,8 @@ guard = true
 expected_output = "tests/functional/test_pull_renewal_error.py, the functional tests of the Then, the two that fail today each under a strict mark of an expected failure"
 created = 2026-12-30 08:26:25+00:00
 started = 2026-12-30 08:27:37+00:00
+completed = 2026-12-30 08:28:35+00:00
+commit = "7a387dcbabf703e30d06cbbcfb3d6f3b95e21474"
 
 [[tasks]]
 id = "T-0368"
