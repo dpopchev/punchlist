@@ -6,7 +6,7 @@ about = [
     "token",
     "login",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-29 01:54:22+00:00
 depends_on = [
     "B-0020",
