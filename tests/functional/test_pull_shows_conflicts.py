@@ -158,14 +158,6 @@ _THREE_CONFLICTS = [
 ]
 
 
-# The example of the README, which still shows the first row cut until the README is rewritten.
-_README_EXAMPLE = [
-    _THREE_CONFLICTS[0],
-    "  ~ title      this machine  Alpha here with a title long enough to pass the ei\u2026",
-    *_THREE_CONFLICTS[3:],
-]
-
-
 def _count_line(things: str) -> str:
     """The last line of a pull that met conflicts, `things` their count with its words."""
     return (
@@ -416,13 +408,13 @@ _README = " ".join(
 
 class TestTheReadmeSaysHowAPullShowsAConflict:
     def test_the_three_conflicts_as_example_output(self) -> None:
-        assert " ".join("\n".join(_README_EXAMPLE).split()) in _README
+        assert " ".join("\n".join(_THREE_CONFLICTS).split()) in _README
 
     def test_that_a_conflict_is_named_by_the_title_the_last_pull_brought(self) -> None:
         assert "A conflict is named by the title the last pull brought" in _README
 
-    def test_that_each_line_is_at_most_80_columns_with_a_longer_value_cut(self) -> None:
-        assert "Each line is at most 80 columns, a longer value cut with `\u2026`" in _README
+    def test_that_each_line_is_at_most_80_columns_with_a_longer_value_wrapped(self) -> None:
+        assert "Each line is at most 80 columns: a value too long for its row is wrapped" in _README
 
     def test_what_the_three_marks_say(self) -> None:
         assert (
