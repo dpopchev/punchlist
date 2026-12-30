@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "U-0021"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0035 on 2026-12-30 in a clone of main at 3ed29f3 after make sync; one kept output was read by the coordinator, who had read the whole diff of the branch before its landing. make check ended with 5527 passed, pyright clean and all checks passed, no failed test and no Traceback. At 3ed29f3 the README paragraph on J and K says \"A task not shown, or a task of the other group,\" and its sentence on the count of a pull \"each of its subtasks, the tasks not shown too\"; the two docstrings of the view on dd and the one of its app say the tasks not shown; the four docstrings of the task module on the tasks below a task say a task not shown and the ones not shown; the phrases \"the hidden ones too\", \"A hidden task is one below it\" and \"the hidden ones below the task\" stand in none of the four files, where the parent d4c6c62 held them. Every changed line of the three source files, 28 in all, is a line of a docstring and none is code. The word hidden stands in 36 lines of the four files still, those of the mark Google sets among them. Limits: the Then says the docstring of the tests of the subtasks of a parent not shown names the one parent its file holds, and the file holds two, so it now names p and q, the reading the coordinator noted in U-0035#1 for the developer; the same word stays in places the item does not name, the docstrings of the moves of a task and of a task list whose tasks are all not shown among them, which U-0035#1 lists and no item holds."
+on = 2026-12-30 09:12:22+00:00
+
 [criterion]
 given = "a clone of main after make sync, with U-0021 landed"
 when = "make check runs"
