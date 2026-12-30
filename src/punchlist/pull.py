@@ -202,8 +202,8 @@ def pull_refusal(held: Store, *, force: bool) -> str | None:
     if count == 0:
         return None
     return (
-        f"Nothing pulled: {_changes(count)} made on this machine since the last pull would be "
-        "replaced. Run punch pull --force to pull anyway."
+        f"Nothing pulled: {_changes(count)} made on this machine would be replaced, and the store "
+        "holds no pull to merge against. Run punch pull --force to pull anyway."
     )
 
 

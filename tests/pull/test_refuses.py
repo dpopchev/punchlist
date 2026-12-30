@@ -43,12 +43,12 @@ _CLIENT_TEXT = json.dumps(
 )
 _FRESH = Token("access-1", "refresh-1", _NOW + 60)
 _ONE = (
-    "Nothing pulled: 1 change made on this machine since the last pull would be replaced. "
-    "Run punch pull --force to pull anyway."
+    "Nothing pulled: 1 change made on this machine would be replaced, and the store holds no pull "
+    "to merge against. Run punch pull --force to pull anyway."
 )
 _TWO = (
-    "Nothing pulled: 2 changes made on this machine since the last pull would be replaced. "
-    "Run punch pull --force to pull anyway."
+    "Nothing pulled: 2 changes made on this machine would be replaced, and the store holds no pull "
+    "to merge against. Run punch pull --force to pull anyway."
 )
 
 
@@ -102,6 +102,9 @@ class TestPullRefusal:
 
     def test_one_change_gives_the_line_in_the_singular(self) -> None:
         assert pull_refusal(_ONE_CHANGE, force=False) == _ONE
+
+    def test_the_line_says_the_store_holds_no_pull_to_merge_against(self) -> None:
+        assert "holds no pull to merge against" in (pull_refusal(_ONE_CHANGE, force=False) or "")
 
     def test_two_changes_give_the_line_in_the_plural(self) -> None:
         assert pull_refusal(_TWO_CHANGES, force=False) == _TWO

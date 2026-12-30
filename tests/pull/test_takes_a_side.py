@@ -158,6 +158,6 @@ class TestARunWithASide:
 
     def test_a_store_never_pulled_that_holds_a_change_is_still_refused(self, side: Side) -> None:
         assert _Pull(side, _NEVER_PULLED).lines == [
-            "Nothing pulled: 1 change made on this machine since the last pull would be replaced. "
-            "Run punch pull --force to pull anyway."
+            "Nothing pulled: 1 change made on this machine would be replaced, and the store holds "
+            "no pull to merge against. Run punch pull --force to pull anyway."
         ]

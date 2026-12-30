@@ -405,9 +405,10 @@ way, as before. A change taken back with `u` counts none, as the store comes bac
 that was never pulled, the demo and a store written before this one count no change, so the first
 `punch pull` replaces it with no question, as it replaces the demo; a store never pulled to which a
 task list was added is refused before Google is read, with the line `Nothing pulled: 1 change made
-on this machine since the last pull would be replaced. Run punch pull --force to pull anyway.` and
-the status 1, as before. A store pulled before the titles, the notes or the due dates were kept
-reads each of them as it stands, so a change made from then on is counted.
+on this machine would be replaced, and the store holds no pull to merge against. Run punch pull
+--force to pull anyway.` and the status 1, as before. A store pulled before the titles, the notes
+or the due dates were kept reads each of them as it stands, so a change made from then on is
+counted.
 
 ## The conflicts in the view
 
