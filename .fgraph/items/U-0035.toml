@@ -70,7 +70,7 @@ commit = "da7fd082fe0a4bc76a1ed9e7e3d1c83b8745e0bd"
 
 [[tasks]]
 id = "T-0374"
-state = "started"
+state = "completed"
 title = "Name the parents p and q in the docstring of the tests of the subtasks of a parent not shown"
 description = "The docstring of the test module of the subtasks of a parent not shown names the parents its file holds, p and q, where it named a, b or c. A small test module beside it reads that docstring and asserts the two names and the absence of the old ones, one assert each. A guard, its change being under the tests alone; the tests of the module itself pass as before. As the last Task of the item it names the files of the Tasks before it, so a failure of the gate in one of them is fixed and committed here.\nFiles it changes:\ntests/task/test_orphan_subtasks.py\ntests/task/test_orphan_subtasks_docstring.py\n./README.md\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\nsrc/punchlist/task.py\ntests/package/test_readme_j_k_not_shown.py\ntests/package/test_readme_count_not_shown.py\ntests/view/test_docstrings_dd_not_shown.py\ntests/view_app/test_docstring_dd_not_shown.py\ntests/task/test_docstrings_below_not_shown.py\nOut of bounds: every test of that module and every other docstring of it."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_orphan_subtasks.py tests/task/test_orphan_subtasks_docstring.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -78,6 +78,8 @@ guard = true
 expected_output = "tests/task/test_orphan_subtasks.py, its docstring naming the two parents the file holds"
 created = 2026-12-30 08:46:59+00:00
 started = 2026-12-30 08:54:38+00:00
+completed = 2026-12-30 09:01:56+00:00
+commit = "87fe35ce268f8dfd41431a81f31b1029ed78d041"
 
 [[knowledge]]
 kind = "finding"
