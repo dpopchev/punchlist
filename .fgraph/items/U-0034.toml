@@ -47,13 +47,15 @@ commit = "231d736c2c796c252eab66f70ae03bc8a2ac0a26"
 
 [[tasks]]
 id = "T-0369"
-state = "started"
+state = "completed"
 title = "Decide a refused renewal by the error the answer names"
 description = "The renewal of the token decides a refusal by the error its answer names: the status 400 with the error invalid_grant removes the stored token and is told as a refresh refused, as before; any other answer, one that names another error and holds the word invalid_grant in its description included, is a failed renewal with its cause and keeps the stored token. The decision no longer searches the text of the answer. New unit tests of the decision, seen failing first, one assert each. The unit and functional tests that gave a refusal by its text alone now give the name of the error as well: those of the valid token, of the shared step of the stored login, of the run of the pull, of the run of the push, and of the login with its fakes. The two marks of an expected failure of the guard Task are removed here, since this change makes those tests pass. No line a command prints changes. As the last Task of the item it names the files of the Tasks before it, so a failure of the gate in one of them is fixed and committed here.\nFiles it changes:\nsrc/punchlist/token.py\ntests/token/test_refusal_by_name.py\ntests/token/test_valid_token.py\ntests/token/test_login_step.py\ntests/pull/test_run.py\ntests/push/test_run.py\ntests/functional/test_login.py\ntests/functional/test_pull_renewal_error.py\ntests/functional/google_standin.py\nsrc/punchlist/http_json.py\ntests/http_json/test_error_name.py\nRead only: src/punchlist/login.py, src/punchlist/account.py, src/punchlist/pull.py, src/punchlist/push.py, tests/functional/test_expired_token.py\nOut of bounds: the logout, which another item holds; the login module, the pull module and the push module; every line a command prints; what a refused refresh does with the stored token."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/token/test_refusal_by_name.py tests/token/test_valid_token.py tests/token/test_login_step.py tests/pull/test_run.py tests/push/test_run.py tests/functional/test_login.py tests/functional/test_pull_renewal_error.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/token.py, the renewal of the token telling a refusal by the name of the error and no longer by a word in its text"
 created = 2026-12-30 08:26:43+00:00
 started = 2026-12-30 08:29:16+00:00
+completed = 2026-12-30 08:34:44+00:00
+commit = "0624aca1107812b04f264632322cf294e437cf29"
 
 [[knowledge]]
 kind = "finding"
