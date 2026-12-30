@@ -1,5 +1,5 @@
 id = "B-0031"
-state = "started"
+state = "completed"
 title = "A save of the store that fails raises the error that made it fail, whatever the removal of the staged file then does"
 description = "Seen by the drafter sonnet-s0059 on 2026-12-29 in a traceback of its clone of main at 803ecf6, and not looked into further: with a folder at the name of the staged file the staging raises, and the removal of the staged file in the cleanup raises again, so the second error is the one that reaches the view. In that case both errors read the same, so no line a person sees is wrong today; a case where they differ was not produced, and its drafter first tries to produce one, by a run, and says so if none exists. The module of the store is being changed by other items, so this one waits for them. Left out: the wording of the line of a failed save, which is S-0059."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-29 07:28:30+00:00
 started = 2026-12-30 20:04:47+00:00
+completed = 2026-12-30 20:35:46+00:00
 agent = "haiku-b0031"
+commit = "4e2d478"
 filed_during = "S-0059"
 
 [criterion]
