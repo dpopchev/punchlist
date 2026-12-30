@@ -1,0 +1,16 @@
+id = "U-0055"
+state = "backlog"
+title = "The docstrings of the view say of a scroll of the detail what the README says: it holds while a key with no action is pressed"
+description = "Named by the drafter haiku-u0040 on 2026-12-30 on main at ddf0baf, which touched none of them since U-0040 changes the readme alone; the coordinator did not read the files. The docstring of the function that sets the top of the detail and the docstring of the paragraph on the scroll, both in the module of the app of the view, and one docstring of the module of the view say until another key is pressed. No behavior changes. Left out: the readme, which U-0040 holds, and the scroll keys."
+about = [
+    "detail",
+    "view",
+]
+complexity = "low"
+created = 2026-12-30 18:49:48+00:00
+filed_during = "U-0040"
+
+[criterion]
+given = "a clone of main after make sync, with U-0040 landed"
+when = "make check runs"
+then = "it ends with all checks passed, and the three docstrings of the view that say a scroll holds until another key is pressed, two in the module of the app of the view and one in the module of the view, say that it holds while a key with no action is pressed and ends with the first key that acts, a test of each docstring holding its sentence"
