@@ -1,5 +1,5 @@
 id = "S-0060"
-state = "backlog"
+state = "started"
 title = "The view of punch opens no command palette, and Ctrl+q does what the README says from every screen"
 description = "Filed during U-0028 by the coordinator on 2026-12-29 from the runs of the drafter haiku-u0028 through the test driver of Textual and, for Ctrl+q behind the panel, with the real punch: Textual binds two keys by itself that no item of punch asked for. Ctrl+p opens its command palette in the columns, over the panel of the keys and over the row of a title; what the palette offers was not looked at. Ctrl+q leaves the app from behind the panel, where q first closes the panel, and is refused behind the row. U-0028 corrects the texts to say so; this Story is the behavior, and the invariants above are the leading option of the coordinator, not a decision: the palette off, Ctrl+q kept as it is and written down. The other options are the developer's when the item is ordered: keep the palette and document it, or refuse Ctrl+q behind the panel too so that one key leaves from one place. The readme sentence U-0028 writes on Ctrl+p and the test that reads it change with this Story. Left out: any other key of the view, and the keys of the editor of the notes."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-29 05:23:07+00:00
+started = 2026-12-30 18:36:55+00:00
+agent = "haiku-s0060"
 depends_on = [
     "U-0028",
 ]
