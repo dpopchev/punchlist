@@ -17,6 +17,8 @@ import pytest
 from push_fake import API as _API
 from push_fake import CLIENT_PATH, CLIENT_TEXT, STORE_PATH, TOKEN_PATH, FakePush, Sent
 from push_fake import NOW as _NOW
+from push_tasks import SET_AT_GOOGLE
+from push_tasks import invented_task as _task
 
 from punchlist.http_json import HttpError, WriteMethod
 from punchlist.store import (
@@ -33,7 +35,7 @@ from punchlist.store import (
     with_removed_list,
     with_retitled_list,
 )
-from punchlist.task import Mark, Task, TaskStatus, task_to_json
+from punchlist.task import Mark, task_to_json
 from punchlist.task_list import TaskList, task_list_to_json
 from punchlist.token import Token, token_to_text
 
@@ -41,13 +43,6 @@ pytestmark = pytest.mark.command
 
 _LISTS = f"{_API}/users/@me/lists"
 _DEFAULT = f"{_LISTS}/@default"
-_SET_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
-
-
-def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
-    """An invented open task."""
-    return Task(id, title, "", TaskStatus.NEEDS_ACTION, None, None, "", parent, position, False, ())
-
 
 _GOOGLE = Store(
     (
@@ -133,11 +128,11 @@ class Push(FakePush):
             count = len([sent for sent in self.sent if sent.url == _LISTS])
             patched = method is WriteMethod.PATCH
             list_id = address.rpartition("/")[2] if patched else f"g-list-{count}"
-            return {"id": list_id, "title": body["title"], "updated": _SET_AT_GOOGLE}
+            return {"id": list_id, "title": body["title"], "updated": SET_AT_GOOGLE}
         count = len([sent for sent in self.sent if sent.url.partition("?")[0].endswith("/tasks")])
         parent = parse_qs(urlparse(url).query).get("parent", [None])[0]
         made = _task(f"made-{count}", str(body["title"]), f"P-{count}", parent)
-        return task_to_json(replace(made, updated=_SET_AT_GOOGLE))
+        return task_to_json(replace(made, updated=SET_AT_GOOGLE))
 
 
 class TestATaskListMadeHereWithItsTasks:

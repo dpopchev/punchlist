@@ -18,6 +18,8 @@ from push_fake import NOW as _NOW
 from push_fake import STORE_PATH as _STORE_PATH
 from push_fake import TOKEN_PATH as _TOKEN_PATH
 from push_fake import FakePush
+from push_tasks import SET_AT_GOOGLE
+from push_tasks import invented_task as _task
 
 from punchlist.demo import demo_store
 from punchlist.http_json import HttpError, WriteMethod
@@ -33,7 +35,7 @@ from punchlist.store import (
     with_retitled_task,
     with_toggled_task,
 )
-from punchlist.task import Task, TaskStatus, task_to_json
+from punchlist.task import Task, task_to_json
 from punchlist.task_list import TaskList
 from punchlist.token import NO_LOGIN, REFUSAL_CAUSES, Token, token_from_text, token_to_text
 
@@ -42,11 +44,6 @@ pytestmark = pytest.mark.command
 _FRESH = Token("access-1", "refresh-1", _NOW + 60)
 _EXPIRED = Token("access-1", "refresh-1", _NOW - 60)
 _LISTS_URL = f"{_API}/users/@me/lists"
-
-
-def _task(id: str, title: str, position: str) -> Task:
-    """An invented open task."""
-    return Task(id, title, "", TaskStatus.NEEDS_ACTION, None, None, "", None, position, False, ())
 
 
 _TASKS = (_task("a", "Alpha", "1"), _task("b", "Bravo", "2"))
@@ -64,15 +61,12 @@ def _pages(tasks: tuple[Task, ...] = _TASKS) -> dict[str, dict[str, object]]:
     }
 
 
-_SET_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
-
-
 class Push(FakePush):
     """One run of the push over fakes: the files, the pages of Google, and what was asked, sent
     and saved.
 
     The sending answers the task of the address, as the pages hold it, changed by the body, with
-    the completed time `_SET_AT_GOOGLE` for a task marked completed; the write numbered
+    the completed time `SET_AT_GOOGLE` for a task marked completed; the write numbered
     `failing_write`, counted from 1, raises HttpError 500, and `answer` given is answered as it is.
     The saving keeps each store, or raises `save_error`.
     """
@@ -114,7 +108,7 @@ class Push(FakePush):
         task = next(task for task in _TASKS if task.id == task_id)
         answered = {**task_to_json(task), **body}
         if answered["status"] == "completed" and answered["completed"] is None:
-            answered["completed"] = _SET_AT_GOOGLE
+            answered["completed"] = SET_AT_GOOGLE
         return answered
 
     def _post_form(self, url: str, data: Mapping[str, str]) -> dict[str, object]:
@@ -221,7 +215,7 @@ class TestAPushOfTasksChangedHere:
         assert [local_change_count(store) for store in push.saved] == [1, 0]
 
     def test_the_store_keeps_the_completed_time_google_set(self, push: Push) -> None:
-        assert push.saved[-1].lists[0].tasks[1].completed == _SET_AT_GOOGLE
+        assert push.saved[-1].lists[0].tasks[1].completed == SET_AT_GOOGLE
 
 
 class TestAPushThatFailsAtTheSecondWrite:
