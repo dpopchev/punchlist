@@ -44,3 +44,14 @@ about = [
     "detail",
     "view",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of B-0030 holds on main at 4a65b7b and needs no scroll, and its two Tasks T-0390 and T-0391 were filed from the draft of the drafter haiku-b0030, built and run in a clone on 2026-12-30. Seen through the test driver of Textual at 80 by 24 with a task whose notes are 60 lines: after l, l, j, j, k and h, with no scroll key, the column of the detail draws Notes: as its first row with the focus on the tasks, and the same after any scroll followed by h; a detail that fits its column is drawn from its title. The steps of the item say that j then k makes the notes the focused field, which is not so, the title is; the sequence of the steps shows the observed all the same, since Ctrl+d moves the field to the notes. The cause as the drafter read it: the window of the detail keeps following the field selected after the focus has left the column. The fix drafted: a pure function of the module of the view gives the row a window follows, the first row for a detail the focus is not on, and the app of the view uses it. One earlier test of the scroll that pinned the notes after h changes with it, and two sentences of the README: the field selected stays in view while the focus is on the detail, and h leaves the detail drawn from its title. The draft was built before U-0040 landed, which rewrote the same paragraph of the README, so the lane fits the clause on h into the sentence as it stands. With the draft the suite goes from 5613 to 5623 tests and the landing gate passed in the clone. Limits: seen through the test driver, not in a terminal; the suite with the source change alone was cut at 93 percent by a time limit, its list of failing tests taken from a run of the 95 test files that name the detail. The patches and the rows before and after are kept under the kept folder of the scratch folder, by task."
+noted = 2026-12-30 19:37:53+00:00
+mark = "open"
+side = "project"
+about = [
+    "detail",
+    "view",
+]
