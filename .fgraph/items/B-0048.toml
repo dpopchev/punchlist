@@ -1,0 +1,17 @@
+id = "B-0048"
+state = "backlog"
+title = "A scroll of the detail holds while x or J is pressed with the focus on the detail, where they do nothing"
+description = "Read by the coordinator in the report of the drafter haiku-u0040 on 2026-12-30 and not run by it. The readme says x and J do nothing with the focus on the detail, and the decision U-0040#1 says a scroll holds while keys that do nothing are pressed, since a key with no action has no reason to move what a person is reading; the view ends the scroll at x and J all the same. Filed as a Bug on the reading of the coordinator that x and J in the detail are keys with no action; the developer may say that they count as keys that act, and then the readme sentence U-0040 writes stands and this item is removed. The fix changes that readme sentence and its test again. Left out: the scroll keys themselves and any key with the focus on the tasks or on the task lists."
+about = [
+    "detail",
+    "view",
+]
+complexity = "low"
+created = 2026-12-30 18:49:44+00:00
+filed_during = "U-0040"
+
+[criterion]
+observed = "Seen by the drafter haiku-u0040 through the test driver of Textual at 80 by 24 on main at ddf0baf, not in a terminal: a store with a task whose notes are 60 lines, the focus on the detail, the detail scrolled with Ctrl+d so that its first row drawn is a row of the notes. The key x, and the key J the same, brings the first row drawn back to the field selected, the row Notes:, while the task stays open, no task moves and nothing is saved. The keys z, a lone d and Escape leave the rows where they were."
+expected = "With the focus on the detail scrolled with Ctrl+d, x and J leave the rows drawn where they were, as z, a lone d and Escape do: the task stays open, no task moves, nothing is saved. With the focus on the tasks x and J act as today. The readme says of x and J in its paragraph on the scroll what the view then does."
+steps = "The steps cannot be written as plain commands from an empty repository: they need a store with a task whose notes are longer than the column of the detail, and keys pressed in the view. In words: run punch on such a store, press l twice to bring the focus to the detail, press Ctrl+d, then press x; run it again and press J in its place. The first Task of this item writes them as a functional test through the test driver of the view."
+seen_on = "ddf0baf"
