@@ -22,13 +22,14 @@ then = "it ends with all checks passed, and the tests of the view app that give 
 
 [[tasks]]
 id = "T-0385"
-state = "backlog"
+state = "started"
 title = "Give the row a Paste event in the view app tests of adding a task"
 description = "The helper of the view app tests of adding a task gives the row its pasted text as one Paste event posted to the app, followed by a pause, in place of inserting the text at the cursor of the row. The test that asserted the row takes no text over the limit is renamed to a paste over the limit and asserts that the row is filled to the limit, the text cut to the room left, which is what B-0022 landed. The other tests of the file keep their texts within the limit and keep passing: 63 tests before and after. A guard: its one changed file is a test file. No behavior of the program changes.\nFiles it changes:\ntests/view_app/test_add_task.py\nRead only: src/punchlist/view_app.py\nOut of bounds: the sources of the program, the row itself, the limit of a title, and the view app tests of editing a title, which the next Task of this item changes."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_add_task.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/view_app/test_add_task.py, whose helper gives the row its pasted text as one Paste event and whose test of a paste over the limit holds the row filled to the limit"
 created = 2026-12-30 17:46:46+00:00
+started = 2026-12-30 17:47:41+00:00
 
 [[tasks]]
 id = "T-0386"
