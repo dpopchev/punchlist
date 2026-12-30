@@ -35,13 +35,14 @@ commit = "7b91a655fdb26f4455359973c929c80bbadd6041"
 
 [[tasks]]
 id = "T-0386"
-state = "backlog"
+state = "started"
 title = "Give the row a Paste event in the view app tests of editing a title"
 description = "The helper of the view app tests of editing a title gives the row its pasted text as one Paste event posted to the app, followed by a pause, in place of the insert at the cursor, and the event type is imported for it. The test that asserted the row takes no text over the limit is renamed to a paste over the limit and asserts that the row holds the start of its title followed by the room left, the paste cut to one letter under the limit, which is what B-0022 landed. The other tests of the file keep their texts within the limit and keep passing: 49 tests before and after. A guard: its one changed file is a test file. No behavior of the program changes. The Task before this one changed the view app tests of adding a task, which hold the same helper, and this Task leaves that file as it is.\nFiles it changes:\ntests/view_app/test_edit_title.py\nRead only: src/punchlist/view_app.py, tests/view_app/test_add_task.py\nOut of bounds: the sources of the program, the row itself, the limit of a title, and the view app tests of adding a task."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_edit_title.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/view_app/test_edit_title.py, whose helper gives the row its pasted text as one Paste event and whose test of a paste over the limit holds the row filled to the limit"
 created = 2026-12-30 17:46:56+00:00
+started = 2026-12-30 17:50:14+00:00
 
 [[knowledge]]
 kind = "finding"
