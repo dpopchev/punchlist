@@ -143,14 +143,12 @@ def server_error(tmp_path: Path) -> Iterator[subprocess.CompletedProcess[str]]:
         yield _pull(tmp_path, api_url)
 
 
-@pytest.mark.xfail(strict=True, reason="B-0027: the cause of this failure has HTTP 0")
 def test_unreachable_cause_holds_no_http_status(
     unreachable: subprocess.CompletedProcess[str],
 ) -> None:
     assert "HTTP 0" not in unreachable.stdout
 
 
-@pytest.mark.xfail(strict=True, reason="B-0027: the cause of this failure has HTTP 0")
 def test_unreachable_cause_is_the_reason_of_the_system(
     unreachable: subprocess.CompletedProcess[str],
 ) -> None:
@@ -163,14 +161,12 @@ def test_unreachable_pull_exits_with_status_one(
     assert unreachable.returncode == 1
 
 
-@pytest.mark.xfail(strict=True, reason="B-0027: the cause of this failure has HTTP 200")
 def test_text_answer_cause_holds_no_http_status(
     text_answer: subprocess.CompletedProcess[str],
 ) -> None:
     assert "HTTP 200" not in text_answer.stdout
 
 
-@pytest.mark.xfail(strict=True, reason="B-0027: the cause of this failure has HTTP 200")
 def test_text_answer_cause_is_the_words_of_the_answer(
     text_answer: subprocess.CompletedProcess[str],
 ) -> None:
@@ -183,14 +179,12 @@ def test_text_answer_pull_exits_with_status_one(
     assert text_answer.returncode == 1
 
 
-@pytest.mark.xfail(strict=True, reason="B-0027: the cause of this failure has HTTP 0")
 def test_list_answer_cause_holds_no_http_status(
     list_answer: subprocess.CompletedProcess[str],
 ) -> None:
     assert "HTTP 0" not in list_answer.stdout
 
 
-@pytest.mark.xfail(strict=True, reason="B-0027: the cause of this failure has HTTP 0")
 def test_list_answer_cause_is_the_words_of_the_answer(
     list_answer: subprocess.CompletedProcess[str],
 ) -> None:
