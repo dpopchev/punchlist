@@ -1,5 +1,5 @@
 id = "B-0028"
-state = "started"
+state = "completed"
 title = "A status or a place that Google changed in a task list deleted here is shown as a conflict before a push deletes the task list"
 description = "Filed during S-0051 by the coordinator on 2026-12-29 from the report of the drafter opus-s0051, which ran it with the real punch against the stand-in at ddda1cc and kept the output in the scratch folder of the session; the coordinator did not repeat the run. It goes against the title of F-0005, none overwritten unseen. The cause as the drafter read it, a theory: the store keeps of a task list removed here its title and the titles of its tasks alone, so a pull and a push compare nothing else of it, and a status, a due date, notes or a place changed at Google pass for no change; the fix may need more kept of a removed task list, a change of the store file. Whether it joins F-0005 is the developer's to say; it is filed outside it. Left out: a title changed at Google in such a task list, which is a conflict already."
 parent = "F-0005"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-29 02:37:16+00:00
 started = 2026-12-29 23:30:37+00:00
+completed = 2026-12-30 00:13:26+00:00
 agent = "sonnet-b0028"
+commit = "b7a39bb"
 filed_during = "S-0051"
 
 [criterion]
