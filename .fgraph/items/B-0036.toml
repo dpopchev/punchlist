@@ -11,3 +11,13 @@ observed = "about once in 150 runs under load, make uninstall over an installed 
 expected = "make uninstall over an installed punch removes it, prints that it was uninstalled and exits 0, every time; with nothing installed it prints the warning and exits 0, as today"
 steps = "In words, since the fault shows about once in 150 runs and on a loaded machine: the recipe of the uninstall in the wheel layer of the make tree asks the tool list whether the package is installed by a printf piped into grep -q under pipefail; grep -q can end at its first match before printf has written its second line, printf then dies of the closed pipe, the pipe counts as failed and the recipe takes the branch of nothing installed. The same shape, run 3000 times in a shell on a loaded machine, missed 20 times: for i in $(seq 3000); do bash -eu -o pipefail -c 'x=$(printf \"punchlist v0.2.0\\n- punch\\n\"); printf \"%s\\n\" \"$x\" | grep -q \"^punchlist \"' || echo MISS; done"
 seen_on = "e8a3db1"
+
+[[knowledge]]
+kind = "finding"
+text = "A landing gate under the load of other runs failed once on 2026-12-30 in tests/functional/test_install.py::TestUninstall::test_with_nothing_installed_it_says_so, seen by the lane haiku-s0060 in the worktree of S-0060: the test looked for the words not installed in an output that ended with the words no punchlist tool is installed. The test passed alone and the gate passed when run again. It is another face of make uninstall under load than the one B-0036 names, the command left installed: here nothing is installed and the line that says so reads otherwise than the test expects, so the drafter of B-0036 looks at both."
+noted = 2026-12-30 18:55:14+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
