@@ -1,0 +1,12 @@
+id = "U-0053"
+state = "backlog"
+title = "A fixture of class or module scope in the tests reads the invented user folders of the run, never those of the developer"
+description = "Read by the drafter sonnet-u0044 on 2026-12-30 while drafting U-0044, not shown by a run: the isolation of the user folders in the root conftest is set per test, so a fixture of class or module scope runs before it, and one that read the settings in process or copied the environment would see the real config, state and data folders of whoever runs the suite. No test on main is known to do so, and each shared fixture of the U-0044 draft passes its own environment and paths. The item makes the isolation hold whatever the scope of the fixture, by the way its drafter shows smallest, and proves it with a test that fails today. No term of the record names the tests. Left out: any change of the program, and the fixtures of U-0044 themselves."
+complexity = "low"
+created = 2026-12-30 01:46:02+00:00
+filed_during = "U-0044"
+
+[criterion]
+given = "a clone of main after make sync, with a test whose fixture of class scope reads the settings in the process of the tests"
+when = "make check runs"
+then = "that fixture reads the folders the test run invented, as a fixture of function scope does today, and every test passes as before"
