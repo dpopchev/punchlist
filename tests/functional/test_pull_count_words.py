@@ -2,9 +2,7 @@
 stores names one task list or one task in the singular, and every other count as it is.
 
 Through the real command against the stand-in on the loopback of `google_standin`, over an
-invented account and an invented store; no test reaches Google or opens a browser. A test the fix
-of the bug makes pass is marked as an expected failure, strict, and that mark is taken off in the
-Task that makes it pass.
+invented account and an invented store; no test reaches Google or opens a browser.
 """
 
 from pathlib import Path
@@ -53,44 +51,24 @@ def _mine_last_line(folder: Path) -> str:
     return last[0]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="B-0026: the line says 1 task lists and 1 tasks",
-)
 def test_one_list_and_one_task_is_stored_in_the_singular(tmp_path: Path) -> None:
     lists = {"l1": "Errands"}
     tasks = {"l1": (_task("a", "00000010"),)}
     assert _pull_stdout(tmp_path, lists, tasks) == "Stored 1 task list and 1 task.\n"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="B-0026: the line says 1 task lists and 2 tasks",
-)
 def test_one_list_and_two_tasks_names_the_list_in_the_singular(tmp_path: Path) -> None:
     lists = {"l1": "Errands"}
     tasks = {"l1": (_task("a", "00000010"), _task("b", "00000020"))}
     assert _pull_stdout(tmp_path, lists, tasks) == "Stored 1 task list and 2 tasks.\n"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="B-0026: the line says 2 task lists and 1 tasks",
-)
 def test_two_lists_and_one_task_names_the_task_in_the_singular(tmp_path: Path) -> None:
     lists = {"l1": "Errands", "l2": "Later"}
     tasks = {"l1": (_task("a", "00000010"),), "l2": ()}
     assert _pull_stdout(tmp_path, lists, tasks) == "Stored 2 task lists and 1 task.\n"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="B-0026: the line says 1 task lists and 0 tasks",
-)
 def test_one_list_and_no_task_names_the_list_in_the_singular(tmp_path: Path) -> None:
     lists = {"l1": "Errands"}
     tasks = {"l1": ()}
@@ -107,11 +85,6 @@ def test_two_lists_and_two_tasks_keeps_the_plural(tmp_path: Path) -> None:
     assert _pull_stdout(tmp_path, lists, tasks) == "Stored 2 task lists and 2 tasks.\n"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="B-0042: the kept line says 1 task lists and 1 tasks",
-)
 def test_mine_keeping_two_changes_names_the_list_and_task_in_the_singular(
     tmp_path: Path,
 ) -> None:

@@ -145,6 +145,11 @@ def _changes(count: int) -> str:
     return "1 change" if count == 1 else f"{count} changes"
 
 
+def _counted(count: int, one: str, many: str) -> str:
+    """The count with its word, `1 <one>` or `N <many>`."""
+    return f"1 {one}" if count == 1 else f"{count} {many}"
+
+
 def _holds_a_pull(store: Store) -> bool:
     """Whether the store holds a task list a pull wrote or one removed here, so there is a base to
     merge the changes of both sides against."""
@@ -212,7 +217,9 @@ def stored_line(store: Store) -> str:
     many changes made on this machine it kept, where it kept some."""
     kept = local_change_count(store)
     keeping = f", keeping {_changes(kept)} made on this machine" if kept else ""
-    return f"Stored {store.list_count} task lists and {store.task_count} tasks{keeping}."
+    lists = _counted(store.list_count, "task list", "task lists")
+    tasks = _counted(store.task_count, "task", "tasks")
+    return f"Stored {lists} and {tasks}{keeping}."
 
 
 def unchanged_line(held: Store) -> str:
