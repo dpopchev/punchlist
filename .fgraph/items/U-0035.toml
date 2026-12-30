@@ -46,13 +46,15 @@ commit = "c1f1a1a30109c1205f7c119a60ffd3afc1c33f62"
 
 [[tasks]]
 id = "T-0372"
-state = "started"
+state = "completed"
 title = "Say the tasks not shown in the docstring of the app of the view on dd"
 description = "The docstring of the app of the view that says what dd does on a task list that holds tasks names the tasks the view leaves out as the tasks not shown, where it said the hidden ones too. A small test module reads that docstring and asserts the new words and the absence of the old ones, one assert each, seen failing first. Only the sentence that holds the words changes: the draft reflowed some sixty lines of this file for it, which is not wanted; no line of code, no other docstring, and no reflow beyond the sentence itself.\nFiles it changes:\nsrc/punchlist/view_app.py\ntests/view_app/test_docstring_dd_not_shown.py\nOut of bounds: every line of code and every other docstring of the app of the view."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_docstring_dd_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, its docstring on dd on a task list saying the tasks not shown where it said the hidden ones"
 created = 2026-12-30 08:46:47+00:00
 started = 2026-12-30 08:52:21+00:00
+completed = 2026-12-30 08:53:17+00:00
+commit = "b2e3cd7885940ab6061589dfa5d2e9cd34886421"
 
 [[tasks]]
 id = "T-0373"
