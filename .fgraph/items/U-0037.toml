@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "B-0022"
 
+[verified]
+answer = "yes"
+text = "Run by the runner haiku-u0037 on 2026-12-30 in a clone of main at 05dfd5b, after make sync, with every user folder invented; the three kept files were read whole by the coordinator. make check: \"5597 passed in 559.75s\", \"[DONE] tests passed\", \"[DONE] all checks passed\", exit 0, the machine under the load of other runs. The two test files of the view app hold no insert_text_at_cursor; each posts events.Paste to the app, at line 78 of the tests of adding a task and at line 86 of the tests of editing a title. The tests test_a_paste_over_the_limit_fills_the_row_to_the_limit and test_a_paste_over_the_limit_takes_the_room_left exist and PASSED. As many tests as before: 5597 collected at 05dfd5b and 5597 at its first parent bbb75b6. Limit: that the helper pastes as a terminal does is seen by no test, which sees the Paste event posted to the app."
+on = 2026-12-30 18:21:13+00:00
+
 [criterion]
 given = "a clone of main after make sync, with B-0022 landed"
 when = "make check runs"
