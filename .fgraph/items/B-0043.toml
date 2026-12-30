@@ -1,5 +1,5 @@
 id = "B-0043"
-state = "started"
+state = "completed"
 title = "punch logout treats a refusal of the revocation as a token already invalid only when the answer names that error"
 description = "Filed during U-0034 by the coordinator on 2026-12-30 from the report of its drafter haiku-u0034, which showed it by a call of the function with a stand-in and kept its probe beside the checkout in the scratch folder, under kept, U-0034-by-task; the coordinator did not repeat the call. The cause the drafter read: the logout tells a token already invalid by a search of the whole text of the error for one word, the fault U-0034 mends for the renewal. It waits for U-0034, which makes the error of the HTTP module carry the name of the error the answer gives, so this fix decides by that name. Its drafter confirms the observed first with a failing test. Left out: any change of the lines the logout prints, and of what a logout does when the revocation succeeds."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-30 08:26:07+00:00
 started = 2026-12-30 09:16:05+00:00
+completed = 2026-12-30 09:28:34+00:00
 agent = "haiku-b0043"
+commit = "2ad8c73"
 depends_on = [
     "U-0034",
 ]
