@@ -12,6 +12,16 @@ expected = "make uninstall over an installed punch removes it, prints that it wa
 steps = "In words, since the fault shows about once in 150 runs and on a loaded machine: the recipe of the uninstall in the wheel layer of the make tree asks the tool list whether the package is installed by a printf piped into grep -q under pipefail; grep -q can end at its first match before printf has written its second line, printf then dies of the closed pipe, the pipe counts as failed and the recipe takes the branch of nothing installed. The same shape, run 3000 times in a shell on a loaded machine, missed 20 times: for i in $(seq 3000); do bash -eu -o pipefail -c 'x=$(printf \"punchlist v0.2.0\\n- punch\\n\"); printf \"%s\\n\" \"$x\" | grep -q \"^punchlist \"' || echo MISS; done"
 seen_on = "e8a3db1"
 
+[[tasks]]
+id = "T-0394"
+state = "backlog"
+title = "Add the tests of the uninstall over a long tool list"
+description = "Add two tests of the recipe of the uninstall in the wheel layer of the make tree. Each runs make uninstall with the tool command replaced, through the make variable of that command given on the command line, by a stand-in script written in the temporary folder of the test that prints a tool list of twenty thousand lines holding no tool of the package; no real tool folder is listed or changed. One test holds the exit status 0 and one the words that the package is not installed. Both pass today; they hold the branch of nothing installed before the check of the recipe changes. One assert per test.\nFiles it changes:\ntests/wheel/test_uninstall.py\nRead only: mk/wheel.mk\nOut of bounds: the recipe of the uninstall, the recipes of the install and of the release, every other test and every line the recipes print."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/wheel/test_uninstall.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/wheel/test_uninstall.py, the tests of the recipe of the uninstall run over a stand-in of the tool command that prints a long list"
+created = 2026-12-30 20:51:25+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "A landing gate under the load of other runs failed once on 2026-12-30 in tests/functional/test_install.py::TestUninstall::test_with_nothing_installed_it_says_so, seen by the lane haiku-s0060 in the worktree of S-0060: the test looked for the words not installed in an output that ended with the words no punchlist tool is installed. The test passed alone and the gate passed when run again. It is another face of make uninstall under load than the one B-0036 names, the command left installed: here nothing is installed and the line that says so reads otherwise than the test expects, so the drafter of B-0036 looks at both."
