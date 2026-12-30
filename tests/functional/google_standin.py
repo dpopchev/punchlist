@@ -16,7 +16,9 @@ DELETE of a task list deletes it with its tasks; each is answered with the task 
 with no body, a task list it holds none of with 404 and the default task list with 400, which is
 an assumption, since the reference does not say what Google answers. The write numbered
 `failing_write`, counted from 1, is answered 500 and changes nothing. The read numbered
-`failing_read`, counted from 1 over the reads, is answered 500 too. No test reaches Google or
+`failing_read`, counted from 1 over the reads, is answered 500 too. A POST to `/token` is the
+renewal of the token: it is answered the access part `RENEWED_ACCESS`, or 400 with invalid_grant
+while `refusing_renewal` is set, and it is not counted as a write. No test reaches Google or
 opens a browser.
 """
 
@@ -39,6 +41,8 @@ from punchlist.token import Token, token_to_text
 SET_AT_GOOGLE = "2026-12-28T12:00:00.000Z"
 TASKS = "/tasks/v1/lists"
 LISTS = "/tasks/v1/users/@me/lists"
+TOKEN = "/token"
+RENEWED_ACCESS = "access-2"
 
 
 @dataclass
@@ -59,6 +63,7 @@ class Google:
     port: int = 0
     failing_read: int | None = None
     reads: int = 0
+    refusing_renewal: bool = False
 
     def patches(self, since: int = 0) -> list[str]:
         """The paths of the PATCH requests from the request numbered `since`."""
@@ -340,7 +345,19 @@ def _handler(google: Google) -> type[BaseHTTPRequestHandler]:
             task = _patched(google, path, body)
             self._send(200, task) if task is not None else self._send(404, "Not Found")
 
+        def _renew(self) -> None:
+            length = int(self.headers.get("Content-Length", "0"))
+            form = parse_qs(self.rfile.read(length).decode())
+            self._record({key: values[0] for key, values in form.items()})
+            if google.refusing_renewal:
+                self._send(400, {"error": "invalid_grant"})
+                return
+            self._send(200, {"access_token": RENEWED_ACCESS, "expires_in": 3600})
+
         def do_POST(self) -> None:
+            if urlparse(self.path).path == TOKEN:
+                self._renew()
+                return
             body = self._body()
             path, query = self._record(body)
             if self._writes() or not isinstance(body, dict):

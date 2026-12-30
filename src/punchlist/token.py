@@ -1,4 +1,5 @@
-"""The token of punchlist -- the credential Google issues, its text form and its private write."""
+"""The token of punchlist -- the credential Google issues, its text form, its private write and the
+step of the stored login that the pull and the push share: its reading and its renewal."""
 
 import json
 import os
@@ -6,8 +7,12 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from punchlist.client import Client
+from punchlist.client import Client, ClientError, parse_client
+from punchlist.console import Out
 from punchlist.http_json import HttpError, PostForm
+from punchlist.text_file import ReadText
+
+NO_LOGIN = "No login is stored. Run punch login first."
 
 REFUSAL_CAUSES = (
     "Google refuses a renewal when:",
@@ -187,3 +192,66 @@ def token_is_stored(path: Path) -> bool:
     A folder at `path`, a missing file and a path that cannot be searched all give False.
     """
     return path.is_file()
+
+
+@dataclass(frozen=True)
+class StoredLogin:
+    """The stored token and the client file, both read; built by `read_stored_login`."""
+
+    token: Token
+    client: Client
+
+
+def read_stored_login(
+    *, token_path: Path, client_path: Path, read_text: ReadText, out: Out
+) -> StoredLogin | None:
+    """Read the stored token and the client file; None after its one line when either is unusable.
+
+    Nothing is renewed and nothing is sent.
+    """
+    try:
+        stored = token_from_text(read_text(token_path))
+    except FileNotFoundError, TokenError:
+        out(NO_LOGIN)
+        return None
+    try:
+        client = parse_client(read_text(client_path))
+    except FileNotFoundError, ClientError:
+        out(
+            f"The client file is missing or unusable: {client_path}. "
+            "Run punch login to see how to make one."
+        )
+        return None
+    return StoredLogin(stored, client)
+
+
+def renewed_token(
+    login: StoredLogin,
+    *,
+    token_path: Path,
+    post_form: PostForm,
+    write_token: WriteToken,
+    remove_token: RemoveToken,
+    now: Now,
+    out: Out,
+) -> Token | None:
+    """The token of the stored login, renewed and stored when expired (`valid_token`); None after
+    the lines of a renewal refused or failed."""
+    try:
+        return valid_token(
+            login.client,
+            login.token,
+            token_path=token_path,
+            post_form=post_form,
+            write_token=write_token,
+            remove_token=remove_token,
+            now=now,
+        )
+    except RenewalRefusedError:
+        out("The login is needed again: Google refused to renew it. Run punch login.")
+        for cause in REFUSAL_CAUSES:
+            out(cause)
+        return None
+    except RenewalError as error:
+        out(f"The renewal of the login failed: {error}")
+        return None
