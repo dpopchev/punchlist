@@ -26,3 +26,13 @@ check = "bash -c 'test -f tests/push/push_tasks.py && ! grep -q \"^def _task(\" 
 guard = true
 expected_output = "tests/push/push_tasks.py, the helper module that holds the one builder of an invented task and the one time Google sets"
 created = 2026-12-30 16:45:44+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The step of U-0038 pays by the measure it asked for, and its one Task T-0382 was filed from the draft of the drafter haiku-u0038, built and run in a clone of main at fa61292 on 2026-12-30. Measured there: the four unit test files of the run of the push go from 1524 lines to 1493, and their folder from 1656 to 1642 with a new helper module of 17 lines; one builder with the arguments of all four serves the four call sites with no switch, and one constant serves the time Google sets, held under two names today. The 170 tests of the four files are the same by name before and after, the whole suite passed with 5561 tests and the landing gate passed in the clone. A choice of the coordinator, open for the review of the developer: the builder goes into a new helper module of the folder and not into the module of the fake of the push, which the item leaves out; the other way was measured at three lines fewer and its patch is kept beside the draft. Not taken: no Task, which the numbers do not support. The patch and the measures are kept under the kept folder of the scratch folder, by task."
+noted = 2026-12-30 16:45:50+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
