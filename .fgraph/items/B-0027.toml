@@ -57,3 +57,13 @@ about = [
     "sync",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-b0027 handed B-0027 back on 2026-12-30 with its two Tasks completed at two commits, 3e19520 and c71fa85, by the identity of the developer with no attribution line, and it landed at 94175f1. Checked by the coordinator before the landing: the log of the branch against the Tasks; the diff of the HTTP module read whole, the error taking one more argument that leaves the status out of its text and the three raises passing it, the status it holds unchanged; a trial merge with main with no conflict. The lane saw the check of the second Task fail with six failed once the marks were off and the source unchanged, and pass with 26 after the fix; make check landing passed with 5461 tests in the gate of its last commit. Its four runs of the real pull against servers on the loopback, each exit 1: nothing listening gave \"[Errno 111] Connection refused\" as the cause, a text answer \"the answer is not JSON\", a JSON list \"the answer is not a JSON object\", and an answer of 500 kept \"HTTP 500: boom\". Read by the coordinator in the diff and seen in no run: a reason of the system that is empty would leave the cause empty, the line reading with nothing before its full stop. The lane proposed three words for the record, none added: cause -- the reason a failed request gives in its one line of text; answer -- what a server sends back to a request; status -- the HTTP status code of an answer, or none where no server answered. The landing printed no governed line."
+noted = 2026-12-30 08:05:34+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
