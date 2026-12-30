@@ -5,6 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 import pytest
+from textual import events
 from textual.widgets import Static
 
 from punchlist.store import Store, StoredList
@@ -64,8 +65,9 @@ def _seen(
 ) -> _Seen:
     """Run the app with a fake save, press the keys, and read the screen.
 
-    With `full` the first save fails, as a disk that is full does. The text `pasted` is inserted
-    in the row, as a paste does, after the keys, and the keys `then` are pressed after it.
+    With `full` the first save fails, as a disk that is full does. The text `pasted` is given to the
+    row as one Paste event, as a terminal gives a paste, after the keys, and the keys `then` are
+    pressed after it.
     """
     saved: list[Store] = []
 
@@ -81,7 +83,8 @@ def _seen(
             await pilot.press(*keys)
             row = app.query_one(TitleRow)
             if pasted:
-                row.insert_text_at_cursor(pasted)
+                app.post_message(events.Paste(pasted))
+                await pilot.pause()
             await pilot.press(*then)
             await pilot.pause()
             return _Seen(
@@ -202,8 +205,9 @@ class TestWhileTheTitleIsTyped:
     def test_backspace_takes_the_last_letter_of_the_title(self) -> None:
         assert _seen([*_TO_A, "i", "backspace"]).row_value == ""
 
-    def test_the_row_takes_no_text_over_the_limit(self) -> None:
-        assert _seen([*_TO_A, "i"], pasted="a" * TITLE_LIMIT).row_value == "a"
+    def test_a_paste_over_the_limit_takes_the_room_left(self) -> None:
+        seen = _seen([*_TO_A, "i"], pasted="p" * TITLE_LIMIT)
+        assert seen.row_value == "a" + "p" * (TITLE_LIMIT - 1)
 
 
 class TestEnter:
