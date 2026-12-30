@@ -1,5 +1,5 @@
 id = "U-0033"
-state = "backlog"
+state = "started"
 title = "The docstring of the removal of a task list in the store says what a pull does with it since the merge"
 description = "Filed during S-0050 by the coordinator on 2026-12-29 from the hand-back of the lane opus-s0050, which saw the line and left it: the docstring still says \"so the guard of the pull counts it\", and since S-0050 a pull refuses no store that holds a pull. The drafter reads the other docstrings of the store module for the same words and names each it finds; a test of the docstring fails before the change, as U-0019 did it. Left out: any change of behavior, and the docstring of the store a pull leaves, which U-0031 holds."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-29 01:31:01+00:00
+started = 2026-12-30 05:17:31+00:00
+agent = "haiku-u0033"
 depends_on = [
     "S-0050",
 ]
