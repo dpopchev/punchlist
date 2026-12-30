@@ -58,13 +58,15 @@ commit = "b2e3cd7885940ab6061589dfa5d2e9cd34886421"
 
 [[tasks]]
 id = "T-0373"
-state = "started"
+state = "completed"
 title = "Say the tasks not shown in the docstrings of the task module on the tasks below a task"
 description = "The four docstrings of the task module that speak of the tasks below a task, of what goes with a task that is removed and of the position a subtask takes, name the tasks the view leaves out as the tasks not shown, where they said hidden. The word hidden stays wherever it means the mark Google sets. A small test module reads the four docstrings and asserts the new words and the absence of the old ones, one assert each, seen failing first. Only the sentences that hold the words change: no line of code and no reflow beyond the sentence itself.\nFiles it changes:\nsrc/punchlist/task.py\ntests/task/test_docstrings_below_not_shown.py\nOut of bounds: every line of code; the docstrings of the moves of a task and of a task list whose tasks are all not shown, which the item does not name."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_docstrings_below_not_shown.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, its four docstrings on the tasks below a task saying the tasks not shown where they said the hidden ones"
 created = 2026-12-30 08:46:49+00:00
 started = 2026-12-30 08:53:20+00:00
+completed = 2026-12-30 08:54:35+00:00
+commit = "da7fd082fe0a4bc76a1ed9e7e3d1c83b8745e0bd"
 
 [[tasks]]
 id = "T-0374"
