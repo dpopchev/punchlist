@@ -1,5 +1,5 @@
 id = "U-0038"
-state = "started"
+state = "completed"
 title = "The unit tests of the run of the push build their invented tasks and name their times through one helper"
 description = "Filed during U-0026 by the coordinator on 2026-12-29 from the report of the drafter sonnet-u0026, which named the leftover and touched none of it; the coordinator did not read the files. After U-0026 each of the four test files still defines its own small function that builds an invented task, in one of them with another signature, and the same time values under different names. Its drafter measures first, as the draft of U-0026 did: the lines before and after, and whether one function serves the four signatures without a switch; where it does not pay, it says so and no Task is filed. No behavior of the program changes. Left out: the fake of the push itself, which U-0026 holds, the plan tests and the functional tests."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-29 04:53:49+00:00
 started = 2026-12-30 16:45:54+00:00
+completed = 2026-12-30 16:59:15+00:00
 agent = "haiku-u0038"
+commit = "6823f5a"
 depends_on = [
     "U-0026",
 ]
