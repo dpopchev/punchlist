@@ -57,3 +57,13 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane haiku-u0037 handed U-0037 back on 2026-12-30 with its two Tasks completed at two commits, 7b91a65 and 4621b18, by the identity of the developer and with no attribution line, and it landed at 05dfd5b. Checked by the coordinator before the landing: the log of the branch, the whole diff of the two test files, and a merge with main that met no conflict. In both files the helper posts a Paste event to the app and waits, where it inserted the text at the cursor of the row; the test of adding a task is renamed to a paste over the limit that fills the row to the limit, and the test of editing a title to a paste over the limit that takes the room left. No file of the program changed. The lane counted 63 and 49 tests of the two files before and after, and the gate of its last commit passed with 5561 tests."
+noted = 2026-12-30 18:06:40+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
