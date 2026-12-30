@@ -1075,6 +1075,19 @@ def selected_row_at(view: View, store: Store, column: Column, width: int) -> int
             assert_never(column)
 
 
+def window_row_at(view: View, store: Store, column: Column, width: int) -> int:
+    """The row a column's window follows at `width`: its selected row (`selected_row_at`), except
+    for the detail the focus has left, which is drawn from its first row, so 0.
+
+    With the focus on the detail the window keeps the field selected in sight; once the focus is on
+    the tasks or the task lists, the detail is drawn from its title, as before the focus first
+    moved onto it.
+    """
+    if column is Column.DETAIL and view.focus is not Column.DETAIL:
+        return 0
+    return selected_row_at(view, store, column, width)
+
+
 @dataclass(frozen=True)
 class Window:
     """The rows of a column that are shown, and the index of the first one among all its rows."""

@@ -15,6 +15,7 @@ from punchlist.view import (
     moved_left_view,
     moved_up_view,
     selected_row_at,
+    window_row_at,
     wrapped_rows,
 )
 
@@ -147,3 +148,21 @@ class TestTheRowOfTheSelectedField:
 
     def test_the_task_lists_give_the_selected_task_list(self) -> None:
         assert selected_row_at(View(list_selected=2), _STORE, Column.LISTS, 40) == 2
+
+
+class TestTheRowAWindowFollows:
+    def test_the_detail_with_the_focus_on_it_follows_the_field_selected(self) -> None:
+        assert window_row_at(_detail(DetailField.DUE), _STORE, Column.DETAIL, 40) == 4
+
+    def test_the_detail_the_focus_has_left_follows_its_first_row(self) -> None:
+        view = View(Column.TASKS, field_selected=DetailField.DUE)
+        assert window_row_at(view, _STORE, Column.DETAIL, 40) == 0
+
+    def test_the_detail_the_focus_has_moved_off_to_the_task_lists_follows_its_first_row(
+        self,
+    ) -> None:
+        view = View(Column.LISTS, field_selected=DetailField.NOTES)
+        assert window_row_at(view, _STORE, Column.DETAIL, 40) == 0
+
+    def test_the_tasks_follow_the_selected_task_as_before(self) -> None:
+        assert window_row_at(View(Column.TASKS, task_selected=1), _STORE, Column.TASKS, 40) == 1

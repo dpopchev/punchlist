@@ -185,6 +185,6 @@ class TestTheSelectedFieldStaysInViewWhenTheRowsMove:
         keys = [*_TO_CHARLIE, _HALF_DOWN, _HALF_DOWN, _HALF_DOWN, "k"]
         assert _scenario(keys).marked == "Title: Charlie"
 
-    def test_h_after_the_middle_of_the_notes_brings_the_notes_back_as_the_first_row(self) -> None:
+    def test_h_after_the_middle_of_the_notes_draws_the_detail_from_its_title(self) -> None:
         keys = [*_TO_CHARLIE, _HALF_DOWN, _HALF_DOWN, _HALF_DOWN, "h"]
-        assert _scenario(keys).rows[0] == "Notes:"
+        assert _scenario(keys).rows[0] == "Title: Charlie"

@@ -77,11 +77,11 @@ from punchlist.view import (
     recorded_change,
     scrolled_view,
     selected_row,
-    selected_row_at,
     shown_window,
     toggle_selected_task,
     undone_change,
     unsaved_line,
+    window_row_at,
     without_last_change,
 )
 
@@ -498,8 +498,8 @@ def _rows_at(view: View, store: Store, column: Column) -> RowsAt:
 
 
 def _selected_at(view: View, store: Store, column: Column) -> RowAt:
-    """The row one column of the view has selected, by the width it draws at."""
-    return lambda width: selected_row_at(view, store, column, width)
+    """The row one column of the view has its window follow, by the width it draws at."""
+    return lambda width: window_row_at(view, store, column, width)
 
 
 def _top_set(view: View, column: Column) -> int | None:
