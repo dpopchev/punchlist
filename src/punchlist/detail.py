@@ -1,9 +1,11 @@
 """The detail of one task -- its fields, the lines its column shows, a link the task lacks left
-out, and the line where each field that is selected and edited starts."""
+out, the links numbered when there are several, and the line where each field that is selected
+and edited starts."""
 
 from enum import Enum
 from typing import assert_never
 
+from punchlist.links import task_links
 from punchlist.task import Link, Task, TaskStatus
 
 _DATE_LENGTH = 10
@@ -21,10 +23,24 @@ class DetailField(Enum):
     DUE = "due"
 
 
-def _link_line(link: Link) -> str:
+def _link_text(link: Link) -> str:
     """The link as its description, a colon and its address; the address alone if none."""
-    shown = f"{link.description}: {link.link}" if link.description else link.link
-    return "  " + shown
+    return f"{link.description}: {link.link}" if link.description else link.link
+
+
+def _links_lines(task: Task) -> list[str]:
+    """The links under their name; none for a task Google gave none.
+
+    A task with several links, those of its notes counted, shows them all with the number g then x
+    takes each by.
+    """
+    several = task_links(task)
+    if len(several) > 1:
+        return [
+            "Links:",
+            *(f"  {number} {_link_text(link)}" for number, link in enumerate(several, 1)),
+        ]
+    return ["Links:", *("  " + _link_text(link) for link in task.links)] if task.links else []
 
 
 def _status_line(task: Task) -> str:
@@ -51,16 +67,14 @@ def detail_lines(task: Task) -> list[str]:
     """The lines of the detail: title, notes, due date, status, links; no value is cut.
 
     The notes and the due date are shown for every task, with no value where it has none, so
-    each can be selected and given; links the task lacks are left out. The due date is the day
-    alone (`due_day`).
+    each can be selected and given; links the task lacks are left out, and several links, those of
+    the notes too, are numbered (`_links_lines`). The due date is the day alone (`due_day`).
     """
     due = due_day(task)
     lines = [f"Title: {task.title}", "Notes:", *_notes_lines(task)]
     lines.append(f"Due: {due}" if due else "Due:")
     lines.append(_status_line(task))
-    if task.links:
-        lines.append("Links:")
-        lines.extend(_link_line(link) for link in task.links)
+    lines.extend(_links_lines(task))
     return lines
 
 

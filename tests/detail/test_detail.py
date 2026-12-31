@@ -52,7 +52,7 @@ def test_no_link_leaves_the_links_out() -> None:
 
 def test_several_links_each_stand_on_a_line_of_their_own() -> None:
     task = _task(links=(Link("a", "One", "http://x.test/1"), Link("a", "Two", "http://x.test/2")))
-    assert detail_lines(task)[-2:] == ["  One: http://x.test/1", "  Two: http://x.test/2"]
+    assert detail_lines(task)[-2:] == ["  1 One: http://x.test/1", "  2 Two: http://x.test/2"]
 
 
 def test_a_link_with_no_description_shows_its_address_alone() -> None:
