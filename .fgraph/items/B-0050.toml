@@ -46,12 +46,13 @@ commit = "9548b7a3debf573d995667e0a126cf703535e825"
 
 [[tasks]]
 id = "T-0407"
-state = "backlog"
+state = "started"
 title = "Describe the opening of a link in the readme"
 description = "The readme says which program the link key starts, the forms of the variable BROWSER that are read, that the view does not wait and what is then not seen, when the line says that no browser could open the address, and that the login asks the standard module alone. A failure of the landing gate in a file of an earlier Task is fixed within this one.\nFiles it changes:\n./README.md\ntests/package/test_readme_quick_open.py\ntests/functional/test_quick_open.py\ntests/functional/piped_view.py\nsrc/punchlist/browser.py\ntests/browser/test_browser.py\ntests/cli/test_open_link_view_command.py\nRead only: tests/package/test_readme_open_link.py\nOut of bounds: a step of the demo tour, a key that copies a link."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_quick_open.py tests/package/test_readme_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the paragraph that says which program the link key starts and what the row then means"
 created = 2026-12-31 12:02:01+00:00
+started = 2026-12-31 12:12:51+00:00
 
 [[knowledge]]
 kind = "finding"
