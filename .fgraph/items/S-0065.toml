@@ -17,9 +17,9 @@ depends_on = [
 given = "a store with a task whose notes hold a web address, a task with several links, and a task with no link"
 when = "punch runs and the key of the copy is pressed with the focus on the tasks or on the detail"
 invariants = [
-    "on a task with a link the whole address, however long, is put on the clipboard of the system, and the row under the columns says that it was copied; the store is left as it was and no browser is opened",
+    "on a task with a link the terminal is asked to put the whole address, however long, on the clipboard, and the row under the columns says that the terminal was asked to copy it, never that it was copied; the store is left as it was, and no browser and no other program is started",
     "on a task with several links a number typed before the key copies the link of that number, and with no number the first is copied",
-    "on a task with no link, and for a number past its links, the row under the columns says so and nothing is copied",
+    "on a task with no link, for a number past its links, and for an address that is neither http nor https, the row under the columns says so and nothing is asked of the terminal",
 ]
 
 [[knowledge]]
