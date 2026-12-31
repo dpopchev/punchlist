@@ -14,6 +14,11 @@ agent = "sonnet-b0049"
 commit = "2008f36"
 filed_during = "B-0033"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0049 on 2026-12-31 in a clone pinned at 2008f36, the real command against the stand-in on 127.0.0.1, invented data, the changes made by the functions the view calls. The steps: punch push sent the move of Bravo Sub first and that of Bravo after it, printed Sent 2 changes to Google. with the exit status 0, and status said No change since the last pull., the store and the stand-in the same tree. The second form, a task and its subtask both made subtasks of Alpha, went the same way. At the parent commit both stopped twice with HTTP 400: Not Moved. The second form stopped after its first request kept the order the user put, and the next push ended in it. 150 random stores, seeds 7000 to 7149, pushed in process with no stop, were all clean. Read whole by the coordinator: the kept output of the first three runs. Limits: Google itself was not asked; no key of the view was pressed."
+on = 2026-12-31 15:37:52+00:00
+
 [criterion]
 observed = "punch push prints the lines of the changes, then a line that begins Push stopped and names HTTP 400: Not Moved for the task made a subtask, and ends with the exit status 1; the next punch push prints the same and ends the same"
 expected = "punch push sends every move in an order Google takes, the move of the subtask out of its parent before the move that makes that parent a subtask, ends with the exit status 0, and punch status then prints No change since the last pull."
