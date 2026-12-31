@@ -1,5 +1,5 @@
 id = "B-0049"
-state = "backlog"
+state = "started"
 title = "punch push sends the move of a subtask to another task before the move that makes its former parent a subtask"
 description = "Seen by the drafter sonnet-b0033 on 2026-12-30 with the real command against the stand-in, on main at 3347445, the changes made through the functions of the store that the view calls and not by keys. No deletion is part of it, so the order drafted for B-0033 does not cover it: the two moves stand at the same depth, where the position alone orders them, and positions under two parents do not say which must go first. A second form with one parent was seen too: Alpha, and Bravo with Bravo Sub; Bravo Sub made top level, moved up once and made a subtask of Alpha; Bravo made a subtask of Alpha and moved up. The answer 400 Not Moved is the stand-in's own; the reference of Google does not say what Google answers (B-0033#1). Left out: the deletion of a subtask before the move of its parent, which is B-0033."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-30 21:58:56+00:00
+started = 2026-12-31 14:57:50+00:00
+agent = "sonnet-b0049"
 filed_during = "B-0033"
 
 [criterion]
