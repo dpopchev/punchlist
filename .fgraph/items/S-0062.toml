@@ -61,13 +61,15 @@ commit = "dfb8670a7bb705e6fe72174e2c8aa793d455391f"
 
 [[tasks]]
 id = "T-0400"
-state = "started"
+state = "completed"
 title = "Add the key that opens a link"
 description = "The model of the view says what g then x does with the link of a number: the address to open, or the line that says why none is. The view takes the opener as a callable that defaults to one that takes nothing, reads g then x and a count before it, and says the result under the columns. The panel of the keys lists the key on the tasks and on the detail, the earlier test of the panel reads the new entry as a sequence starting with g, and the xfail mark of the criterion is removed.\nFiles it changes:\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\ntests/view/test_open_link.py\ntests/view_app/test_open_link.py\ntests/keys/test_key_help.py\ntests/functional/test_open_link.py\nRead only: tests/view_app/test_key_panel.py, tests/functional/test_keys_panel.py, src/punchlist/links.py\nOut of bounds: the real browser, the store, the demo tour."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_open_link.py tests/view_app/test_open_link.py tests/keys/test_key_help.py tests/functional/test_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the view reading g then x and a count before it and handing the address to its opener"
 created = 2026-12-31 06:34:44+00:00
 started = 2026-12-31 06:45:26+00:00
+completed = 2026-12-31 07:05:24+00:00
+commit = "376260d7dd0e9d87e3f86251ff63b9e22252e045"
 
 [[tasks]]
 id = "T-0401"
