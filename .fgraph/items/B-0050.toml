@@ -16,3 +16,13 @@ observed = "the process that hands the address to the browser takes 8943 ms and 
 expected = "the row under the columns says Opened and the address within one second of the x, the view answers the next key at once, and the address is handed to the same program as before with the exit status 0"
 steps = "In a throwaway clone after make sync, on Linux under Windows with the folders of Windows on the search path of programs: write a script that appends its argument to a file and exits 0, make it executable, and set the variable BROWSER to its path with no display set; time the command uv run python -P -m punchlist.browser https://example.invalid/timing twice; then run punch over a store with a task whose notes hold a web address, press l, g, x and at once q, and see when the row changes and when punch ends."
 seen_on = "2a3a800"
+
+[[knowledge]]
+kind = "finding"
+text = "The cause of B-0050 is measured and a fix is drafted, not filed, waiting for the choices of the developer. Drafter sonnet-b0050, 2026-12-31, clone of main at 7b0fe21, stand-ins only: the standard browser module looks up every browser it knows along the search path even with the variable BROWSER set, five names with no display and 23 with one, each missing name costing 156 to 446 ms and up to 2.3 s under load, nearly all in the 15 folders of Windows; with those folders off the path the whole opener takes 73 to 87 ms against 1945 to 3684. The nine seconds of the item were not reproduced exactly; load or a display would cover them. The draft starts each program BROWSER names, then xdg-open where there is a display and the system is not macOS, with no search and no wait, and asks the standard module last, waited for. In the real view the row then came 7 to 77 ms after the key, against 2046 to 6471, and make check landing passed once with 5804 tests. For the developer: no wait at all, so a program that starts and then fails is not seen; xdg-open only with a display; the last way still waits; the word Opened then means handed over; an entry of BROWSER that starts and fails no longer falls through to the next. Not shown: that a page opens on his machine, and anything on macOS. Kept under gtasks.scratch, kept, B-0050-by-task: three patches, the timings, the red and green lines."
+noted = 2026-12-31 08:35:56+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+]
