@@ -26,13 +26,14 @@ invariants = [
 
 [[tasks]]
 id = "T-0412"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of the copy key"
 description = "The real command runs over an invented store and what it asks of the terminal is read from a pipe, so no clipboard is written. The tests cover a long address asked for whole, the line of the row, the focus on the detail, several links with and without a number, no link, a number past the links, an address that is no web address, that the store is left as it was, and that no program is started. Every test that fails today is marked as an expected failure.\nFiles it changes:\ntests/functional/test_copy_link.py\nRead only: tests/functional/piped_view.py\nOut of bounds: the program."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_copy_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_copy_link.py, the tests of the criterion, the failing ones under a strict mark of an expected failure"
 created = 2026-12-31 13:07:15+00:00
+started = 2026-12-31 13:08:40+00:00
 
 [[tasks]]
 id = "T-0413"
