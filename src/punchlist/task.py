@@ -825,11 +825,13 @@ class Conflict(StrEnum):
 class TaskConflict:
     """One task changed on both sides since the last pull: the way, its title -- the one it holds
     here, that of its entry for a task deleted here, that of Google for one added there -- and its
-    id, the same on both sides and in the base."""
+    id, the same on both sides and in the base. `below` holds the ids of the subtasks the merge
+    would leave under it where a side makes it a subtask itself, none for any other conflict."""
 
     conflict: Conflict
     title: str
     task_id: str
+    below: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

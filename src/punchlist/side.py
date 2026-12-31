@@ -15,7 +15,7 @@ from enum import Enum
 from typing import assert_never
 
 from punchlist.store import MergeConflict, RemovedList, Store, StoredList, merged_store
-from punchlist.task import BaseTask, Task, based_tasks, subtree_ids
+from punchlist.task import BaseTask, Task, based_tasks, position_between, subtree_ids
 
 
 class Side(Enum):
@@ -168,16 +168,60 @@ def _settled_removed(gone: RemovedList, now: StoredList, side: Side) -> tuple[Re
             assert_never(side)
 
 
+def _out_from_below(
+    before: StoredList, settled: StoredList, now: StoredList, conflict: MergeConflict, side: Side
+) -> StoredList:
+    """The task list `settled` with no subtask of `conflict.below` under the task of the conflict
+    where the version of the side makes that task a subtask itself, `before` the task list as it
+    was held.
+
+    Each of those subtasks takes the parent and the position the side gives it; one the side does
+    not hold, or holds under that task too, becomes a top-level task after the new parent. Its
+    other fields are those a merge keeps: as held where changed here, else as Google holds it.
+    """
+    chosen = {task.id: task for task in (before.tasks if side is Side.HERE else now.tasks)}
+    nested = chosen.get(conflict.task_id or "")
+    if nested is None or nested.parent not in chosen:
+        return settled
+    above = chosen[nested.parent].position
+    tops = sorted(task.position for task in chosen.values() if task.parent is None)
+    following = next((position for position in tops if position > above), None)
+    entries = {entry.id: entry for entry in before.base or ()}
+    here = {task.id: task for task in before.tasks}
+    there = {task.id: task for task in now.tasks}
+    tasks = {task.id: task for task in settled.tasks}
+    base = tuple(settled.base or ())
+    for task_id in conflict.below:
+        mine = here.get(task_id)
+        changed = mine is not None and based_tasks((mine,)) != (entries.get(task_id),)
+        task = mine if changed else there.get(task_id, mine)
+        if task is None:
+            continue
+        placed = chosen.get(task_id)
+        if placed is None or placed.parent == nested.id:
+            above = position_between(above, following) or task.position
+            tasks[task_id] = replace(task, parent=None, position=above)
+        else:
+            tasks[task_id] = replace(task, parent=placed.parent, position=placed.position)
+        if task_id in there:
+            base = _with_entry(base, there[task_id])
+    return replace(settled, tasks=tuple(tasks.values()), base=base)
+
+
 def settled_conflict(held: Store, read: Store, conflict: MergeConflict, side: Side) -> Store:
     """The store held with one conflict of its merge with what Google lists, `read`, settled with
-    the version of the side; everything else stays as it was."""
+    the version of the side; everything else stays as it was, but for the subtasks that would be a
+    second level under the task (`_out_from_below`)."""
     listed = {stored.task_list.id: stored for stored in read.lists}
     lists: list[StoredList] = []
     for stored in held.lists:
         if stored.task_list.id != conflict.list_id:
             lists.append(stored)
             continue
-        settled = _settled_list(stored, listed.get(conflict.list_id), conflict.task_id, side)
+        now = listed.get(conflict.list_id)
+        settled = _settled_list(stored, now, conflict.task_id, side)
+        if conflict.below and settled is not None and now is not None:
+            settled = _out_from_below(stored, settled, now, conflict, side)
         lists.extend(() if settled is None else (settled,))
     removed: list[RemovedList] = []
     for gone in held.removed:

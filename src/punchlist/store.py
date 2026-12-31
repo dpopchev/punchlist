@@ -616,13 +616,14 @@ class MergeConflict:
     """One task or task list changed on both sides since the last pull: the way, its title, as
     `TaskConflict` gives it for a task, `task_list` the title its task list holds here, None when
     the conflict is of the task list itself, the id of the task list and the id of the task, None
-    too for a conflict of the task list."""
+    too for a conflict of the task list; `below` is that of `TaskConflict`."""
 
     conflict: Conflict
     title: str
     task_list: str | None
     list_id: str
     task_id: str | None
+    below: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -677,7 +678,7 @@ def _merged_list(
     conflicts = (
         *(() if titled is not None else (renamed,)),
         *(
-            MergeConflict(each.conflict, each.title, title, list_id, each.task_id)
+            MergeConflict(each.conflict, each.title, title, list_id, each.task_id, each.below)
             for each in tasks.conflicts
         ),
     )
