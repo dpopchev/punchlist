@@ -33,13 +33,15 @@ commit = "d088ccdb98afc01af24cad169fa53675260bbe26"
 
 [[tasks]]
 id = "T-0422"
-state = "started"
+state = "completed"
 title = "Keep a change to a task under a parent Google never listed"
 description = "A task changed or added here under a parent the last pull did not bring is no conflict: that parent was missing already and nobody deleted it. A parent the last pull brought and either side then deleted stays a conflict as today. Where the side of Google is taken for a task it deleted, its entry stays while a task held names it as parent, so the subtask added under it is still asked about, and the block of that subtask names the parent by the title of the entry. The two earlier tests that settled a change made here alone under an unlisted parent now settle one made on both sides, and two new ones say the change made here alone needs no settling. The strict xfail marks of the functional tests are removed. No doc changes, since the readme speaks of a parent deleted and says nothing of one never listed.\nFiles it changes:\nsrc/punchlist/task.py\nsrc/punchlist/side.py\nsrc/punchlist/conflict.py\ntests/task/test_merged_tasks.py\ntests/side/test_settled_store.py\ntests/conflict/test_conflict_block.py\ntests/functional/test_pull_unlisted_parent.py\nRead only: src/punchlist/store.py, src/punchlist/push.py, tests/functional/google_standin.py, README.md\nOut of bounds: the push, the stand-in, the order of the column and the moves of a task under a parent the store does not hold."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_merged_tasks.py tests/side/test_settled_store.py tests/conflict/test_conflict_block.py tests/functional/test_pull_unlisted_parent.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the merge that reads a parent as deleted only where the last pull brought it"
 created = 2026-12-31 17:59:35+00:00
 started = 2026-12-31 18:01:26+00:00
+completed = 2026-12-31 18:13:34+00:00
+commit = "2449127f02b78e61628aceeff431375fd1afe7ab"
 
 [[knowledge]]
 kind = "finding"
