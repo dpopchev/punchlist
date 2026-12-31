@@ -45,3 +45,13 @@ about = [
 supersedes = [
     "S-0062#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The six Tasks of S-0062 were filed from the draft of the drafter sonnet-s0062, built and run in a clone of main at 5a4d1ed on 2026-12-30 and agreed by the developer on 2026-12-31. What the draft showed: the store already keeps the links Google gives a task and the detail already draws them, so the format of the store file does not change; g is a free key and the two-key sequence follows the handling of the double d, read before the bindings; the count before the key is state of the app, as the pending d is, since the model of the view holds no count. The suite went from 5631 tests to 5732, and make check landing passed once in the clone with the whole draft, 5732 passed in 338.07s. For the review of the developer: with two or more links the addresses of the notes are drawn twice, in the notes and numbered under the links; a file address or one with no scheme written in the notes is no link at all, so the line that says an address was refused is seen only for a link of Google; the line under the columns cuts a long address and stays until the next change, hiding the line of the sync until then; on the task lists the key does nothing and says nothing. Outside the rules of its brief, reported by the drafter itself: it read the lines of the shell configuration of the developer that set the variable BROWSER, his script that it names and the system script that opens an address, to answer how the browser is reached under Windows, and ran two read-only commands of uv with the real home folder; no browser was opened. Seen beside the draft and held by U-0054: the formatter would change two test files on main that the gate does not check. Kept under gtasks.scratch, kept, S-0062-by-task: one patch per Task, the frames before and after, the red and green lines, the last lines of the gate."
+noted = 2026-12-31 06:34:00+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
