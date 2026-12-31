@@ -72,3 +72,12 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "One run of ten of make check failed under load on 2026-12-31, and the file of the failed test then failed alone too, in another class: the first failure here that did not pass when run alone. Ten runs one after another on main at 6426290 by the runner haiku-u0041, other agents sharing the machine: nine passed with 5635 tests; the third gave 1 failed, tests/functional/test_view_settles_conflicts.py::TestAChoiceForOneConflict::test_a_push_is_refused_while_the_other_waits, its assert (False, 1, []) against (True, 1, []), in a run of 1049 seconds, twice the usual. That file alone, once, right after: 5 failed and 30 passed in 168.69s, all five in TestWithTheLastConflictSettled with the parameter mine for both, the five reading one shared run of the view in which the second choice was not taken: the panel was not drawn closed, the store held the title of the base where the version of Google was due, nothing was sent. So one key of that run was lost or read too early, and a class that shares one run of the view fails whole when it is. This weighs for doing U-0052 early: about one full run in ten fails on a loaded machine, and a landing gate is such a run."
+noted = 2026-12-31 08:07:20+00:00
+side = "process"
+about = [
+    "task",
+]
