@@ -1,5 +1,5 @@
 id = "B-0050"
-state = "started"
+state = "completed"
 title = "g then x answers within a second and the view takes the next key at once"
 description = "Seen by the runner sonnet-s0062 on 2026-12-31 in the run of the criterion of S-0062 on main at 2a3a800: three of its first attempts read the row about three seconds after the x and found it unchanged, and punch had not ended on q. The developer asked the same day for the link to be reached quickly and asked whether the opening could go through xdg. A guess of the cause, not tested: the standard browser module looks for every browser it knows along the search path of programs before it tries the one the variable names, and that path holds fifteen folders of Windows here; a second part of the wait is by design, the view waiting for the process to end. For its drafter to measure first: where the nine seconds go, and whether the login with its option for the browser pays the same. Ways on, none decided: start the program the variable BROWSER names itself, else xdg-open, with no search; not wait for it, the row saying that the address was handed over; both. The guard stays as it is: only an http or https address is handed over, as one argument and through no shell. Left out: the key that copies a link, which is S-0065."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-31 07:47:56+00:00
 started = 2026-12-31 12:02:05+00:00
+completed = 2026-12-31 12:29:18+00:00
 agent = "sonnet-b0050"
+commit = "0db2993"
 filed_during = "S-0062"
 amends = "S-0062"
 
