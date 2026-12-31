@@ -1,0 +1,16 @@
+id = "B-0052"
+state = "backlog"
+title = "punch pull says in one line that Google gave no answer when the connection is closed"
+description = "The runs are kept under gtasks.scratch, kept, S-0066-by-task, probes. Seen by the drafter opus-s0066 on 2026-12-31 on main at c8efa40 with the draft of S-0066 applied; by reading, the code is older than that draft, and plain main was not run: the draft of this item runs it there first. A read that times out was not run, only read in the code. Left out: the push, whose stop lines are their own."
+about = [
+    "pull",
+]
+complexity = "low"
+created = 2026-12-31 14:28:40+00:00
+filed_during = "S-0066"
+
+[criterion]
+observed = "punch pull ends with the exit status 1, prints nothing on the standard output and a traceback on the standard error, its last line http.client.RemoteDisconnected: Remote end closed connection without response; the store is left as it was"
+expected = "punch pull ends with the exit status 1 and one line that says that Google gave no answer and that the store is as it was, with no traceback; a read that times out does the same"
+steps = "In a clone after make sync, with invented token, client and store files: start a server on 127.0.0.1 that accepts a connection, reads the request and closes with no answer; set PUNCHLIST_TASKS_API_URL to it; run punch pull"
+seen_on = "c8efa40"
