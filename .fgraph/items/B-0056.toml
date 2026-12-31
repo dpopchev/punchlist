@@ -1,0 +1,17 @@
+id = "B-0056"
+state = "backlog"
+title = "punch push sends the rest of the changes after two tasks under a parent Google does not list change places"
+description = "Seen by the drafter sonnet-b0035 on 2026-12-31 against the stand-in alone; whether Google ever lists such a task is not known. A task added beside such a task names the unlisted parent in its insert too, which the stand-in does not check. The words of the line are for its drafter to propose."
+about = [
+    "push",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-31 17:59:36+00:00
+filed_during = "B-0035"
+
+[criterion]
+observed = "punch push prints Push stopped: 0 changes sent, 1 not sent, with HTTP 404: Not Moved, and ends with the exit status 1, and does so again at each push after it"
+expected = "punch push sends every change Google can take, says in one line that a task under a parent Google does not list cannot be moved, and does not stop at it at each push"
+steps = "In words, since the state needs the stand-in for Google of the functional tests: at the stand-in keep one task list that holds Alpha and two tasks under one parent the task list does not list; pull it; press J on the first of the two in the view and quit; run punch push against the stand-in, twice."
+seen_on = "d94c4fe"
