@@ -6,11 +6,12 @@ git refuses a push that is no fast-forward. Its plan is a reading of the store a
 with no effect: task list by task list, it makes at Google each task list made here or sends the
 title of each task list renamed here, then makes each task added here, moves each task moved here
 or made a subtask or a top-level task again, sends the title, the notes, the due date and the
-status of each task changed here, and deletes each task deleted here; last it deletes each task
-list deleted here, one request at a time. It refuses before it sends anything a move Google
-refuses and the deletion of the default task list of Google. After each request the store takes
-what Google answered and is saved, so a push that stops midway keeps what was sent as sent and a
-push run again sends the rest.
+status of each task changed here, and deletes each task deleted here, save that a subtask deleted
+here is deleted right before the move that makes its task a subtask, so that the task holds no
+subtask when it is made one; last it deletes each task list deleted here, one request at a time.
+It refuses before it sends anything a move Google refuses and the deletion of the default task
+list of Google. After each request the store takes what Google answered and is saved, so a push
+that stops midway keeps what was sent as sent and a push run again sends the rest.
 """
 
 from collections.abc import Mapping, Sequence
@@ -317,6 +318,27 @@ def _deletes(stored: StoredList, base: tuple[BaseTask, ...]) -> list[Operation]:
     return [DeleteTask(stored.task_list.id, stored.task_list.title, entry) for entry in ordered]
 
 
+def _deleted_before_nesting(
+    placed: Sequence[Operation], deletes: Sequence[Operation]
+) -> list[Operation]:
+    """The inserts and moves, with each delete of an entry under a task that one of them makes a
+    subtask put right before that move, in the order of `deletes`.
+
+    The task then holds no subtask when it is made one. A delete under a task that stays at the top
+    level is not among them.
+    """
+    ordered: list[Operation] = []
+    for operation in placed:
+        if isinstance(operation, MoveTask) and operation.task.parent is not None:
+            ordered.extend(
+                each
+                for each in deletes
+                if isinstance(each, DeleteTask) and each.entry.parent == operation.task.id
+            )
+        ordered.append(operation)
+    return ordered
+
+
 def _planned_tasks(
     stored: StoredList, base: tuple[BaseTask, ...]
 ) -> tuple[list[Operation], list[Change]]:
@@ -327,7 +349,8 @@ def _planned_tasks(
     date or its status is a patch, also when it is moved, its move sent first so the answer to the
     patch holds the parent and the position it has here. They come as `punch status` lists the
     changes of the task list, the moves among the inserts: the inserts and the moves, the patches
-    in the order of the tuple, the deletes.
+    in the order of the tuple, the deletes. The one exception is a subtask deleted here whose task
+    is made a subtask here: its delete comes right before that move (`_deleted_before_nesting`).
     """
     entries = {entry.id: entry for entry in base}
     placed, refused = _placements(stored, entries)
@@ -336,7 +359,9 @@ def _planned_tasks(
         for task in stored.tasks
         if task.id in entries and task_patch_json(task, entries[task.id])
     ]
-    return [*placed, *patches, *_deletes(stored, base)], refused
+    deletes = _deletes(stored, base)
+    ordered = _deleted_before_nesting(placed, deletes)
+    return [*ordered, *patches, *(each for each in deletes if each not in ordered)], refused
 
 
 def _own_operation(stored: StoredList) -> list[Operation]:
@@ -355,12 +380,12 @@ def push_plan(store: Store) -> PushPlan:
     The operations come task list by task list, in the order of the store, each with the operation
     of the task list itself first (`_own_operation`) and then those of its tasks as
     `_planned_tasks` gives them, the order of the added, changed and deleted lines of `punch
-    status`; a task list made here holds an empty base, so each of its tasks is an insert after
-    the insert of the task list. The task lists removed here come last, one delete each in the
-    order they were removed, so a push stopped midway has deleted no task list while anything
-    else is left to send. A task list with no base holds none, and one made here and then removed
-    left nothing to send. A store with no change gives no operation and no refused move, and so
-    does a store never pulled.
+    status` save for the delete of a subtask whose task is made a subtask; a task list made here
+    holds an empty base, so each of its tasks is an insert after the insert of the task list. The
+    task lists removed here come last, one delete each in the order they were removed, so a push
+    stopped midway has deleted no task list while anything else is left to send. A task list with
+    no base holds none, and one made here and then removed left nothing to send. A store with no
+    change gives no operation and no refused move, and so does a store never pulled.
     """
     operations: list[Operation] = []
     refused: list[Change] = []

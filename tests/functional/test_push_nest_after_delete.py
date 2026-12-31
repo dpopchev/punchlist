@@ -30,10 +30,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-_TODAY = pytest.mark.xfail(
-    strict=True, reason="B-0033: the move is sent while the subtask deleted here still stands"
-)
-
 
 def _task(id: str, title: str, position: str, parent: str | None = None) -> Task:
     """An invented task."""
@@ -116,31 +112,24 @@ def one(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pushed]:
 
 
 class TestASubtaskDeletedAndItsTaskMadeASubtask:
-    @_TODAY
     def test_it_says_it_sent_two_changes(self, one: _Pushed) -> None:
         assert one.push.stdout.splitlines()[-1] == "Sent 2 changes to Google."
 
-    @_TODAY
     def test_it_ends_with_the_status_zero(self, one: _Pushed) -> None:
         assert one.push.returncode == 0
 
-    @_TODAY
     def test_it_sends_the_delete_then_the_move(self, one: _Pushed) -> None:
         assert one.writes() == [_DELETE_S, _MOVE_B]
 
-    @_TODAY
     def test_google_holds_the_task_under_its_new_parent(self, one: _Pushed) -> None:
         assert one.google.titles_under("l1", "a") == ["Bravo"]
 
-    @_TODAY
     def test_google_holds_no_subtask_of_the_task_moved(self, one: _Pushed) -> None:
         assert one.google.titles_under("l1", "b") == []
 
-    @_TODAY
     def test_punch_status_then_says_there_is_no_change(self, one: _Pushed) -> None:
         assert one.status.stdout == _NO_CHANGE
 
-    @_TODAY
     def test_a_push_run_again_says_there_is_no_change(self, one: _Pushed) -> None:
         assert one.again.stdout == _NO_CHANGE
 
@@ -153,22 +142,18 @@ def stopped(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pushed]:
 
 
 class TestAPushStoppedAfterTheDelete:
-    @_TODAY
     def test_it_names_the_move_as_not_sent(self, stopped: _Pushed) -> None:
         assert stopped.push.stdout.splitlines()[-1] == (
             "Push stopped: 1 change sent, 1 not sent, the first of them ~ Bravo (Errands): "
             "HTTP 500: Backend Error. Run punch push again to send the rest."
         )
 
-    @_TODAY
     def test_punch_status_then_lists_the_move_alone(self, stopped: _Pushed) -> None:
         assert stopped.status.stdout == "~ Bravo (Errands)\n"
 
-    @_TODAY
     def test_the_push_run_again_sends_the_move_alone(self, stopped: _Pushed) -> None:
         assert stopped.writes() == [_DELETE_S, _MOVE_B, _MOVE_B]
 
-    @_TODAY
     def test_the_push_run_again_ends_with_the_status_zero(self, stopped: _Pushed) -> None:
         assert stopped.again.returncode == 0
 
@@ -181,7 +166,6 @@ def left_and_deleted(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Push
 
 
 class TestOneSubtaskMovedOutAndOneDeleted:
-    @_TODAY
     def test_it_sends_the_move_out_the_delete_and_the_move(self, left_and_deleted: _Pushed) -> None:
         assert left_and_deleted.writes() == [
             ("POST", f"{task_path('l1', 't')}/move"),
@@ -189,7 +173,6 @@ class TestOneSubtaskMovedOutAndOneDeleted:
             _MOVE_B,
         ]
 
-    @_TODAY
     def test_punch_status_then_says_there_is_no_change(self, left_and_deleted: _Pushed) -> None:
         assert left_and_deleted.status.stdout == _NO_CHANGE
 
@@ -202,11 +185,9 @@ def under_added(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pushed]:
 
 
 class TestATaskMadeASubtaskOfATaskAddedHere:
-    @_TODAY
     def test_it_sends_the_insert_the_delete_and_the_move(self, under_added: _Pushed) -> None:
         assert under_added.writes() == [("POST", tasks_path("l1")), _DELETE_S, _MOVE_B]
 
-    @_TODAY
     def test_google_holds_the_task_under_the_task_made(self, under_added: _Pushed) -> None:
         assert under_added.google.titles_under("l1", "made-1") == ["Bravo"]
 
@@ -262,6 +243,5 @@ _README = " ".join(
 
 
 class TestTheReadmeSaysWhenADeleteGoesSooner:
-    @_TODAY
     def test_that_it_goes_right_before_the_move_of_its_task(self) -> None:
         assert "is deleted right before that move" in _README
