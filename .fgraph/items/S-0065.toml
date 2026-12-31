@@ -39,12 +39,13 @@ commit = "81f274e216f381e64eebf9b727dc395b67be14d7"
 
 [[tasks]]
 id = "T-0413"
-state = "backlog"
+state = "started"
 title = "Bind g then y to the copying of a link"
 description = "g then y asks the terminal to copy the link that g then x would open, with the same count and the same refusals, the refusal reading Not copied. The terminal is asked through the method the library of the view has for it, and no program is started. The row says Asked the terminal to copy and the address. The panel of the keys gets a row for the tasks and one for the detail. Nothing is saved, no browser is opened and no address is logged. The marks of expected failure are removed. No line that a command prints changes; the readme describes the key in the last Task.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\ntests/view_app/test_copy_link.py\ntests/keys/test_key_help.py\ntests/functional/test_copy_link.py\nRead only: src/punchlist/links.py, src/punchlist/cli.py, tests/package/test_view_reaches_nothing.py\nOut of bounds: the opening of a link, the demo tour, a clipboard program."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_copy_link.py tests/keys/test_key_help.py tests/functional/test_copy_link.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the key that asks the terminal to copy the link of the selected task and the line it says"
 created = 2026-12-31 13:07:17+00:00
+started = 2026-12-31 13:10:51+00:00
 
 [[tasks]]
 id = "T-0414"
