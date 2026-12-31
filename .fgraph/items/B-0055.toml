@@ -1,0 +1,17 @@
+id = "B-0055"
+state = "backlog"
+title = "A push stopped midway leaves two retitled tasks in the order the user put them"
+description = "Found by the drafter sonnet-b0049 on 2026-12-31 in 4 of 1884 random stores, the seeds 245, 476, 1066 and 1272, on main and with the draft of B-0049 alike; only 476 was looked at. Likely cause, by reading and not isolated: the answer to a new title gives the task the position of Google where it kept a local one. The scripts are kept under gtasks.scratch, kept, B-0049-by-task. The draft of this item finds the minimal steps first."
+about = [
+    "push",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-31 14:57:22+00:00
+filed_during = "B-0049"
+
+[criterion]
+observed = "after a push stopped before its sixth request, the view draws a retitled task that stood above another retitled task, itself made a subtask, below it, and the next push ends with the exit status 0 and sends that order"
+expected = "the order of the tasks in the store after a stopped push is the one the user put, and the next push sends it"
+steps = "No minimal steps are known: seen in a random run over the store functions and the stand-in of the tests, one store of two moves, two inserts, two new titles and one deletion, stopped before its sixth request; the random script of the draft of B-0049 with the seed 476 shows it"
+seen_on = "290b041"
