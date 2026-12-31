@@ -26,3 +26,15 @@ about = [
     "pull",
     "conflict",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of B-0034 holds on main at 6af5cbd in seven shapes, and a fix in four Tasks is drafted, not filed, waiting for one choice of the developer: where a subtask goes that the chosen side does not have. Drafter sonnet-b0034, 2026-12-31, against the stand-in only: a subtask added or moved, on either side, a chain of three tasks and two tasks each nested under the other are all the same fault, each side legal alone and the merge holding two levels. In six of the seven the push is then refused; where the subtask was added here, the push ends well and the stand-in itself holds two levels, since it takes an insert under a subtask, which nobody asked of Google. Drafted: one conflict that names both parents and the subtask; the chosen side decides whether the task is a subtask; a subtask that side does not have becomes a task of the top level right after the new parent, so none is lost. The other way: it becomes a subtask of the new parent, beside the nested task, which needs a change of the order of a push. A store with two levels left by v0.1.0 is read with no loss, shown as this conflict at the next pull and settled. Known limits: where the subtask of Google is completed and hidden and the side of this machine is kept, the push refuses to move it and says so; the case of B-0049 can still stop the push that follows; one level is asked of the merge alone, so two levels that Google itself lists raise no conflict. Its landing gate passed in the clone with 5831 tests. Not shown: the exit status of the four checks on main as it is, since a permission check refused that loop of commands and it was not sent again. Kept under gtasks.scratch, kept, B-0034-by-task: four patches, the blocks and frames, the red and green lines."
+noted = 2026-12-31 12:51:28+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "conflict",
+    "push",
+]
