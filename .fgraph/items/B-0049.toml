@@ -15,3 +15,14 @@ observed = "punch push prints the lines of the changes, then a line that begins 
 expected = "punch push sends every move in an order Google takes, the move of the subtask out of its parent before the move that makes that parent a subtask, ends with the exit status 0, and punch status then prints No change since the last pull."
 steps = "In words, since the state needs the stand-in for Google that the functional tests of the push hold and no command of the program builds: pull a store of one task list that holds Alpha, Xray with one subtask Xray Sub, and Bravo with one subtask Bravo Sub; in the view make Bravo Sub a top-level task, move it up twice and make it a subtask, so that it stands under Alpha; make Bravo a subtask, so that it stands under Xray; run punch push against the stand-in, twice."
 seen_on = "3347445"
+
+[[knowledge]]
+kind = "finding"
+text = "The four Tasks of B-0049 were filed from the draft of the drafter sonnet-b0049, built and run in a clone of main at 290b041 on 2026-12-31, agreed by the coordinator under the standing word of the developer to go on with the backlog, for his review. Cause: a plan is ordered by depth and position, so the move that nests a task can go before the move that takes its former subtask elsewhere, and Google answers 400. Two such moves can wait for each other; then the task that holds no subtask is sent first after the nearest sibling above it that Google holds there, and the sibling comes in above it, with no extra request. Not taken: a detour by the top level, one request more, where a stop loses the parent the user chose. The step of the store in the second Task is wider than this Bug and mends the steps of B-0046 by the module loop, not by the real command; B-0046 is settled by its own steps after the landing. Checks: 400 random stores by the real command clean where main refused 8; 291 of 291 stops of 30 stores clean; the gate passed with 5940 tests. Limits: Google not asked; tasks hidden by Google not in the random stores; a store of two levels pushed with no pull not tried. Kept under gtasks.scratch, kept, B-0049-by-task."
+noted = 2026-12-31 14:57:26+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "store",
+]
