@@ -27,8 +27,6 @@ from punchlist.task_list import TaskList
 
 pytestmark = pytest.mark.functional
 
-_NOT_YET = pytest.mark.xfail(strict=True, reason="S-0065 not wired")
-
 _LONG = "https://example.invalid/" + "long/" * 60 + "end?q=1&r=%20#part"
 _FIRST = "https://example.invalid/first"
 _SECOND = "https://example.invalid/second"
@@ -117,13 +115,11 @@ def _row_is_drawn(folder: Path, keys: str, line: str) -> tuple[list[bool], int]:
     return run_view(folder, [("Alpha", keys), (line, "q")])
 
 
-@_NOT_YET
 @pytest.mark.parametrize("keys", ["lgy", "llgy"], ids=["on the tasks", "on the detail"])
 def test_the_terminal_is_asked_to_copy_all_of_a_long_address(tmp_path: Path, keys: str) -> None:
     assert _run(tmp_path, keys).asked == (_LONG,)
 
 
-@_NOT_YET
 @pytest.mark.parametrize(
     ("keys", "address"),
     [("ljgy", _FIRST), ("lj2gy", _SECOND)],
@@ -135,7 +131,6 @@ def test_of_several_links_the_one_of_the_number_is_asked_for(
     assert _run(tmp_path, keys).asked == (address,)
 
 
-@_NOT_YET
 @pytest.mark.parametrize(
     ("keys", "line"),
     [

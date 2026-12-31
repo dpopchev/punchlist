@@ -49,6 +49,7 @@ from punchlist.view import (
     View,
     added_list,
     added_task,
+    asked_line,
     clamped_top,
     column_rows,
     cut_row,
@@ -540,7 +541,7 @@ def no_browser(address: str) -> bool:
     return False
 
 
-# The keys of a count typed before g then x.
+# The keys of a count typed before g then x or g then y.
 _DIGITS = frozenset("0123456789")
 
 # The count keeps no more than its last three digits, far past the links a task holds.
@@ -624,8 +625,10 @@ class ViewApp(App[None]):
     g then x, with the focus on the tasks or on the detail, hands the first link of the selected
     task to the browser, a count typed before g the link of that number, and the line under the
     columns names the address, or says that the task has no such link, that the address is neither
-    http nor https, or that it was handed to no browser; nothing is saved. As after a first d, any
-    other key after g ends it and does nothing else.
+    http nor https, or that it was handed to no browser; nothing is saved. g then y asks the
+    terminal to copy that link, with the same count and the same refusals; the line says that the
+    terminal was asked, never that the address was copied, since nothing confirms it, and no program
+    is started. As after a first d, any other key after g ends it and does nothing else.
     ? opens, with the focus anywhere, a panel over the view that lists every key with what it does:
     ?, Esc and q close it, and the view comes back as it was, with its selections and its focus; no
     other key acts on the view behind it, but ctrl+q still leaves the app. The keys of the panel are
@@ -672,7 +675,7 @@ class ViewApp(App[None]):
         Binding("less_than_sign", "outdent", "Make top-level", priority=True),
         Binding("d", "delete", "Delete", priority=True),
         Binding("u", "undo", "Undo", priority=True),
-        Binding("g", "goto", "Open link", show=False, priority=True),
+        Binding("g", "goto", "Link", show=False, priority=True),
         Binding("h", "left", "Left", priority=True),
         Binding("l", "right", "Right", priority=True),
         Binding("enter", "enter", "Edit or right", show=False, priority=True),
@@ -813,9 +816,9 @@ class ViewApp(App[None]):
         no focus, Esc closes nothing, and the next key acts as always. The second d is let through
         after a first. The answer to the question that dd asks about a task list is y, which
         deletes the task list; any other key, Esc and d included, closes the question and keeps it,
-        and does nothing else. After a g, x opens the link and any other key does nothing; x is
-        read here, so it marks nothing done. A count lasts until the next key that is no digit and
-        is read by g then x alone.
+        and does nothing else. After a g, x opens the link, y asks for its copy and any other key
+        does nothing; x is read here, so it marks nothing done. A count lasts until the next key
+        that is no digit and is read by g then x and g then y alone.
         """
         if isinstance(event, events.Key) and not event.is_forwarded:
             if self._asking:
@@ -832,6 +835,8 @@ class ViewApp(App[None]):
                 number, self._count = self._count, 0
                 if event.key == "x":
                     self._open(number or 1)
+                elif event.key == "y":
+                    self._copy(number or 1)
                 return
             if event.key in _DIGITS and self._reads_count():
                 self._count = (self._count * 10 + int(event.key)) % _COUNT_LIMIT
@@ -845,8 +850,8 @@ class ViewApp(App[None]):
         return len(self.screen_stack) == 1 and not self.query_one(TitleRow).is_open
 
     def action_goto(self) -> None:
-        """Wait for the x of g then x, with the focus on the tasks or on the detail of a task;
-        elsewhere the count typed is dropped."""
+        """Wait for the x of g then x or the y of g then y, with the focus on the tasks or on the
+        detail of a task; elsewhere the count typed is dropped."""
         self._going = link_to_open(self._view, self._store, 1) is not None
         if not self._going:
             self._count = 0
@@ -858,6 +863,18 @@ class ViewApp(App[None]):
             case LinkToOpen(address):
                 opened = self._open_link(address)
                 self._say(opened_line(address) if opened else unopened_line(address))
+            case str() as line:
+                self._say(line)
+            case None:
+                return
+
+    def _copy(self, number: int) -> None:
+        """Ask the terminal to copy the link of that number of the selected task, and say under
+        the columns what was done; nothing is saved."""
+        match link_to_open(self._view, self._store, number, refused="Not copied"):
+            case LinkToOpen(address):
+                self.copy_to_clipboard(address)
+                self._say(asked_line(address))
             case str() as line:
                 self._say(line)
             case None:
