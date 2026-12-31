@@ -34,12 +34,13 @@ commit = "f0a4470c640e35edc2ea85dbc28c153e13f34ff0"
 
 [[tasks]]
 id = "T-0406"
-state = "backlog"
+state = "started"
 title = "Start the browser program of the link key"
 description = "The opener starts each program the variable BROWSER names, then xdg-open where there is a display and the system is not macOS, with no search for other browsers, no stream of the terminal and a session of its own, and does not wait for it; a thread waits for its end so that no finished process is left. An entry with %s is a command line with the address in its place and a trailing ampersand dropped. A program that cannot be started is passed over, and where none can be started the standard browser module is asked in a process of its own that is waited for. Only an http or https address is handed over, as one argument and through no shell, checked here as well as in the view. No address is logged. The program of the module hands the address over the same way. The earlier tests of the opener and of the real command are rewritten and the xfail marks of the criterion are removed. The comments and docstrings of the view that speak of a browser taking the address say that it is handed over; no other line of the view changes. No line the command prints changes; the readme describes the change in the last Task.\nFiles it changes:\nsrc/punchlist/browser.py\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\ntests/browser/test_browser.py\ntests/cli/test_open_link_view_command.py\ntests/functional/test_quick_open.py\nRead only: src/punchlist/links.py, src/punchlist/cli.py, tests/package/test_view_reaches_nothing.py\nOut of bounds: the login and its option for the browser, the key that copies a link, the guard of the address."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/browser/test_browser.py tests/cli/test_open_link_view_command.py tests/functional/test_quick_open.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/browser.py, the opener that starts the program the variables name with no search and does not wait for it"
 created = 2026-12-31 12:01:59+00:00
+started = 2026-12-31 12:06:56+00:00
 
 [[tasks]]
 id = "T-0407"
