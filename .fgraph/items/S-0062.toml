@@ -37,13 +37,15 @@ commit = "0053c72ad00d0e383cff5a3f7bb41e36d2beb1f5"
 
 [[tasks]]
 id = "T-0398"
-state = "started"
+state = "completed"
 title = "Find the links of a task"
 description = "Pure functions: the web addresses in a text, the links of a task with those of the notes first and each address once, and the guard that lets only an http or https address with a host, and no space or control character, be handed to a browser.\nFiles it changes:\nsrc/punchlist/links.py\ntests/links/test_links.py\nRead only: src/punchlist/task.py\nOut of bounds: the store and its file format, any key, any change of what is drawn."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/links/test_links.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/links.py, the pure functions that find the links of a task and guard which address may be opened"
 created = 2026-12-31 06:34:41+00:00
 started = 2026-12-31 06:38:03+00:00
+completed = 2026-12-31 06:41:01+00:00
+commit = "835f09007cd542dd453eabf874589798def87099"
 
 [[tasks]]
 id = "T-0399"
