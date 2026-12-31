@@ -531,8 +531,9 @@ and reaches no address, with a token stored or without.
 `punch push` sends to Google the changes made on this machine since the last pull. It reads the
 task lists and tasks of the account, holds them against what the last pull stored, and while Google
 holds just that it prints the lines `punch status` prints for the same store, sends each task and
-each task list changed here, made here or deleted here in the order of those lines, and ends with
-the line `Sent 5 changes to Google.`, with the count, and the status 0; `punch status` then prints
+each task list changed here, made here or deleted here in the order of those lines, save for the
+one deletion named below that goes sooner, and ends with the line `Sent 5 changes to Google.`, with
+the count, and the status 0; `punch status` then prints
 `No change since the last pull.`, and a push run again sends nothing and makes no second task. A
 task is sent with what changed here alone: its title, its notes, its due date, taken away when the
 row was emptied, or its status. A task marked done is sent with its status alone, and a task opened
@@ -550,7 +551,9 @@ task deleted here is deleted at Google, with one delete for each, the subtasks b
 since the reference of Google does not say whether a delete takes the subtasks with it; the store
 then drops the base entry of each. A task Google says is already gone, 404 or 410, is taken as
 deleted. The tasks come task list by task list, each with the tasks added and moved first, then
-those changed, then those deleted.
+those changed, then those deleted. A subtask deleted here whose task is then made a subtask of
+another task is deleted right before that move, so that the task holds no subtask when it is made
+one.
 
 A task moved among its siblings, made a subtask or made a top-level task again is moved at Google
 by its move method, a request that names the parent and the sibling it follows, and the store takes

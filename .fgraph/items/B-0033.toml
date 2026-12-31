@@ -20,22 +20,28 @@ seen_on = "de7d426"
 
 [[tasks]]
 id = "T-0403"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of a task made a subtask after its subtask was deleted"
 description = "Writes the expected of the Bug as functional tests of the real command against the shared stand-in, with an invented token, client file and store made by the functions of the store that the view calls. The tests that fail today carry one strict mark of an expected failure, defined once. Scenarios, one run per class and one assert per test: one subtask deleted and its task made a subtask; the same stopped at the move and run again; one subtask moved out and one deleted; the task moved under a task added here; the sentence of the readme that says the deletion goes right before that move. Unmarked, passing today: a subtask moved out and its former task then nested; a subtask added under a former subtask; a task deleted with its subtask.\nFiles it changes:\ntests/functional/test_push_nest_after_delete.py\nRead only: tests/functional/google_standin.py, tests/functional/test_push_moves.py, src/punchlist/push.py, src/punchlist/store.py\nOut of bounds: every source module, the stand-in, the readme and the other tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_nest_after_delete.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_push_nest_after_delete.py, the expected of the Bug as functional tests of the real command against the shared stand-in, those that fail today under one strict mark of an expected failure"
 created = 2026-12-31 07:05:37+00:00
+started = 2026-12-31 07:32:36+00:00
+completed = 2026-12-31 07:40:49+00:00
+commit = "7952c09"
 
 [[tasks]]
 id = "T-0404"
-state = "backlog"
+state = "completed"
 title = "Send the deletion of a subtask before the move of its parent"
 description = "A pure function of the module of the push takes the inserts and moves and the deletions, and puts before each move that makes a task a subtask the deletions of the entries under that task; every other operation keeps its place, and the list the status command prints is unchanged. The docstrings of the module, of the plan and of its task part say so. Unit tests of the plan come first and are seen failing: two deletions before the move; after the move out of a sibling subtask; after the insert of the new parent; other deletions and changes stay after; a deletion under a task that only changes its place at the top level stays last. The strict mark of the Task before is removed. The readme names the exception in two places: the order of the lines holds save for the one deletion that goes sooner, and a subtask deleted here whose task is then made a subtask of another task is deleted right before that move, so that the task holds no subtask when it is made one; the readme makes no claim about how many levels of subtasks Google keeps, which its reference does not say. The format of the store file does not change.\nFiles it changes:\nsrc/punchlist/push.py\ntests/push/test_plan_nested.py\ntests/functional/test_push_nest_after_delete.py\n./README.md\nRead only: src/punchlist/store.py, src/punchlist/task.py, tests/push/test_plan.py, tests/push/test_plan_moves.py, tests/push/test_run_moves.py, tests/functional/test_push_moves.py, tests/functional/test_push_adds_deletes.py, tests/functional/test_push_stop_between_moves.py, tests/functional/google_standin.py\nOut of bounds: the modules of the store, of the task and of the pull, the stand-in, the order the status command lists, and a move that waits for another move, which is another Bug."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_plan_nested.py tests/functional/test_push_nest_after_delete.py tests/push/test_plan.py tests/push/test_plan_moves.py tests/push/test_run_moves.py tests/functional/test_push_moves.py tests/functional/test_push_adds_deletes.py tests/functional/test_push_stop_between_moves.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the plan of a push putting each deletion of a subtask right before the move that makes its task a subtask"
 created = 2026-12-31 07:05:39+00:00
+started = 2026-12-31 07:41:05+00:00
+completed = 2026-12-31 08:06:28+00:00
+commit = "e75588d"
 
 [[knowledge]]
 kind = "finding"
