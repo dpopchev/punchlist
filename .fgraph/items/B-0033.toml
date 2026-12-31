@@ -20,13 +20,14 @@ seen_on = "de7d426"
 
 [[tasks]]
 id = "T-0403"
-state = "backlog"
+state = "started"
 title = "Add the functional tests of a task made a subtask after its subtask was deleted"
 description = "Writes the expected of the Bug as functional tests of the real command against the shared stand-in, with an invented token, client file and store made by the functions of the store that the view calls. The tests that fail today carry one strict mark of an expected failure, defined once. Scenarios, one run per class and one assert per test: one subtask deleted and its task made a subtask; the same stopped at the move and run again; one subtask moved out and one deleted; the task moved under a task added here; the sentence of the readme that says the deletion goes right before that move. Unmarked, passing today: a subtask moved out and its former task then nested; a subtask added under a former subtask; a task deleted with its subtask.\nFiles it changes:\ntests/functional/test_push_nest_after_delete.py\nRead only: tests/functional/google_standin.py, tests/functional/test_push_moves.py, src/punchlist/push.py, src/punchlist/store.py\nOut of bounds: every source module, the stand-in, the readme and the other tests."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_nest_after_delete.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_push_nest_after_delete.py, the expected of the Bug as functional tests of the real command against the shared stand-in, those that fail today under one strict mark of an expected failure"
 created = 2026-12-31 07:05:37+00:00
+started = 2026-12-31 07:32:36+00:00
 
 [[tasks]]
 id = "T-0404"
