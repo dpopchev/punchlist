@@ -2,8 +2,9 @@
 by the functional tests of the conflicts in the view.
 
 The keys go one write at a time, each sent once the text the one before it brings is drawn; what the
-view drew is read from its standard error with the escape sequences taken out. The folder is one
-`google_standin.machine` made; the view is given no address, and it reaches none.
+view drew is read from its standard error with the escape sequences taken out. A wait is for that
+text and not for a time: the view may draw it in parts, with any pause between them. The folder is
+one `google_standin.machine` made; the view is given no address, and it reaches none.
 """
 
 import os
@@ -15,18 +16,38 @@ import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-_ESCAPES = re.compile(r"\x1b\[[0-9;?>=]*[ -/]*[@-~]|\x1b[=>]")
-# The most seconds the view takes to draw a first part, and those with nothing more that end a wait.
-_DRAWN_WITHIN, _QUIET_AFTER = 20.0, 2.0
+_ESCAPES = re.compile(r"\x1b\[[0-9;?<>=]*[ -/]*[@-~]|\x1b[=>]")
+# The move of the cursor to a row and a column, counted from 1, ahead of what is drawn there.
+_MOVE = re.compile(r"\x1b\[(\d+);(\d+)H")
+# The most seconds one wait lasts, far more than a loaded machine needs: a view that still runs and
+# never draws the text fails its test after them.
+_WITHIN = 60.0
+
+
+def _screen(drawn: str) -> str:
+    """The rows the terminal shows after all that was drawn, a wide character counted as one."""
+    rows = dict[int, str]()
+    parts = _MOVE.split(drawn)
+    for row, column, text in zip(parts[1::3], parts[2::3], parts[3::3], strict=True):
+        shown, start = _ESCAPES.sub("", text).replace("\n", ""), int(column) - 1
+        line = rows.get(int(row), "").ljust(start)
+        rows[int(row)] = line[:start] + shown + line[start + len(shown) :]
+    return "\n".join(rows.get(row, "").rstrip() for row in range(1, max(rows, default=0) + 1))
 
 
 def run_view(
-    folder: Path, steps: Sequence[tuple[str, str]], extra: Mapping[str, str] | None = None
+    folder: Path,
+    steps: Sequence[tuple[str, str]],
+    extra: Mapping[str, str] | None = None,
+    within: float = _WITHIN,
 ) -> tuple[list[bool], int]:
     """Run `punch` over the store of the folder: for each step wait until its text is drawn after
-    the keys of the step before, then send its keys. Whether each text was drawn, and the exit
-    status; the wait ends early once a text was not drawn. `extra` adds variables to the view's
-    environment or replaces them."""
+    the keys of the step before, then send its keys. Whether each text was drawn, which is true
+    of all once it returns, and the exit status.
+
+    Raises `AssertionError`, saying what was on the screen, where the view ended or `within`
+    seconds passed before a text was drawn, or where it did not end within them after the last
+    keys. `extra` adds variables to the view's environment or replaces them."""
     state = folder / "state"
     env = {
         "PATH": os.environ.get("PATH", ""),
@@ -56,32 +77,40 @@ def run_view(
     reader = threading.Thread(target=collect, daemon=True)
     reader.start()
 
-    def is_drawn(text: str, since: int) -> bool:
-        ends = time.monotonic() + _DRAWN_WITHIN
-        count = since
-        while time.monotonic() < ends:
-            if len(chunks) > count:
-                count, ends = len(chunks), time.monotonic() + _QUIET_AFTER
-            drawn = b"".join(chunks[since:]).decode("utf-8", errors="replace")
-            if text in _ESCAPES.sub("", drawn):
-                return True
-            time.sleep(0.02)
-        return False
+    def drawn(since: int) -> str:
+        return b"".join(chunks[since:]).decode("utf-8", errors="replace")
 
-    seen: list[bool] = []
+    def failure(what: str) -> AssertionError:
+        return AssertionError(f"{what}; on the screen:\n{_screen(drawn(0))}")
+
+    def wait_for(text: str, since: int) -> None:
+        ends = time.monotonic() + within
+        while True:
+            status = process.poll()
+            if status is not None:
+                reader.join()  # all that the view drew is read before it is searched
+            if text in _ESCAPES.sub("", drawn(since)):
+                return
+            if status is not None:
+                raise failure(f"the view ended with the status {status} before it drew {text!r}")
+            if time.monotonic() >= ends:
+                raise failure(f"the view did not draw {text!r} within {within:g} seconds")
+            time.sleep(0.02)
+
     since = 0
     try:
         for text, keys in steps:
-            seen.append(is_drawn(text, since))
-            if not seen[-1]:
-                break
+            wait_for(text, since)
             since = len(chunks)
             process.stdin.write(keys.encode())
-        status = process.wait(timeout=_DRAWN_WITHIN) if all(seen) else -1
+        try:
+            status = process.wait(timeout=within)
+        except subprocess.TimeoutExpired:
+            raise failure(f"the view did not end within {within:g} seconds") from None
     finally:
         process.kill()
         process.wait()
         reader.join()
         process.stdin.close()
         process.stderr.close()
-    return seen, status
+    return [True] * len(steps), status
