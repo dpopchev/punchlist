@@ -48,6 +48,15 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 expected_output = "src/punchlist/detail.py, the links of a task with several of them drawn numbered"
 created = 2026-12-31 06:34:42+00:00
 
+[[tasks]]
+id = "T-0400"
+state = "backlog"
+title = "Add the key that opens a link"
+description = "The model of the view says what g then x does with the link of a number: the address to open, or the line that says why none is. The view takes the opener as a callable that defaults to one that takes nothing, reads g then x and a count before it, and says the result under the columns. The panel of the keys lists the key on the tasks and on the detail, the earlier test of the panel reads the new entry as a sequence starting with g, and the xfail mark of the criterion is removed.\nFiles it changes:\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\ntests/view/test_open_link.py\ntests/view_app/test_open_link.py\ntests/keys/test_key_help.py\ntests/functional/test_open_link.py\nRead only: tests/view_app/test_key_panel.py, tests/functional/test_keys_panel.py, src/punchlist/links.py\nOut of bounds: the real browser, the store, the demo tour."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_open_link.py tests/view_app/test_open_link.py tests/keys/test_key_help.py tests/functional/test_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/view_app.py, the view reading g then x and a count before it and handing the address to its opener"
+created = 2026-12-31 06:34:44+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Three choices of S-0062 are open for the developer, each with the lean of the coordinator written into the item as filed on 2026-12-29 and none decided. The key: g then x, as vim opens the link under the cursor; another is a single free letter. What a link is: the links Google gives a task, which the store keeps and no screen shows by the coordinator's memory of the store file, and the web addresses found in the notes; another is the links of Google alone. Several links on one task: the first is opened and the others are shown numbered in the detail, a count before the key choosing one; another is a row that asks which. Also for its drafter to say by a run: whether the detail shows a link of Google today, and how the browser of the system is reached from Linux under Windows, where the login with the option browser is the one place the program opens one. An address is opened only when it is http or https, since it comes from the data of the account and is handed to another program: that one is not a choice but a guard, kept as an invariant. The word link is no term of the record."
