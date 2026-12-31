@@ -1,0 +1,18 @@
+id = "B-0050"
+state = "backlog"
+title = "g then x answers within a second and the view takes the next key at once"
+description = "Seen by the runner sonnet-s0062 on 2026-12-31 in the run of the criterion of S-0062 on main at 2a3a800: three of its first attempts read the row about three seconds after the x and found it unchanged, and punch had not ended on q. The developer asked the same day for the link to be reached quickly and asked whether the opening could go through xdg. A guess of the cause, not tested: the standard browser module looks for every browser it knows along the search path of programs before it tries the one the variable names, and that path holds fifteen folders of Windows here; a second part of the wait is by design, the view waiting for the process to end. For its drafter to measure first: where the nine seconds go, and whether the login with its option for the browser pays the same. Ways on, none decided: start the program the variable BROWSER names itself, else xdg-open, with no search; not wait for it, the row saying that the address was handed over; both. The guard stays as it is: only an http or https address is handed over, as one argument and through no shell. Left out: the key that copies a link, which is S-0065."
+about = [
+    "view",
+    "detail",
+]
+complexity = "medium"
+created = 2026-12-31 07:47:56+00:00
+filed_during = "S-0062"
+amends = "S-0062"
+
+[criterion]
+observed = "the process that hands the address to the browser takes 8943 ms and 9304 ms in two runs and ends with the exit status 0, with a browser program that exits at once; in the view the row under the columns names the address only after that time, and a key pressed meanwhile, q included, is not answered until then"
+expected = "the row under the columns says Opened and the address within one second of the x, the view answers the next key at once, and the address is handed to the same program as before with the exit status 0"
+steps = "In a throwaway clone after make sync, on Linux under Windows with the folders of Windows on the search path of programs: write a script that appends its argument to a file and exits 0, make it executable, and set the variable BROWSER to its path with no display set; time the command uv run python -P -m punchlist.browser https://example.invalid/timing twice; then run punch over a store with a task whose notes hold a web address, press l, g, x and at once q, and see when the row changes and when punch ends."
+seen_on = "2a3a800"
