@@ -1,5 +1,5 @@
 id = "S-0065"
-state = "started"
+state = "completed"
 title = "A key in the view copies the link of the selected task to the clipboard"
 description = "Asked by the developer on 2026-12-31 while the link key of S-0062 was being built: he wants to get at the link quickly and to copy it for sure, since only opening it is complicated on his machine, Linux under Windows. Filed as he asked it from the note of the inbox, its open choices kept as an open finding. S-0062 left a key that copies a link out; this item adds it and changes nothing of the opening. The clipboard is reached by an effect given to the view as a callable, never from the model of the view, and no address is logged. The key is listed in the panel of the keys and in the readme. Left out: a step of the tour for it, the copying of a title or of the notes, and any change of how a link is opened."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-31 06:47:26+00:00
 started = 2026-12-31 13:07:21+00:00
+completed = 2026-12-31 13:40:31+00:00
 agent = "sonnet-s0065"
+commit = "316c319"
 depends_on = [
     "S-0062",
 ]
