@@ -57,6 +57,15 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 expected_output = "src/punchlist/view_app.py, the view reading g then x and a count before it and handing the address to its opener"
 created = 2026-12-31 06:34:44+00:00
 
+[[tasks]]
+id = "T-0401"
+state = "backlog"
+title = "Wire the browser of the system"
+description = "The entry point gives the view an opener that hands the address to the standard browser module from a process of its own with no stream of the terminal, so a browser writes nothing over the view and takes no key from it. That process refuses anything but one http or https address. The test of the real command blocks every program start by an audit hook, so no browser is opened. The modules of the view may not import the opener. No address is logged.\nFiles it changes:\nsrc/punchlist/browser.py\nsrc/punchlist/cli.py\ntests/browser/test_browser.py\ntests/cli/test_open_link_view_command.py\ntests/package/test_view_reaches_nothing.py\nRead only: src/punchlist/login.py, src/punchlist/overview.py\nOut of bounds: the login and its option for the browser."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/browser/test_browser.py tests/cli/test_open_link_view_command.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/browser.py, the opener that hands one http or https address to the browser from a process of its own"
+created = 2026-12-31 06:34:47+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Three choices of S-0062 are open for the developer, each with the lean of the coordinator written into the item as filed on 2026-12-29 and none decided. The key: g then x, as vim opens the link under the cursor; another is a single free letter. What a link is: the links Google gives a task, which the store keeps and no screen shows by the coordinator's memory of the store file, and the web addresses found in the notes; another is the links of Google alone. Several links on one task: the first is opened and the others are shown numbered in the detail, a count before the key choosing one; another is a row that asks which. Also for its drafter to say by a run: whether the detail shows a link of Google today, and how the browser of the system is reached from Linux under Windows, where the login with the option browser is the one place the program opens one. An address is opened only when it is http or https, since it comes from the data of the account and is handed to another program: that one is not a choice but a guard, kept as an invariant. The word link is no term of the record."
