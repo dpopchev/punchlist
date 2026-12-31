@@ -38,3 +38,13 @@ about = [
 supersedes = [
     "B-0050#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The three Tasks of B-0050 were filed from the draft of the drafter sonnet-b0050, built and run in a clone of main at 7b0fe21 on 2026-12-31, its landing gate passed with 5804 tests, for the review of the developer. The coordinator added to the second Task the comments of the view that still speak of a browser taking the address, which the draft had left. Kept under gtasks.scratch, kept, B-0050-by-task: one patch per Task, the timings, the red and green lines."
+noted = 2026-12-31 12:01:55+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
