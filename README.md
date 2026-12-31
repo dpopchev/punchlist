@@ -256,6 +256,21 @@ no hold on the terminal and goes on after `punch` ends, so a browser that needs 
 as `lynx`, cannot be used. The line says `No browser could open` and the address when no program
 could be started and `webbrowser` found none. `punch login --browser` asks `webbrowser` alone.
 
+## Copying a link
+
+With the focus on the tasks or on the detail, `g` then `y` copies the link of the selected task to
+the clipboard. The links and their numbers are those of `gx`: `2gy` copies the second, and with no
+number `gy` copies the first. A task with no link, a number past its links, and a link of Google that
+is neither `http` nor `https` copy nothing, and the line says which. Nothing is changed or saved, no
+program is started, and no browser is opened.
+
+The terminal does the copying: `punch` asks the terminal to copy the whole address, however long,
+also where the line under the columns cuts it, with the escape sequence OSC 52. The line says
+`Asked the terminal to copy` and the address. It cannot say whether the terminal did, since nothing
+comes back. The terminal must accept such requests; one that does not ignores them without a word,
+and then the address is not on the clipboard. Inside tmux the request is dropped by the default
+setting of tmux; `set -g set-clipboard on` in the settings of tmux lets it through.
+
 ## Deleting a task
 
 With the focus on the tasks, `d` pressed twice, `dd`, deletes the selected task with all its
