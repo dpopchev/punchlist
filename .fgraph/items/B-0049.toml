@@ -57,13 +57,15 @@ commit = "2829cae187359658b6ac4bccb52bee4132ca27fa"
 
 [[tasks]]
 id = "T-0418"
-state = "started"
+state = "completed"
 title = "Say in the readme in which order a subtask leaves a task made a subtask"
 description = "The push section of the readme says that a subtask that goes elsewhere is moved before the move that makes its former task a subtask, and what is sent where two such moves wait for each other. This last Task also carries the files of the earlier ones, so a failure of the gate in one of them is fixed here.\nFiles it changes:\n./README.md\ntests/package/test_readme_former_parent.py\nsrc/punchlist/store.py\nsrc/punchlist/push.py\ntests/store/test_moved_task_predecessors.py\ntests/push/test_plan_former_parent.py\ntests/functional/test_push_nest_former_parent.py\nRead only: tests/functional/google_standin.py\nOut of bounds: every other section of the readme."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_former_parent.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "README.md, the two sentences of the push section"
 created = 2026-12-31 14:57:45+00:00
 started = 2026-12-31 15:15:56+00:00
+completed = 2026-12-31 15:26:08+00:00
+commit = "9179edfec871c5640bcddaa80d9cd1e811d6bbd1"
 
 [[knowledge]]
 kind = "finding"
