@@ -44,6 +44,15 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 expected_output = "src/punchlist/push.py, the order of the inserts and moves of a plan and the sibling each names"
 created = 2026-12-31 14:57:42+00:00
 
+[[tasks]]
+id = "T-0418"
+state = "backlog"
+title = "Say in the readme in which order a subtask leaves a task made a subtask"
+description = "The push section of the readme says that a subtask that goes elsewhere is moved before the move that makes its former task a subtask, and what is sent where two such moves wait for each other. This last Task also carries the files of the earlier ones, so a failure of the gate in one of them is fixed here.\nFiles it changes:\n./README.md\ntests/package/test_readme_former_parent.py\nsrc/punchlist/store.py\nsrc/punchlist/push.py\ntests/store/test_moved_task_predecessors.py\ntests/push/test_plan_former_parent.py\ntests/functional/test_push_nest_former_parent.py\nRead only: tests/functional/google_standin.py\nOut of bounds: every other section of the readme."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_former_parent.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "README.md, the two sentences of the push section"
+created = 2026-12-31 14:57:45+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The four Tasks of B-0049 were filed from the draft of the drafter sonnet-b0049, built and run in a clone of main at 290b041 on 2026-12-31, agreed by the coordinator under the standing word of the developer to go on with the backlog, for his review. Cause: a plan is ordered by depth and position, so the move that nests a task can go before the move that takes its former subtask elsewhere, and Google answers 400. Two such moves can wait for each other; then the task that holds no subtask is sent first after the nearest sibling above it that Google holds there, and the sibling comes in above it, with no extra request. Not taken: a detour by the top level, one request more, where a stop loses the parent the user chose. The step of the store in the second Task is wider than this Bug and mends the steps of B-0046 by the module loop, not by the real command; B-0046 is settled by its own steps after the landing. Checks: 400 random stores by the real command clean where main refused 8; 291 of 291 stops of 30 stores clean; the gate passed with 5940 tests. Limits: Google not asked; tasks hidden by Google not in the random stores; a store of two levels pushed with no pull not tried. Kept under gtasks.scratch, kept, B-0049-by-task."
