@@ -1,0 +1,17 @@
+id = "B-0057"
+state = "backlog"
+title = "A task moved past a task whose parent Google does not list keeps its place after a push"
+description = "Seen by the drafter sonnet-b0035 on 2026-12-31 against the stand-in alone. S-0053#1 names the exchange of positions of such a task with a top-level task, not that the push loses it."
+about = [
+    "push",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-31 17:59:37+00:00
+filed_during = "B-0035"
+
+[criterion]
+observed = "punch push lists 2 changes, prints Sent 0 changes to Google. and ends with the exit status 0, and the two tasks are back in the order they had before the move"
+expected = "the task moved keeps its place in the store and at Google after the push, or the view does not move it past such a task"
+steps = "In words, since the state needs the stand-in for Google of the functional tests: at the stand-in keep one task list that holds Alpha and below it a task whose parent the task list does not list; pull it; press J on Alpha in the view and quit; run punch push against the stand-in, then punch status."
+seen_on = "d94c4fe"
