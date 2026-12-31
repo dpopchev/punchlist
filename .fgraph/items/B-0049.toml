@@ -26,6 +26,15 @@ guard = true
 expected_output = "tests/functional/test_push_nest_former_parent.py, the functional tests of the expected, the failing ones marked strict xfail"
 created = 2026-12-31 14:57:31+00:00
 
+[[tasks]]
+id = "T-0416"
+state = "backlog"
+title = "Keep the tasks above a task sent ahead of them above it"
+description = "When Google answers a move or a task made, the tasks still to send that stand right above that task under the same parent, and would now sort at or after the position answered, take positions before it, after the sibling above them. It mirrors what is done for the tasks that follow. A push stopped there then draws and sends the order the user put. No line the command prints changes, and the sentences of the docstrings of the two changes of the store say what they now do.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_moved_task_predecessors.py\nRead only: src/punchlist/push.py, src/punchlist/task.py, tests/store/test_moved_task_followers.py\nOut of bounds: the order of the requests of a push, which is the next Task, and the answer to a change of title, notes, date or status."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_moved_task_predecessors.py tests/store/test_moved_task_followers.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/store.py, the positions given to the unsent tasks that stand above a task Google moved or made"
+created = 2026-12-31 14:57:36+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The four Tasks of B-0049 were filed from the draft of the drafter sonnet-b0049, built and run in a clone of main at 290b041 on 2026-12-31, agreed by the coordinator under the standing word of the developer to go on with the backlog, for his review. Cause: a plan is ordered by depth and position, so the move that nests a task can go before the move that takes its former subtask elsewhere, and Google answers 400. Two such moves can wait for each other; then the task that holds no subtask is sent first after the nearest sibling above it that Google holds there, and the sibling comes in above it, with no extra request. Not taken: a detour by the top level, one request more, where a stop loses the parent the user chose. The step of the store in the second Task is wider than this Bug and mends the steps of B-0046 by the module loop, not by the real command; B-0046 is settled by its own steps after the landing. Checks: 400 random stores by the real command clean where main refused 8; 291 of 291 stops of 30 stores clean; the gate passed with 5940 tests. Limits: Google not asked; tasks hidden by Google not in the random stores; a store of two levels pushed with no pull not tried. Kept under gtasks.scratch, kept, B-0049-by-task."
