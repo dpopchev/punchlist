@@ -3,7 +3,8 @@ detail selected, the moves, the change of the status of the selected task, the a
 the title typed, the adding of a task list by the title typed, the edit of the title of the
 selected task or task list and of the field of the detail selected, the making of the selected task
 a subtask or a top-level task again, the deletion of the selected task or task list, the undoing
-of the last change of the run and the scroll of the detail."""
+of the last change of the run, the scroll of the detail and the link of the selected task that
+is opened in a browser."""
 
 import re
 import textwrap
@@ -16,6 +17,7 @@ from typing import Protocol, assert_never
 
 from punchlist.after_done import AfterDone
 from punchlist.detail import DetailField, detail_lines, due_day, field_line, field_lines
+from punchlist.links import opens_in_browser, task_links
 from punchlist.outline import (
     Outline,
     moved_down_outline,
@@ -774,6 +776,55 @@ def followed_view(view: View, before: Store, after: Store) -> View:
     if moved.focus is Column.DETAIL and _selected_task(moved, after) is None:
         return replace(moved, focus=Column.TASKS)
     return moved
+
+
+@dataclass(frozen=True)
+class LinkToOpen:
+    """The address of a link that may be handed to a browser."""
+
+    address: str
+
+
+# The line under the columns where the selected task has no link.
+NO_LINK_LINE = "The task has no link."
+
+
+def _in_one_row(address: str) -> str:
+    """The address with each character that is not printed as a question mark."""
+    return "".join(char if char.isprintable() else "?" for char in address)
+
+
+def opened_line(address: str) -> str:
+    """The line that names the address handed to the browser."""
+    return f"Opened {address}"
+
+
+def unopened_line(address: str) -> str:
+    """The line that says no browser took the address."""
+    return f"No browser could open {address}"
+
+
+def link_to_open(view: View, store: Store, number: int) -> LinkToOpen | str | None:
+    """What g then x does with the link of that number, counted from 1, of the selected task.
+
+    With the focus on the tasks or on the detail and a task selected it is the address to hand to
+    the browser, or the line that says why none is handed: the task has no link, it has fewer
+    links than the number, or the address is neither http nor https. None, so nothing is done,
+    with the focus on the task lists and with no task selected.
+    """
+    task = _selected_task(view, store)
+    if view.focus is Column.LISTS or task is None:
+        return None
+    links = task_links(task)
+    if not links:
+        return NO_LINK_LINE
+    if not 1 <= number <= len(links):
+        count = "1 link" if len(links) == 1 else f"{len(links)} links"
+        return f"The task has {count}, no link {number}."
+    address = links[number - 1].link
+    if not opens_in_browser(address):
+        return f"Not opened, not http or https: {_in_one_row(address)}"
+    return LinkToOpen(address)
 
 
 def unsaved_line(error: OSError | StoreError) -> str:

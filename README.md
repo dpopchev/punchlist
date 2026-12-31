@@ -227,8 +227,26 @@ key with no action is pressed, such as `z`, `Escape` or a lone `d`, and ends wit
 acts: `j` and `k` select a field and bring its first row into view as before, `i` and `Enter` edit
 it, `h` leaves the detail, which is then drawn from its first row, its title, as it is before the
 focus first moves onto it, `x` and `J` end it too and bring the selected field into view, and
-another task shows its detail from its title. A detail that fits its column is drawn from its first
-row, as before.
+another task shows its detail from its title. `g` then `x`, which opens a link, leaves the scroll as
+it is. A detail that fits its column is drawn from its first row, as before.
+
+## Opening a link
+
+With the focus on the tasks or on the detail, `g` then `x`, as `gx` in vim, opens the link of the
+selected task in the browser, and the line under the columns says `Opened` and the address. The
+links of a task are the `http` and `https` addresses in its notes, then the links Google gave it,
+each address once. A task with several links has them numbered under `Links:` in its detail, those
+of the notes too, and a number typed before `g` chooses one: `2gx` opens the second; with no number
+`gx` opens the first. A task with no link, a number past its links, and a link of Google that is
+neither `http` nor `https` open nothing, and the line says which. Nothing is changed or saved, a
+scroll of the detail holds, and as after a first `d`, any other key after `g` ends it and does
+nothing else, so `x` there marks nothing done.
+
+The browser is the one the module `webbrowser` of Python chooses, the variable `BROWSER` first, as
+for `punch login --browser`; under WSL set `BROWSER` to a program that opens an address in Windows
+when the default does not reach it. It is started with no hold on the terminal, so a browser that
+needs the terminal, such as `lynx`, cannot be used. The line says `No browser could open` and the
+address when none took it.
 
 ## Deleting a task
 

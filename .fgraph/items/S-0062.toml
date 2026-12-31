@@ -24,58 +24,76 @@ invariants = [
 
 [[tasks]]
 id = "T-0397"
-state = "backlog"
+state = "completed"
 title = "Write the criterion tests of the link key"
 description = "The criterion of the story as functional tests through the view in a terminal of 80 by 24, with an opener of the test that records the address, so no browser is opened. Every test is marked strict xfail, since none can pass before the view takes an opener.\nFiles it changes:\ntests/functional/test_open_link.py\nRead only: src/punchlist/view_app.py\nOut of bounds: any source change."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_open_link.py, the criterion of the story as functional tests through the view, each under a strict mark of an expected failure"
 created = 2026-12-31 06:34:38+00:00
+started = 2026-12-31 06:36:16+00:00
+completed = 2026-12-31 06:37:58+00:00
+commit = "0053c72ad00d0e383cff5a3f7bb41e36d2beb1f5"
 
 [[tasks]]
 id = "T-0398"
-state = "backlog"
+state = "completed"
 title = "Find the links of a task"
 description = "Pure functions: the web addresses in a text, the links of a task with those of the notes first and each address once, and the guard that lets only an http or https address with a host, and no space or control character, be handed to a browser.\nFiles it changes:\nsrc/punchlist/links.py\ntests/links/test_links.py\nRead only: src/punchlist/task.py\nOut of bounds: the store and its file format, any key, any change of what is drawn."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/links/test_links.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/links.py, the pure functions that find the links of a task and guard which address may be opened"
 created = 2026-12-31 06:34:41+00:00
+started = 2026-12-31 06:38:03+00:00
+completed = 2026-12-31 06:41:01+00:00
+commit = "835f09007cd542dd453eabf874589798def87099"
 
 [[tasks]]
 id = "T-0399"
-state = "backlog"
+state = "completed"
 title = "Number the links of the detail"
 description = "A task with several links, those of its notes counted, lists them all under the name of the links, each with its number. A task with one link is drawn as before. The earlier test of several links each on a line of their own is rewritten here to the numbered form. The readme describes this in the last Task of the story.\nFiles it changes:\nsrc/punchlist/detail.py\ntests/detail/test_numbered_links.py\ntests/detail/test_detail.py\nRead only: src/punchlist/task.py, src/punchlist/links.py\nOut of bounds: the notes as drawn, the fields that are selected."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/detail/test_numbered_links.py tests/detail/test_detail.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/detail.py, the links of a task with several of them drawn numbered"
 created = 2026-12-31 06:34:42+00:00
+started = 2026-12-31 06:41:15+00:00
+completed = 2026-12-31 06:45:21+00:00
+commit = "dfb8670a7bb705e6fe72174e2c8aa793d455391f"
 
 [[tasks]]
 id = "T-0400"
-state = "backlog"
+state = "completed"
 title = "Add the key that opens a link"
 description = "The model of the view says what g then x does with the link of a number: the address to open, or the line that says why none is. The view takes the opener as a callable that defaults to one that takes nothing, reads g then x and a count before it, and says the result under the columns. The panel of the keys lists the key on the tasks and on the detail, the earlier test of the panel reads the new entry as a sequence starting with g, and the xfail mark of the criterion is removed.\nFiles it changes:\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\ntests/view/test_open_link.py\ntests/view_app/test_open_link.py\ntests/keys/test_key_help.py\ntests/functional/test_open_link.py\nRead only: tests/view_app/test_key_panel.py, tests/functional/test_keys_panel.py, src/punchlist/links.py\nOut of bounds: the real browser, the store, the demo tour."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view/test_open_link.py tests/view_app/test_open_link.py tests/keys/test_key_help.py tests/functional/test_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the view reading g then x and a count before it and handing the address to its opener"
 created = 2026-12-31 06:34:44+00:00
+started = 2026-12-31 06:45:26+00:00
+completed = 2026-12-31 07:05:24+00:00
+commit = "376260d7dd0e9d87e3f86251ff63b9e22252e045"
 
 [[tasks]]
 id = "T-0401"
-state = "backlog"
+state = "completed"
 title = "Wire the browser of the system"
 description = "The entry point gives the view an opener that hands the address to the standard browser module from a process of its own with no stream of the terminal, so a browser writes nothing over the view and takes no key from it. That process refuses anything but one http or https address. The test of the real command blocks every program start by an audit hook, so no browser is opened. The modules of the view may not import the opener. No address is logged.\nFiles it changes:\nsrc/punchlist/browser.py\nsrc/punchlist/cli.py\ntests/browser/test_browser.py\ntests/cli/test_open_link_view_command.py\ntests/package/test_view_reaches_nothing.py\nRead only: src/punchlist/login.py, src/punchlist/overview.py\nOut of bounds: the login and its option for the browser."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/browser/test_browser.py tests/cli/test_open_link_view_command.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/browser.py, the opener that hands one http or https address to the browser from a process of its own"
 created = 2026-12-31 06:34:47+00:00
+started = 2026-12-31 07:05:26+00:00
+completed = 2026-12-31 07:08:58+00:00
+commit = "0e157501678f272d62764d206f72ea96078d387e"
 
 [[tasks]]
 id = "T-0402"
-state = "backlog"
+state = "completed"
 title = "Describe the link key in the readme"
 description = "The readme says which key opens the link of a task, what a link is, how a number chooses one, what the detail shows for several, what is refused and which browser is used, and that the key leaves a scroll of the detail as it is. A failure of the landing gate in a file of an earlier Task is fixed within this one.\nFiles it changes:\n./README.md\ntests/package/test_readme_open_link.py\ntests/functional/test_open_link.py\nsrc/punchlist/links.py\ntests/links/test_links.py\nsrc/punchlist/detail.py\ntests/detail/test_numbered_links.py\ntests/detail/test_detail.py\nsrc/punchlist/view.py\nsrc/punchlist/view_app.py\nsrc/punchlist/keys.py\ntests/view/test_open_link.py\ntests/view_app/test_open_link.py\ntests/keys/test_key_help.py\nsrc/punchlist/browser.py\nsrc/punchlist/cli.py\ntests/browser/test_browser.py\ntests/cli/test_open_link_view_command.py\ntests/package/test_view_reaches_nothing.py\nOut of bounds: a step of the demo tour, a key that copies a link."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section that says which key opens the link of a task and which browser is used"
 created = 2026-12-31 06:34:53+00:00
+started = 2026-12-31 07:09:03+00:00
+completed = 2026-12-31 07:27:55+00:00
+commit = "8479d37984c57a18cd124b7d6dbfec8116aabd62"
 
 [[knowledge]]
 kind = "finding"

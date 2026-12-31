@@ -42,6 +42,7 @@ from punchlist.view import (
     Arrangement,
     Column,
     DueError,
+    LinkToOpen,
     NewId,
     Past,
     Scroll,
@@ -64,6 +65,7 @@ from punchlist.view import (
     focused_row,
     frame_titles,
     indent_selected_task,
+    link_to_open,
     list_deletion_question,
     move_selected_down,
     move_selected_up,
@@ -71,6 +73,7 @@ from punchlist.view import (
     moved_left_view,
     moved_right_view,
     moved_up_view,
+    opened_line,
     opens_list_title_row,
     opens_title_row,
     outdent_selected_task,
@@ -80,6 +83,7 @@ from punchlist.view import (
     shown_window,
     toggle_selected_task,
     undone_change,
+    unopened_line,
     unsaved_line,
     window_row_at,
     without_last_change,
@@ -484,6 +488,7 @@ _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above", "help"}
     | {"edit", "enter", "delete", "undo", "left", "right", "quit", "indent", "outdent"}
     | {"scroll_half_down", "scroll_half_up", "scroll_row_down", "scroll_row_up", "conflicts"}
+    | {"goto"}
 )
 
 
@@ -524,6 +529,22 @@ RefusalOfEditor = Callable[[], str | None]
 def no_refusal() -> str | None:
     """The question asked where none is put: no line refuses the editor, so it is run."""
     return None
+
+
+# Hands a web address to the browser of the system; whether a browser took it.
+OpenLink = Callable[[str], bool]
+
+
+def no_browser(address: str) -> bool:
+    """The opener where none is given: no browser takes the address."""
+    return False
+
+
+# The keys of a count typed before g then x.
+_DIGITS = frozenset("0123456789")
+
+# The count keeps no more than its last three digits, far past the links a task holds.
+_COUNT_LIMIT = 1000
 
 
 # Does what is to be done once the first frame of the view is shown.
@@ -600,6 +621,11 @@ class ViewApp(App[None]):
     saved whole, and the view comes back as it was then; with no change left it does nothing and
     saves nothing, and while the row at the bottom is open it types its letter. A save that fails
     leaves the order, the status, the tasks, the fields or the change not taken back as they were.
+    g then x, with the focus on the tasks or on the detail, hands the first link of the selected
+    task to the browser, a count typed before g the link of that number, and the line under the
+    columns names the address, or says that the task has no such link, that the address is neither
+    http nor https, or that no browser took it; nothing is saved. As after a first d, any other key
+    after g ends it and does nothing else.
     ? opens, with the focus anywhere, a panel over the view that lists every key with what it does:
     ?, Esc and q close it, and the view comes back as it was, with its selections and its focus; no
     other key acts on the view behind it, but ctrl+q still leaves the app. The keys of the panel are
@@ -646,6 +672,7 @@ class ViewApp(App[None]):
         Binding("less_than_sign", "outdent", "Make top-level", priority=True),
         Binding("d", "delete", "Delete", priority=True),
         Binding("u", "undo", "Undo", priority=True),
+        Binding("g", "goto", "Open link", show=False, priority=True),
         Binding("h", "left", "Left", priority=True),
         Binding("l", "right", "Right", priority=True),
         Binding("enter", "enter", "Edit or right", show=False, priority=True),
@@ -670,6 +697,7 @@ class ViewApp(App[None]):
         show_completed: bool = True,
         reading: Store | None = None,
         at_ready: AtReady = nothing_at_ready,
+        open_link: OpenLink = no_browser,
     ) -> None:
         super().__init__()
         self._at_ready = at_ready
@@ -687,6 +715,9 @@ class ViewApp(App[None]):
         self._opened = self._view
         self._armed = False
         self._asking = False
+        self._open_link = open_link
+        self._going = False
+        self._count = 0
         self._past: Past = ()
 
     def on_ready(self) -> None:
@@ -775,13 +806,16 @@ class ViewApp(App[None]):
         return True
 
     async def on_event(self, event: events.Event) -> None:
-        """Use up the key that follows a first d, and the key that answers a question.
+        """Use up the key that follows a first d or a g, the key that answers a question and the
+        digits of a count.
 
         A key is read here before any binding or widget sees it, so j moves nothing, l and h move
         no focus, Esc closes nothing, and the next key acts as always. The second d is let through
         after a first. The answer to the question that dd asks about a task list is y, which
         deletes the task list; any other key, Esc and d included, closes the question and keeps it,
-        and does nothing else.
+        and does nothing else. After a g, x opens the link and any other key does nothing; x is
+        read here, so it marks nothing done. A count lasts until the next key that is no digit and
+        is read by g then x alone.
         """
         if isinstance(event, events.Key) and not event.is_forwarded:
             if self._asking:
@@ -793,7 +827,41 @@ class ViewApp(App[None]):
             if self._armed and event.key != "d":
                 self._armed = False
                 return
+            if self._going:
+                self._going = False
+                number, self._count = self._count, 0
+                if event.key == "x":
+                    self._open(number or 1)
+                return
+            if event.key in _DIGITS and self._reads_count():
+                self._count = (self._count * 10 + int(event.key)) % _COUNT_LIMIT
+                return
+            if event.key != "g":
+                self._count = 0
         await super().on_event(event)
+
+    def _reads_count(self) -> bool:
+        """Whether a digit is one of a count: no panel is over the view and no row takes text."""
+        return len(self.screen_stack) == 1 and not self.query_one(TitleRow).is_open
+
+    def action_goto(self) -> None:
+        """Wait for the x of g then x, with the focus on the tasks or on the detail of a task;
+        elsewhere the count typed is dropped."""
+        self._going = link_to_open(self._view, self._store, 1) is not None
+        if not self._going:
+            self._count = 0
+
+    def _open(self, number: int) -> None:
+        """Hand the link of that number of the selected task to the browser, and say under the
+        columns what was done; nothing is saved."""
+        match link_to_open(self._view, self._store, number):
+            case LinkToOpen(address):
+                opened = self._open_link(address)
+                self._say(opened_line(address) if opened else unopened_line(address))
+            case str() as line:
+                self._say(line)
+            case None:
+                return
 
     def action_help(self) -> None:
         """Open the panel of the keys over the view."""
@@ -1074,6 +1142,7 @@ def show_view(
     refusal_of_editor: RefusalOfEditor = no_refusal,
     show_completed: bool = True,
     load_reading: LoadReading = no_reading,
+    open_link: OpenLink = no_browser,
 ) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
@@ -1087,7 +1156,8 @@ def show_view(
     the editor cannot be started, None when it can, asked before the terminal is given to the
     editor; `show_completed` says whether the completed tasks are shown, those Google marks hidden
     included; `load_reading` gives the reading of Google a pull that met a conflict kept, read once
-    as the view opens, against which the conflicts that wait are counted, shown and settled.
+    as the view opens, against which the conflicts that wait are counted, shown and settled;
+    `open_link` hands the address of a link to a browser and says whether one took it.
 
     Once the first frame is shown, the objects alive are collected once and frozen
     (`freeze_the_start`), so no later full collection stalls a key.
@@ -1103,4 +1173,5 @@ def show_view(
         show_completed=show_completed,
         reading=load_reading(),
         at_ready=freeze_the_start,
+        open_link=open_link,
     ).run()
