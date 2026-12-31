@@ -24,13 +24,14 @@ invariants = [
 
 [[tasks]]
 id = "T-0397"
-state = "backlog"
+state = "started"
 title = "Write the criterion tests of the link key"
 description = "The criterion of the story as functional tests through the view in a terminal of 80 by 24, with an opener of the test that records the address, so no browser is opened. Every test is marked strict xfail, since none can pass before the view takes an opener.\nFiles it changes:\ntests/functional/test_open_link.py\nRead only: src/punchlist/view_app.py\nOut of bounds: any source change."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_open_link.py, the criterion of the story as functional tests through the view, each under a strict mark of an expected failure"
 created = 2026-12-31 06:34:38+00:00
+started = 2026-12-31 06:36:16+00:00
 
 [[tasks]]
 id = "T-0398"
