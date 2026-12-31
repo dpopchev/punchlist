@@ -80,3 +80,14 @@ about = [
 supersedes = [
     "B-0033#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0033 handed B-0033 back on 2026-12-31 with its two Tasks completed at two commits, 7952c09 and e75588d, by the identity of the developer and with no attribution line, and it landed at fd61746. Checked by the coordinator before the landing: the log of the branch, the whole diff of the module of the push, of the readme and of the unit tests of the plan, and a merge with main, which then held S-0062, that met no conflict; the functional test file was not read. The lane saw the unit tests of the plan fail first, 4 failed and 1 passed, then the eight files of the check pass, 217 passed; its gate passed with 5659 tests in 565.13s at its first run. Its first start ended before any Task: the write guard of the lanes refused a helper file it wrote outside its worktree, it stopped, and the coordinator sent it back to set its environment inline. Against the draft, the readme and the docstrings give as the reason of the order that the task then holds no subtask, and make no claim about Google. B-0047 is the same fault and waits for the word of the developer to be removed; B-0049, two moves with no deletion, is not covered."
+noted = 2026-12-31 08:13:23+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+    "push",
+]
