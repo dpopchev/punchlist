@@ -16,3 +16,13 @@ observed = "punch pull prints \"Stored 1 task lists and 3 tasks, keeping 1 chang
 expected = "punch pull stores nothing, shows Bravo as a conflict, a task made a subtask here that holds a subtask at Google, and ends with the exit status 1, so that no store holds two levels of subtasks and no push is sent that Google refuses"
 steps = "In words, since the state needs the stand-in for Google that the functional tests of the pull hold and no command of the program builds: pull a store of one task list that holds Alpha and Bravo; make Bravo a subtask of Alpha here; add Bravo Sub under Bravo at the stand-in; run punch pull, then punch push, against the stand-in."
 seen_on = "de7d426"
+
+[[knowledge]]
+kind = "decision"
+text = "A task made a subtask here that Google gave a subtask of its own is shown by a pull as a conflict, like the others, and nothing is stored until one side is chosen. Why: the merge of the two holds two levels of subtasks, which a push cannot send, and nothing is to be merged unseen. Not taken: merging and bringing the task back to the top level with a line that says so. Decided by the developer on 2026-12-31 with the words go, conflict, to the options the coordinator showed."
+noted = 2026-12-31 12:01:53+00:00
+side = "project"
+about = [
+    "pull",
+    "conflict",
+]
