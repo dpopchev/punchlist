@@ -147,7 +147,6 @@ def one_parent(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pushed]:
     yield from _pushed(tmp_path_factory.mktemp("push"), _ONE_PARENT, _one_parent())
 
 
-@pytest.mark.xfail(strict=True, reason="B-0049")
 class TestATaskAndItsSubtaskMadeSubtasksOfOneTask:
     def test_it_ends_with_the_status_zero(self, one_parent: _Pushed) -> None:
         assert one_parent.push.returncode == 0
@@ -167,7 +166,6 @@ def other_parent(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pushed]:
     yield from _pushed(tmp_path_factory.mktemp("push"), _OTHER_PARENT, _other_parent())
 
 
-@pytest.mark.xfail(strict=True, reason="B-0049")
 class TestATaskMadeASubtaskAfterItsSubtaskWentUnderAnother:
     def test_it_ends_with_the_status_zero(self, other_parent: _Pushed) -> None:
         assert other_parent.push.returncode == 0
@@ -187,7 +185,6 @@ def crossed(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Pushed]:
     yield from _pushed(tmp_path_factory.mktemp("push"), _CROSSED, _crossed())
 
 
-@pytest.mark.xfail(strict=True, reason="B-0049")
 class TestTwoTasksWhoseSubtasksWaitForEachOther:
     def test_it_ends_with_the_status_zero(self, crossed: _Pushed) -> None:
         assert crossed.push.returncode == 0
@@ -212,10 +209,8 @@ class TestAPushStoppedAfterTheSubtaskMovedOut:
     def test_the_view_still_draws_the_order_it_drew(self, stopped: _Pushed) -> None:
         assert stopped.drawn == ["Alpha", "Bravo", "Bravo Sub"]
 
-    @pytest.mark.xfail(strict=True, reason="B-0049")
     def test_the_push_run_again_ends_with_the_status_zero(self, stopped: _Pushed) -> None:
         assert stopped.again.returncode == 0
 
-    @pytest.mark.xfail(strict=True, reason="B-0049")
     def test_google_ends_in_the_order_of_the_view(self, stopped: _Pushed) -> None:
         assert stopped.under("a") == ["Bravo", "Bravo Sub"]
