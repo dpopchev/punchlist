@@ -49,13 +49,15 @@ commit = "835f09007cd542dd453eabf874589798def87099"
 
 [[tasks]]
 id = "T-0399"
-state = "started"
+state = "completed"
 title = "Number the links of the detail"
 description = "A task with several links, those of its notes counted, lists them all under the name of the links, each with its number. A task with one link is drawn as before. The earlier test of several links each on a line of their own is rewritten here to the numbered form. The readme describes this in the last Task of the story.\nFiles it changes:\nsrc/punchlist/detail.py\ntests/detail/test_numbered_links.py\ntests/detail/test_detail.py\nRead only: src/punchlist/task.py, src/punchlist/links.py\nOut of bounds: the notes as drawn, the fields that are selected."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/detail/test_numbered_links.py tests/detail/test_detail.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/detail.py, the links of a task with several of them drawn numbered"
 created = 2026-12-31 06:34:42+00:00
 started = 2026-12-31 06:41:15+00:00
+completed = 2026-12-31 06:45:21+00:00
+commit = "dfb8670a7bb705e6fe72174e2c8aa793d455391f"
 
 [[tasks]]
 id = "T-0400"
