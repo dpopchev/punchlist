@@ -81,3 +81,13 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The two Tasks of U-0052 were filed from the draft of the drafter sonnet-u0052, built and run in a clone of main at 8a38d76 on 2026-12-31 and agreed by the coordinator under the standing word to go on with the backlog. The cause seen under load: the helper of the piped view gives up after two quiet seconds while the view still draws, five failed tests in two of five loaded runs, the text drawn within 0.65 seconds after it gave up; a view made to pause three seconds shows it every time. After the change none failed in two loaded runs, a small sample, and the landing gate passed with 5944 tests. For the review of the developer: one limit of 60 seconds, not 30; a wait that fails raises and shows the screen; the reading of U-0052#7, a key lost, is very likely this same cause. Not reproduced: the two command tests stopped at 15 seconds, and the warning of an interrupted event loop, which stays open. Kept under gtasks.scratch, kept, U-0052-by-task."
+noted = 2026-12-31 17:07:31+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
