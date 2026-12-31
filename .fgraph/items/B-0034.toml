@@ -27,6 +27,15 @@ guard = true
 expected_output = "tests/functional/test_pull_nested_conflict.py, the tests of the expected, the failing ones under a strict mark of an expected failure"
 created = 2026-12-31 12:53:48+00:00
 
+[[tasks]]
+id = "T-0409"
+state = "backlog"
+title = "Take out the subtasks a settled conflict leaves at a second level"
+description = "A conflict of a task may name the subtasks below it. Where the chosen side makes the task a subtask, each of them takes the place that side gives it, and one that side does not have becomes a top level task after the new parent. Its other fields stay as a merge keeps them. Nothing fills the list of subtasks yet, so no run of the command changes.\nFiles it changes:\nsrc/punchlist/side.py\nsrc/punchlist/task.py\nsrc/punchlist/store.py\ntests/side/test_subtasks_below.py\nRead only: tests/side/test_chosen_store.py, tests/side/test_settled_store.py, tests/functional/test_pull_nested_conflict.py\nOut of bounds: the merge, the printed lines and the push."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/side/test_subtasks_below.py tests/side/test_chosen_store.py tests/side/test_settled_store.py tests/functional/test_pull_nested_conflict.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/side.py, the settling that leaves one level of subtasks for a conflict that names the subtasks below its task"
+created = 2026-12-31 12:53:53+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "A task made a subtask here that Google gave a subtask of its own is shown by a pull as a conflict, like the others, and nothing is stored until one side is chosen. Why: the merge of the two holds two levels of subtasks, which a push cannot send, and nothing is to be merged unseen. Not taken: merging and bringing the task back to the top level with a line that says so. Decided by the developer on 2026-12-31 with the words go, conflict, to the options the coordinator showed."
