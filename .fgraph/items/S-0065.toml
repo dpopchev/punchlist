@@ -43,3 +43,16 @@ about = [
     "view",
     "detail",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The link of the selected task is copied by g then y, with a number before it as for g then x, and the terminal alone is asked to copy it, by its escape sequence for the clipboard; no clipboard program is started. The row therefore says Asked the terminal to copy and the address, never Copied, since nothing confirms such a request, and the first invariant was rewritten to say so. An address that is neither http nor https is refused, as by the key that opens a link. The opening of a link is settled by B-0050#2. Known and accepted: tmux drops such a request by its default setting, which the readme says with the setting that lets it through. Not taken: the clipboard program of Windows beside the terminal, which would confirm the copy, the lean of the coordinator. Decided by the developer on 2026-12-31 with the words terminal only, to the options the coordinator showed."
+noted = 2026-12-31 13:07:12+00:00
+side = "project"
+about = [
+    "view",
+    "detail",
+]
+supersedes = [
+    "S-0065#1",
+]
