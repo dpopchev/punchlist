@@ -26,3 +26,15 @@ side = "project"
 about = [
     "view",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The link key starts the browser program itself and does not wait for it: each program the variable BROWSER names, then xdg-open where there is a display and the system is not macOS, and the standard browser module last, in a process of its own that is waited for. The word Opened then says that the address was handed over, so a program that starts and then fails is not seen, and an entry of BROWSER that starts and fails does not fall through to the next. Why: the search of the standard module is what makes the key slow (B-0050#1). Not taken: a wait of about 0.2 seconds that would see a program fail at once, and xdg-open with no display, where Opened could be said falsely. Decided by the developer on 2026-12-31 with the words go, conflict, to the options the coordinator showed."
+noted = 2026-12-31 12:01:52+00:00
+side = "project"
+about = [
+    "view",
+]
+supersedes = [
+    "B-0050#1",
+]
