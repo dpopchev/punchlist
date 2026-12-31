@@ -28,9 +28,10 @@ def _bound(of: type[ViewApp | ConflictsScreen] = ViewApp) -> set[str]:
 
 
 def _named(group: KeyGroup | None = None) -> set[str]:
-    """The keys the rows name, a doubled letter such as dd standing for its letter too."""
+    """The keys the rows name, a sequence of letters such as dd or gx standing for its first
+    letter too."""
     names = {key for row in key_help() if group is None or row.group is group for key in row.keys}
-    return names | {name[0] for name in names if len(set(name)) == 1}
+    return names | {name[0] for name in names if len(set(name)) == 1 or name == "gx"}
 
 
 class TestEveryKeyHasARow:
@@ -40,7 +41,7 @@ class TestEveryKeyHasARow:
     def test_no_row_of_the_view_names_a_key_the_app_and_the_panel_of_the_conflicts_lack(
         self,
     ) -> None:
-        shown = _named() - _named(KeyGroup.PANEL) - {"dd"}
+        shown = _named() - _named(KeyGroup.PANEL) - {"dd", "gx"}
         assert sorted(shown - _bound() - _bound(ConflictsScreen)) == []
 
     def test_every_key_that_settles_a_conflict_has_a_row_of_the_conflicts(self) -> None:

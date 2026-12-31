@@ -19,10 +19,7 @@ from punchlist.task import Link, Task, TaskStatus
 from punchlist.task_list import TaskList
 from punchlist.view_app import ViewApp
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="S-0062: the view has no key that opens a link yet"),
-]
+pytestmark = pytest.mark.functional
 
 _IN_NOTES = "https://example.invalid/notes"
 _OF_GOOGLE = "https://example.invalid/mail"
