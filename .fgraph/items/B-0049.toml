@@ -45,12 +45,13 @@ commit = "165408aa3eddd859ce43f167c882b191ead814bd"
 
 [[tasks]]
 id = "T-0417"
-state = "backlog"
+state = "started"
 title = "Send a subtask out of its task before the move that nests that task"
 description = "A move that makes a task a subtask is put off until the moves of the subtasks Google holds under it are sent. Each task still waits for the sibling it follows, so a plan that goes through today sends the same requests. Where two moves wait for each other, the one whose task holds no subtask is sent first, after the nearest sibling above it that Google holds there by then, and the siblings between come in above it when they are sent. The strict xfail marks of the functional tests are removed. No line the command prints changes; the readme says the order in the last Task.\nFiles it changes:\nsrc/punchlist/push.py\ntests/push/test_plan_former_parent.py\ntests/functional/test_push_nest_former_parent.py\nRead only: src/punchlist/store.py, tests/functional/google_standin.py\nOut of bounds: the deletion before the move, the refusals, the patches and the stand-in."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_plan_former_parent.py tests/functional/test_push_nest_former_parent.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the order of the inserts and moves of a plan and the sibling each names"
 created = 2026-12-31 14:57:42+00:00
+started = 2026-12-31 15:05:47+00:00
 
 [[tasks]]
 id = "T-0418"
