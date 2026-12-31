@@ -595,7 +595,9 @@ then drops the base entry of each. A task Google says is already gone, 404 or 41
 deleted. The tasks come task list by task list, each with the tasks added and moved first, then
 those changed, then those deleted. A subtask deleted here whose task is then made a subtask of
 another task is deleted right before that move, so that the task holds no subtask when it is made
-one.
+one. A subtask that goes elsewhere is moved before that move too. Where two such moves wait for
+each other, as when a task and its subtask are both made subtasks of the task above, one task is
+sent before the sibling shown above it, and that sibling takes its place above it when it is sent.
 
 A task moved among its siblings, made a subtask or made a top-level task again is moved at Google
 by its move method, a request that names the parent and the sibling it follows, and the store takes
@@ -604,10 +606,11 @@ place as many siblings as can stay in the order Google holds, and moves each oth
 the sibling shown above it, so a task moved past several siblings is one request, two tasks that
 exchanged places are one request, of the one that went below, and Google ends in the order the view
 draws. A task made a subtask or a top-level task again is always moved. A task added or moved
-after, or under, a task added or moved here is sent after that one, with the id Google gave it, and
-a task both moved and changed is moved first and patched after. Each request counts as one change,
-so the count of `Sent 5 changes to Google.` is the count of requests, not of the lines of `punch
-status`, which list a moved task and the task it exchanged places with as two. A task both completed
+after, or under, a task added or moved here is sent after that one, with the id Google gave it,
+save where two moves wait for each other as said above, and a task both moved and changed is moved
+first and patched after. Each request counts as one change, so the count of
+`Sent 5 changes to Google.` is the count of requests, not of the lines of `punch status`, which list
+a moved task and the task it exchanged places with as two. A task both completed
 and marked hidden by Google that was moved or made a subtask here is refused before anything is
 sent, with the one line `Nothing pushed: a task both completed and hidden by Google cannot be moved
 or made a subtask: Bravo (Errands).` that names it, and the status 1; a dry run prints the lines of
