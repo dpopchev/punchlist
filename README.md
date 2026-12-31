@@ -242,11 +242,19 @@ neither `http` nor `https` open nothing, and the line says which. Nothing is cha
 scroll of the detail holds, and as after a first `d`, any other key after `g` ends it and does
 nothing else, so `x` there marks nothing done.
 
-The browser is the one the module `webbrowser` of Python chooses, the variable `BROWSER` first, as
-for `punch login --browser`; under WSL set `BROWSER` to a program that opens an address in Windows
-when the default does not reach it. It is started with no hold on the terminal, so a browser that
-needs the terminal, such as `lynx`, cannot be used. The line says `No browser could open` and the
-address when none took it.
+`gx` starts the program the variable `BROWSER` names, with no search for other browsers, and where
+it names none that can be started, `xdg-open` where there is a display, except on macOS; under WSL
+set `BROWSER` to a program that opens an address in Windows when `xdg-open` does not reach it. In
+`BROWSER`, programs separated by `:` are tried in that order until one can be started, and an entry
+with `%s` is a command line, the address put in place of `%s`; an entry without it is the name or
+path of one program. Where none of these can be started, as on macOS with no `BROWSER`, the module
+`webbrowser` of Python opens the address and the view waits for it.
+
+The view starts the program and does not wait for it, so `Opened` says that the address was handed
+over, and a program that starts and then fails is not seen, nor is another tried. It is started with
+no hold on the terminal and goes on after `punch` ends, so a browser that needs the terminal, such
+as `lynx`, cannot be used. The line says `No browser could open` and the address when no program
+could be started and `webbrowser` found none. `punch login --browser` asks `webbrowser` alone.
 
 ## Deleting a task
 

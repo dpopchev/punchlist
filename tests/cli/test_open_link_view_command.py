@@ -1,11 +1,11 @@
-"""The real punch command gives the view the browser of the system: gx runs the program that
-hands it the address. No browser is opened.
+"""The real punch command gives the view the browser of the system: gx starts the program that
+takes the address. No browser is opened.
 
-The command runs in a subprocess with HOME, the working folder and every path inside tmp_path, and
-with no variable that names a browser. Before the command starts, that process is given an audit
-hook of this test: at the first program it would start, or address it would open, the hook writes
-the arguments to a file and raises OSError, so nothing is started. The view takes it as a browser
-that did not take the address.
+The command runs in a subprocess with HOME, the working folder and every path inside tmp_path, with
+no display, and with no variable that names a browser unless the test sets one to a program that
+does not exist. Before the command starts, that process is given an audit hook of this test: at
+each program it would start, or address it would open, the hook writes the arguments to a file and
+raises OSError, so nothing is started. The view takes it as a program that cannot be started.
 """
 
 import json
@@ -37,7 +37,7 @@ main([])
 """
 
 
-def _asked(folder: Path) -> list[list[str]]:
+def _asked(folder: Path, variables: dict[str, str] | None = None) -> list[list[str]]:
     """Run punch over a store of one task whose notes hold the address, press l, g, x and q, and
     give the arguments of each program it asked to start."""
     task = Task(
@@ -52,6 +52,7 @@ def _asked(folder: Path) -> list[list[str]]:
         "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
         "PUNCHLIST_TOKEN_PATH": str(folder / "state" / "token.json"),
         "PUNCHLIST_STORE_PATH": str(folder / "state" / "store.json"),
+        **(variables or {}),
     }
     subprocess.run(
         [sys.executable, "-c", _PUNCH, str(asked)],
@@ -67,9 +68,16 @@ def _asked(folder: Path) -> list[list[str]]:
     return [json.loads(line) for line in lines]
 
 
-def test_gx_in_the_command_runs_the_program_of_the_browser_with_the_address(
+def test_gx_in_the_command_starts_the_program_of_the_variable_with_the_address(
+    tmp_path: Path,
+) -> None:
+    asked = _asked(tmp_path, {"BROWSER": "/invented/browser"})
+    assert asked[0] == ["/invented/browser", _ADDRESS]
+
+
+def test_gx_in_the_command_leaves_to_the_standard_module_what_no_program_takes(
     tmp_path: Path,
 ) -> None:
     assert [program[1:] for program in _asked(tmp_path)] == [
-        ["-P", "-m", "punchlist.browser", _ADDRESS]
+        ["-P", "-m", "punchlist.browser", "--standard", _ADDRESS]
     ]

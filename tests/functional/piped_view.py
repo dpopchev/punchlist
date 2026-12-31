@@ -12,7 +12,7 @@ import subprocess
 import sys
 import threading
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 _ESCAPES = re.compile(r"\x1b\[[0-9;?>=]*[ -/]*[@-~]|\x1b[=>]")
@@ -20,10 +20,13 @@ _ESCAPES = re.compile(r"\x1b\[[0-9;?>=]*[ -/]*[@-~]|\x1b[=>]")
 _DRAWN_WITHIN, _QUIET_AFTER = 20.0, 2.0
 
 
-def run_view(folder: Path, steps: Sequence[tuple[str, str]]) -> tuple[list[bool], int]:
+def run_view(
+    folder: Path, steps: Sequence[tuple[str, str]], extra: Mapping[str, str] | None = None
+) -> tuple[list[bool], int]:
     """Run `punch` over the store of the folder: for each step wait until its text is drawn after
     the keys of the step before, then send its keys. Whether each text was drawn, and the exit
-    status; the wait ends early once a text was not drawn."""
+    status; the wait ends early once a text was not drawn. `extra` adds variables to the view's
+    environment or replaces them."""
     state = folder / "state"
     env = {
         "PATH": os.environ.get("PATH", ""),
@@ -31,6 +34,7 @@ def run_view(folder: Path, steps: Sequence[tuple[str, str]]) -> tuple[list[bool]
         "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
         "PUNCHLIST_TOKEN_PATH": str(state / "token.json"),
         "PUNCHLIST_STORE_PATH": str(state / "store.json"),
+        **(extra or {}),
     }
     process = subprocess.Popen(
         [sys.executable, "-c", "from punchlist.cli import main; main([])"],

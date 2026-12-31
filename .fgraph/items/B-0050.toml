@@ -21,31 +21,40 @@ seen_on = "2a3a800"
 
 [[tasks]]
 id = "T-0405"
-state = "backlog"
+state = "completed"
 title = "Write the criterion tests of the quick opening"
 description = "The expected of the Bug as functional tests over the real command, with a browser script of the test that does not end until the test lets it, a stand-in of xdg-open first on the search path and no display, so no browser is opened and no time is measured. The helper that drives the view through a pipe takes extra variables of the environment. The tests that fail today are marked strict xfail.\nFiles it changes:\ntests/functional/test_quick_open.py\ntests/functional/piped_view.py\nRead only: src/punchlist/browser.py, src/punchlist/view_app.py\nOut of bounds: any source change."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_quick_open.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_quick_open.py, the expected of the Bug as functional tests, those that fail today under a strict mark of an expected failure"
 created = 2026-12-31 12:01:57+00:00
+started = 2026-12-31 12:03:51+00:00
+completed = 2026-12-31 12:06:54+00:00
+commit = "f0a4470c640e35edc2ea85dbc28c153e13f34ff0"
 
 [[tasks]]
 id = "T-0406"
-state = "backlog"
+state = "completed"
 title = "Start the browser program of the link key"
 description = "The opener starts each program the variable BROWSER names, then xdg-open where there is a display and the system is not macOS, with no search for other browsers, no stream of the terminal and a session of its own, and does not wait for it; a thread waits for its end so that no finished process is left. An entry with %s is a command line with the address in its place and a trailing ampersand dropped. A program that cannot be started is passed over, and where none can be started the standard browser module is asked in a process of its own that is waited for. Only an http or https address is handed over, as one argument and through no shell, checked here as well as in the view. No address is logged. The program of the module hands the address over the same way. The earlier tests of the opener and of the real command are rewritten and the xfail marks of the criterion are removed. The comments and docstrings of the view that speak of a browser taking the address say that it is handed over; no other line of the view changes. No line the command prints changes; the readme describes the change in the last Task.\nFiles it changes:\nsrc/punchlist/browser.py\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\ntests/browser/test_browser.py\ntests/cli/test_open_link_view_command.py\ntests/functional/test_quick_open.py\nRead only: src/punchlist/links.py, src/punchlist/cli.py, tests/package/test_view_reaches_nothing.py\nOut of bounds: the login and its option for the browser, the key that copies a link, the guard of the address."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/browser/test_browser.py tests/cli/test_open_link_view_command.py tests/functional/test_quick_open.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/browser.py, the opener that starts the program the variables name with no search and does not wait for it"
 created = 2026-12-31 12:01:59+00:00
+started = 2026-12-31 12:06:56+00:00
+completed = 2026-12-31 12:12:48+00:00
+commit = "9548b7a3debf573d995667e0a126cf703535e825"
 
 [[tasks]]
 id = "T-0407"
-state = "backlog"
+state = "completed"
 title = "Describe the opening of a link in the readme"
 description = "The readme says which program the link key starts, the forms of the variable BROWSER that are read, that the view does not wait and what is then not seen, when the line says that no browser could open the address, and that the login asks the standard module alone. A failure of the landing gate in a file of an earlier Task is fixed within this one.\nFiles it changes:\n./README.md\ntests/package/test_readme_quick_open.py\ntests/functional/test_quick_open.py\ntests/functional/piped_view.py\nsrc/punchlist/browser.py\ntests/browser/test_browser.py\ntests/cli/test_open_link_view_command.py\nRead only: tests/package/test_readme_open_link.py\nOut of bounds: a step of the demo tour, a key that copies a link."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_quick_open.py tests/package/test_readme_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the paragraph that says which program the link key starts and what the row then means"
 created = 2026-12-31 12:02:01+00:00
+started = 2026-12-31 12:12:51+00:00
+completed = 2026-12-31 12:22:46+00:00
+commit = "0ece89a7f2a66bb6b0bd59b0f4fc1e717583b9ef"
 
 [[knowledge]]
 kind = "finding"

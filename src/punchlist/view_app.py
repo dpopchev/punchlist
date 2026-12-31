@@ -531,12 +531,12 @@ def no_refusal() -> str | None:
     return None
 
 
-# Hands a web address to the browser of the system; whether a browser took it.
+# Hands a web address to the browser of the system; whether it was handed over.
 OpenLink = Callable[[str], bool]
 
 
 def no_browser(address: str) -> bool:
-    """The opener where none is given: no browser takes the address."""
+    """The opener where none is given: the address is handed to no browser."""
     return False
 
 
@@ -624,8 +624,8 @@ class ViewApp(App[None]):
     g then x, with the focus on the tasks or on the detail, hands the first link of the selected
     task to the browser, a count typed before g the link of that number, and the line under the
     columns names the address, or says that the task has no such link, that the address is neither
-    http nor https, or that no browser took it; nothing is saved. As after a first d, any other key
-    after g ends it and does nothing else.
+    http nor https, or that it was handed to no browser; nothing is saved. As after a first d, any
+    other key after g ends it and does nothing else.
     ? opens, with the focus anywhere, a panel over the view that lists every key with what it does:
     ?, Esc and q close it, and the view comes back as it was, with its selections and its focus; no
     other key acts on the view behind it, but ctrl+q still leaves the app. The keys of the panel are
@@ -1157,7 +1157,7 @@ def show_view(
     editor; `show_completed` says whether the completed tasks are shown, those Google marks hidden
     included; `load_reading` gives the reading of Google a pull that met a conflict kept, read once
     as the view opens, against which the conflicts that wait are counted, shown and settled;
-    `open_link` hands the address of a link to a browser and says whether one took it.
+    `open_link` hands the address of a link to a browser and says whether it was handed over.
 
     Once the first frame is shown, the objects alive are collected once and frozen
     (`freeze_the_start`), so no later full collection stalls a key.
