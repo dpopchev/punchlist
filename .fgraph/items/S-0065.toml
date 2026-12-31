@@ -51,12 +51,13 @@ commit = "1a6d86d85786d0521967aa907804c50e8e76b1ce"
 
 [[tasks]]
 id = "T-0414"
-state = "backlog"
+state = "started"
 title = "Describe the copying of a link in the readme"
 description = "The readme says the key and its count, that the terminal is asked for the whole address, what is refused, that the row cannot say whether the terminal took it, and what tmux needs. A failure of the landing gate in a file of an earlier Task is fixed within this one.\nFiles it changes:\n./README.md\ntests/package/test_readme_copy_link.py\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\ntests/view_app/test_copy_link.py\ntests/keys/test_key_help.py\ntests/functional/test_copy_link.py\nRead only: tests/package/test_readme_open_link.py\nOut of bounds: a step of the demo tour."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_copy_link.py tests/package/test_readme_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section that says how a link is copied and what the row then claims"
 created = 2026-12-31 13:07:19+00:00
+started = 2026-12-31 13:16:10+00:00
 
 [[knowledge]]
 kind = "finding"
