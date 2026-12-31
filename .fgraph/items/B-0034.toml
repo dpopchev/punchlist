@@ -36,6 +36,15 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 expected_output = "src/punchlist/side.py, the settling that leaves one level of subtasks for a conflict that names the subtasks below its task"
 created = 2026-12-31 12:53:53+00:00
 
+[[tasks]]
+id = "T-0410"
+state = "backlog"
+title = "Show two levels of subtasks as a conflict of a pull"
+description = "The merge gives a conflict for a task that would be a subtask and hold a subtask, where one of them is kept from this machine, and names the subtasks below it, also on a task changed on both sides. Its block shows the parent on each side, no place, and a row for each such subtask. The pull looks for a conflict before it says that Google holds nothing new, so a store the first release left with two levels is shown. The marks of expected failure of the functional tests are removed. The lines this prints are shown in the readme by the last Task.\nFiles it changes:\nsrc/punchlist/task.py\nsrc/punchlist/conflict.py\nsrc/punchlist/pull.py\nsrc/punchlist/store.py\ntests/task/test_merged_nesting.py\ntests/pull/test_two_levels.py\ntests/functional/test_pull_nested_conflict.py\nRead only: src/punchlist/side.py, src/punchlist/push.py\nOut of bounds: the order of the moves of a push and the stand-in."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_merged_nesting.py tests/pull/test_two_levels.py tests/functional/test_pull_nested_conflict.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "src/punchlist/task.py, the merge that gives a conflict for a task that would be a subtask with a subtask"
+created = 2026-12-31 12:53:57+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "A task made a subtask here that Google gave a subtask of its own is shown by a pull as a conflict, like the others, and nothing is stored until one side is chosen. Why: the merge of the two holds two levels of subtasks, which a push cannot send, and nothing is to be merged unseen. Not taken: merging and bringing the task back to the top level with a line that says so. Decided by the developer on 2026-12-31 with the words go, conflict, to the options the coordinator showed."
