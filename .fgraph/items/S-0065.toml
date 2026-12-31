@@ -26,31 +26,40 @@ invariants = [
 
 [[tasks]]
 id = "T-0412"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the copy key"
 description = "The real command runs over an invented store and what it asks of the terminal is read from a pipe, so no clipboard is written. The tests cover a long address asked for whole, the line of the row, the focus on the detail, several links with and without a number, no link, a number past the links, an address that is no web address, that the store is left as it was, and that no program is started. Every test that fails today is marked as an expected failure.\nFiles it changes:\ntests/functional/test_copy_link.py\nRead only: tests/functional/piped_view.py\nOut of bounds: the program."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_copy_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_copy_link.py, the tests of the criterion, the failing ones under a strict mark of an expected failure"
 created = 2026-12-31 13:07:15+00:00
+started = 2026-12-31 13:08:40+00:00
+completed = 2026-12-31 13:10:45+00:00
+commit = "81f274e216f381e64eebf9b727dc395b67be14d7"
 
 [[tasks]]
 id = "T-0413"
-state = "backlog"
+state = "completed"
 title = "Bind g then y to the copying of a link"
 description = "g then y asks the terminal to copy the link that g then x would open, with the same count and the same refusals, the refusal reading Not copied. The terminal is asked through the method the library of the view has for it, and no program is started. The row says Asked the terminal to copy and the address. The panel of the keys gets a row for the tasks and one for the detail. Nothing is saved, no browser is opened and no address is logged. The marks of expected failure are removed. No line that a command prints changes; the readme describes the key in the last Task.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\ntests/view_app/test_copy_link.py\ntests/keys/test_key_help.py\ntests/functional/test_copy_link.py\nRead only: src/punchlist/links.py, src/punchlist/cli.py, tests/package/test_view_reaches_nothing.py\nOut of bounds: the opening of a link, the demo tour, a clipboard program."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_copy_link.py tests/keys/test_key_help.py tests/functional/test_copy_link.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the key that asks the terminal to copy the link of the selected task and the line it says"
 created = 2026-12-31 13:07:17+00:00
+started = 2026-12-31 13:10:51+00:00
+completed = 2026-12-31 13:16:01+00:00
+commit = "1a6d86d85786d0521967aa907804c50e8e76b1ce"
 
 [[tasks]]
 id = "T-0414"
-state = "backlog"
+state = "completed"
 title = "Describe the copying of a link in the readme"
 description = "The readme says the key and its count, that the terminal is asked for the whole address, what is refused, that the row cannot say whether the terminal took it, and what tmux needs. A failure of the landing gate in a file of an earlier Task is fixed within this one.\nFiles it changes:\n./README.md\ntests/package/test_readme_copy_link.py\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\ntests/view_app/test_copy_link.py\ntests/keys/test_key_help.py\ntests/functional/test_copy_link.py\nRead only: tests/package/test_readme_open_link.py\nOut of bounds: a step of the demo tour."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_copy_link.py tests/package/test_readme_open_link.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section that says how a link is copied and what the row then claims"
 created = 2026-12-31 13:07:19+00:00
+started = 2026-12-31 13:16:10+00:00
+completed = 2026-12-31 13:31:59+00:00
+commit = "f8ceb1bd7fbadd70db07e881db8d028ca28667f7"
 
 [[knowledge]]
 kind = "finding"

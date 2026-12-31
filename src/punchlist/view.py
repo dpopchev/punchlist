@@ -804,13 +804,21 @@ def unopened_line(address: str) -> str:
     return f"No browser could open {address}"
 
 
-def link_to_open(view: View, store: Store, number: int) -> LinkToOpen | str | None:
-    """What g then x does with the link of that number, counted from 1, of the selected task.
+def asked_line(address: str) -> str:
+    """The line that says the terminal was asked to copy the address; it may not have done it."""
+    return f"Asked the terminal to copy {address}"
 
-    With the focus on the tasks or on the detail and a task selected it is the address to hand to
-    the browser, or the line that says why none is handed: the task has no link, it has fewer
-    links than the number, or the address is neither http nor https. None, so nothing is done,
-    with the focus on the task lists and with no task selected.
+
+def link_to_open(
+    view: View, store: Store, number: int, refused: str = "Not opened"
+) -> LinkToOpen | str | None:
+    """What g then x, or g then y, does with the link of that number, counted from 1, of the
+    selected task.
+
+    With the focus on the tasks or on the detail and a task selected it is the address to hand
+    over, or the line that says why none is: the task has no link, it has fewer links than the
+    number, or the address is neither http nor https, a line that opens with `refused`. None, so
+    nothing is done, with the focus on the task lists and with no task selected.
     """
     task = _selected_task(view, store)
     if view.focus is Column.LISTS or task is None:
@@ -823,7 +831,7 @@ def link_to_open(view: View, store: Store, number: int) -> LinkToOpen | str | No
         return f"The task has {count}, no link {number}."
     address = links[number - 1].link
     if not opens_in_browser(address):
-        return f"Not opened, not http or https: {_in_one_row(address)}"
+        return f"{refused}, not http or https: {_in_one_row(address)}"
     return LinkToOpen(address)
 
 
