@@ -16,3 +16,10 @@ kind = "finding"
 text = "The cause U-0041 asks for is found and is a fault of the recipe of make uninstall, not of the test: its check of whether the package is installed pipes a printf into grep -q under pipefail, grep can end before printf has written its second line, and the recipe then takes the branch of nothing installed and leaves the tool in place, about once in 150 runs on a loaded machine. Found by the drafter sonnet-u0043 on 2026-12-29, who saw the test of the uninstall fail in 2 of 3 runs of the whole suite and reproduced the check alone in a shell, 20 misses of 3000; filed as the Bug B-0036 in the same turn. Once B-0036 lands, U-0041 has what it asks for, ten runs of the suite in a row to show it, and likely no change of its own."
 noted = 2026-12-29 16:42:51+00:00
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "The test U-0041 is about passed in ten of ten runs of make check on main at 6426290, with B-0036 on it, so the item has what it asked for and needs no change of its own; its Then as written, all checks passed at each of ten runs in a row, was not met, for a reason that is not its own. Run by the runner haiku-u0041 on 2026-12-31, the ten runs one after another in one clone while a lane, a drafter and a second runner shared the machine: nine runs ended with all checks passed and 5635 passed, in 346 to 829 seconds; the third ended with 1 failed and 5634 passed in 1049 seconds, the one a test of the view that settles conflicts, noted on U-0052. No test of the install or of the uninstall failed in any run. Read by the coordinator: the kept line of each run and the kept failure. The coordinator proposes to the developer to remove U-0041, its cause being fixed by B-0036 and what still fails being held by U-0052; the removal is his."
+noted = 2026-12-31 08:07:19+00:00
+mark = "open"
+side = "process"
