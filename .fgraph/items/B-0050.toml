@@ -21,13 +21,14 @@ seen_on = "2a3a800"
 
 [[tasks]]
 id = "T-0405"
-state = "backlog"
+state = "started"
 title = "Write the criterion tests of the quick opening"
 description = "The expected of the Bug as functional tests over the real command, with a browser script of the test that does not end until the test lets it, a stand-in of xdg-open first on the search path and no display, so no browser is opened and no time is measured. The helper that drives the view through a pipe takes extra variables of the environment. The tests that fail today are marked strict xfail.\nFiles it changes:\ntests/functional/test_quick_open.py\ntests/functional/piped_view.py\nRead only: src/punchlist/browser.py, src/punchlist/view_app.py\nOut of bounds: any source change."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_quick_open.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_quick_open.py, the expected of the Bug as functional tests, those that fail today under a strict mark of an expected failure"
 created = 2026-12-31 12:01:57+00:00
+started = 2026-12-31 12:03:51+00:00
 
 [[tasks]]
 id = "T-0406"
