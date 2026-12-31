@@ -132,3 +132,14 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-s0062 handed S-0062 back on 2026-12-31 with its six Tasks completed at six commits, 0053c72, 835f090, dfb8670, 376260d, 0e15750 and 8479d37, by the identity of the developer and with no attribution line, and it landed at 2a3a800. Checked by the coordinator before the landing: the log of the branch, the whole diff of the module of the browser, of the entry point, of the module of the links, of the model of the view, of the app of the view and of the readme, and a merge with main that met no conflict; the module of the detail, the list of the keys and the tests were not read. Seen in that diff: the address is checked as http or https with a host and no space or control character in the model of the view and again in the process that starts the browser, and it is handed over as one argument, never through a shell; the view waits until that process ends. The lane saw each check fail first and then pass, the guard giving 10 xfailed at its own commit, and its gate passed with 5736 tests in 730.96s at its first run; it made no departure from the draft. For the review of the developer: g then x acts and leaves a scroll of the detail where it is, which the readme says, while U-0040#1 says a scroll ends with the first key that acts; at 80 columns a numbered link can wrap with its number alone on a row; that a page opens on his machine is shown by no run. The lane proposes the term link -- an http or https address in the notes of a task, or a link Google gave the task; it is no term until the developer says so. The readme names a terminal browser as one that cannot be used, which agrees with the word of the developer of the same day that none is to be used."
+noted = 2026-12-31 07:40:42+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+    "view",
+]
