@@ -24,6 +24,16 @@ guard = true
 expected_output = "tests/functional/piped_view.py, the helper whose wait ends when the awaited text is drawn, when the view has ended or after one limit, and then says what was on the screen"
 created = 2026-12-31 17:07:33+00:00
 
+[[tasks]]
+id = "T-0420"
+state = "backlog"
+title = "Raise the stop limit of two command tests to a minute"
+description = "Two test files of the command stop the program after fifteen seconds, and a loaded machine needed more, so both use the sixty seconds of the other command tests. A passing test takes no longer. A login that wrongly waits is still stopped and fails its test. No assert changes. The two files of the earlier Task are named for a failure of the gate only.\nFiles it changes:\ntests/cli/test_unreadable_setting_command.py\ntests/cli/test_user_config_command.py\ntests/functional/piped_view.py\ntests/functional/test_piped_view.py\nRead only: tests/cli/test_login_command.py\nOut of bounds: the program and every other limit."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/cli/test_unreadable_setting_command.py tests/cli/test_user_config_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+guard = true
+expected_output = "tests/cli/test_unreadable_setting_command.py, whose command is stopped after sixty seconds as in the other command tests"
+created = 2026-12-31 17:07:35+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "A second run under load failed in three other tests, two of them outside the view, so the cause of U-0052 may not be the helper of the piped view alone. Seen by the drafter sonnet-b0028 on 2026-12-30 on clean main, make check landing run beside another suite: 2 failed, 1 error, 5324 passed, the rerun 5327 passed. The three: a test of the command with the wait written in the file of the user, an error; a test of the command with a setting that cannot be read in the local file of the working folder; and a functional test of the view that settles the conflicts, u in the view taking back the last choice with its merge. The output showed a subprocess of the login stopped at its limit of 15 seconds and a text of the view not drawn in time. The Then of U-0052 covers them by its first clause, all checks passed in each run; its drafter looks at both limits. Not checked by the coordinator."
