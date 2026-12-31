@@ -63,3 +63,12 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A test already listed here failed a second time under load on 2026-12-31 and passed alone in 13.49s: tests/functional/test_pull_deleted_list_changed.py::TestTheConflictInTheView::test_m_leaves_a_push_that_deletes_the_task_list, its assert finding no write where one deletion of a task list was expected, in the one full run of the drafter sonnet-b0033 in a clone of main at 3127dac with its draft of B-0033, 1 failed and 5658 passed in 952.07s, while a lane and a runner of ten full runs shared the machine. The draft reorders operations on tasks alone, never the deletion of a task list. So this test is the first of the list seen failing twice."
+noted = 2026-12-31 07:05:43+00:00
+side = "process"
+about = [
+    "task",
+]
