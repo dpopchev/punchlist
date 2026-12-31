@@ -21,40 +21,52 @@ seen_on = "de7d426"
 
 [[tasks]]
 id = "T-0408"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of two levels of subtasks"
 description = "The real command runs against the shared stand-in for the four ways a task comes to be a subtask with a subtask: added or moved, on either side. The tests cover the pull with no side, its block, a pull with each side and the push after it, the two keys of the panel, a chain of three tasks, two tasks each nested under the other, and a store the first release left with two levels. Every test fails today and is marked as an expected failure.\nFiles it changes:\ntests/functional/test_pull_nested_conflict.py\nRead only: tests/functional/google_standin.py, tests/functional/piped_view.py, src/punchlist/store.py\nOut of bounds: the program."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_nested_conflict.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_pull_nested_conflict.py, the tests of the expected, the failing ones under a strict mark of an expected failure"
 created = 2026-12-31 12:53:48+00:00
+started = 2026-12-31 12:57:13+00:00
+completed = 2026-12-31 13:08:00+00:00
+commit = "40cb6533cd6b11d04101f9cab6c181f907b28011"
 
 [[tasks]]
 id = "T-0409"
-state = "backlog"
+state = "completed"
 title = "Take out the subtasks a settled conflict leaves at a second level"
 description = "A conflict of a task may name the subtasks below it. Where the chosen side makes the task a subtask, each of them takes the place that side gives it, and one that side does not have becomes a top level task after the new parent. Its other fields stay as a merge keeps them. Nothing fills the list of subtasks yet, so no run of the command changes.\nFiles it changes:\nsrc/punchlist/side.py\nsrc/punchlist/task.py\nsrc/punchlist/store.py\ntests/side/test_subtasks_below.py\nRead only: tests/side/test_chosen_store.py, tests/side/test_settled_store.py, tests/functional/test_pull_nested_conflict.py\nOut of bounds: the merge, the printed lines and the push."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/side/test_subtasks_below.py tests/side/test_chosen_store.py tests/side/test_settled_store.py tests/functional/test_pull_nested_conflict.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/side.py, the settling that leaves one level of subtasks for a conflict that names the subtasks below its task"
 created = 2026-12-31 12:53:53+00:00
+started = 2026-12-31 13:10:34+00:00
+completed = 2026-12-31 13:19:39+00:00
+commit = "44ceb19b3d7cc86599dd8a4a5e2d2ebeafd64c7a"
 
 [[tasks]]
 id = "T-0410"
-state = "backlog"
+state = "completed"
 title = "Show two levels of subtasks as a conflict of a pull"
 description = "The merge gives a conflict for a task that would be a subtask and hold a subtask, where one of them is kept from this machine, and names the subtasks below it, also on a task changed on both sides. Its block shows the parent on each side, no place, and a row for each such subtask. The pull looks for a conflict before it says that Google holds nothing new, so a store the first release left with two levels is shown. The marks of expected failure of the functional tests are removed. The lines this prints are shown in the readme by the last Task.\nFiles it changes:\nsrc/punchlist/task.py\nsrc/punchlist/conflict.py\nsrc/punchlist/pull.py\nsrc/punchlist/store.py\ntests/task/test_merged_nesting.py\ntests/pull/test_two_levels.py\ntests/functional/test_pull_nested_conflict.py\nRead only: src/punchlist/side.py, src/punchlist/push.py\nOut of bounds: the order of the moves of a push and the stand-in."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/task/test_merged_nesting.py tests/pull/test_two_levels.py tests/functional/test_pull_nested_conflict.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/task.py, the merge that gives a conflict for a task that would be a subtask with a subtask"
 created = 2026-12-31 12:53:57+00:00
+started = 2026-12-31 13:20:56+00:00
+completed = 2026-12-31 13:43:40+00:00
+commit = "ca71a155a54b1e531cd300044fc2f82774e97e13"
 
 [[tasks]]
 id = "T-0411"
-state = "backlog"
+state = "completed"
 title = "Describe the conflict of two levels in the readme"
 description = "The readme counts two levels of subtasks among the conflicts of a pull, shows the block, says where a subtask goes that the chosen side does not have, and says that a store the first release left with two levels is shown the same way. The sentence on the plus mark names the new case. A failure of the landing gate in a file of an earlier Task is fixed within this one.\nFiles it changes:\n./README.md\ntests/package/test_readme_two_levels.py\nsrc/punchlist/task.py\nsrc/punchlist/side.py\nsrc/punchlist/store.py\nsrc/punchlist/conflict.py\nsrc/punchlist/pull.py\ntests/side/test_subtasks_below.py\ntests/task/test_merged_nesting.py\ntests/pull/test_two_levels.py\ntests/functional/test_pull_nested_conflict.py\nRead only: tests/package/test_readme_conflicts_in_view.py\nOut of bounds: any change of behavior beyond such a fix."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_two_levels.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the paragraphs that show the block and say what each side does"
 created = 2026-12-31 12:54:06+00:00
+started = 2026-12-31 13:44:13+00:00
+completed = 2026-12-31 13:55:15+00:00
+commit = "1fd7f2ef92da4cbbcc9deae038e2bfafd047187f"
 
 [[knowledge]]
 kind = "decision"

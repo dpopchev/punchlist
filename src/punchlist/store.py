@@ -616,13 +616,14 @@ class MergeConflict:
     """One task or task list changed on both sides since the last pull: the way, its title, as
     `TaskConflict` gives it for a task, `task_list` the title its task list holds here, None when
     the conflict is of the task list itself, the id of the task list and the id of the task, None
-    too for a conflict of the task list."""
+    too for a conflict of the task list; `below` is that of `TaskConflict`."""
 
     conflict: Conflict
     title: str
     task_list: str | None
     list_id: str
     task_id: str | None
+    below: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -677,7 +678,7 @@ def _merged_list(
     conflicts = (
         *(() if titled is not None else (renamed,)),
         *(
-            MergeConflict(each.conflict, each.title, title, list_id, each.task_id)
+            MergeConflict(each.conflict, each.title, title, list_id, each.task_id, each.below)
             for each in tasks.conflicts
         ),
     )
@@ -703,9 +704,10 @@ def merged_store(held: Store, read: Store) -> MergedStore:
     renamed at Google named by its new title, less those Google holds as they stand here. Every
     other task or task list changed on both sides is a conflict: a task list renamed here and at
     Google to two titles, one changed here and deleted at Google, one removed here while Google
-    holds another title or other tasks of it, and each conflict of its tasks, named with the
-    title of the task list here; each names the id of its task list and that of its task, none for
-    a conflict of a task list. They come in the order of the store, the task lists removed last.
+    holds another title or other tasks of it, and each conflict of its tasks, two levels of
+    subtasks among them, named with the title of the task list here; each names the id of its task
+    list and that of its task, none for a conflict of a task list. They come in the order of the
+    store, the task lists removed last.
     """
     listed = {stored.task_list.id: stored for stored in read.lists}
     lists: list[StoredList] = []

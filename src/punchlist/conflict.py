@@ -6,7 +6,8 @@ or the words `task list` for a task list itself, and the way of the conflict; th
 is a mark, a name, the side and the value: ~ for a field that differs, the version of this machine
 above that of Google, whose row leaves the mark and the name blank; - for a side that deleted the
 task, the task list or the parent of the task; + for a task one side holds under a task the other
-side deleted. In a task list deleted on one side the tasks changed on the other have a row each:
+side deleted, and for a subtask one side holds under a task the other side made a subtask. In a
+task list deleted on one side the tasks changed on the other have a row each:
 in one deleted here a title Google gave a task is marked +, the title it had marked -, and a task
 with its title and another status, due date, notes or place is marked ~.
 The block holds each value whole. A pull prints every line of it at most 80 terminal cells wide: a
@@ -251,7 +252,8 @@ def _shown_fields(
 
     With a version on each side they are those that differ and read differently, and with one they
     are those that differ from its entry at the last pull; the parent is one where the way is a
-    parent deleted.
+    parent deleted, and the place is none where the way is two levels of subtasks and another
+    field differs.
     """
     held = based_tasks(version.task for version in versions)
     compared = held if len(held) == 2 or entry is None else (*held, entry)
@@ -260,7 +262,8 @@ def _shown_fields(
         for field in ConflictField
         if (field is ConflictField.PARENT and way is Conflict.PARENT_DELETED)
         or (
-            len(compared) == 2
+            (field, way) != (ConflictField.PLACE, Conflict.NESTED_WITH_SUBTASK)
+            and len(compared) == 2
             and _differs(field, compared[0], compared[1])
             and (len(held) == 1 or len({_value(field, version) for version in versions}) == 2)
         )
@@ -276,8 +279,29 @@ def _task_way(way: Conflict, versions: Sequence[_Version]) -> str:
         case Conflict.PARENT_DELETED:
             held_here = any(v.side is Side.HERE and v.parent_is_deleted for v in versions)
             return f"under a task deleted {'at Google' if held_here else 'on this machine'}"
+        case Conflict.NESTED_WITH_SUBTASK:
+            if any(v.side is Side.GOOGLE and v.task.parent is not None for v in versions):
+                return "made a subtask at Google, given a subtask on this machine"
+            return "made a subtask on this machine, given a subtask at Google"
         case _:
             assert_never(way)
+
+
+def _below_rows(stored: StoredList, now: StoredList, conflict: MergeConflict) -> list[ConflictRow]:
+    """A row for each subtask the merge would leave under the task of the conflict
+    (`conflict.below`), marked +, with the side that holds it there and its title and parent."""
+    rows: list[ConflictRow] = []
+    for task_id in conflict.below:
+        for side, tasks in ((Side.GOOGLE, now.tasks), (Side.HERE, stored.tasks)):
+            by_id = {task.id: task for task in tasks}
+            task = by_id.get(task_id)
+            if task is not None and task.parent == conflict.task_id:
+                under = by_id.get(task.parent or "")
+                parent = _NONE if under is None else _title(under.title)
+                held = f"{_title(task.title)}, under {parent}"
+                rows.append(_row(Mark.ADDED, _Whole.TASK, side, held))
+                break
+    return rows
 
 
 def _versions(stored: StoredList, now: StoredList, task_id: str) -> list[_Version]:
@@ -312,6 +336,7 @@ def _task_block(held: Store, read: Store, conflict: MergeConflict, task_id: str)
         rows.extend(_field_rows(field, versions))
     if way is Conflict.DELETED_AT_GOOGLE:
         rows.append(_row(Mark.DELETED, _Whole.TASK, Side.GOOGLE, _DELETED))
+    rows.extend(_below_rows(stored, now, conflict))
     return ConflictBlock(
         f"{name} ({_title(conflict.task_list or '')})", _task_way(way, versions), tuple(rows)
     )
