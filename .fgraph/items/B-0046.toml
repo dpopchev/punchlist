@@ -16,3 +16,14 @@ observed = "Seen by the drafter sonnet-b0029 with the real command against the s
 expected = "After the stop the view draws Alpha, Golf, as before the push; the second punch push exits with the status 0 and the stand-in ends in the order Alpha, Golf."
 steps = "The steps cannot be written as plain commands from an empty repository: they need a stand-in for Google Tasks on the loopback that answers one chosen write with the status 500, an invented token and client file, and changes of the store made through the functions of the store, which no command of the shell holds. In words: pull two tasks from the stand-in, move the first below the second, add a task below it, delete the second, make the stand-in fail the second write, run punch push, then let the stand-in answer and run punch push again. The first Task of this item writes them as a functional test on the shared stand-in."
 seen_on = "acdbbe8"
+
+[[knowledge]]
+kind = "finding"
+text = "The steps of B-0046 no longer show the fault on main at 2008f36: B-0049 mended it. The runner sonnet-b0049 ran them with the real command on 2026-12-31: after the stop the view draws Alpha, Golf, the second push sends one change and the stand-in ends in Alpha, Golf; at the parent commit bfb46eb it ended in Golf, Alpha. The rule is held by tests of the store (a task above a task made or moved is drawn above it still), not by a functional test of this sequence. What is left is the word of the developer: remove the item as mended by B-0049, the lean, or keep it for that one functional test. The rarer order fault left is B-0055. Kept under gtasks.scratch, kept, run-b0049, the third run."
+noted = 2026-12-31 15:37:55+00:00
+mark = "open"
+side = "project"
+about = [
+    "push",
+    "store",
+]
