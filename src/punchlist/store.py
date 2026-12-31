@@ -704,9 +704,10 @@ def merged_store(held: Store, read: Store) -> MergedStore:
     renamed at Google named by its new title, less those Google holds as they stand here. Every
     other task or task list changed on both sides is a conflict: a task list renamed here and at
     Google to two titles, one changed here and deleted at Google, one removed here while Google
-    holds another title or other tasks of it, and each conflict of its tasks, named with the
-    title of the task list here; each names the id of its task list and that of its task, none for
-    a conflict of a task list. They come in the order of the store, the task lists removed last.
+    holds another title or other tasks of it, and each conflict of its tasks, two levels of
+    subtasks among them, named with the title of the task list here; each names the id of its task
+    list and that of its task, none for a conflict of a task list. They come in the order of the
+    store, the task lists removed last.
     """
     listed = {stored.task_list.id: stored for stored in read.lists}
     lists: list[StoredList] = []

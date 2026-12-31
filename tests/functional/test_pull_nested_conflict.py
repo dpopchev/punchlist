@@ -216,7 +216,6 @@ def pushed(sided: _Ran) -> subprocess.CompletedProcess[str]:
     return sided.punch("push")
 
 
-@pytest.mark.xfail(strict=True, reason="B-0034")
 class TestWithNoSide:
     def test_it_ends_with_the_status_of_a_conflict(self, shown: _Ran) -> None:
         assert shown.done.returncode == 1
@@ -253,13 +252,11 @@ _FIRST_BLOCK = {
 }
 
 
-@pytest.mark.xfail(strict=True, reason="B-0034")
 class TestTheBlock:
     def test_it_shows_both_sides_and_names_the_subtask(self, shown: _Ran, name: str) -> None:
         assert shown.done.stdout.splitlines()[:-1] == _FIRST_BLOCK[name]
 
 
-@pytest.mark.xfail(strict=True, reason="B-0034")
 class TestASide:
     def test_it_stores_one_level_as_the_side_has_it(
         self, sided: _Ran, name: str, option: str
@@ -317,7 +314,6 @@ def taken_back(
         yield ran, all(drawn) and status == 0
 
 
-@pytest.mark.xfail(strict=True, reason="B-0034")
 class TestAKeyInThePanel:
     def test_the_store_holds_one_level_as_the_side_has_it(
         self, chosen: tuple[_Ran, bool], name: str, key: str
@@ -339,7 +335,6 @@ class TestAKeyInThePanel:
         )
 
 
-@pytest.mark.xfail(strict=True, reason="B-0034")
 class TestAChoiceTakenBack:
     def test_u_leaves_the_store_as_it_was(self, taken_back: tuple[_Ran, bool]) -> None:
         ran, drawn = taken_back
@@ -363,7 +358,6 @@ def chained(
     yield from _ran(tmp_path_factory, case, "pull", option)
 
 
-@pytest.mark.xfail(strict=True, reason="B-0034")
 class TestTwoNestings:
     def test_the_push_is_sent_whole_and_no_change_is_left(self, chained: _Ran) -> None:
         push = chained.punch("push")
@@ -389,7 +383,6 @@ def broken(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Ran]:
     yield from _ran(tmp_path_factory, case, "pull")
 
 
-@pytest.mark.xfail(strict=True, reason="B-0034")
 class TestAStoreThatHoldsTwoLevels:
     """A store as punch 0.1.0 left it after such a pull, Google as it was at that pull."""
 

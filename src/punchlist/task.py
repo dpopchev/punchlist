@@ -812,13 +812,15 @@ def task_changes(tasks: Iterable[Task], base: Sequence[BaseTask] | None) -> tupl
 
 class Conflict(StrEnum):
     """The closed set of the ways a task is changed on both sides since the last pull: changed
-    here and at Google, changed here and deleted at Google, deleted here and changed at Google, and
-    a task that would stand under a parent deleted on the other side."""
+    here and at Google, changed here and deleted at Google, deleted here and changed at Google, a
+    task that would stand under a parent deleted on the other side, and a task that would be a
+    subtask with a subtask of its own."""
 
     CHANGED_ON_BOTH_SIDES = "changed on this machine and at Google"
     DELETED_AT_GOOGLE = "changed on this machine and deleted at Google"
     DELETED_HERE = "deleted on this machine and changed at Google"
     PARENT_DELETED = "under a parent deleted on the other side"
+    NESTED_WITH_SUBTASK = "a subtask on one side with a subtask on the other"
 
 
 @dataclass(frozen=True)
@@ -895,10 +897,12 @@ def merged_tasks(
     conflict: changed here and at Google, changed here and deleted at Google, deleted here and
     changed at Google; and so is a task that would stand under a parent the merge does not hold,
     where the task is kept from here or its parent was deleted here, its parent not a conflict
-    itself. A task Google alone lists under a parent Google deleted is none. The tasks keep the
-    order they are held in, so the changes they hold come in the same order; a task taken is
-    Google's whole, its hidden flag, its times and its links included. The conflicts come in the
-    order of the tasks held, then of the base, then those of a parent deleted.
+    itself. A task Google alone lists under a parent Google deleted is none. A task that would be
+    a subtask and hold a subtask is a conflict too, where it or one of those below it is kept from
+    here, Google keeping one level of subtasks. The tasks keep the order they are held in, so the
+    changes they hold come in the same order; a task taken is Google's whole, its hidden flag, its
+    times and its links included. The conflicts come in the order of the tasks held, then of the
+    base, then those of a parent deleted, then those of two levels.
     """
     held = list(tasks)
     there = {task.id: task for task in listed}
@@ -947,6 +951,24 @@ def merged_tasks(
         and task.parent not in present
         and task.parent not in clashing
         and (task.id in here or task.parent in gone_here)
+    )
+    below: dict[str, tuple[str, ...]] = {}
+    for task in sorted(merged, key=lambda task: (task.position, task.id)):
+        if task.parent is not None:
+            below[task.parent] = (*below.get(task.parent, ()), task.id)
+    nested = {task.id for task in (*held, *there.values()) if task.parent is not None}
+    conflicts = [
+        replace(each, below=below[each.task_id])
+        if each.task_id in below and each.task_id in nested
+        else each
+        for each in conflicts
+    ]
+    conflicts.extend(
+        TaskConflict(Conflict.NESTED_WITH_SUBTASK, task.title, task.id, below[task.id])
+        for task in merged
+        if task.parent in present
+        and task.id in below
+        and (task.id in here or not here.isdisjoint(below[task.id]))
     )
     order = [entry.id for entry in base if entry.id in kept]
     order.extend(key for key in kept if key not in entries)

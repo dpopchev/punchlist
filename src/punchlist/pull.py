@@ -275,23 +275,24 @@ def pull_outcome(held: Store, read: Store, *, force: bool, side: Side | None = N
     """What a pull of the held store does with what Google lists now, `read`; it does nothing.
 
     Asked to go on, or over a store that holds no change made on this machine, the store is
-    replaced (`pulled_store`), as a store never pulled and the demo are. Else, with no change at
-    Google that the last pull did not bring, by the count the push refuses by
-    (`unpulled_change_count`), nothing is stored and the line says so with the status 0; else the
-    store saved is the merge (`merged_store`), which keeps the changes made here and takes those
-    of Google, and the line counts the changes it kept. A task or a task list changed on both
-    sides is shown with the version of this machine and that of Google (`conflict_lines`): with no
-    side given nothing is stored and the line says how many, one each, with the status 1; with a
-    side each is settled with its version (`settled_store`), one line says how many, and the merge
-    is saved with the status 0.
+    replaced (`pulled_store`), as a store never pulled and the demo are. Else the two sides are
+    merged (`merged_store`). With no conflict and no change at Google that the last pull did not
+    bring, by the count the push refuses by (`unpulled_change_count`), nothing is stored and the
+    line says so with the status 0; else the store saved is the merge, which keeps the changes
+    made here and takes those of Google, and the line counts the changes it kept. A conflict is
+    looked for even with nothing new at Google, since a store an earlier punch wrote can hold two
+    levels of subtasks. A task or a task list changed on both sides is shown with the version of
+    this machine and that of Google (`conflict_lines`): with no side given nothing is stored and
+    the line says how many, one each, with the status 1; with a side each is settled with its
+    version (`settled_store`), one line says how many, and the merge is saved with the status 0.
     """
     if force or not local_change_count(held):
         store = pulled_store(held, read)
         return PullOutcome(store, stored_line(store), 0)
-    if unpulled_change_count(held, read) == 0:
-        return PullOutcome(None, unchanged_line(held), 0)
     merged = merged_store(held, read)
     if not merged.conflicts:
+        if unpulled_change_count(held, read) == 0:
+            return PullOutcome(None, unchanged_line(held), 0)
         return PullOutcome(merged.store, stored_line(merged.store), 0)
     if side is None:
         shown = tuple(conflict_lines(held, read, merged.conflicts))
