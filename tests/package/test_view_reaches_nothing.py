@@ -15,7 +15,7 @@ _VIEW_MODULES = (
     *("reading", "conflict", "conflict_panel", "side"),
 )
 # The modules that reach a server or read the client file.
-_REACHING = ("client", "http_json", "loopback", "login", "pull", "push", "account")
+_REACHING = ("client", "http_json", "loopback", "login", "pull", "push", "account", "browser")
 
 
 def _imported(module: str) -> set[str]:

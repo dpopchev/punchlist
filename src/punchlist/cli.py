@@ -12,6 +12,7 @@ from functools import partial
 from importlib import metadata
 
 from punchlist.account import disconnect_account
+from punchlist.browser import open_in_browser
 from punchlist.config import ConfigError, Settings, editor_command, get_settings
 from punchlist.console import Out
 from punchlist.editor import edit_in_editor, editor_refusal
@@ -242,6 +243,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                     refusal_of_editor=partial(editor_refusal, editor_command()),
                     after_done=settings.after_done,
                     show_completed=settings.show_completed,
+                    open_link=open_in_browser,
                     load_reading=partial(
                         load_reading,
                         reading_path(settings.store_path),
