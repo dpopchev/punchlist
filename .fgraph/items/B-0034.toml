@@ -101,3 +101,13 @@ about = [
     "conflict",
     "pull",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane sonnet-b0034 handed B-0034 back on 2026-12-31 with its four Tasks completed at four commits, 40cb653, 44ceb19, ca71a15 and 1fd7f2e, by the identity of the developer and with no attribution line, for the review of the developer. The coordinator read the log and the diff of the source and the readme, not the tests; the merge into main was clean; the gate of the lane passed with 5886 tests. Departures from the draft, all kept: the undo of a choice is tested for the four shapes, in the view, not inside the panel with two conflicts; the readme says 0.1.0 or another earlier version, by inference and not by a run of 0.2.0 or 0.3.0. For the review: a pull now looks for this conflict before it says that Google holds nothing new; and the readme says that Google keeps one level of subtasks, which its reference does not say (B-0033#1). A word of the work is no term of the record: subtask -- a task that stands under a top-level task of the same task list. The standing lines B-0032#2 and S-0053#2 are kept: the new rows wrap as the others, and the drawing of the subtasks of a task not shown is untouched. The file tests/pull/test_run.py, not formatted, is held by U-0054."
+noted = 2026-12-31 14:12:02+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
