@@ -73,13 +73,15 @@ commit = "376260d7dd0e9d87e3f86251ff63b9e22252e045"
 
 [[tasks]]
 id = "T-0401"
-state = "started"
+state = "completed"
 title = "Wire the browser of the system"
 description = "The entry point gives the view an opener that hands the address to the standard browser module from a process of its own with no stream of the terminal, so a browser writes nothing over the view and takes no key from it. That process refuses anything but one http or https address. The test of the real command blocks every program start by an audit hook, so no browser is opened. The modules of the view may not import the opener. No address is logged.\nFiles it changes:\nsrc/punchlist/browser.py\nsrc/punchlist/cli.py\ntests/browser/test_browser.py\ntests/cli/test_open_link_view_command.py\ntests/package/test_view_reaches_nothing.py\nRead only: src/punchlist/login.py, src/punchlist/overview.py\nOut of bounds: the login and its option for the browser."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/browser/test_browser.py tests/cli/test_open_link_view_command.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/browser.py, the opener that hands one http or https address to the browser from a process of its own"
 created = 2026-12-31 06:34:47+00:00
 started = 2026-12-31 07:05:26+00:00
+completed = 2026-12-31 07:08:58+00:00
+commit = "0e157501678f272d62764d206f72ea96078d387e"
 
 [[tasks]]
 id = "T-0402"
