@@ -800,7 +800,7 @@ def opened_line(address: str) -> str:
 
 
 def unopened_line(address: str) -> str:
-    """The line that says no browser took the address."""
+    """The line that says the address was handed to no browser."""
     return f"No browser could open {address}"
 
 

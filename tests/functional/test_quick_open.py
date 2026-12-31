@@ -102,7 +102,6 @@ def _gx(machine: _Machine) -> tuple[list[bool], int]:
     return run_view(machine.folder, steps, machine.environment)
 
 
-@pytest.mark.xfail(strict=True, reason="the view waits for the browser program to end")
 def test_the_row_says_opened_and_q_ends_punch_while_the_browser_program_runs(
     machine: _Machine,
 ) -> None:
@@ -115,7 +114,6 @@ def test_gx_gives_the_browser_program_the_address_once(machine: _Machine) -> Non
     assert machine.given() == [_ADDRESS]
 
 
-@pytest.mark.xfail(strict=True, reason="a process that searches for browsers is started first")
 def test_gx_starts_the_program_the_variable_names_itself(machine: _Machine) -> None:
     asked = machine.folder / "asked"
     subprocess.run(
@@ -148,7 +146,6 @@ def test_the_program_of_the_module_ends_with_0(machine: _Machine) -> None:
     assert _handed_over(machine) == 0
 
 
-@pytest.mark.xfail(strict=True, reason="the program of the module waits for the browser program")
 def test_the_program_of_the_module_ends_while_the_browser_program_runs(
     machine: _Machine,
 ) -> None:
