@@ -61,13 +61,14 @@ class _Whole(Enum):
 
 @dataclass(frozen=True)
 class _Version:
-    """A task as one side holds it, with every task of its task list there, and whether its parent
-    is a task the other side deleted."""
+    """A task as one side holds it, with every task of its task list there, whether its parent is
+    a task the other side deleted, and then the title the last pull brought of that parent."""
 
     side: Side
     task: Task
     tasks: Sequence[Task]
     parent_is_deleted: bool
+    deleted_title: str | None
 
 
 def _on_one_line(text: str) -> str:
@@ -179,9 +180,11 @@ def _status_word(status: TaskStatus) -> str:
 
 def _parent_title(version: _Version) -> str:
     """The title of the parent on that side, `(none)` for a top-level task and for a parent that
-    side does not hold."""
+    side does not hold, save a deleted one the last pull brought, named by the title it had."""
     parent = next((each for each in version.tasks if each.id == version.task.parent), None)
-    return _NONE if parent is None else _title(parent.title)
+    if parent is not None:
+        return _title(parent.title)
+    return _NONE if version.deleted_title is None else _title(version.deleted_title)
 
 
 def _place(version: _Version) -> str:
@@ -306,19 +309,15 @@ def _below_rows(stored: StoredList, now: StoredList, conflict: MergeConflict) ->
 
 def _versions(stored: StoredList, now: StoredList, task_id: str) -> list[_Version]:
     """The task as each side that holds it does, that of this machine first."""
-    base_ids = {entry.id for entry in stored.base or ()}
+    titles = {entry.id: entry.title for entry in stored.base or ()}
     sides = ((Side.HERE, stored.tasks, now.tasks), (Side.GOOGLE, now.tasks, stored.tasks))
-    return [
-        _Version(
-            side,
-            task,
-            tasks,
-            task.parent in base_ids and task.parent not in {each.id for each in others},
-        )
-        for side, tasks, others in sides
-        for task in tasks
-        if task.id == task_id
-    ]
+    versions: list[_Version] = []
+    for side, tasks, others in sides:
+        for task in (each for each in tasks if each.id == task_id):
+            deleted = task.parent in titles and task.parent not in {each.id for each in others}
+            title = titles.get(task.parent or "") if deleted else None
+            versions.append(_Version(side, task, tasks, deleted, title))
+    return versions
 
 
 def _task_block(held: Store, read: Store, conflict: MergeConflict, task_id: str) -> ConflictBlock:

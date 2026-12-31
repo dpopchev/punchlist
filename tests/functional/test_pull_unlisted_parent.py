@@ -99,7 +99,6 @@ def both(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Run]:
     yield from _run(tmp_path_factory, _retitled_at_google("o", "Orphan there"))
 
 
-@pytest.mark.xfail(strict=True, reason="B-0035")
 class TestAnotherTaskChangedAtGoogle:
     def test_the_pull_says_it_kept_the_change_made_here(self, beside: _Run) -> None:
         assert beside.pull.stdout == (
@@ -116,7 +115,6 @@ class TestAnotherTaskChangedAtGoogle:
         assert beside.writes == [("PATCH", {"title": "Orphan here"})]
 
 
-@pytest.mark.xfail(strict=True, reason="B-0035")
 class TestNothingChangedAtGoogle:
     def test_the_pull_says_nothing_is_new(self, alone: _Run) -> None:
         assert alone.pull.stdout == (
