@@ -21,3 +21,14 @@ invariants = [
     "on a task with several links a number typed before the key copies the link of that number, and with no number the first is copied",
     "on a task with no link, and for a number past its links, the row under the columns says so and nothing is copied",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Three choices of this item are open for the developer, none decided, each with the lean of the coordinator. The key: g then y, beside g then x that opens, a number before it choosing the link as there; another is a single free letter. How the clipboard is reached: the escape sequence of the terminal, which the library of the view can send and which needs a terminal that takes it, against a program of the system such as the clipboard program of Windows; its drafter says by a run which of the two the view can be shown to do with a stand-in, and that the real clipboard is never written by an agent. Whether the opening of S-0062 should call xdg-open itself: as built it asks the standard browser module, which takes the variable BROWSER first and xdg-open after, the same way the login with its option for the browser opens one, which the developer said on 2026-12-29 he is happy with; the lean is to keep it and to change it only if his first try of the link key opens nothing, as a Bug with what he saw. The developer also said that no terminal browser is to be used; none is, the process of the opener having no terminal."
+noted = 2026-12-31 06:47:33+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "detail",
+]
