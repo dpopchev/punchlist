@@ -1,0 +1,20 @@
+id = "S-0066"
+state = "backlog"
+title = "A pull is made from the view of punch, with no exit"
+description = "Asked by the developer on 2026-12-31: the menu of punch should have push and pull from the interface, with no need to exit and run the commands. Filed from the note of the inbox, its open choices kept as an open finding. The pull is the one of the command, with the same rules, given to the view as a callable. Left out: a login from the view, a pull that runs by itself, and the push, which is the next Story."
+about = [
+    "view",
+    "pull",
+    "conflict",
+]
+complexity = "high"
+created = 2026-12-31 13:16:47+00:00
+
+[criterion]
+given = "a store with changes made here, an account with changes made at Google since the last pull, and a stored token"
+when = "punch runs and the pull is asked for in the view"
+invariants = [
+    "the changes of Google are stored and drawn, the changes made here are kept, and the row under the columns says what punch pull says of it, the view staying open with its selection where that task still is",
+    "a pull that meets conflicts stores nothing and says how many wait, and the key c shows them as after punch pull",
+    "with no login, with no answer from Google or with a refusal, the row says so in one line, the store is left as it was and the view goes on",
+]
