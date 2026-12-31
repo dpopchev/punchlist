@@ -1,9 +1,11 @@
 id = "U-0041"
-state = "backlog"
+state = "removed"
 title = "The test that the command is gone after make uninstall passes whatever runs beside it"
 description = "Seen once by the lane haiku-s0059 on 2026-12-29 in a run of the whole suite in parallel on its branch, while three other agents shared the machine: 1 failed and 4726 passed, the one the functional test of the install that says the command is gone after the uninstall; run alone in the same safe environment it passed. The branch changed nothing of the install. No cause is known: its drafter first runs the test many times, alone and in the suite, with the machine loaded and not, and says whether it fails again and on what; if it cannot be made to fail in its budget of runs, the item says so and files what it measured. No term of the record names the tests. Left out: any change of what make install and make uninstall do."
 complexity = "low"
 created = 2026-12-29 07:57:36+00:00
+removed = 2026-12-31 12:08:45+00:00
+reason = "B-0036 mended the uninstall itself, whose miss made this test fail under load, and the test then passed in ten of ten runs of make check (U-0041#2), so no step is left. The other tests that fail under load are held by U-0052. Removed on the word of the developer on 2026-12-31 (drop U-0041), to the proposal of the coordinator. Not taken: a change of the test alone."
 filed_during = "S-0059"
 
 [criterion]
