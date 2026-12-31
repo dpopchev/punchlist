@@ -1,5 +1,5 @@
 id = "B-0035"
-state = "backlog"
+state = "started"
 title = "punch pull keeps a change made to a task whose parent Google does not list, with no conflict shown"
 description = "Seen by the drafter opus-s0051 on 2026-12-29 with the real command against the stand-in, on main at de7d426: a task whose parent Google does not list, as a task under a hidden or cleared parent can be, is read by the merge as a task under a parent deleted here once it is changed here. Whether Google really lists a task with a parent it does not list was not asked of Google; its drafter says what the reference of Google and the record of the hidden tasks, S-0053, give. With the choice of a side of S-0051 the option mine settles it, the push then sending a move and a change of the title. Left out: the two Bugs of the same turn on two levels of subtasks."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-29 14:16:37+00:00
+started = 2026-12-31 17:59:39+00:00
+agent = "sonnet-b0035"
 filed_during = "S-0051"
 
 [criterion]
