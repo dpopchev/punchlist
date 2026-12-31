@@ -1,5 +1,5 @@
 id = "B-0034"
-state = "started"
+state = "completed"
 title = "punch pull shows as a conflict a task made a subtask here that Google gave a subtask of its own"
 description = "Seen by the drafter opus-s0051 on 2026-12-29 with the real command against the stand-in, on main at de7d426: the two changes touch different tasks, so the merge finds no conflict, and what it stores cannot be sent, Google keeping one level of subtasks. The expected is the reading of the coordinator, a conflict shown as the others are; the other way, for the developer to say when the item is ordered, is to merge and bring the task back to the top level with a line that says so. The answer 400 is what the stand-in gives; Google itself was not asked. The same shape the other way round, a subtask added here under a task Google made a subtask, is for its drafter to try. Left out: the order of a deletion and a move in a push, which is another Bug of the same turn."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-29 14:16:25+00:00
 started = 2026-12-31 12:54:19+00:00
+completed = 2026-12-31 14:11:07+00:00
 agent = "sonnet-b0034"
+commit = "f3019f6"
 filed_during = "S-0051"
 
 [criterion]
