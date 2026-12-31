@@ -56,3 +56,17 @@ about = [
     "task",
     "push",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The two Tasks of B-0033 were filed from the draft of the drafter sonnet-b0033, built and run on 2026-12-31 in a clone of main at 3127dac, after its first try the day before ended with the observed shown on main at 3347445 and no fix: a check of the session had refused one command, a script that rewrote files of its clone from the shell, and the coordinator sent the same drafter back to make the changes with its edit tools, one file per call, which no check refused; the developer was told of the refusal and of the way on. The cause: the plan of a push sends, task list by task list, the inserts and the moves first, then the changes, then every deletion, so the move that makes a task a subtask goes while Google still holds a subtask under it. The fix as drafted: the deletion of an entry whose parent in the base is a task goes right before the move that makes that task a subtask, every other operation keeping its place and the list of punch status unchanged. Run with the real command against the stand-in on 127.0.0.1: the case of the item now ends with Sent 2 changes and the exit status 0, the deletion then the move, and so do three more stopped cases; six mirror cases that passed before send the same requests as before; the two cases of B-0049 stop as before. The guard file gave 3 passed and 16 xfailed on main; the unit tests of the plan gave 4 failed and 1 passed before the change; the eight files of the second check gave 217 passed. The suite went from 5635 tests to 5659. The full suite ran once and one test outside the draft failed and passed alone, noted on U-0052; the rest of the gate passed when run alone. No earlier test pinned the old order. Changed by the coordinator against the draft: the sentence of the readme gives as its reason that the task then holds no subtask, not that Google keeps one level, which the reference of Google does not say (B-0033#1). B-0047 is the same fault by its steps and its observed line, and one fix covers both. Kept under gtasks.scratch, kept, B-0033-by-task: both patches, the pushes before and after, the script of the cases."
+noted = 2026-12-31 07:05:41+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+    "push",
+]
+supersedes = [
+    "B-0033#2",
+]
