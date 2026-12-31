@@ -38,3 +38,13 @@ about = [
     "conflict",
     "push",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A subtask that the chosen side of a conflict of two levels does not have becomes a task of the top level, right after the new parent of the task it stood under, so none is lost and one level of subtasks is left. Why: the chosen side decides whether the task is a subtask, and no place of that side is known for the other. Not taken: making it a subtask of the new parent, beside the nested task, which keeps them together and needs another order of the moves of a push. Decided by the developer on 2026-12-31 with the words top level, to the options the coordinator showed."
+noted = 2026-12-31 12:53:45+00:00
+side = "project"
+about = [
+    "conflict",
+    "pull",
+]
