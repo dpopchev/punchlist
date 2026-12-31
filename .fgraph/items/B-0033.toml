@@ -1,5 +1,5 @@
 id = "B-0033"
-state = "backlog"
+state = "started"
 title = "punch push sends the deletion of a subtask before the move of its parent under another task"
 description = "Seen by the drafter opus-s0051 on 2026-12-29 with the real command against the stand-in, on main at de7d426: the move is sent before the delete, and a task that still has a subtask at Google cannot be made a subtask there, Google keeping one level of subtasks. The answer 400 Not Moved is what the stand-in gives; Google itself was not asked, and its drafter says whether the reference of Google gives the same. The push never gets past it, so the person is stuck until the change is undone here. Left out: a pull that merges into two levels of subtasks, which is another Bug of the same turn."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-29 14:16:12+00:00
+started = 2026-12-31 07:29:14+00:00
+agent = "sonnet-b0033"
 filed_during = "S-0051"
 
 [criterion]
