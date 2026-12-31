@@ -15,6 +15,11 @@ agent = "sonnet-b0034"
 commit = "f3019f6"
 filed_during = "S-0051"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0034 on 2026-12-31 in a clone pinned at f3019f6, the real command against the stand-in on 127.0.0.1, invented data. The Given: punch pull printed Bravo (Errands): made a subtask on this machine, given a subtask at Google, both parents and the row + task Google Bravo Sub, under Bravo, stored nothing (the checksum equal), wrote nothing and ended with the exit status 1; the panel of the view showed the same block. With --mine and with the key m Bravo stayed under Alpha and Bravo Sub went to the top level; with --theirs and the key t Bravo stood at the top level with Bravo Sub under it; each push ended with the exit status 0 and status then said No change since the last pull. The three other shapes, a subtask added here, moved there and moved here, went the same way with each side, no tree with two levels after a choice, no task lost. A store of two levels left by the parent commit was shown as the same conflict with nothing new at Google and settled with each side. At the parent commit the same Given was stored with the exit status 0 and the push stopped with HTTP 400: Not Moved. Read whole by the coordinator: the kept output of the first three runs. Limits: Google itself was not asked; the keys m and t were run for the first shape alone; an unsided pull leaves a store of two levels as it is until a side is chosen."
+on = 2026-12-31 14:15:41+00:00
+
 [criterion]
 observed = "punch pull prints \"Stored 1 task lists and 3 tasks, keeping 1 change made on this machine.\" and ends with the exit status 0, the store then holding Bravo under Alpha with Bravo Sub under Bravo, two levels of subtasks; punch push then prints \"Push stopped: 0 changes sent, 1 not sent\" with \"HTTP 400: Not Moved\" and ends with the exit status 1"
 expected = "punch pull stores nothing, shows Bravo as a conflict, a task made a subtask here that holds a subtask at Google, and ends with the exit status 1, so that no store holds two levels of subtasks and no push is sent that Google refuses"
