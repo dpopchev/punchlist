@@ -1,0 +1,17 @@
+id = "B-0054"
+state = "backlog"
+title = "The view of punch does not overwrite what another punch saved since the view read the store"
+description = "The runs are kept under gtasks.scratch, kept, S-0066-by-task, probes. Seen by the drafter opus-s0066 on 2026-12-31 on main at c8efa40 with the draft of S-0066 applied; by reading, the code is older than that draft, and plain main was not run: the draft of this item runs it there first. What the user sees then is a choice of the developer, shown with the draft. Left out: the pull, which is another Bug, and a lock on the store file."
+about = [
+    "view",
+    "store",
+]
+complexity = "medium"
+created = 2026-12-31 14:28:43+00:00
+filed_during = "S-0066"
+
+[criterion]
+observed = "after another punch marked a task done, the next change made in a view opened before it writes the whole store of that view, and the task done by the other punch is open again, with no line that says so"
+expected = "the change the other punch saved is still in the store after the next change made in the view, or the view stores nothing and says in one line that the store was changed meanwhile"
+steps = "In a clone after make sync, with an invented store of two open tasks: open punch in one terminal; in a second punch over the same store mark the second task done and quit; in the first press l then x on the first task; read the store"
+seen_on = "c8efa40"
