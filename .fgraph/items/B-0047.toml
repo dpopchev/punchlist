@@ -1,5 +1,5 @@
 id = "B-0047"
-state = "backlog"
+state = "removed"
 title = "A task whose only subtask was deleted here is pushed as a subtask of another task"
 description = "Another cause than the order after a stop: a push sends its deletions last, so the move that makes a task a subtask is sent while its own subtask still stands at Google, and the stand-in refuses a task with subtasks as a subtask. The refusal is how the stand-in reads the rule of Google, one level of subtasks; nobody has shown that Google answers so, and the drafter of this item says what the reference of Google says before it builds. If Google refuses as the stand-in does, the push never gets through by running it again and the way out today is to undo one of the two changes. Left out: the order of the other writes of a push."
 about = [
@@ -8,6 +8,9 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-30 17:32:11+00:00
+removed = 2026-12-31 12:08:43+00:00
+reason = "B-0033 is the same fault, filed first, landed at fd61746 and verified there with the state of this item: the subtask deleted, its parent then made a subtask of another task, the push sent in full and no change left. Removed on the word of the developer on 2026-12-31 (drop B-0047), to the proposal of the coordinator."
+superseded_by = "B-0033"
 filed_during = "B-0029"
 
 [criterion]
