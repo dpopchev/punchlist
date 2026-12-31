@@ -15,3 +15,14 @@ observed = "punch pull prints a block \"Orphan (Errands): under a task deleted o
 expected = "punch pull stores the change of Google to the other task, keeps the title given to Orphan here, prints that it kept 1 change made on this machine and ends with the exit status 0"
 steps = "In words, since the state needs the stand-in for Google that the functional tests of the pull hold and no command of the program builds: at the stand-in keep one task list that holds Alpha and a task Orphan whose parent is a task the task list does not list; pull it; give Orphan another title here; give Alpha another title at the stand-in; run punch pull against the stand-in."
 seen_on = "de7d426"
+
+[[knowledge]]
+kind = "finding"
+text = "The observed of B-0035 holds on main at d94c4fe and its two Tasks were filed from the draft of the drafter sonnet-b0035, built and run in a clone on 2026-12-31 and agreed by the coordinator under the standing word to go on with the backlog. The cause: the merge reads every parent it does not hold as deleted, and never asks whether the last pull brought it. 20000 made stores with every parent listed merge as before; the landing gate passed with 5959 tests. For the review of the developer: a task added or moved beside such a task is no conflict either and is pushed with that parent, which Google may refuse; a task changed on both sides and kept with mine still becomes a top-level task; after the side of Google is taken in the view for a task it deleted, a subtask added under it is shown as under a task deleted at Google with the title of that task, and punch status lists the deleted task until the second choice. Whether Google ever lists a task with a parent it does not list is not known. Kept under gtasks.scratch, kept, B-0035-by-task."
+noted = 2026-12-31 17:59:32+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "conflict",
+]
