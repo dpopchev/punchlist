@@ -382,6 +382,24 @@ comes back with its subtasks, a task changed here that Google holds no more is g
 and so are a task added here under a task Google deleted and a task list Google deleted, with its
 tasks.
 
+Google keeps one level of subtasks, so a task made a subtask on one side that holds a subtask on
+the other is a conflict too, shown with each such subtask, also when the two sides changed
+different tasks, as in
+
+```text
+Bravo (Errands): made a subtask on this machine, given a subtask at Google
+  ~ parent     this machine  Alpha
+               Google        (none)
+  + task       Google        Bravo Sub, under Bravo
+```
+
+The side chosen says whether the task is a subtask. Where it is, each subtask under it takes the
+place that side gives it, and a subtask that side does not have becomes a top-level task, after the
+task it was under and its new parent, so nothing added is lost: with `--mine` the block above
+leaves Bravo under Alpha and Bravo Sub at the top level, and with `--theirs` Bravo at the top level
+with Bravo Sub under it. A store that punch 0.1.0 or another earlier version left with two levels
+of subtasks is shown the same way by the next pull.
+
 A task under a task that was a conflict itself can become one once a side is chosen, so the count
 can be higher than that of the pull before; its block is shown too. With no conflict the two options
 change nothing of what a pull does. One of `--mine`, `--theirs` and `--force` is given at a time:
@@ -391,7 +409,8 @@ A conflict is named by the title the last pull brought, a task added since by th
 its task list in brackets, or the words `task list` for a task list itself, and then the way it was
 changed. A row stands for each field that differs, the title, the notes, the due date, the status,
 the parent or the place, and the place reads as below a task or at the top: `~` marks a field that
-differs, `-` a side that deleted and `+` a task one side holds under a task the other side deleted.
+differs, `-` a side that deleted and `+` a task one side holds under a task the other side deleted
+or made a subtask.
 In a task list deleted on one side, each task changed on the other has a row of its own: a task
 changed here is marked as `punch status` marks it, and of a task list deleted here a title Google
 gave a task is marked `+`, the title it had `-`, and a task that keeps its title with another
