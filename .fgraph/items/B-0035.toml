@@ -20,7 +20,7 @@ seen_on = "de7d426"
 
 [[tasks]]
 id = "T-0421"
-state = "started"
+state = "completed"
 title = "Add the functional tests of a change to a task under an unlisted parent"
 description = "The real command runs against the shared stand-in over a pulled store whose second task stands under a parent the task list does not list, that task given another title here. It is pulled with another task retitled at Google, with nothing new at Google and with the same task retitled at Google, and pushed after each. Every test that fails today is marked strict xfail; those that hold today are not marked.\nFiles it changes:\ntests/functional/test_pull_unlisted_parent.py\nRead only: tests/functional/google_standin.py, src/punchlist/task.py, src/punchlist/store.py\nOut of bounds: the stand-in and every line of the program."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_unlisted_parent.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -28,6 +28,8 @@ guard = true
 expected_output = "tests/functional/test_pull_unlisted_parent.py, the functional tests of the expected of the Bug, those that fail today marked strict xfail"
 created = 2026-12-31 17:59:33+00:00
 started = 2026-12-31 18:00:01+00:00
+completed = 2026-12-31 18:01:24+00:00
+commit = "d088ccdb98afc01af24cad169fa53675260bbe26"
 
 [[tasks]]
 id = "T-0422"
