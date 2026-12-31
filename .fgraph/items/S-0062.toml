@@ -31,3 +31,17 @@ about = [
     "detail",
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The link of the selected task is opened by g then x, as vim opens the link under the cursor, with the focus on the tasks or on the detail; x alone still marks a task done, and any other key after g ends it and does nothing. The links of a task are the http and https addresses in its notes, then the links Google gave it, each address once. A task with several links shows them all numbered under the name of the links in its detail, and a number typed before g chooses one, the first being opened with no number. The browser is started in a process of its own with no stream of the terminal, so that it writes nothing over the view; the cost, taken knowingly, is that a browser that needs the terminal cannot be used. An address is handed over only when it is http or https. Why: each lean fits the code as it stands, shown by the draft built and run in a clone on 2026-12-30 with a stand-in opener and no browser opened. Not taken: a single free letter; the links of Google alone; a row that asks which link; a plain call of the browser from the process of the view. Not shown by any run: that a page opens on the machine of the developer, Linux under Windows, where the variable BROWSER names a program of his that reports success whatever happened; his first try settles it. Decided by the developer on 2026-12-31 with the word go, to the options the coordinator showed."
+noted = 2026-12-31 06:33:57+00:00
+side = "project"
+about = [
+    "view",
+    "detail",
+    "task",
+]
+supersedes = [
+    "S-0062#1",
+]
