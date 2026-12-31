@@ -14,6 +14,11 @@ agent = "sonnet-b0033"
 commit = "fd61746"
 filed_during = "S-0051"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0033 on 2026-12-31 in a clone pinned at fd61746 after make sync, with the real command against the stand-in for Google, its three addresses printed and on 127.0.0.1, and an invented token and client. The steps of the Bug: punch push printed \"Sent 2 changes to Google.\", exit 0, its writes being the delete of Bravo Sub and then the move of Bravo under Alpha; the second push and punch status printed \"No change since the last pull.\" The same steps at the parent commit 85f3951 stopped twice with \"HTTP 400: Not Moved\", exit 1, no delete sent. Of the eleven other cases of the script, nine were sent in full with exit 0 and left no change; the two of B-0049, two moves with no deletion, stop as before and are that Bug's. The 24 tests of the plan and of the criterion passed. Read whole by the coordinator: the kept output of the item at both commits and of the eleven cases. Limit: the changes were made through the functions of the store, not by keys in the view; nothing ran against Google itself, and the refusal of the old order is the stand-in's own answer (B-0033#1). The whole suite was not run again, the landing gate having run it at the merge."
+on = 2026-12-31 08:15:13+00:00
+
 [criterion]
 observed = "punch push prints \"Push stopped: 0 changes sent, 2 not sent, the first of them ~ Bravo (Errands): HTTP 400: Not Moved. Run punch push again to send the rest.\" and ends with the exit status 1; the next punch push prints the same and ends the same"
 expected = "punch push sends both changes, the deletion of the subtask and the move of its parent, in an order Google takes, prints that it sent 2 changes and ends with the exit status 0, and punch status then prints \"No change since the last pull.\""
