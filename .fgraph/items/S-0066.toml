@@ -44,3 +44,15 @@ about = [
 supersedes = [
     "S-0066#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The pull from the view is drafted in five Tasks, not filed, waiting for the choices of the developer. The drafter opus-s0066 built it test first in a clone on 2026-12-31; its full gate passed with 5941 tests on main with S-0065 and without B-0034, and after a rebase on ac2aa91 the 632 tests both touch passed; a first run of the gate failed twice under load on the wait of the piped helper, since raised for that file. Drafted: the pull runs in a thread of its own; meanwhile moving goes on; q leaves at once. The choice that needs his word: a key that changes the store during a pull is refused with a row, where S-0066#2 says it waits. The leans beside it: c refused during a pull; u does nothing after a pull that stored; a store that cannot be read is left alone; a store another punch changed meanwhile is kept and the pull asked again; g on the task lists waits for a second key; the rows are shortened to fit where the line of the command is longer. Limits: real Google not asked, the milliseconds between the second read and the save not closed. Kept under gtasks.scratch, kept, S-0066-by-task: five patches, frames, probes, gate logs."
+noted = 2026-12-31 14:28:46+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "pull",
+    "store",
+]
