@@ -30,3 +30,17 @@ about = [
     "pull",
     "push",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The view pulls by g then p and pushes by g then P, both listed in the panel of the keys; p and P alone stay unbound, kept for a paste as in vim. A push always lists its changes and asks first, y sending them and any other key sending nothing. While Google answers, the row says so and moving goes on, while a key that changes the store waits until the answer is in. The rules are those of the commands. Why: the developer keeps p and P for paste, and a slip of a key must not reach the real account (R-0004). Not taken: p and P alone, which the coordinator proposed; a menu that lists the actions; a push with no question; a view that waits whole. Decided by the developer on 2026-12-31 with the words go, then go with gp and gP as p/P is for paste, to the options the coordinator showed."
+noted = 2026-12-31 13:19:43+00:00
+side = "project"
+about = [
+    "view",
+    "pull",
+    "push",
+]
+supersedes = [
+    "S-0066#1",
+]
