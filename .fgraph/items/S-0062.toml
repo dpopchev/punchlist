@@ -14,6 +14,11 @@ completed = 2026-12-31 07:39:59+00:00
 agent = "sonnet-s0062"
 commit = "2a3a800"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0062 on 2026-12-31 in a clone pinned at 2a3a800 after make sync, with the real command in tmux on its own socket at 80 by 24 over an invented store, the variable BROWSER naming a script of the run that records its argument and exits 0, shown before the first run to be the only browser the standard module would try, and no display set; no real browser started. Invariant 1, a web address in the notes, focus on the tasks and again on the detail: the row said \"Opened https://example.invalid/notes\" and the script recorded that address once. Invariant 2, a link of Google: \"Opened https://example.invalid/mail\", recorded once. Invariant 3, a task with no link: \"The task has no link.\", nothing recorded. Invariant 4, a file address of Google: \"Not opened, not http or https: file:///invented/file\", nothing recorded. Also: 2 then g x on a task with three links recorded the second address and said so; x alone marked the task done, one status changed in the store; g then j did nothing. The checksum of the store was the same before and after every g x, punch ended with q and the status 0, no Traceback. Read by the coordinator: the kept file of the recorded addresses with the checksums, and the kept safety lines; the frames are as the runner reported them. Three first attempts were inconclusive by a fault of the harness, which read the row about three seconds after the x, and each was run once more waiting for the row. What that showed, outside the criterion and filed as a Bug: the handover is slow and the view answers no key meanwhile, the process that starts the browser taking 8943 and 9304 ms in two timed runs with a script that exits at once. Limit: that a page opens in the browser of the developer is shown by no run, and the case of no browser taking the address was not run with the real command."
+on = 2026-12-31 07:47:50+00:00
+
 [criterion]
 given = "a store with a task whose notes hold a web address, a task Google gave a link, and a task with neither"
 when = "punch runs and the key of the link is pressed with the focus on the tasks or on the detail"
