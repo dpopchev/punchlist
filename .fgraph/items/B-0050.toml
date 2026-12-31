@@ -15,6 +15,11 @@ commit = "0db2993"
 filed_during = "S-0062"
 amends = "S-0062"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0050 on 2026-12-31 in a clone pinned at 0db2993, on Linux under Windows with the folders of Windows on the search path, no display, BROWSER naming a recording script, a load of 8 to 10 beside it. In the real view at 80 by 24 the row said Opened and the address 0.022, 0.041 and 0.007 s after the x; j pressed at once was drawn at 0.054 s; q pressed at once ended punch in 0.25 to 0.28 s with the status 0; with a browser script that runs 20 s punch ended 0.37 s after the x while the script went on to its end. Each run recorded the address exactly once and the store kept its checksum. The command of the module took 0.16 to 0.25 s with the exit status 0. At the parent c7a42cf the same command took 1.96 to 3.67 s and the row came after 2.1 s. Read whole by the coordinator: the kept output of the view at both commits. Limit: no run shows a page opening in a browser of the developer, nor anything on macOS."
+on = 2026-12-31 12:33:31+00:00
+
 [criterion]
 observed = "the process that hands the address to the browser takes 8943 ms and 9304 ms in two runs and ends with the exit status 0, with a browser program that exits at once; in the view the row under the columns names the address only after that time, and a key pressed meanwhile, q included, is not answered until then"
 expected = "the row under the columns says Opened and the address within one second of the x, the view answers the next key at once, and the address is handed to the same program as before with the exit status 0"
