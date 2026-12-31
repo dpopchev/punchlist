@@ -1,0 +1,16 @@
+id = "B-0051"
+state = "backlog"
+title = "punch login --browser opens the browser with no search of the folders of Windows"
+description = "Found by the drafter sonnet-b0050 on 2026-12-31. The link itself is printed at once, so a person who opens it by hand waits for nothing. The opener drafted for B-0050 could serve here once it has landed. Left out: the link key, which is B-0050."
+about = [
+    "login",
+]
+complexity = "low"
+created = 2026-12-31 08:35:58+00:00
+filed_during = "B-0050"
+
+[criterion]
+observed = "by reading, not by a run: the login calls the standard browser module in its own process after it printed the link, so on Linux under Windows the browser opens, and the wait for the answer starts, only after a search that took 1.6 to 5.7 seconds when timed alone"
+expected = "the browser is started at once after the link is printed, and the login waits for the answer from then on"
+steps = "Not written as a recipe, since a login run opens a consent page: in the source, follow the option for the browser from the entry point to the login and see that it calls the open function of the standard browser module; then time the function register_standard_browsers of that module alone, with the folders of Windows on the search path and without them."
+seen_on = "7b0fe21"
