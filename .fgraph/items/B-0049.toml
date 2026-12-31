@@ -33,12 +33,13 @@ commit = "1532a06c5cd68a3af95643c53fab6b58974fe723"
 
 [[tasks]]
 id = "T-0416"
-state = "backlog"
+state = "started"
 title = "Keep the tasks above a task sent ahead of them above it"
 description = "When Google answers a move or a task made, the tasks still to send that stand right above that task under the same parent, and would now sort at or after the position answered, take positions before it, after the sibling above them. It mirrors what is done for the tasks that follow. A push stopped there then draws and sends the order the user put. No line the command prints changes, and the sentences of the docstrings of the two changes of the store say what they now do.\nFiles it changes:\nsrc/punchlist/store.py\ntests/store/test_moved_task_predecessors.py\nRead only: src/punchlist/push.py, src/punchlist/task.py, tests/store/test_moved_task_followers.py\nOut of bounds: the order of the requests of a push, which is the next Task, and the answer to a change of title, notes, date or status."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/store/test_moved_task_predecessors.py tests/store/test_moved_task_followers.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/store.py, the positions given to the unsent tasks that stand above a task Google moved or made"
 created = 2026-12-31 14:57:36+00:00
+started = 2026-12-31 15:02:03+00:00
 
 [[tasks]]
 id = "T-0417"
