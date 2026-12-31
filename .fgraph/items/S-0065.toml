@@ -17,6 +17,11 @@ depends_on = [
     "S-0062",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-s0065 on 2026-12-31 in a clone pinned at 316c319, the real command at 80 by 24 in tmux on its own socket with its clipboard off, the pane read for the escape sequence, an invented store. First invariant: g then y on a link of 306 characters, with the focus on the tasks and then on the detail, sent one sequence each that decodes to the whole address, the row reading Asked the terminal to copy and the address cut at its end; the store kept its checksum and no browser and no clipboard program was started. Second: g then y sent the first of two links, 2 g y the second. Third: The task has no link; The task has 2 links, no link 3; Not copied, not http or https: file:///invented/file, each with no sequence sent; y alone sent none. No row said Copied, no traceback, exit status 0. The panel of the keys lists g then y under the tasks and under the detail. Read whole by the coordinator: the kept output of the three runs. Run 3 was rerun once for a fault of the harness, which scrolled the panel by a key it does not take. Limit: no real clipboard was written, so that a terminal of the developer takes the request is not shown."
+on = 2026-12-31 13:45:13+00:00
+
 [criterion]
 given = "a store with a task whose notes hold a web address, a task with several links, and a task with no link"
 when = "punch runs and the key of the copy is pressed with the focus on the tasks or on the detail"
