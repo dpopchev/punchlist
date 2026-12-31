@@ -817,6 +817,63 @@ def _positions_after_sent(
     return placed
 
 
+def _positions_before_sent(
+    tasks: Sequence[Task], local_id: str, sent: Task, base: Sequence[BaseTask]
+) -> dict[str, str]:
+    """The new position of each task added or moved here that stands right above the task
+    `local_id` among its siblings and would sort at or after the position Google answered, by the
+    id of the task; none where no position fits.
+
+    A push sends a task before one that stands above it where the two wait for each other. Each of
+    those, the run of tasks to place just above it, takes a position made by `position_between`
+    after the one above it in the run, the first after the sibling above the run, None for no bound
+    when the run starts the siblings, and before that of `sent`. No position is given for an answer
+    under another parent than the task had.
+    """
+    local = next(task for task in tasks if task.id == local_id)
+    if sent.parent != local.parent:
+        return {}
+    before = sorted(
+        (
+            task
+            for task in tasks
+            if task.parent == local.parent
+            and task.id != local_id
+            and (task.position, task.id) < (local.position, local.id)
+        ),
+        key=lambda task: (task.position, task.id),
+        reverse=True,
+    )
+    entries = {entry.id: entry for entry in base}
+    run = list(
+        takewhile(
+            lambda task: (
+                task.position >= sent.position and _is_to_place(task, entries.get(task.id))
+            ),
+            before,
+        )
+    )
+    lower = before[len(run)].position if len(run) < len(before) else None
+    placed: dict[str, str] = {}
+    for task in reversed(run):
+        position = position_between(lower, sent.position)
+        if position is None:
+            return {}
+        placed[task.id] = lower = position
+    return placed
+
+
+def _positions_around_sent(
+    tasks: Sequence[Task], local_id: str, sent: Task, base: Sequence[BaseTask]
+) -> dict[str, str]:
+    """The new positions that keep the tasks still to send above and below the task `local_id`
+    on their side of the position Google answered for it."""
+    return {
+        **_positions_before_sent(tasks, local_id, sent, base),
+        **_positions_after_sent(tasks, local_id, sent, base),
+    }
+
+
 def with_inserted_task(store: Store, list_id: str, local_id: str, made: Task) -> Store:
     """The store with the task Google made for a task added here in the place of that task.
 
@@ -826,11 +883,12 @@ def with_inserted_task(store: Store, list_id: str, local_id: str, made: Task) ->
     base; every task that named `local_id` as its parent names the id of `made`, so a subtask added
     under it is then sent under the parent Google made. The tasks added or moved here that follow
     it among its siblings, one after the other, and would sort before it take positions after that
-    of `made` and before that of the next sibling (`_positions_after_sent`), so a push that stops
-    here is drawn and run again in the order the tasks were put. Every other task, entry and task
-    list stays as it was. A task list that is not there or holds no base, a task it does not hold,
-    a task with an entry, and an answer whose id is that of another task of the list give the store
-    as it is, the very same object.
+    of `made` and before that of the next sibling (`_positions_after_sent`), and those still to
+    send above it that would sort after it take positions before that of `made`
+    (`_positions_before_sent`), so a push that stops here is drawn and run again in the order the
+    tasks were put. Every other task, entry and task list stays as it was. A task list that is not
+    there or holds no base, a task it does not hold, a task with an entry, and an answer whose id
+    is that of another task of the list give the store as it is, the very same object.
     """
     index = next((i for i, s in enumerate(store.lists) if s.task_list.id == list_id), None)
     if index is None:
@@ -841,7 +899,7 @@ def with_inserted_task(store: Store, list_id: str, local_id: str, made: Task) ->
         return store
     if made.id != local_id and made.id in ids:
         return store
-    placed = _positions_after_sent(stored.tasks, local_id, made, stored.base)
+    placed = _positions_around_sent(stored.tasks, local_id, made, stored.base)
     tasks = tuple(
         made
         if task.id == local_id
@@ -865,10 +923,11 @@ def with_moved_task(store: Store, list_id: str, moved: Task) -> Store:
     a patch not yet sent may hold, stay as they are in the task and in its entry. The tasks added
     or moved here that follow it among its siblings, one after the other, and would sort before it
     take positions after that of `moved` and before that of the next sibling
-    (`_positions_after_sent`), so a push that stops here is drawn and run again in the order the
-    tasks were put. Every other task, entry and task list stays as it was. A task list that is not
-    there or holds no base, a task the list does not hold and a task with no entry give the store
-    as it is, the very same object.
+    (`_positions_after_sent`), and those still to send above it that would sort after it take
+    positions before that of `moved` (`_positions_before_sent`), so a push that stops here is
+    drawn and run again in the order the tasks were put. Every other task, entry and task list
+    stays as it was. A task list that is not there or holds no base, a task the list does not hold
+    and a task with no entry give the store as it is, the very same object.
     """
     index = next((i for i, s in enumerate(store.lists) if s.task_list.id == list_id), None)
     if index is None:
@@ -880,7 +939,7 @@ def with_moved_task(store: Store, list_id: str, moved: Task) -> Store:
         return store
     if moved.id not in {task.id for task in stored.tasks}:
         return store
-    placed = _positions_after_sent(stored.tasks, moved.id, moved, stored.base)
+    placed = _positions_around_sent(stored.tasks, moved.id, moved, stored.base)
     changed = replace(
         stored,
         tasks=tuple(

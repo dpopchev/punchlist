@@ -5,7 +5,8 @@ A push is refused, with nothing sent, while Google holds a change the last pull 
 git refuses a push that is no fast-forward. Its plan is a reading of the store against its base,
 with no effect: task list by task list, it makes at Google each task list made here or sends the
 title of each task list renamed here, then makes each task added here, moves each task moved here
-or made a subtask or a top-level task again, sends the title, the notes, the due date and the
+or made a subtask or a top-level task again, a subtask leaving its task before the move that makes
+that task a subtask, sends the title, the notes, the due date and the
 status of each task changed here, and deletes each task deleted here, save that a subtask deleted
 here is deleted right before the move that makes its task a subtask, so that the task holds no
 subtask when it is made one; last it deletes each task list deleted here, one request at a time.
@@ -273,9 +274,7 @@ def _placements(
     gives, in the order they must be sent, and the moves Google refuses.
 
     A task goes after the task it names as its parent, so the tasks come by how many tasks stand
-    above them, and in each level by position, so each follows the sibling it names as previous,
-    whether that sibling is held in place, added or moved: a task is placed once the tasks before it
-    are.
+    above them, and in each level by position, save where `_in_sending_order` puts a move off.
     """
     held = {task.id: task for task in stored.tasks}
     moved, refused = _moved(stored, entries)
@@ -283,13 +282,46 @@ def _placements(
     placed.sort(key=lambda task: (_depth(task, held), task.position, task.id))
     list_id, list_title = stored.task_list.id, stored.task_list.title
     return [
-        InsertTask(list_id, list_title, task, _previous_sibling(task, stored.tasks))
+        InsertTask(list_id, list_title, task, previous)
         if task.id not in entries
-        else MoveTask(
-            list_id, list_title, task, entries[task.id], _previous_sibling(task, stored.tasks)
-        )
-        for task in placed
+        else MoveTask(list_id, list_title, task, entries[task.id], previous)
+        for task, previous in _in_sending_order(placed, stored.tasks, entries)
     ], refused
+
+
+def _in_sending_order(
+    placed: Sequence[Task], tasks: Sequence[Task], entries: Mapping[str, BaseTask]
+) -> list[tuple[Task, str | None]]:
+    """The tasks to insert or move in the order to send them, each with the id of the sibling it
+    is sent after; `placed` holds them by level and position, `tasks` the whole task list.
+
+    A move that makes a task a subtask waits for the moves of the subtasks Google holds under it,
+    and each task waits for the sibling it follows here, so it comes as `placed` gives it wherever
+    that order is one Google takes. Two tasks can wait for each other, as a task and its subtask
+    made subtasks of one task, the task above: then the first that holds no subtask to wait for is
+    sent after the nearest sibling above it that Google holds there by then, or first, and the
+    siblings between come in before it when they are sent.
+    """
+    waiting = {task.id: task for task in placed}
+    followed = {task.id: _previous_sibling(task, tasks) for task in placed}
+    left: dict[str, list[str]] = {}
+    for task in placed:
+        entry = entries.get(task.id)
+        if entry is not None and entry.parent is not None and entry.parent != task.parent:
+            left.setdefault(entry.parent, []).append(task.id)
+    ordered: list[tuple[Task, str | None]] = []
+    while waiting:
+        # Google keeps one level, so a subtask that leaves holds none and one task is always free.
+        free = [
+            task
+            for task in waiting.values()
+            if task.parent is None or not any(each in waiting for each in left.get(task.id, ()))
+        ]
+        task = next((each for each in free if followed[each.id] not in waiting), free[0])
+        there = [each for each in tasks if each.id not in waiting]
+        ordered.append((task, _previous_sibling(task, there)))
+        del waiting[task.id]
+    return ordered
 
 
 def _subtasks_first(entry: BaseTask, below: dict[str | None, list[BaseTask]]) -> list[BaseTask]:
