@@ -56,3 +56,17 @@ about = [
     "pull",
     "store",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The view pulls by g then l and pushes by g then p, both listed in the panel of the keys; p and P alone stay unbound, kept for a paste as in vim, and g then P is bound to nothing. A push always lists its changes and asks first, y sending them and any other key sending nothing. While Google answers, the row says so and moving goes on, while a key that changes the store is refused with a row that says a pull is running. The rules are those of the commands. Why: the two keys are those of the git shortcuts of oh-my-zsh; they no longer differ by Shift alone; the refusal is the way that is drafted and tested. Not taken: g then p for the pull with g then P for the push, decided on 2026-12-31; p and P alone; a menu; a key kept until the pull is done. Decided by the developer on 2027-01-01: the keys with the words lets go with gl and gp, to the options the coordinator showed; the refusal as the recommended way, which the coordinator said it took from his yes and he did not change."
+noted = 2027-01-01 10:11:23+00:00
+side = "project"
+about = [
+    "view",
+    "pull",
+    "push",
+]
+supersedes = [
+    "S-0066#2",
+]
