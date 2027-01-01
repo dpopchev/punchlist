@@ -239,6 +239,34 @@ class TestATaskAddedAtGoogleUnderAParentDeletedHere:
         )
 
 
+class TestATaskChangedHereUnderAParentTheBaseDoesNotHold:
+    """A subtask Google lists under a parent it does not list: no task was deleted."""
+
+    _THERE = (_task("a", "10"), _task("o", "20", "p"))
+    _ORPHANS = based_tasks(_THERE)
+    _HERE = _with(_THERE, "o", title="o here")
+
+    def test_it_is_no_conflict(self) -> None:
+        assert merged_tasks(self._HERE, self._ORPHANS, self._THERE).conflicts == ()
+
+    def test_it_is_kept_under_that_parent(self) -> None:
+        merged = merged_tasks(self._HERE, self._ORPHANS, self._THERE)
+        assert merged.tasks == self._HERE
+
+    def test_a_task_added_beside_it_is_no_conflict(self) -> None:
+        here = (*self._THERE, _task("local-g", "30", "p"))
+        assert merged_tasks(here, self._ORPHANS, self._THERE).conflicts == ()
+
+
+class TestATaskChangedHereUnderAParentDeletedOnBothSides:
+    def test_it_is_a_conflict(self) -> None:
+        here = (*_PULLED[:2], replace(_PULLED[3], title="c1 here"))
+        there = _without(_PULLED, "c")
+        assert _merged(here, there).conflicts == (
+            TaskConflict(Conflict.PARENT_DELETED, "c1 here", "c1"),
+        )
+
+
 class TestASubtaskAddedHereUnderATaskChangedOnBothSides:
     def test_the_task_is_the_one_conflict(self) -> None:
         here = (*_with(_PULLED, "a", title="Alpha here"), _task("local-g", "10", "a"))

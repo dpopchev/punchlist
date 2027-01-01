@@ -895,14 +895,15 @@ def merged_tasks(
     position -- Google's is taken with its entry, so it is no change left (S-0050#1), and a task
     deleted on both sides is gone with its entry. Every other task changed on both sides is a
     conflict: changed here and at Google, changed here and deleted at Google, deleted here and
-    changed at Google; and so is a task that would stand under a parent the merge does not hold,
-    where the task is kept from here or its parent was deleted here, its parent not a conflict
-    itself. A task Google alone lists under a parent Google deleted is none. A task that would be
-    a subtask and hold a subtask is a conflict too, where it or one of those below it is kept from
-    here, Google keeping one level of subtasks. The tasks keep the order they are held in, so the
-    changes they hold come in the same order; a task taken is Google's whole, its hidden flag, its
-    times and its links included. The conflicts come in the order of the tasks held, then of the
-    base, then those of a parent deleted, then those of two levels.
+    changed at Google; and so is a task that would stand under a parent of the base the merge does
+    not hold, where the task is kept from here or its parent was deleted here, its parent not a
+    conflict itself. A parent the base does not hold, one Google did not list, is not one deleted.
+    A task Google alone lists under a parent Google deleted is none. A task that would be a subtask
+    and hold a subtask is a conflict too, where it or one of those below it is kept from here,
+    Google keeping one level of subtasks. The tasks keep the order they are held in, so the changes
+    they hold come in the same order; a task taken is Google's whole, its hidden flag, its times
+    and its links included. The conflicts come in the order of the tasks held, then of the base,
+    then those of a parent deleted, then those of two levels.
     """
     held = list(tasks)
     there = {task.id: task for task in listed}
@@ -947,7 +948,7 @@ def merged_tasks(
     conflicts.extend(
         TaskConflict(Conflict.PARENT_DELETED, task.title, task.id)
         for task in merged
-        if task.parent is not None
+        if task.parent in entries
         and task.parent not in present
         and task.parent not in clashing
         and (task.id in here or task.parent in gone_here)

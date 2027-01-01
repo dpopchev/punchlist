@@ -83,7 +83,8 @@ def _task_kept(stored: StoredList, now: StoredList, task_id: str) -> StoredList:
 
 def _task_taken(stored: StoredList, now: StoredList, task_id: str) -> StoredList:
     """The task list with the version of Google of one task: the task with its entry as Google holds
-    it, neither where Google deleted it, so it is no change made here.
+    it, neither where Google deleted it, so it is no change made here. The entry of a task Google
+    deleted stays while a task held names it as its parent, until the merge drops it.
 
     Where the task or its parent was deleted here, that deletion is undone: the task deleted here
     and each task below it at Google that is not held here lose their entries, so the merge takes
@@ -95,6 +96,9 @@ def _task_taken(stored: StoredList, now: StoredList, task_id: str) -> StoredList
     google = there.get(task_id)
     if google is None:
         tasks = tuple(task for task in stored.tasks if task.id != task_id)
+        if any(task.parent == task_id for task in tasks):
+            # The entry says to the merge that this parent is deleted and not one never listed.
+            return replace(stored, tasks=tasks, base=base)
         return replace(stored, tasks=tasks, base=_without_entries(base, (task_id,)))
     if task_id in here:
         base = _with_entry(base, google)

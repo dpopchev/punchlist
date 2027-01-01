@@ -72,6 +72,15 @@ def test_a_task_list_renamed_on_both_sides_has_a_row_for_each_side() -> None:
     )
 
 
+def test_a_deleted_parent_the_store_holds_no_more_is_named_by_its_entry() -> None:
+    new = replace(_ALPHA, id="local-new", title="New", parent="a")
+    here = Store((replace(_PULLED.lists[0], tasks=(new,)),))
+    assert _block(here, _google()).rows == (
+        ConflictRow("  + task       this machine  ", "New, under Alpha"),
+        ConflictRow("  - parent     Google        ", "deleted: Alpha"),
+    )
+
+
 def test_a_task_list_deleted_here_has_a_row_that_says_so() -> None:
     there = _google(replace(_ALPHA, title="Alpha at Google"))
     assert _block(with_removed_list(_PULLED, 0), there).rows == (

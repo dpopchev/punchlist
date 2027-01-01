@@ -209,13 +209,31 @@ class TestATaskChangedHereUnderAParentNeitherSideHolds:
     )
     _THERE = _google((replace(_A, title="A there"), _LOST))
 
+    @pytest.mark.parametrize("side", Side)
+    def test_it_is_no_conflict_to_settle(self, side: Side) -> None:
+        assert settled_store(self._HERE, self._THERE, side).conflicts == ()
+
+    @pytest.mark.parametrize("side", Side)
+    def test_the_change_made_here_stays_whatever_the_side(self, side: Side) -> None:
+        settled = settled_store(self._HERE, self._THERE, side)
+        assert settled.store.lists[0].tasks[1] == replace(self._LOST, title="o here")
+
+
+class TestATaskChangedOnBothSidesUnderAParentNeitherSideHolds:
+    _LOST = _task("o", "30", "nowhere")
+    _BASE = pulled_store(Store(), _google((_A, _LOST)))
+    _HERE = replace(
+        _BASE, lists=(replace(_BASE.lists[0], tasks=(_A, replace(_LOST, title="o here"))),)
+    )
+    _THERE = _google((_A, replace(_LOST, title="o there")))
+
     def test_kept_it_becomes_a_top_level_task(self) -> None:
         settled = settled_store(self._HERE, self._THERE, Side.HERE)
         assert settled.store.lists[0].tasks[1] == replace(self._LOST, title="o here", parent=None)
 
     def test_the_version_of_google_is_taken_as_google_holds_it(self) -> None:
         settled = settled_store(self._HERE, self._THERE, Side.GOOGLE)
-        assert settled.store.lists[0].tasks[1] == self._LOST
+        assert settled.store.lists[0].tasks[1] == replace(self._LOST, title="o there")
 
 
 class TestATaskListRenamedOnBothSidesWithATaskChangedOnBothSides:
