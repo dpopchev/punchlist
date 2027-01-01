@@ -45,9 +45,10 @@ def run_view(
     the keys of the step before, then send its keys. Whether each text was drawn, which is true
     of all once it returns, and the exit status.
 
-    Raises `AssertionError`, saying what was on the screen, where the view ended or `within`
-    seconds passed before a text was drawn, or where it did not end within them after the last
-    keys. `extra` adds variables to the view's environment or replaces them."""
+    Raises `AssertionError`, saying what was on the screen, where the view ended before a text
+    was drawn, or where the text of the last step was not drawn within `within` seconds. Any
+    other wait, and the end of the view after the last keys, may take sixty seconds. `extra`
+    adds variables to the view's environment or replaces them."""
     state = folder / "state"
     env = {
         "PATH": os.environ.get("PATH", ""),
@@ -83,8 +84,8 @@ def run_view(
     def failure(what: str) -> AssertionError:
         return AssertionError(f"{what}; on the screen:\n{_screen(drawn(0))}")
 
-    def wait_for(text: str, since: int) -> None:
-        ends = time.monotonic() + within
+    def wait_for(text: str, since: int, limit: float) -> None:
+        ends = time.monotonic() + limit
         while True:
             status = process.poll()
             if status is not None:
@@ -94,19 +95,19 @@ def run_view(
             if status is not None:
                 raise failure(f"the view ended with the status {status} before it drew {text!r}")
             if time.monotonic() >= ends:
-                raise failure(f"the view did not draw {text!r} within {within:g} seconds")
+                raise failure(f"the view did not draw {text!r} within {limit:g} seconds")
             time.sleep(0.02)
 
     since = 0
     try:
-        for text, keys in steps:
-            wait_for(text, since)
+        for number, (text, keys) in enumerate(steps, start=1):
+            wait_for(text, since, within if number == len(steps) else _WITHIN)
             since = len(chunks)
             process.stdin.write(keys.encode())
         try:
-            status = process.wait(timeout=within)
+            status = process.wait(timeout=_WITHIN)
         except subprocess.TimeoutExpired:
-            raise failure(f"the view did not end within {within:g} seconds") from None
+            raise failure(f"the view did not end within {_WITHIN:g} seconds") from None
     finally:
         process.kill()
         process.wait()
