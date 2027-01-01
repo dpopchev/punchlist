@@ -1,5 +1,5 @@
 id = "U-0052"
-state = "started"
+state = "completed"
 title = "The functional tests that read the view through a pipe pass on a loaded machine"
 description = "Seen by the runner opus-s0052 on 2026-12-30 at 2c9538b, in the run kept beside the checkout: the first make check, at a load of 30 to 48 on 14 cores with two drafters of the session running beside it, ended 2 failed, 5325 passed in 806s; both failures in the functional tests of the view that shows the conflicts, a test of the name and the way of a conflict and a test of its last row, each for a text not seen in time; the class alone then gave 16 passed and the one rerun of make check 5327 passed at a load of 12 to 36. The cause as the runner read it, a theory: the helper that runs the view through a pipe gives up after 20 seconds with nothing drawn, or after 2 seconds of quiet once a first part is drawn, and the setup of such a test took up to 72 seconds in the failing run. Its drafter first shows the failure by a run under load. No behavior of the command is known to be wrong. A sibling of U-0051, the warning of an interrupt in the log of the tests, which may share the cause. Left out: the speed of the suite, which U-0044 and U-0045 hold, and the helper of the app tests."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-29 23:08:07+00:00
 started = 2026-12-31 17:07:36+00:00
+completed = 2027-01-01 14:23:29+00:00
 agent = "sonnet-u0052"
+commit = "a3c5290"
 filed_during = "S-0052"
 
 [criterion]
