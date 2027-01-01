@@ -18,23 +18,29 @@ then = "each of the three runs ends with all checks passed, no test of the view 
 
 [[tasks]]
 id = "T-0419"
-state = "backlog"
+state = "completed"
 title = "Wait for the awaited text in the helper of the piped view"
 description = "The helper that runs the view through a pipe waits for the text a test needs and not for a quiet time. Each wait ends when the text is drawn, when the view has ended, or after one limit of sixty seconds, which also bounds the end of the view after the last keys. A wait that fails raises an assertion error with what was awaited and the rows then on the screen. The limit on the first part and the limit of two quiet seconds are removed. A caller may give a shorter limit. Three new tests hold that a view that ended without the text fails with its status, that a running view that never draws it fails at the limit, and that the failure shows the screen. No assert of an earlier test changes.\nFiles it changes:\ntests/functional/piped_view.py\ntests/functional/test_piped_view.py\nRead only: tests/functional/test_view_shows_conflicts.py, tests/functional/test_view_settles_conflicts.py, tests/functional/test_pull_deleted_list_changed.py, tests/functional/test_pull_nested_conflict.py, tests/functional/test_copy_link.py, tests/functional/test_quick_open.py\nOut of bounds: the program, the number of test workers, every assert of an earlier test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_piped_view.py tests/functional/test_view_shows_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/piped_view.py, the helper whose wait ends when the awaited text is drawn, when the view has ended or after one limit, and then says what was on the screen"
 created = 2026-12-31 17:07:33+00:00
+started = 2026-12-31 17:08:41+00:00
+completed = 2026-12-31 17:16:21+00:00
+commit = "2db7eaf5d4e4aa03ef2b1aaa8e778b3b5ce622b8"
 
 [[tasks]]
 id = "T-0420"
-state = "backlog"
+state = "completed"
 title = "Raise the stop limit of two command tests to a minute"
 description = "Two test files of the command stop the program after fifteen seconds, and a loaded machine needed more, so both use the sixty seconds of the other command tests. A passing test takes no longer. A login that wrongly waits is still stopped and fails its test. No assert changes. The two files of the earlier Task are named for a failure of the gate only.\nFiles it changes:\ntests/cli/test_unreadable_setting_command.py\ntests/cli/test_user_config_command.py\ntests/functional/piped_view.py\ntests/functional/test_piped_view.py\nRead only: tests/cli/test_login_command.py\nOut of bounds: the program and every other limit."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/cli/test_unreadable_setting_command.py tests/cli/test_user_config_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/cli/test_unreadable_setting_command.py, whose command is stopped after sixty seconds as in the other command tests"
 created = 2026-12-31 17:07:35+00:00
+started = 2026-12-31 17:16:24+00:00
+completed = 2026-12-31 17:28:01+00:00
+commit = "200da374ec6dc4d345b10062ba21f3be7ddfb682"
 
 [[knowledge]]
 kind = "finding"
