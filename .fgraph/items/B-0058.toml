@@ -25,3 +25,13 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 guard = true
 expected_output = "tests/functional/piped_view.py, the helper whose short limit bounds only the wait for the text of the last step, every other wait and the end of the view keeping sixty seconds"
 created = 2027-01-01 15:36:21+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task of B-0058 was filed from the draft of the drafter haiku-b0058, built and run in a clone of main at 2da6bef on 2027-01-01 and agreed by the coordinator under the standing word to go on with the backlog. The cause was shown with the start of the view made seven seconds slow in the clone: 1 failed, 2 passed before the change with the message of the observed, 3 passed after it; the landing gate passed with 5944 tests. The test failed a second time on main at 7c1cfa2 in the run of the criterion of B-0035, at a load of 63 to 69. Not shown: a run on a loaded machine with the change, which the criterion of U-0052 gives. Not taken: a larger number in the test. Kept under gtasks.scratch, kept, B-0058-by-task."
+noted = 2027-01-01 15:36:23+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
