@@ -14,6 +14,11 @@ agent = "sonnet-b0035"
 commit = "7c1cfa2"
 filed_during = "S-0051"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-b0035 on 2027-01-01 in a clone pinned at 7c1cfa2, the real punch pull against the stand-in on 127.0.0.1. The steps of the Bug: \"Stored 1 task list and 2 tasks, keeping 1 change made on this machine.\", exit 0, no conflict block, the title given to Orphan here kept, the new title of Alpha stored, no write to the stand-in. The same steps at a3c5290, the commit before, print the false conflict and exit 1. A task deleted here with its parent and retitled at Google is still shown as a conflict, exit 1, the store byte for byte as before. Limits: make check in the same clone ended 1 failed, 5961 passed at a load of 63 to 69, the failed test being that of B-0058, which this item does not touch; a subtask left under a parent deleted on one side was not run here and is held by the tests; Google itself was not asked."
+on = 2027-01-01 15:23:27+00:00
+
 [criterion]
 observed = "punch pull prints a block \"Orphan (Errands): under a task deleted on this machine\" with two rows of the parent that read (none), then the line that counts 1 task or task list changed on both sides, and ends with the exit status 1, though nothing of Orphan changed at Google and no task was deleted here"
 expected = "punch pull stores the change of Google to the other task, keeps the title given to Orphan here, prints that it kept 1 change made on this machine and ends with the exit status 0"
