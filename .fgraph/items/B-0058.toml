@@ -1,5 +1,5 @@
 id = "B-0058"
-state = "backlog"
+state = "started"
 title = "The test of a view that never draws the awaited text passes on a loaded machine"
 description = "Seen on 2027-01-01 in the landing gate of B-0035, merged with main at a3c5290, at a load average of about 50 on 14 cores: 46 endless shell loops that are no part of this session ran beside the gate. The cause, read in the test and its helper by the coordinator: the short limit the test gives for the text never drawn bounds the wait for the first frame too. B-0035 changes neither file. The criterion of U-0052 is not answered until this is mended, since its three runs are made under load. Left out: the speed of the suite, and the other tests that fail under load."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2027-01-01 14:37:59+00:00
+started = 2027-01-01 15:36:32+00:00
+agent = "haiku-b0058"
 filed_during = "U-0052"
 amends = "U-0052"
 
