@@ -239,8 +239,8 @@ each address once. A task with several links has them numbered under `Links:` in
 of the notes too, and a number typed before `g` chooses one: `2gx` opens the second; with no number
 `gx` opens the first. A task with no link, a number past its links, and a link of Google that is
 neither `http` nor `https` open nothing, and the line says which. Nothing is changed or saved, a
-scroll of the detail holds, and as after a first `d`, any other key after `g` ends it and does
-nothing else, so `x` there marks nothing done.
+scroll of the detail holds, and as after a first `d`, any other key after `g`, but the `l` of a
+pull, ends it and does nothing else, so `x` there marks nothing done.
 
 `gx` starts the program the variable `BROWSER` names, with no search for other browsers, and where
 it names none that can be started, `xdg-open` where there is a display, except on macOS; under WSL
@@ -296,7 +296,8 @@ list or a task moved, a task made a subtask or a top-level task again, a task ma
 again, a task added, a title, the notes or the due date edited, a task deleted with its subtasks, a
 task list added or deleted, with its tasks, and a version chosen for a conflict.
 Each press takes back one change, so a second `u` takes back the change before it, as far back as
-the store the view opened with and no further. The store as it was before the change is saved whole
+the store the view opened with, or the last pull from the view that changed the store, and no
+further. The store as it was before the change is saved whole
 and at once, so it holds after `q` and a new run, and the view comes back as it was then, with the
 same focus, the same task list and the same task selected. Nothing is kept after `q`, so a change
 made in an earlier run is not undone, and `u` with no change left does nothing and saves nothing.
@@ -308,9 +309,9 @@ again.
 ## The keys of the view
 
 `?`, with the focus on any column, opens a panel over the view that lists every key of the view with
-what it does, in groups: moving, the task lists, the tasks, the detail, the conflicts, undoing,
-quitting and the keys of the panel itself; the four scroll keys of the detail, `Ctrl+d`, `Ctrl+u`,
-`Ctrl+e` and `Ctrl+y`, have a row each. It stands in front of the view, as the panel of the
+what it does, in groups: moving, the task lists, the tasks, the detail, Google, the conflicts,
+undoing, quitting and the keys of the panel itself; the four scroll keys of the detail, `Ctrl+d`,
+`Ctrl+u`, `Ctrl+e` and `Ctrl+y`, have a row each. It stands in front of the view, as the panel of the
 conflicts does, one of the two at a time, and the columns stay as they were behind it. `?`, `Esc`
 and `q` close it; `q` there closes the panel and does not leave the view.
 `j` and `k` scroll it one row, as far as its first and its last row, for a terminal
@@ -523,12 +524,13 @@ open `c` types its letter; after a first `d`, and while the question of `dd` is 
 nothing. Every conflict a pull can meet is shown there, also those of a task or a task list deleted
 here, for which the columns have no row.
 
-The view reaches no network. What Google lists is kept by the pull in the file `store.google.json`
-beside the store file, and the conflicts are found anew between it and the store: one more is
-counted at once when a task Google changed is changed in the view, and one less when that change is
-taken back. The next pull that meets a conflict writes the file again, and a pull that leaves none,
-or a push that sends, removes it; a push refused and a dry run leave it. The file is read as the
-view opens and the view never removes it, also with the last conflict settled. With no such file,
+The view reaches the network only when `g` then `l` asks for a pull. What Google lists is kept by
+the pull in the file `store.google.json` beside the store file, and the conflicts are found anew
+between it and the store: one more is counted at once when a task Google changed is changed in the
+view, and one less when that change is taken back. The next pull that meets a conflict writes the
+file again, and a pull that leaves none, or a push that sends, removes it; a push refused and a dry
+run leave it. The file is read as the view opens, and settling a conflict in the view never removes
+it, also with the last conflict settled. With no such file,
 one that cannot be read or no conflict left, the line under the columns names the sync alone and
 `c` does nothing.
 
@@ -536,6 +538,35 @@ When the file cannot be written or removed, the pull does the rest as before, ke
 ends with one more line, `The version of Google kept for the view could not be written:` and the
 cause, or `could not be removed:` in its place; a push that cannot remove it sends nothing, says so
 in one line and exits with the status 1.
+
+## Pulling from the view
+
+`g` then `l`, with the focus on any column, pulls from Google as `punch pull` does, by the same
+rules, and the view stays open; `l` alone moves the focus as before. While Google answers, the line
+under the columns says `Google is being read: moving goes on, no change is taken until it answers.`
+The selection, the focus and the scroll move as before, and so do `gx`, `gy` and `?`. A key that
+would change the store, and `c`, does nothing then, and the line says `Not done: Google is being
+read. Press the key again once the pull has ended.`; the key is not kept, so press it again. A
+second `gl` starts no second pull. `q` leaves at once, with the store whole: as it was, or as the
+pull left it where the answer came just before.
+
+Once Google has answered, its changes are drawn, with the same task list and the same task selected
+where they are still there and the detail scrolled as it was; a task that is gone leaves its row to
+the next one. `u` takes back no change made before a pull that changed the store, since the store of
+before would take away what came from Google. The line says how the pull ended:
+
+- `Stored 5 task lists and 9 tasks, keeping 9 changes made on this machine.`, as `punch pull` says;
+- `Nothing new at Google; 9 changes made on this machine are kept.`;
+- `Nothing pulled. 3 conflicts with Google wait: c shows them.`, the store as it was;
+- `No login is stored. Run punch login first.`, or that the login is needed again, with the store as
+  it was; a `punch login` in another terminal is seen by the next `gl`;
+- `Nothing pulled, the store is as it was:` and the cause, when Google does not answer or refuses, or
+  when the store cannot be read or written;
+- `Nothing pulled, 1 change here would be lost: q, then punch pull --force.` for a store never pulled
+  that was changed here, such as the demo, as `punch pull` refuses it. Leave the view first: one left
+  open saves its own store over the one pulled with its next change;
+- `The store was changed by another punch meanwhile, nothing pulled: gl again.`, when another `punch`
+  saved the store while Google answered; its changes are drawn, and the next `gl` keeps them.
 
 ## The status of the changes made here
 
