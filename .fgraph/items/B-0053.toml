@@ -1,5 +1,5 @@
 id = "B-0053"
-state = "backlog"
+state = "started"
 title = "punch pull keeps a change another punch saved while it waited for Google"
 description = "The runs are kept under gtasks.scratch, kept, S-0066-by-task, probes. Seen by the drafter opus-s0066 on 2026-12-31 on main at c8efa40 with the draft of S-0066 applied; by reading, the code is older than that draft, and plain main was not run: the draft of this item runs it there first. The pull from the view, as drafted for S-0066, reads the store again once Google has answered and stores nothing when it differs; the command can use the same step. Left out: a lock on the store file, and the view, which is another Bug."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-31 14:28:42+00:00
+started = 2027-01-02 14:15:35+00:00
+agent = "sonnet-b0053"
 filed_during = "S-0066"
 
 [criterion]
