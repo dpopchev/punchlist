@@ -72,13 +72,15 @@ commit = "d360b1c3bdefdb5a4da7e5c9cb8299dcb6bdc8c7"
 
 [[tasks]]
 id = "T-0427"
-state = "started"
+state = "completed"
 title = "Describe the pull from the view"
 description = "The readme says that g then l pulls from Google in the view, what the row says meanwhile and after, which keys are refused during it, that conflicts open with their key as after the command, and that undo does not go back past a pull that stored. The files of the earlier Tasks are named for a failure of the gate only.\nFiles it changes:\n./README.md\ntests/package/test_readme_pull_in_view.py\ntests/package/test_readme_conflicts_in_view.py\ntests/functional/test_pull_in_view.py\ntests/functional/google_standin.py\ntests/functional/piped_view.py\nsrc/punchlist/pull.py\nsrc/punchlist/sync.py\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\nsrc/punchlist/cli.py\ntests/pull/test_pull_in_view.py\ntests/view_app/test_pull.py\ntests/keys/test_key_help.py\nRead only: tests/package/test_readme_panel_keys.py\nOut of bounds: a step of the demo tour, and the push."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_pull_in_view.py tests/package/test_readme_conflicts_in_view.py tests/package/test_readme_panel_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, the section of the view that says how to pull in it"
 created = 2027-01-01 10:11:55+00:00
 started = 2027-01-02 09:40:18+00:00
+completed = 2027-01-02 11:16:02+00:00
+commit = "f11be76374abf21d29d2581057ad36ab00dc73c1"
 
 [[knowledge]]
 kind = "finding"
