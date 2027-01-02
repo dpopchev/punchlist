@@ -15,3 +15,14 @@ observed = "punch pull prints Stored 1 task list and 3 tasks, keeping 1 change m
 expected = "the change saved meanwhile is still in the store after the pull ends, whether the pull merges it or stores nothing and says why in one line"
 steps = "In a clone after make sync, with invented token, client and store files and a stand-in of Google on 127.0.0.1 that holds its answer back: pull once; change a title in the store; start punch pull; while it waits, mark a task done in a second punch over the same store; let the stand-in answer; read the store"
 seen_on = "c8efa40"
+
+[[knowledge]]
+kind = "finding"
+text = "The two Tasks of B-0053 were filed from the draft of the drafter sonnet-b0053, built and run in a clone of main at d605a03 on 2027-01-02, and agreed by the coordinator under the standing instruction to work the backlog; make check passed there with 6292 tests. The observed holds on plain main with no option and with --force, --mine and --theirs, also where the store was written, deleted or made unreadable meanwhile. The command will store nothing then, print one line and end with the status 1, as the pull from the view does; the refusal under --force too is a choice kept for the review of the developer. Not taken: a merge of the newer store with the older answer of Google, which by reading could take old values back. Limit: a save made between the second read and the write of the store is still lost, with no lock. Patches are kept under gtasks.scratch, kept, B-0053-by-task."
+noted = 2027-01-02 14:15:33+00:00
+mark = "open"
+side = "project"
+about = [
+    "pull",
+    "store",
+]
