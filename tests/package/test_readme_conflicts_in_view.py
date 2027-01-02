@@ -48,8 +48,8 @@ def test_it_says_every_way_of_a_conflict_is_shown() -> None:
 
 def test_it_says_when_the_view_reaches_the_network_and_where_the_reading_is_kept() -> None:
     assert (
-        "The view reaches the network only when `g` then `l` asks for a pull. What Google lists is "
-        "kept by the pull in the file `store.google.json` beside the store file"
+        "or `y` agrees to the push that `g` then `p` asks about. What Google lists is kept by "
+        "the pull in the file `store.google.json` beside the store file"
     ) in _README
 
 

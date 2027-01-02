@@ -29,8 +29,10 @@ _README = " ".join(
         "`Nothing pulled, 1 change here would be lost: q, then punch pull --force.`",
         "`The store was changed by another punch meanwhile, nothing pulled: gl again.`",
         "`u` takes back no change made before a pull that changed the store",
-        "The view reaches the network only when `g` then `l` asks for a pull.",
-        "any other key after `g`, but the `l` of a pull, ends it and does nothing else",
+        "The view reaches the network only when `g` then `l` asks for a pull, or `y` agrees to the "
+        "push that `g` then `p` asks about.",
+        "any other key after `g`, but the `l` of a pull and the `p` of a push, ends it and does "
+        "nothing else",
     ],
 )
 def test_the_readme_says_it(words: str) -> None:
