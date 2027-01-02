@@ -23,7 +23,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0423"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the pull from the view"
 description = "The criterion of the Story as functional tests that run the real view against the shared stand-in for Google and press g then l, those that fail today under a strict mark of an expected failure. The stand-in and the helper of the piped view gain what these tests need: a step whose keys are a callable and the address of the stand-in given to the view. The draft was written before the helper waited for the text alone, so its own quiet limit and the value its test passes are dropped, and its key g then p is g then l.\nFiles it changes:\ntests/functional/test_pull_in_view.py\ntests/functional/google_standin.py\ntests/functional/piped_view.py\nRead only: src/punchlist/cli.py, src/punchlist/pull.py, src/punchlist/store.py\nOut of bounds: any file of the program, and the push."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_in_view.py tests/functional/test_view_shows_conflicts.py tests/functional/test_quick_open.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -31,6 +31,8 @@ guard = true
 expected_output = "tests/functional/test_pull_in_view.py, the criterion of the Story as functional tests, each under a strict mark of an expected failure"
 created = 2027-01-01 10:11:31+00:00
 started = 2027-01-01 16:11:58+00:00
+completed = 2027-01-02 08:26:40+00:00
+commit = "39dcf6f355a047a91456bbd9d94ee638e5a3f446"
 
 [[tasks]]
 id = "T-0424"
