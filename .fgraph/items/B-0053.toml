@@ -25,6 +25,15 @@ check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && e
 expected_output = "src/punchlist/pull.py, the pull of the command that stores nothing over a store changed since it began"
 created = 2027-01-02 14:15:34+00:00
 
+[[tasks]]
+id = "T-0435"
+state = "backlog"
+title = "Say what a pull over a changed store does"
+description = "The part on the pull and the changes made here says that the command reads the store again once Google has answered, that over a store changed, deleted or made unreadable meanwhile it stores nothing, leaves what was kept for the view, prints its one line and ends with the status 1, the options included, and that a save made after that second read, while the pull writes the store, is still written over. A test reads those words. The files of the first Task are named for a failure of the landing gate alone.\nFiles it changes:\n./README.md\ntests/package/test_readme_pull_meanwhile.py\nsrc/punchlist/pull.py\ntests/pull/test_run_meanwhile.py\ntests/functional/test_pull_meanwhile.py\nOut of bounds: what the program does."
+check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_pull_meanwhile.py -q; s=$?; rm -rf \"$D\"; exit $s'"
+expected_output = "./README.md, the part on the pull that says what it does over a store changed meanwhile"
+created = 2027-01-02 14:15:34+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The two Tasks of B-0053 were filed from the draft of the drafter sonnet-b0053, built and run in a clone of main at d605a03 on 2027-01-02, and agreed by the coordinator under the standing instruction to work the backlog; make check passed there with 6292 tests. The observed holds on plain main with no option and with --force, --mine and --theirs, also where the store was written, deleted or made unreadable meanwhile. The command will store nothing then, print one line and end with the status 1, as the pull from the view does; the refusal under --force too is a choice kept for the review of the developer. Not taken: a merge of the newer store with the older answer of Google, which by reading could take old values back. Limit: a save made between the second read and the write of the store is still lost, with no lock. Patches are kept under gtasks.scratch, kept, B-0053-by-task."
