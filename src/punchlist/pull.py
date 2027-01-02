@@ -14,14 +14,14 @@ against is refused before Google is read.
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import assert_never
+from typing import NotRequired, TypedDict, Unpack, assert_never
 from urllib.parse import quote, urlencode
 
 from punchlist.conflict import conflict_lines
 from punchlist.console import Out
 from punchlist.demo import demo_store
 from punchlist.http_json import GetJson, HttpError, PostForm
-from punchlist.reading import KeepReading, reading_not_kept
+from punchlist.reading import KeepReading, load_reading, reading_not_kept, reading_path
 from punchlist.side import Side, settled_store
 from punchlist.store import (
     Store,
@@ -36,10 +36,12 @@ from punchlist.store import (
     save_store,
     unpulled_change_count,
 )
+from punchlist.sync import Synced, unpulled_line
 from punchlist.task import Task, TaskError, task_from_json
 from punchlist.task_list import TaskList, TaskListError, task_list_from_json
 from punchlist.text_file import ReadText
 from punchlist.token import (
+    NO_LOGIN,
     Now,
     RemoveToken,
     WriteToken,
@@ -305,23 +307,168 @@ def pull_outcome(held: Store, read: Store, *, force: bool, side: Side | None = N
     return PullOutcome(settled.store, stored_line(settled.store), 0, shown)
 
 
+# The row of a pull from the view that stored nothing since the store file changed under it.
+_CHANGED_MEANWHILE = "The store was changed by another punch meanwhile, nothing pulled: gl again."
+
+
+# The row of a pull from the view with no usable client file, whose path would fill the row.
+_NO_CLIENT_ROW = "The client file is missing or unusable. Run punch login to make one."
+
+
+def _never_pulled_row(count: int) -> str:
+    """The row of the view for a pull `pull_refusal` refuses, with the count of its line; q comes
+    first in it, since a view left open would save its own store over the one pulled."""
+    changes = _changes(count)
+    return f"Nothing pulled, {changes} here would be lost: q, then punch pull --force."
+
+
+def _unchanged_row(held: Store) -> str:
+    """The row of the view for a pull that found nothing new at Google, with the count of the line
+    of `unchanged_line`."""
+    count = local_change_count(held)
+    verb = "is" if count == 1 else "are"
+    return f"Nothing new at Google; {_changes(count)} made on this machine {verb} kept."
+
+
+class PullEffects(TypedDict):
+    """The paths, the address and the effects of a pull, the same for the command and the view."""
+
+    client_path: Path
+    token_path: Path
+    store_path: Path
+    api_url: str
+    read_text: ReadText
+    post_form: PostForm
+    get_json: GetJson
+    write_token: WriteToken
+    remove_token: RemoveToken
+    write_text: WriteStoreText
+    now: Now
+    keep_reading: NotRequired[KeepReading]
+
+
+@dataclass(frozen=True)
+class _BothSides:
+    """The store held as a pull began and what Google lists."""
+
+    held: Store
+    read: Store
+
+
+@dataclass(frozen=True)
+class _PullEnd:
+    """The end of a pull: the lines the command prints and its exit status, and what the view is
+    told."""
+
+    lines: tuple[str, ...]
+    status: int
+    synced: Synced
+
+
+def _stopped(line: str, row: str) -> _PullEnd:
+    """The end of a pull that stored nothing: the line of the command and the row of the view."""
+    return _PullEnd((line,), 1, Synced(row))
+
+
+def _read_sides(effects: PullEffects, *, force: bool) -> _BothSides | _PullEnd:
+    """Read the login, the store and Google, renewing the token when it has expired, and store
+    nothing; the end of the pull where one of them stops it."""
+    lines: list[str] = []
+    login = read_stored_login(
+        token_path=effects["token_path"],
+        client_path=effects["client_path"],
+        read_text=effects["read_text"],
+        out=lines.append,
+    )
+    if login is None:
+        row = NO_LOGIN if lines == [NO_LOGIN] else _NO_CLIENT_ROW
+        return _PullEnd(tuple(lines), 1, Synced(row))
+    held = _held_store(effects["store_path"], effects["read_text"])
+    refusal = pull_refusal(held, force=force)
+    if refusal is not None:
+        return _stopped(refusal, _never_pulled_row(_never_pulled_changes(held)))
+    token = renewed_token(
+        login,
+        token_path=effects["token_path"],
+        post_form=effects["post_form"],
+        write_token=effects["write_token"],
+        remove_token=effects["remove_token"],
+        now=effects["now"],
+        out=lines.append,
+    )
+    if token is None:
+        return _PullEnd(tuple(lines), 1, Synced(lines[0]))
+    try:
+        read = read_account(
+            api_url=effects["api_url"],
+            access_token=token.access_token,
+            get_json=effects["get_json"],
+        )
+    except HttpError as error:
+        line = f"The task lists and tasks could not be read: {error}. The store is as it was."
+        return _stopped(line, unpulled_line(error))
+    except (TaskListError, TaskError, PageError) as error:
+        line = f"The answer of Google could not be read: {error}. The store is as it was."
+        return _stopped(line, unpulled_line(error))
+    return _BothSides(held, read)
+
+
+def _stored_pull(
+    sides: _BothSides, effects: PullEffects, *, force: bool, side: Side | None
+) -> _PullEnd:
+    """Store what `pull_outcome` gives for the two sides, the reading kept or dropped before."""
+    held, read = sides.held, sides.read
+    outcome = pull_outcome(held, read, force=force, side=side)
+    kept = read if outcome.store is None and outcome.shown else None
+    unkept: tuple[str, ...] = ()
+    try:
+        effects.get("keep_reading", reading_not_kept)(kept)
+    except (OSError, StoreError) as error:
+        unkept = (unkept_line(kept, str(error)),)
+    if outcome.store is not None:
+        try:
+            save_store(effects["store_path"], outcome.store, write_text=effects["write_text"])
+        except (OSError, StoreError) as error:
+            line = f"The store could not be written: {error}. The store is as it was."
+            return _PullEnd((line, *unkept), 1, Synced(unpulled_line(error)))
+        synced = Synced(" ".join((outcome.line, *unkept)), outcome.store)
+    elif kept is not None:
+        synced = Synced("Nothing pulled.", held, kept)
+    else:
+        synced = Synced(" ".join((_unchanged_row(held), *unkept)), held)
+    return _PullEnd((*outcome.shown, outcome.line, *unkept), outcome.status, synced)
+
+
+def pull_in_view(**effects: Unpack[PullEffects]) -> Synced:
+    """Pull the account into the store as `punch pull` does, for the view: its end, no line printed.
+
+    The rules are those of `run` with no option. The row is the line of the command where that fits
+    a terminal 80 columns wide, and a shorter one with the same facts, the first of them first,
+    where it does not. A pull that meets a conflict says only that nothing was pulled: the view
+    adds how many wait, as it counts them. The store is read again once Google has answered: one
+    that cannot be read is left as it is, since the view holds what it was, and one another punch
+    changed meanwhile is given to the view with nothing stored, so no change made there is lost.
+    """
+    sides = _read_sides(effects, force=False)
+    match sides:
+        case _PullEnd(synced=synced):
+            return synced
+        case _BothSides():
+            try:
+                now = load_store(effects["store_path"], read_text=effects["read_text"])
+            except StoreError as error:
+                return Synced(unpulled_line(error))
+            if now != sides.held:
+                beside = reading_path(effects["store_path"])
+                reading = load_reading(beside, read_text=effects["read_text"])
+                return Synced(_CHANGED_MEANWHILE, now, reading)
+            return _stored_pull(sides, effects, force=False, side=None).synced
+        case _:
+            assert_never(sides)
+
+
 def run(
-    *,
-    client_path: Path,
-    token_path: Path,
-    store_path: Path,
-    api_url: str,
-    read_text: ReadText,
-    post_form: PostForm,
-    get_json: GetJson,
-    write_token: WriteToken,
-    remove_token: RemoveToken,
-    write_text: WriteStoreText,
-    now: Now,
-    out: Out,
-    force: bool = False,
-    side: Side | None = None,
-    keep_reading: KeepReading = reading_not_kept,
+    *, out: Out, force: bool = False, side: Side | None = None, **effects: Unpack[PullEffects]
 ) -> int:
     """Pull the account into the store: return the exit status, 0 when stored or when Google holds
     nothing new, 1 otherwise.
@@ -344,50 +491,14 @@ def run(
     one more line says so last and the status is as it was. Nothing of the token or the client
     secret is given to `out`, and nothing of a task but in the lines that show a conflict.
     """
-    login = read_stored_login(
-        token_path=token_path, client_path=client_path, read_text=read_text, out=out
-    )
-    if login is None:
-        return 1
-    held = _held_store(store_path, read_text)
-    refusal = pull_refusal(held, force=force)
-    if refusal is not None:
-        out(refusal)
-        return 1
-    token = renewed_token(
-        login,
-        token_path=token_path,
-        post_form=post_form,
-        write_token=write_token,
-        remove_token=remove_token,
-        now=now,
-        out=out,
-    )
-    if token is None:
-        return 1
-    try:
-        read = read_account(api_url=api_url, access_token=token.access_token, get_json=get_json)
-    except HttpError as error:
-        out(f"The task lists and tasks could not be read: {error}. The store is as it was.")
-        return 1
-    except (TaskListError, TaskError, PageError) as error:
-        out(f"The answer of Google could not be read: {error}. The store is as it was.")
-        return 1
-    outcome = pull_outcome(held, read, force=force, side=side)
-    kept = read if outcome.store is None and outcome.shown else None
-    unkept: tuple[str, ...] = ()
-    try:
-        keep_reading(kept)
-    except (OSError, StoreError) as error:
-        unkept = (unkept_line(kept, str(error)),)
-    if outcome.store is not None:
-        try:
-            save_store(store_path, outcome.store, write_text=write_text)
-        except (OSError, StoreError) as error:
-            out(f"The store could not be written: {error}. The store is as it was.")
-            for line in unkept:
-                out(line)
-            return 1
-    for line in (*outcome.shown, outcome.line, *unkept):
+    sides = _read_sides(effects, force=force)
+    match sides:
+        case _PullEnd():
+            end = sides
+        case _BothSides():
+            end = _stored_pull(sides, effects, force=force, side=side)
+        case _:
+            assert_never(sides)
+    for line in end.lines:
         out(line)
-    return outcome.status
+    return end.status

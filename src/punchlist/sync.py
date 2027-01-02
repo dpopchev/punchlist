@@ -1,7 +1,12 @@
-"""The sync of punchlist -- whether one is set up, and the line the view says about it."""
+"""The sync of punchlist -- whether one is set up, the line the view says about it, and the end of
+one asked for in the view."""
 
+from collections.abc import Callable
+from dataclasses import dataclass
 from enum import Enum
 from typing import assert_never
+
+from punchlist.store import Store
 
 
 class Sync(Enum):
@@ -25,3 +30,30 @@ def sync_line(sync: Sync) -> str:
             return "Sync: Google Tasks."
         case _:
             assert_never(sync)
+
+
+@dataclass(frozen=True)
+class Synced:
+    """The end of a sync asked for in the view: the one line that says it, and the store its file
+    holds then with the reading of Google kept beside it; no store where the view keeps the one it
+    has."""
+
+    line: str
+    store: Store | None = None
+    reading: Store | None = None
+
+
+# Asks Google for a sync, saves what comes of it and gives its end; it takes as long as Google
+# takes to answer, and an error it has no line for is raised.
+RunSync = Callable[[], Synced]
+
+
+def unpulled_line(cause: object) -> str:
+    """The line of a pull that stored nothing for the cause: the two facts first, so the row under
+    the columns, which cuts a line at its end, cuts the cause alone."""
+    return f"Nothing pulled, the store is as it was: {cause}."
+
+
+def no_sync() -> Synced:
+    """The sync where none is given: nothing is asked and nothing changes."""
+    return Synced(sync_line(Sync.LOCAL_ONLY))
