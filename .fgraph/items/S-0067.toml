@@ -63,12 +63,13 @@ commit = "8d08897873f00f2f85a03b04f4257ae9db300ab0"
 
 [[tasks]]
 id = "T-0432"
-state = "backlog"
+state = "started"
 title = "Wire the push of the command into the view"
 description = "The entry point makes the effects of a push once and gives them to the command and to the view, so both follow the same rules. With that the functional tests of the push pass: their marks of an expected failure are removed, and so is the shorter wait of the runner of the view. The test of the pull that p does nothing no longer presses g then p, which now asks about a push. The command prints what it printed; the readme is changed in the last Task.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/functional/test_push_in_view.py\ntests/functional/test_pull_in_view.py\ntests/functional/piped_view.py\nRead only: src/punchlist/push.py, src/punchlist/view_app.py, tests/functional/google_standin.py\nOut of bounds: the options and the lines of every command, and the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_in_view.py tests/functional/test_pull_in_view.py tests/cli/test_push_command.py tests/cli/test_push_wired.py tests/cli/test_view_command.py -x -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, which gives the view the question and the push of the command with the same effects"
 created = 2027-01-02 13:23:51+00:00
+started = 2027-01-02 13:43:10+00:00
 
 [[tasks]]
 id = "T-0433"
