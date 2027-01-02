@@ -39,13 +39,15 @@ commit = "8b327a9efa1e759545ce81a24b1e6c7398ebcaa6"
 
 [[tasks]]
 id = "T-0430"
-state = "started"
+state = "completed"
 title = "Give the push to the view as two callables"
 description = "The run of the push is split into the refusals, the sending and the printing, and two entries for the view are added. The first lists the changes of a store as the status command does, or gives the one line that says why there is nothing to ask, and reaches no network. The second sends the changes of the very store that was shown: it reads Google, reads the store file again, sends nothing where that file holds another store, and gives back the line and the store. An error of the connection ends in a line for the view and not in a traceback. The types of the question and of both callables, with the lines of the keys and of the sending, live in the module of the sync, so the view imports nothing that reaches Google. The module of the pull makes its line of a missing client public. The command prints the same lines with the same status, so no doc changes here; the readme is changed in the last Task.\nFiles it changes:\nsrc/punchlist/push.py\nsrc/punchlist/sync.py\nsrc/punchlist/pull.py\ntests/push/test_push_in_view.py\ntests/sync/test_push_lines.py\nRead only: src/punchlist/store.py, src/punchlist/status.py, src/punchlist/reading.py, src/punchlist/token.py, tests/push/test_run.py\nOut of bounds: the view, the rules of what a push sends and in which order, every line the command prints, and what the command does on an interrupt or a closed connection."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_push_in_view.py tests/sync/test_push_lines.py tests/push tests/sync tests/pull/test_pull_in_view.py tests/cli/test_push_wired.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the question of a push and the push the view can call, which gives back the line to show and the store"
 created = 2027-01-02 13:23:49+00:00
 started = 2027-01-02 13:33:43+00:00
+completed = 2027-01-02 13:38:21+00:00
+commit = "2284b614460b759cedbc80afa22bf411b114fc06"
 
 [[tasks]]
 id = "T-0431"
