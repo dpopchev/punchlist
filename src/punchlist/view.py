@@ -780,6 +780,25 @@ def followed_view(view: View, before: Store, after: Store) -> View:
     return moved
 
 
+def pushed_view(view: View, before: Store, after: Store) -> View:
+    """The view over the store `after` a push left, with what it had selected over `before`.
+
+    A task or a task list made at Google is given another id in the same row, so where the one
+    selected is gone and each task list holds as many tasks as before, the view stays as it is.
+    Else it is followed by the ids (`followed_view`), as where another punch changed the store.
+    """
+    held, task = _stored_list(view, before), _selected_task(view, before)
+    ids = {stored.task_list.id for stored in after.lists}
+    ids |= {each.id for stored in after.lists for each in stored.tasks}
+    renamed = (held is not None and held.task_list.id not in ids) or (
+        task is not None and task.id not in ids
+    )
+    counts = [len(stored.tasks) for stored in before.lists]
+    if renamed and counts == [len(stored.tasks) for stored in after.lists]:
+        return view
+    return followed_view(view, before, after)
+
+
 @dataclass(frozen=True)
 class LinkToOpen:
     """The address of a link that may be handed to a browser."""

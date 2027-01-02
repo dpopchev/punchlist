@@ -240,7 +240,7 @@ of the notes too, and a number typed before `g` chooses one: `2gx` opens the sec
 `gx` opens the first. A task with no link, a number past its links, and a link of Google that is
 neither `http` nor `https` open nothing, and the line says which. Nothing is changed or saved, a
 scroll of the detail holds, and as after a first `d`, any other key after `g`, but the `l` of a
-pull, ends it and does nothing else, so `x` there marks nothing done.
+pull and the `p` of a push, ends it and does nothing else, so `x` there marks nothing done.
 
 `gx` starts the program the variable `BROWSER` names, with no search for other browsers, and where
 it names none that can be started, `xdg-open` where there is a display, except on macOS; under WSL
@@ -296,8 +296,8 @@ list or a task moved, a task made a subtask or a top-level task again, a task ma
 again, a task added, a title, the notes or the due date edited, a task deleted with its subtasks, a
 task list added or deleted, with its tasks, and a version chosen for a conflict.
 Each press takes back one change, so a second `u` takes back the change before it, as far back as
-the store the view opened with, or the last pull from the view that changed the store, and no
-further. The store as it was before the change is saved whole
+the store the view opened with, or the last pull or push from the view that changed the store, and
+no further. The store as it was before the change is saved whole
 and at once, so it holds after `q` and a new run, and the view comes back as it was then, with the
 same focus, the same task list and the same task selected. Nothing is kept after `q`, so a change
 made in an earlier run is not undone, and `u` with no change left does nothing and saves nothing.
@@ -524,15 +524,15 @@ open `c` types its letter; after a first `d`, and while the question of `dd` is 
 nothing. Every conflict a pull can meet is shown there, also those of a task or a task list deleted
 here, for which the columns have no row.
 
-The view reaches the network only when `g` then `l` asks for a pull. What Google lists is kept by
-the pull in the file `store.google.json` beside the store file, and the conflicts are found anew
-between it and the store: one more is counted at once when a task Google changed is changed in the
-view, and one less when that change is taken back. The next pull that meets a conflict writes the
-file again, and a pull that leaves none, or a push that sends, removes it; a push refused and a dry
-run leave it. The file is read as the view opens, and settling a conflict in the view never removes
-it, also with the last conflict settled. With no such file,
-one that cannot be read or no conflict left, the line under the columns names the sync alone and
-`c` does nothing.
+The view reaches the network only when `g` then `l` asks for a pull, or `y` agrees to the push that
+`g` then `p` asks about. What Google lists is kept by the pull in the file `store.google.json` beside
+the store file, and the conflicts are found anew between it and the store: one more is counted at
+once when a task Google changed is changed in the view, and one less when that change is taken back.
+The next pull that meets a conflict writes the file again, and a pull that leaves none, or a push
+that sends, removes it; a push refused and a dry run leave it. The file is read as the view opens,
+and settling a conflict in the view never removes it, also with the last conflict settled. With no
+such file, one that cannot be read or no conflict left, the line under the columns names the sync
+alone and `c` does nothing.
 
 When the file cannot be written or removed, the pull does the rest as before, keeps its status and
 ends with one more line, `The version of Google kept for the view could not be written:` and the
@@ -567,6 +567,64 @@ before would take away what came from Google. The line says how the pull ended:
   open saves its own store over the one pulled with its next change;
 - `The store was changed by another punch meanwhile, nothing pulled: gl again.`, when another `punch`
   saved the store while Google answered; its changes are drawn, and the next `gl` keeps them.
+
+## Pushing from the view
+
+`g` then `p`, with the focus on any column, lists the changes made here since the last pull and asks
+before it sends them to Google as `punch push` does, by the same rules; `p` and `P` alone, and `g`
+then `P`, do nothing. Nothing is asked of Google before the answer:
+
+```text
+╭─ Push to Google ─────────────────────────────────────────────────────────╮
+│ + Delta (Errands)                                                        │
+│ ~ Alpha here (Errands)                                                   │
+│ - Charlie (Errands)                                                      │
+╰─ y sends 3 changes, any other key sends nothing ─────────────────────────╯
+```
+
+The lines are those of `punch status`, a long one going on in the next row. `y` sends the changes
+listed, and any other key, `Esc` and `q` included, closes the list, sends nothing and leaves the view
+as it was; `Ctrl+q` leaves the app there too, with nothing sent. `j` and `k` scroll the list one row,
+`Ctrl+d` and `Ctrl+u` by half its height, and leave it open; the lower edge names `j` and `k` where
+there is more to see. A `y` typed before the lower edge names it is not taken, so nothing is sent
+unseen.
+
+While the changes are sent, the line under the columns says `Sending 3 changes to Google: moving goes
+on, no change is taken meanwhile.` A key that would change the store, and `c`, does nothing then, as
+during a pull, and the line says `Not done: changes are being sent. Press the key again once the push
+has ended.`; a pull and a push never run at the same time. `q`, or `Ctrl+q`, does not cut a push
+in the middle, which could leave a task made at Google that the store does not know, so that a later
+push would make it twice: the line says `Leaving once the changes are sent; a push that stops is said
+here instead.`, and the view leaves once all are sent, or stays and says why where some are not. A
+terminal closed or a process killed meanwhile does cut it.
+
+The line then says how the push ended, and the view goes on with the same selection:
+
+- `Sent 3 changes to Google.`, as `punch push` says: the count of the requests, which can be less than
+  the changes listed, as where two tasks exchanged places;
+- `Push stopped: 1 change sent, 2 not sent, gp again:` and the cause: what was sent is stored as sent,
+  and the next `gp` lists the rest alone;
+- `Push stopped: 2 changes sent, the store not written, gl first:` and the cause, when the store
+  cannot be saved after Google took a change, or `Nothing to send, but the store could not be
+  written:` and the cause, when the changes listed needed no request;
+- `Nothing pushed: Google holds 1 change not yet pulled. Press gl first.`, read from Google after the
+  `y` and right before the sending;
+- `Nothing pushed, the store is as it was:` and the cause, when Google or the store cannot be read;
+- `The login is needed again: Google refused to renew it. Run punch login.`, or that its renewal
+  failed;
+- `Nothing pushed: the default task list of Google cannot be deleted.`;
+- `Nothing pushed. The version of Google kept for the view could not be removed:` and the cause, when
+  the file `store.google.json` stays;
+- `The store was changed by another punch meanwhile, nothing pushed: gp again.`, when the store file
+  no longer holds the changes that were listed; it is drawn as it is now, and the next `gp` lists it.
+
+With nothing to ask, no list opens and the line says why: `No change since the last pull.`, `No login
+is stored. Run punch login first.`, `The client file is missing or unusable. Run punch login to make
+one.`, `Nothing pushed. 1 conflict with Google waits: c shows it.`, `Nothing pushed: this store was
+never pulled. Press gl first.` for a store such as the demo, or `Nothing pushed: Google moves no task
+both done and hidden:` and its title. `u` takes back no change made before a push that sent some,
+since the store of before does not know what Google took; after one that sent nothing it takes them
+back as always.
 
 ## The status of the changes made here
 

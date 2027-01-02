@@ -26,49 +26,64 @@ invariants = [
 
 [[tasks]]
 id = "T-0429"
-state = "backlog"
+state = "completed"
 title = "Add the functional tests of the push from the view"
 description = "The functional tests run the real view through a pipe against a stand-in of Google on this machine: the question, the answer, the sending, the refusals, a push that stops and leaving while it sends. Each holds a strict mark of an expected failure until the push is wired, but the test that p alone and a capital P after g do nothing, which passes already. The stand-in gains a hook called before it takes a write, so a test can hold an answer back. The runner of the view gains a shorter wait between two steps, for tests expected to fail; the wiring Task takes it out again with the marks.\nFiles it changes:\ntests/functional/test_push_in_view.py\ntests/functional/google_standin.py\ntests/functional/piped_view.py\nRead only: tests/functional/test_pull_in_view.py, tests/functional/test_push_sends.py, src/punchlist/view_app.py, src/punchlist/push.py\nOut of bounds: every file of the program, and the marks of any other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_in_view.py tests/functional/test_pull_in_view.py tests/functional/test_push_sends.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 guard = true
 expected_output = "tests/functional/test_push_in_view.py, the tests of the three invariants over the real command and a stand-in, under strict marks of an expected failure"
 created = 2027-01-02 13:23:48+00:00
+started = 2027-01-02 13:25:15+00:00
+completed = 2027-01-02 13:33:41+00:00
+commit = "8b327a9efa1e759545ce81a24b1e6c7398ebcaa6"
 
 [[tasks]]
 id = "T-0430"
-state = "backlog"
+state = "completed"
 title = "Give the push to the view as two callables"
 description = "The run of the push is split into the refusals, the sending and the printing, and two entries for the view are added. The first lists the changes of a store as the status command does, or gives the one line that says why there is nothing to ask, and reaches no network. The second sends the changes of the very store that was shown: it reads Google, reads the store file again, sends nothing where that file holds another store, and gives back the line and the store. An error of the connection ends in a line for the view and not in a traceback. The types of the question and of both callables, with the lines of the keys and of the sending, live in the module of the sync, so the view imports nothing that reaches Google. The module of the pull makes its line of a missing client public. The command prints the same lines with the same status, so no doc changes here; the readme is changed in the last Task.\nFiles it changes:\nsrc/punchlist/push.py\nsrc/punchlist/sync.py\nsrc/punchlist/pull.py\ntests/push/test_push_in_view.py\ntests/sync/test_push_lines.py\nRead only: src/punchlist/store.py, src/punchlist/status.py, src/punchlist/reading.py, src/punchlist/token.py, tests/push/test_run.py\nOut of bounds: the view, the rules of what a push sends and in which order, every line the command prints, and what the command does on an interrupt or a closed connection."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/push/test_push_in_view.py tests/sync/test_push_lines.py tests/push tests/sync tests/pull/test_pull_in_view.py tests/cli/test_push_wired.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/push.py, the question of a push and the push the view can call, which gives back the line to show and the store"
 created = 2027-01-02 13:23:49+00:00
+started = 2027-01-02 13:33:43+00:00
+completed = 2027-01-02 13:38:21+00:00
+commit = "2284b614460b759cedbc80afa22bf411b114fc06"
 
 [[tasks]]
 id = "T-0431"
-state = "backlog"
+state = "completed"
 title = "Push beside the view with g then p"
 description = "g then p opens one panel that lists the changes and asks. y, once the lower edge names it, closes it and runs the callable of the push in a thread; any other key closes it and does nothing, but j, k, Ctrl+d and Ctrl+u, which scroll. One state now says what runs, a pull or a push, so the two never run together and each has its own line for a key it refuses. Leaving while a push runs waits for its end: the view leaves once all is sent and stays with the line where the push stopped. The thread of a push does not end with the process as that of a pull does. Afterwards the store given back is drawn with the same task selected, also where Google gave a task a new id, and the history of the undo is emptied after a push that sent something. The panel of the keys gains its row. The readme is changed in the last Task.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\ntests/view_app/test_push.py\ntests/keys/test_key_help.py\nRead only: src/punchlist/sync.py, src/punchlist/store.py, src/punchlist/conflict_panel.py, tests/view_app/test_pull.py\nOut of bounds: what a pull does, the links of a task, the scroll of the panel of the keys, and the keys p and P alone."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_push.py tests/view_app/test_pull.py tests/keys/test_key_help.py tests/view_app/test_open_link.py tests/view_app/test_copy_link.py tests/view_app/test_settle_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the view that asks about a push and runs the one it was given beside itself"
 created = 2027-01-02 13:23:50+00:00
+started = 2027-01-02 13:38:22+00:00
+completed = 2027-01-02 13:43:09+00:00
+commit = "8d08897873f00f2f85a03b04f4257ae9db300ab0"
 
 [[tasks]]
 id = "T-0432"
-state = "backlog"
+state = "completed"
 title = "Wire the push of the command into the view"
 description = "The entry point makes the effects of a push once and gives them to the command and to the view, so both follow the same rules. With that the functional tests of the push pass: their marks of an expected failure are removed, and so is the shorter wait of the runner of the view. The test of the pull that p does nothing no longer presses g then p, which now asks about a push. The command prints what it printed; the readme is changed in the last Task.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/functional/test_push_in_view.py\ntests/functional/test_pull_in_view.py\ntests/functional/piped_view.py\nRead only: src/punchlist/push.py, src/punchlist/view_app.py, tests/functional/google_standin.py\nOut of bounds: the options and the lines of every command, and the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_in_view.py tests/functional/test_pull_in_view.py tests/cli/test_push_command.py tests/cli/test_push_wired.py tests/cli/test_view_command.py -x -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, which gives the view the question and the push of the command with the same effects"
 created = 2027-01-02 13:23:51+00:00
+started = 2027-01-02 13:43:10+00:00
+completed = 2027-01-02 13:49:48+00:00
+commit = "8c6c56e484fb9aa0440bfebb489c55481bba7c5e"
 
 [[tasks]]
 id = "T-0433"
-state = "backlog"
+state = "completed"
 title = "Describe the push from the view"
 description = "The readme gains a section after the one of the pull: the panel with its three lines, the keys that answer and scroll, what holds while it sends, what leaving does, every line a push ends in, and what u takes back. Three sentences that named the pull alone now name the push too: when the view reaches the network, which keys follow g, and what ends the undo. The files of the program and of the other tests are named for a failure of the landing gate alone.\nFiles it changes:\n./README.md\ntests/package/test_readme_push_in_view.py\ntests/package/test_readme_pull_in_view.py\ntests/package/test_readme_conflicts_in_view.py\nsrc/punchlist/push.py\nsrc/punchlist/sync.py\nsrc/punchlist/pull.py\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\nsrc/punchlist/cli.py\ntests/push/test_push_in_view.py\ntests/sync/test_push_lines.py\ntests/view_app/test_push.py\ntests/keys/test_key_help.py\ntests/functional/test_push_in_view.py\ntests/functional/test_pull_in_view.py\ntests/functional/google_standin.py\ntests/functional/piped_view.py\nRead only: tests/package/test_readme_panel_keys.py\nOut of bounds: the sections of the commands, and the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_push_in_view.py tests/package/test_readme_pull_in_view.py tests/package/test_readme_conflicts_in_view.py tests/package/test_readme_panel_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, a section on the push from the view with its keys and the lines it can end in"
 created = 2027-01-02 13:23:52+00:00
+started = 2027-01-02 13:49:49+00:00
+completed = 2027-01-02 13:55:54+00:00
+commit = "9f45c3d12219522d216548a4876b98036b147f1a"
 
 [[knowledge]]
 kind = "finding"

@@ -13,19 +13,23 @@ subtask when it is made one; last it deletes each task list deleted here, one re
 It refuses before it sends anything a move Google refuses and the deletion of the default task
 list of Google. After each request the store takes what Google answered and is saved, so a push
 that stops midway keeps what was sent as sent and a push run again sends the rest.
+
+The command prints its lines; the view is given the same push as two callables, the question it
+asks first and the sending of the store it has shown, whose end is one row and the store.
 """
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
+from http.client import HTTPException
 from pathlib import Path
-from typing import assert_never
+from typing import NotRequired, TypedDict, Unpack, assert_never
 from urllib.parse import quote, urlencode
 
 from punchlist.console import Out
 from punchlist.http_json import GetJson, HttpError, PostForm, SendJson, WriteMethod
 from punchlist.overview import unread_store_line
-from punchlist.pull import PageError, read_account, unkept_line
-from punchlist.reading import KeepReading, reading_not_kept
+from punchlist.pull import NO_CLIENT_ROW, PageError, read_account, unkept_line
+from punchlist.reading import KeepReading, load_reading, reading_not_kept, reading_path
 from punchlist.status import NO_CHANGE, change_line, status_lines
 from punchlist.store import (
     Change,
@@ -49,6 +53,7 @@ from punchlist.store import (
     with_sent_list,
     with_sent_task,
 )
+from punchlist.sync import PushQuestion, Synced, counted_changes, unpushed_line
 from punchlist.task import (
     BaseTask,
     Mark,
@@ -62,8 +67,11 @@ from punchlist.task import (
 from punchlist.task_list import TaskList, TaskListError, task_list_from_json
 from punchlist.text_file import ReadText
 from punchlist.token import (
+    NO_LOGIN,
     Now,
     RemoveToken,
+    StoredLogin,
+    Token,
     WriteToken,
     read_stored_login,
     renewed_token,
@@ -524,11 +532,6 @@ def refused_line(plan: PushPlan) -> str | None:
     )
 
 
-def _changes(count: int) -> str:
-    """The count with its word, `1 change` or `N changes`; the one home of that wording."""
-    return "1 change" if count == 1 else f"{count} changes"
-
-
 def push_refusal(store: Store, read: Store) -> str | None:
     """The one line that refuses the push, None when it may go on.
 
@@ -538,12 +541,13 @@ def push_refusal(store: Store, read: Store) -> str | None:
     count = unpulled_change_count(store, read)
     if count == 0:
         return None
-    return f"Nothing pushed: Google holds {_changes(count)} not yet pulled. Run punch pull first."
+    held = counted_changes(count)
+    return f"Nothing pushed: Google holds {held} not yet pulled. Run punch pull first."
 
 
 def sent_line(count: int) -> str:
     """The line a push prints once it has sent every change."""
-    return f"Sent {_changes(count)} to Google."
+    return f"Sent {counted_changes(count)} to Google."
 
 
 def stopped_line(sent: int, left: Sequence[Operation], cause: str) -> str:
@@ -551,7 +555,7 @@ def stopped_line(sent: int, left: Sequence[Operation], cause: str) -> str:
     and how many were not, the line of the first not sent and the cause; `left` holds at least
     that one, and a push run again sends them."""
     return (
-        f"Push stopped: {_changes(sent)} sent, {len(left)} not sent, the first of them "
+        f"Push stopped: {counted_changes(sent)} sent, {len(left)} not sent, the first of them "
         f"{operation_line(left[0])}: {cause}. Run punch push again to send the rest."
     )
 
@@ -565,10 +569,44 @@ def unsaved_line(sent: int, left: Sequence[Operation], cause: str) -> str:
     next push asks for a pull first; the line says so in place of the word to push again.
     """
     return (
-        f"Push stopped: {_changes(sent + 1)} sent, {len(left) - 1} not sent; Google took "
+        f"Push stopped: {counted_changes(sent + 1)} sent, {len(left) - 1} not sent; Google took "
         f"{operation_line(left[0])}, but the store could not be written: {cause}. "
         "The next push will ask for a pull first."
     )
+
+
+# The row of a push from the view that sent nothing since the store file changed under it.
+_CHANGED_MEANWHILE = "The store was changed by another punch meanwhile, nothing pushed: gp again."
+
+# The row of a push from the view over a store that holds no pull, as the demo.
+_NEVER_PULLED_ROW = "Nothing pushed: this store was never pulled. Press gl first."
+
+# The row of a push from the view that would delete the default task list of Google.
+_DEFAULT_LIST_ROW = "Nothing pushed: the default task list of Google cannot be deleted."
+
+
+def _unpulled_row(count: int) -> str:
+    """The row of the view for a push `push_refusal` refuses, with the count of its line."""
+    return f"Nothing pushed: Google holds {counted_changes(count)} not yet pulled. Press gl first."
+
+
+def _refused_row(plan: PushPlan) -> str:
+    """The row of the view for a push `refused_line` refuses: the titles of the tasks last, so the
+    row cuts them alone."""
+    titles = ", ".join(change.title for change in plan.refused)
+    return f"Nothing pushed: Google moves no task both done and hidden: {titles}."
+
+
+def _stopped_row(sent: int, left: int, cause: str) -> str:
+    """The row of the view for a push stopped midway, with the counts of `stopped_line`: the cause
+    last, so the row cuts it alone."""
+    return f"Push stopped: {counted_changes(sent)} sent, {left} not sent, gp again: {cause}."
+
+
+def _unsaved_row(sent: int, cause: str) -> str:
+    """The row of the view for a push stopped since the store could not be saved, with the count of
+    the changes Google took: the next push asks for a pull first."""
+    return f"Push stopped: {counted_changes(sent)} sent, the store not written, gl first: {cause}."
 
 
 def lists_url(api_url: str) -> str:
@@ -741,26 +779,69 @@ def _sent_operation(
             assert_never(operation)
 
 
-def _settled_without_sending(store: Store, *, save: SaveStore, out: Out) -> int:
+class PushEffects(TypedDict):
+    """The paths, the address and the effects of a push, the same for the command and the view."""
+
+    client_path: Path
+    token_path: Path
+    store_path: Path
+    api_url: str
+    read_text: ReadText
+    post_form: PostForm
+    get_json: GetJson
+    send_json: SendJson
+    write_token: WriteToken
+    remove_token: RemoveToken
+    save: SaveStore
+    now: Now
+    keep_reading: NotRequired[KeepReading]
+
+
+@dataclass(frozen=True)
+class _PushEnd:
+    """The end of a push: the lines the command prints last and its exit status, and what the view
+    is told."""
+
+    lines: tuple[str, ...]
+    status: int
+    synced: Synced
+
+
+def _stopped(line: str, row: str, store: Store | None = None) -> _PushEnd:
+    """The end of a push that did not send every change: the line of the command, the row of the
+    view and the store the file holds, None for one left as it was."""
+    return _PushEnd((line,), 1, Synced(row, store))
+
+
+def _sent(count: int, store: Store) -> _PushEnd:
+    """The end of a push that sent every change, in the same line for the command and the view,
+    with the store saved last."""
+    return _PushEnd((sent_line(count),), 0, Synced(sent_line(count), store))
+
+
+def _settled_without_sending(store: Store, *, save: SaveStore) -> _PushEnd:
     """End a push whose plan holds no operation: the positions of the tasks kept in place take
     those of their entries (`with_kept_positions`), as when a task was made a subtask and a
     top-level task again, which leaves the order Google holds and a position that differs, the
-    store is saved, and the line `sent_line` with 0 is printed; return 0, or 1 with one line
-    that names the cause for a store that cannot be saved.
+    store is saved, and the line is `sent_line` with 0; for a store that cannot be saved the line
+    names the cause.
     """
+    settled = with_kept_positions(store)
     try:
-        save(with_kept_positions(store))
+        save(settled)
     except (OSError, StoreError) as error:
-        out(f"Push stopped: nothing to send, but the store could not be written: {error}.")
-        return 1
-    out(sent_line(0))
-    return 0
+        return _stopped(
+            f"Push stopped: nothing to send, but the store could not be written: {error}.",
+            f"Nothing to send, but the store could not be written: {error}.",
+        )
+    return _sent(0, settled)
 
 
 def _sent_plan(
-    store: Store, *, api_url: str, bearer: str, send: SendJson, save: SaveStore, out: Out
-) -> int:
-    """Send the plan of the store one operation at a time: return 0 once all are sent, else 1.
+    store: Store, *, api_url: str, bearer: str, send: SendJson, save: SaveStore
+) -> _PushEnd:
+    """Send the plan of the store one operation at a time and give the end, with the store as it
+    was saved last.
 
     The plan is read once. Each operation is sent in order, what Google answered takes its place
     in the store (`_sent_operation`), the store is saved, and the id Google made for a task added
@@ -776,35 +857,39 @@ def _sent_plan(
     """
     left = push_plan(store).operations
     if not left:
-        return _settled_without_sending(store, save=save, out=out)
+        return _settled_without_sending(store, save=save)
     sent = 0
     while left:
         operation = left[0]
         try:
-            store, made_id = _sent_operation(
+            answered, made_id = _sent_operation(
                 store, operation, api_url=api_url, bearer=bearer, send=send
             )
         except HttpError as error:
-            out(stopped_line(sent, left, str(error)))
-            return 1
+            cause = str(error)
+            return _stopped(
+                stopped_line(sent, left, cause), _stopped_row(sent, len(left), cause), store
+            )
         except (TaskError, TaskListError) as error:
-            out(stopped_line(sent, left, f"the answer of Google could not be read: {error}"))
-            return 1
+            cause = f"the answer of Google could not be read: {error}"
+            return _stopped(
+                stopped_line(sent, left, cause), _stopped_row(sent, len(left), cause), store
+            )
         if len(left) == 1:
-            store = with_kept_positions(store)
+            answered = with_kept_positions(answered)
         try:
-            save(store)
+            save(answered)
         except (OSError, StoreError) as error:
-            out(unsaved_line(sent, left, str(error)))
-            return 1
+            cause = str(error)
+            return _stopped(unsaved_line(sent, left, cause), _unsaved_row(sent + 1, cause), store)
+        store = answered
         sent += 1
         left = left[1:]
         if isinstance(operation, InsertTask) and made_id is not None:
             left = with_given_id(left, operation.task.id, made_id)
         if isinstance(operation, InsertList) and made_id is not None:
             left = with_given_list_id(left, operation.task_list.id, made_id)
-    out(sent_line(sent))
-    return 0
+    return _sent(sent, store)
 
 
 def _default_list_id(api_url: str, bearer: str, get_json: GetJson) -> str:
@@ -821,24 +906,165 @@ def _read_failure_line(error: Exception) -> str:
     return f"Nothing pushed: the answer of Google could not be read: {error}."
 
 
-def run(
-    *,
-    client_path: Path,
-    token_path: Path,
-    store_path: Path,
-    api_url: str,
-    read_text: ReadText,
-    post_form: PostForm,
-    get_json: GetJson,
-    send_json: SendJson,
-    write_token: WriteToken,
-    remove_token: RemoveToken,
-    save: SaveStore,
-    now: Now,
-    out: Out,
-    dry_run: bool = False,
-    keep_reading: KeepReading = reading_not_kept,
-) -> int:
+def _read_login(
+    *, token_path: Path, client_path: Path, read_text: ReadText
+) -> StoredLogin | _PushEnd:
+    """The login stored on this machine, or the end of a push with none that can be used."""
+    lines: list[str] = []
+    login = read_stored_login(
+        token_path=token_path, client_path=client_path, read_text=read_text, out=lines.append
+    )
+    if login is not None:
+        return login
+    row = NO_LOGIN if lines == [NO_LOGIN] else NO_CLIENT_ROW
+    return _PushEnd(tuple(lines), 1, Synced(row))
+
+
+def _checked_token(store: Store, login: StoredLogin, effects: PushEffects) -> Token | _PushEnd:
+    """The token to send with, renewed when it has expired, once Google was read and holds no
+    change not yet pulled; else the end of the push, with nothing sent."""
+    lines: list[str] = []
+    token = renewed_token(
+        login,
+        token_path=effects["token_path"],
+        post_form=effects["post_form"],
+        write_token=effects["write_token"],
+        remove_token=effects["remove_token"],
+        now=effects["now"],
+        out=lines.append,
+    )
+    if token is None:
+        return _PushEnd(tuple(lines), 1, Synced(lines[0]))
+    try:
+        read = read_account(
+            api_url=effects["api_url"],
+            access_token=token.access_token,
+            get_json=effects["get_json"],
+        )
+    except (HttpError, TaskListError, TaskError, PageError) as error:
+        return _stopped(_read_failure_line(error), unpushed_line(error))
+    refusal = push_refusal(store, read)
+    if refusal is not None:
+        return _stopped(refusal, _unpulled_row(unpulled_change_count(store, read)))
+    return token
+
+
+def _refused_sending(store: Store, token: Token, effects: PushEffects) -> _PushEnd | None:
+    """The end of a push that holds what Google refuses, a move or the deletion of the default
+    task list, which is read from Google where a task list was removed here; None when it may be
+    sent."""
+    plan = push_plan(store)
+    refused = refused_line(plan)
+    if refused is not None:
+        return _stopped(refused, _refused_row(plan))
+    if not store.removed:
+        return None
+    try:
+        default_id = _default_list_id(effects["api_url"], token.access_token, effects["get_json"])
+    except (HttpError, TaskListError) as error:
+        return _stopped(_read_failure_line(error), unpushed_line(error))
+    default = default_list_refusal(store, default_id)
+    return None if default is None else _stopped(default, _DEFAULT_LIST_ROW)
+
+
+def _sent_changes(store: Store, token: Token, effects: PushEffects) -> _PushEnd:
+    """Drop the reading a pull kept for the view, then send the changes of the store; a reading
+    that cannot be removed ends the push with nothing sent."""
+    try:
+        effects.get("keep_reading", reading_not_kept)(None)
+    except OSError as error:
+        unkept = f"Nothing pushed. {unkept_line(None, str(error))}"
+        return _stopped(unkept, unkept)
+    return _sent_plan(
+        store,
+        api_url=effects["api_url"],
+        bearer=token.access_token,
+        send=effects["send_json"],
+        save=effects["save"],
+    )
+
+
+def push_question(
+    store: Store, *, client_path: Path, token_path: Path, read_text: ReadText
+) -> PushQuestion | str:
+    """What a push of the store from the view asks first: the lines of `punch status`; or the one
+    row that says why nothing can be sent.
+
+    It asks nothing of Google and changes nothing. The row is that of the first that stops the
+    command before it reads Google, no login, a store never pulled or no change, and of a move
+    Google refuses, which the store alone tells.
+    """
+    try:
+        login = _read_login(token_path=token_path, client_path=client_path, read_text=read_text)
+    except (OSError, UnicodeDecodeError) as error:
+        return unpushed_line(error)
+    if isinstance(login, _PushEnd):
+        return login.synced.line
+    if never_pulled(store):
+        return _NEVER_PULLED_ROW
+    if not local_changes(store):
+        return NO_CHANGE
+    plan = push_plan(store)
+    return _refused_row(plan) if plan.refused else PushQuestion(tuple(status_lines(store)))
+
+
+def _answered(send: SendJson) -> SendJson:
+    """The sending where a connection that ends with no answer is an HttpError too, so a push cut
+    there stops as one Google refuses and the view is given the store as it was saved."""
+
+    def sent(
+        method: WriteMethod, url: str, bearer: str, body: Mapping[str, object]
+    ) -> Mapping[str, object]:
+        try:
+            return send(method, url, bearer, body)
+        except (OSError, HTTPException) as error:
+            raise HttpError(0, str(error), with_status=False) from error
+
+    return sent
+
+
+def push_in_view(shown: Store, **effects: Unpack[PushEffects]) -> Synced:
+    """Push the changes of the store whose changes the view has shown, by the rules of `punch
+    push`, and give the end to the view; no line is printed.
+
+    Google is read and held against the store right before the sending, as the command does. The
+    store file is read again after that: one another punch changed since is given to the view with
+    nothing sent, so what is sent is what was shown. The row is the line of the command where that
+    fits a terminal 80 columns wide, else a shorter one with the facts before the cause. A push
+    that stops midway gives the store as it was saved last, with what was sent held as sent.
+    """
+    login = _read_login(
+        token_path=effects["token_path"],
+        client_path=effects["client_path"],
+        read_text=effects["read_text"],
+    )
+    if isinstance(login, _PushEnd):
+        return login.synced
+    token = _checked_token(shown, login, effects)
+    if isinstance(token, _PushEnd):
+        return token.synced
+    refused = _refused_sending(shown, token, effects)
+    if refused is not None:
+        return refused.synced
+    try:
+        now = load_store(effects["store_path"], read_text=effects["read_text"])
+    except StoreError as error:
+        return Synced(unpushed_line(error))
+    if now != shown:
+        beside = reading_path(effects["store_path"])
+        return Synced(_CHANGED_MEANWHILE, now, load_reading(beside, read_text=effects["read_text"]))
+    sending: PushEffects = {**effects, "send_json": _answered(effects["send_json"])}
+    return _sent_changes(shown, token, sending).synced
+
+
+def _printed(end: _PushEnd, out: Out) -> int:
+    """Print the lines of the end and give its exit status."""
+    for line in end.lines:
+        out(line)
+    return end.status
+
+
+def run(*, out: Out, dry_run: bool = False, **effects: Unpack[PushEffects]) -> int:
     """Push the changes of the store to Google: return the exit status, 0 when all are sent.
 
     It reads the login, the client file and the store, in that order, and stops at the first that
@@ -859,13 +1085,15 @@ def run(
     saved after each (`_sent_plan`). Nothing of the token, the client secret or a task but the
     lines of the changes and the causes is given to `out`.
     """
-    login = read_stored_login(
-        token_path=token_path, client_path=client_path, read_text=read_text, out=out
+    login = _read_login(
+        token_path=effects["token_path"],
+        client_path=effects["client_path"],
+        read_text=effects["read_text"],
     )
-    if login is None:
-        return 1
+    if isinstance(login, _PushEnd):
+        return _printed(login, out)
     try:
-        store = load_store(store_path, read_text=read_text)
+        store = load_store(effects["store_path"], read_text=effects["read_text"])
     except StoreError as error:
         out(unread_store_line(error))
         return 1
@@ -875,49 +1103,12 @@ def run(
     if not local_changes(store):
         out(NO_CHANGE)
         return 0
-    token = renewed_token(
-        login,
-        token_path=token_path,
-        post_form=post_form,
-        write_token=write_token,
-        remove_token=remove_token,
-        now=now,
-        out=out,
-    )
-    if token is None:
-        return 1
-    try:
-        read = read_account(api_url=api_url, access_token=token.access_token, get_json=get_json)
-    except (HttpError, TaskListError, TaskError, PageError) as error:
-        out(_read_failure_line(error))
-        return 1
-    refusal = push_refusal(store, read)
-    if refusal is not None:
-        out(refusal)
-        return 1
+    token = _checked_token(store, login, effects)
+    if isinstance(token, _PushEnd):
+        return _printed(token, out)
     for line in status_lines(store):
         out(line)
     if dry_run:
         return 0
-    refused = refused_line(push_plan(store))
-    if refused is not None:
-        out(refused)
-        return 1
-    if store.removed:
-        try:
-            default_id = _default_list_id(api_url, token.access_token, get_json)
-        except (HttpError, TaskListError) as error:
-            out(_read_failure_line(error))
-            return 1
-        default = default_list_refusal(store, default_id)
-        if default is not None:
-            out(default)
-            return 1
-    try:
-        keep_reading(None)
-    except OSError as error:
-        out(f"Nothing pushed. {unkept_line(None, str(error))}")
-        return 1
-    return _sent_plan(
-        store, api_url=api_url, bearer=token.access_token, send=send_json, save=save, out=out
-    )
+    refused = _refused_sending(store, token, effects)
+    return _printed(refused or _sent_changes(store, token, effects), out)

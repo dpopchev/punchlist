@@ -22,6 +22,7 @@ from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
 from punchlist.pull import PullEffects, pull_in_view
 from punchlist.pull import run as run_pull
+from punchlist.push import PushEffects, push_in_view, push_question
 from punchlist.push import run as run_push
 from punchlist.reading import load_reading, reading_path, remove_reading_file, save_reading
 from punchlist.side import Side
@@ -127,7 +128,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     subtasks, adds a task list, naming it by `new_task_id` too, or deletes one with its tasks, and
     takes the last change of the run back with u; with no store file it first writes the demo, a
     tour of the view, and opens the view on it. With g then l the view pulls as `punch pull` does
-    with no option, its end said in one line and nothing printed.
+    with no option, its end said in one line and nothing printed. With g then p it lists what `punch
+    status` prints and asks, and after y it pushes as `punch push` does, its end said the same way.
     While what a pull kept of Google beside the store holds a conflict, it says how many wait and
     shows them with c, one at a time, each settled with m, which keeps the version of this machine,
     or t, which takes that of Google; with the last one settled the other changes of Google are
@@ -187,28 +189,26 @@ def main(argv: Sequence[str] | None = None) -> None:
         "now": time.time,
         "keep_reading": keep_reading,
     }
+    save = partial(save_store, settings.store_path, write_text=write_store_text)
+    push_effects: PushEffects = {
+        "client_path": settings.client_path,
+        "token_path": settings.token_path,
+        "store_path": settings.store_path,
+        "api_url": settings.tasks_api_url,
+        "read_text": read_text_file,
+        "post_form": post_form,
+        "get_json": get_json,
+        "send_json": send_json,
+        "write_token": write_token,
+        "remove_token": remove_token,
+        "save": save,
+        "now": time.time,
+        "keep_reading": keep_reading,
+    }
     if command == "pull":
         sys.exit(run_pull(out=out, force=args.force, side=args.side, **pull_effects))
     if command == "push":
-        sys.exit(
-            run_push(
-                client_path=settings.client_path,
-                token_path=settings.token_path,
-                store_path=settings.store_path,
-                api_url=settings.tasks_api_url,
-                read_text=read_text_file,
-                post_form=post_form,
-                get_json=get_json,
-                send_json=send_json,
-                write_token=write_token,
-                remove_token=remove_token,
-                save=partial(save_store, settings.store_path, write_text=write_store_text),
-                now=time.time,
-                out=out,
-                dry_run=args.dry_run,
-                keep_reading=keep_reading,
-            )
-        )
+        sys.exit(run_push(out=out, dry_run=args.dry_run, **push_effects))
     if command == "status":
         sys.exit(
             run_status(
@@ -227,7 +227,6 @@ def main(argv: Sequence[str] | None = None) -> None:
             )
         )
     if command is None:
-        save = partial(save_store, settings.store_path, write_text=write_store_text)
         sys.exit(
             run_overview(
                 lambda: load_store(settings.store_path, read_text=read_text_file),
@@ -244,6 +243,13 @@ def main(argv: Sequence[str] | None = None) -> None:
                     show_completed=settings.show_completed,
                     open_link=open_in_browser,
                     pull=partial(pull_in_view, **pull_effects),
+                    ask_push=partial(
+                        push_question,
+                        client_path=settings.client_path,
+                        token_path=settings.token_path,
+                        read_text=read_text_file,
+                    ),
+                    push=partial(push_in_view, **push_effects),
                     load_reading=partial(
                         load_reading,
                         reading_path(settings.store_path),

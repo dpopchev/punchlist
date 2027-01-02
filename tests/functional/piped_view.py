@@ -1,5 +1,5 @@
 """The view of the real command run over the store of a folder, its keys sent through a pipe, shared
-by the functional tests of the conflicts in the view and of the pull from it.
+by the functional tests of the conflicts in the view and of the pull and the push from it.
 
 The keys go one write at a time, each sent once the text the one before it brings is drawn; what the
 view drew is read from its standard error with the escape sequences taken out. A wait is for that

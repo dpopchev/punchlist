@@ -336,7 +336,7 @@ class TestTheDemo:
             assert (drawn, given.store_bytes(), given.google.requests) == (True, before, [])
 
 
-def test_p_alone_and_p_after_g_pull_nothing(given: _Machine) -> None:
+def test_p_alone_and_a_capital_p_after_g_pull_nothing(given: _Machine) -> None:
     before = given.store_bytes()
-    drawn = given.view((_OPENED, "pPlpPgpgPj"), ("Title: Bravo", "q"))
+    drawn = given.view((_OPENED, "pPlpPgPj"), ("Title: Bravo", "q"))
     assert (drawn, given.store_bytes(), given.google.requests) == (True, before, [])
