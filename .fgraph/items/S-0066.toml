@@ -60,12 +60,13 @@ commit = "c0b5f801744a96f35bd3538b52290ef0d9d517fe"
 
 [[tasks]]
 id = "T-0426"
-state = "backlog"
+state = "started"
 title = "Wire the pull of the command into the view"
 description = "The entry builds the pull with the settings and the adapters the command uses and hands it to the view. The strict marks of an expected failure of the functional tests are removed. The readme is changed in the last Task.\nFiles it changes:\nsrc/punchlist/cli.py\ntests/functional/test_pull_in_view.py\nRead only: src/punchlist/pull.py, src/punchlist/view_app.py, tests/functional/google_standin.py, tests/functional/piped_view.py\nOut of bounds: every option and line of the command of the pull."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_pull_in_view.py tests/cli/test_pull_command.py tests/cli/test_pull_force.py tests/cli/test_pull_side.py tests/cli/test_view_command.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/cli.py, the entry that hands the view the pull of the command"
 created = 2027-01-01 10:11:47+00:00
+started = 2027-01-02 09:18:39+00:00
 
 [[tasks]]
 id = "T-0427"
