@@ -1,5 +1,5 @@
 id = "B-0042"
-state = "backlog"
+state = "removed"
 title = "The line of a pull that stored one task list or one task names it in the singular"
 description = "Seen by the lane sonnet-b0028 on 2026-12-30 in its run of the real command against the stand-in on its branch at 1746d6a; the line is one the work of B-0028 did not touch, so main prints it too, which its drafter first shows. The coordinator did not repeat the run and did not look whether another line of the pull, the push or the status counts in the same way: its drafter reads each line that holds a count and names those that share the fault. Left out: the words of every line that holds no count."
 about = [
@@ -7,6 +7,9 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-30 00:07:26+00:00
+removed = 2027-01-02 09:39:50+00:00
+reason = "B-0026 is the same fault, filed first, landed and verified: the line of a pull names one task list and one task in the singular. Removed on the word of the developer on 2027-01-02 (safety first, drop four), to the proposal of the coordinator."
+superseded_by = "B-0026"
 filed_during = "B-0028"
 
 [criterion]
