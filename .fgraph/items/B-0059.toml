@@ -1,0 +1,19 @@
+id = "B-0059"
+state = "backlog"
+title = "The row of the sync says that no sync is set up once Google refused to renew the login in the view"
+description = "Seen by the runner opus-s0066 on 2027-01-02 in its run of the criterion of S-0066, and read by the coordinator in the kept frames under gtasks.scratch, kept, run-s0066. No data is lost: the store is as it was and the next pull says to log in. The same row is wrong the other way, not seen in a run: after a punch login in another terminal the row may still say local only until a pull succeeds. Left out: the words of the rows, and a new row for a login that ended."
+about = [
+    "view",
+    "sync",
+    "token",
+]
+complexity = "low"
+created = 2027-01-02 11:28:14+00:00
+filed_during = "S-0066"
+amends = "S-0066"
+
+[criterion]
+observed = "after g then l, with a token that Google refuses to renew, the row says \"The login is needed again: Google refused to renew it. Run punch login.\" and the token file is removed; after the next key that clears the row it says \"Sync: Google Tasks.\", where a new run of punch with no token file says \"Local only: no sync is set up.\""
+expected = "after the next key that clears the row it says \"Local only: no sync is set up.\", as a new run says with no token file"
+steps = "In words, since the state needs a stand-in for Google that the functional tests hold: pull an account from the stand-in with punch pull; set the token file to an expired access token and let the stand-in answer its renewal with the status 400 and the error invalid_grant; run punch, press g then l, wait for the row that the login is needed again, press j and read the row under the columns."
+seen_on = "d092170"
