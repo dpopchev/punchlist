@@ -14,6 +14,11 @@ completed = 2027-01-02 11:20:44+00:00
 agent = "opus-s0066"
 commit = "d092170"
 
+[verified]
+answer = "yes"
+text = "Run by the runner opus-s0066 on 2027-01-02 in a clone pinned at d092170, the real command at 80 by 24 in tmux against a stand-in on 127.0.0.1. Merge: with the first answer held 3 seconds, j moved, x was refused with its row and the store file stayed equal; then the row said \"Stored 2 task lists and 7 tasks, keeping 2 changes made on this machine.\", the line punch pull printed on a copy of the same store, the changes of Google were drawn and stored, the two made here kept, the selected task still selected, and x after it marked the task. Conflict: \"Nothing pulled. 1 conflict with Google waits: c shows it.\", the store file equal, c showed it. No token file, a server not listening and a refused renewal: one row each, the store file equal, j still moved. p, P and g then P asked for nothing; q during a slow pull ended the view in 0.23 seconds with the store file equal. make check: 6080 passed. Limits: real Google was not asked; a pull over a store another punch changed meanwhile, and one over the demo, are held by the tests alone. Kept under gtasks.scratch, kept, run-s0066."
+on = 2027-01-02 11:28:03+00:00
+
 [criterion]
 given = "a store with changes made here, an account with changes made at Google since the last pull, and a stored token"
 when = "punch runs and the pull is asked for in the view"
