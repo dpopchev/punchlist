@@ -1,0 +1,16 @@
+id = "B-0062"
+state = "backlog"
+title = "The panel of the keys scrolls one row for each j of a burst"
+description = "Reported by the drafter opus-s0067 on 2027-01-02 from its run, not repeated by the coordinator; a j held down may show the same, which nobody tried. Left out: the scroll of the detail and of the columns."
+about = [
+    "view",
+]
+complexity = "low"
+created = 2027-01-02 12:10:10+00:00
+filed_during = "S-0066"
+
+[criterion]
+observed = "at 80 by 24, with the panel of the keys open, 16 presses of j sent in one write scroll it by one row"
+expected = "16 presses of j sent in one write scroll it by 16 rows, or to its last row where fewer are left, as 16 single presses do"
+steps = "In words, since the keys go to a terminal: run punch at 80 by 24 on an invented store, press ?, send 16 j in one write, and compare the first row shown with that after 16 j sent 0.4 seconds apart."
+seen_on = "652c236"
