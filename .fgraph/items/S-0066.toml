@@ -36,12 +36,13 @@ commit = "39dcf6f355a047a91456bbd9d94ee638e5a3f446"
 
 [[tasks]]
 id = "T-0424"
-state = "backlog"
+state = "started"
 title = "Give the pull to the view as a callable"
 description = "The run of the pull is split into the reading of both sides and the storing, and a second entry for the view gives back what it ended in: the line to show, the store and the reading kept beside it. The type of that answer and the alias of the callable live in a module of their own, so the view imports nothing that reaches Google. The store is read again once Google answered, and a store another punch changed meanwhile is given back with nothing stored and a line that says so. The command behaves as before. The readme is changed in the last Task.\nFiles it changes:\nsrc/punchlist/pull.py\nsrc/punchlist/sync.py\ntests/pull/test_pull_in_view.py\nRead only: src/punchlist/token.py, src/punchlist/reading.py, src/punchlist/store.py, tests/pull/test_run.py\nOut of bounds: the view, the push, and every line the command prints."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/pull/test_pull_in_view.py tests/pull/test_run.py tests/pull/test_keeps_reading.py tests/pull/test_refuses.py tests/pull/test_takes_a_side.py tests/package/test_view_reaches_nothing.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/pull.py, the pull the view can call, which gives back the line to show, the store and the reading of Google"
 created = 2027-01-01 10:11:34+00:00
+started = 2027-01-02 08:27:32+00:00
 
 [[tasks]]
 id = "T-0425"
