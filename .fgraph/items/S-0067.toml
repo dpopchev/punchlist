@@ -21,3 +21,15 @@ invariants = [
     "with any other answer than yes nothing is sent and the view is as it was",
     "while Google holds changes not yet pulled nothing is sent and the row says to pull first; with no change, with no login or with a push that stops midway, the row says so in one line and the view goes on",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The push from the view is drafted in five Tasks, not filed, waiting for the choices of the developer, whom the coordinator promised the panel before it is built. The drafter opus-s0067 built and ran it on 2027-01-02 on main at 652c236 against a stand-in; make check landing passed with 6239 tests. Its leans: Google is asked only after y, while no login, a store never pulled, no change and a waiting conflict are said before the list; what is sent is the very store that was shown, and a store file another punch changed meanwhile stops the push; q while sending leaves once all is sent, or stays where the push stopped; j, k, Ctrl+d and Ctrl+u scroll the list and leave the question open; u takes back no change made before a push that sent some; the edge of the panel counts lines and the row counts requests, so two tasks exchanged are 2 changes listed and 1 sent. Limit: a save of another punch during the sending can still be lost. Patches, frames, red and green lines and checks are kept under gtasks.scratch, kept, S-0067-by-task."
+noted = 2027-01-02 12:10:07+00:00
+mark = "open"
+side = "project"
+about = [
+    "view",
+    "push",
+    "change",
+]
