@@ -1,9 +1,11 @@
 id = "U-0045"
-state = "backlog"
+state = "removed"
 title = "Cut the starts of the view app in the tests from 1354 to about 880"
 description = "The fourth of four items the developer agreed on 2026-12-29 with the words keep all, to the tree shown after the review of the tests for their time; no behavior of punch changes. The review counted 164 of 227 classes of the tests of the app that replay one scenario once per assert, 477 repeated runs and about 205 seconds of the suite in one process, and took one class of 6 tests from 4.9 to 0.84 seconds by driving its scenario once; about 37 test files are touched. Its drafter counts again on main as it is, the suite having grown since the review, says whether the item is better cut into steps by folder so that each landing stays small, and brings numbers that moved to the developer. No term of the record names the tests. Left out: dropping a test that holds one behavior at two levels, and the wait per pressed key, which is another item."
 complexity = "medium"
 created = 2026-12-29 08:23:12+00:00
+removed = 2027-01-02 09:39:58+00:00
+reason = "The gain is too small for its cost: 43 test files and about 4400 lines changed for about 3 to 5 percent of the time of the suite, 378 s to 365 s in the median, measured on a loaded machine (U-0045#1). Removed on the word of the developer on 2027-01-02 (safety first, drop four), to the proposal of the coordinator."
 depends_on = [
     "U-0042",
 ]
