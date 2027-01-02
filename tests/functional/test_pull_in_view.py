@@ -146,7 +146,6 @@ def held(given: _Machine) -> Iterator[_Held]:
     let_go.set()
 
 
-@pytest.mark.xfail(strict=True)
 class TestAPullWithNoConflict:
     def test_the_row_says_what_punch_pull_says_and_the_view_stays_open(
         self, given: _Machine, tmp_path_factory: pytest.TempPathFactory
@@ -181,7 +180,6 @@ class TestAPullWithNoConflict:
         )
 
 
-@pytest.mark.xfail(strict=True)
 class TestWhileGoogleAnswers:
     def test_moving_goes_on(self, held: _Held) -> None:
         assert held.given.view(
@@ -209,7 +207,6 @@ class TestWhileGoogleAnswers:
         assert (drawn, held.given.store_bytes(), held.given.google.reads) == (True, before, 1)
 
 
-@pytest.mark.xfail(strict=True)
 class TestAPullThatMeetsAConflict:
     def test_it_stores_nothing_says_how_many_wait_and_c_shows_them(self, given: _Machine) -> None:
         given.google.tasks["l1"][0]["title"] = "Alpha at Google"
@@ -279,7 +276,6 @@ _FAILURES = {
 }
 
 
-@pytest.mark.xfail(strict=True)
 @pytest.mark.parametrize("failure", _FAILURES.values(), ids=list(_FAILURES))
 def test_a_pull_that_fails_is_said_in_the_row_and_the_view_goes_on(
     given: _Machine, failure: _Failure
@@ -292,7 +288,6 @@ def test_a_pull_that_fails_is_said_in_the_row_and_the_view_goes_on(
     assert (drawn, given.store_bytes()) == (True, before)
 
 
-@pytest.mark.xfail(strict=True)
 class TestAnotherPunchThatChangesTheStoreMeanwhile:
     @pytest.fixture
     def changed(self, given: _Machine) -> _Machine:
@@ -326,7 +321,6 @@ class TestAnotherPunchThatChangesTheStoreMeanwhile:
         )
 
 
-@pytest.mark.xfail(strict=True)
 class TestTheDemo:
     def test_one_left_alone_is_replaced(self, tmp_path: Path) -> None:
         for given in _machine(tmp_path, demo_store()):
