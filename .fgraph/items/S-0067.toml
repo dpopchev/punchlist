@@ -1,5 +1,5 @@
 id = "S-0067"
-state = "backlog"
+state = "started"
 title = "A push is made from the view of punch, after its changes are shown and agreed"
 description = "Asked by the developer on 2026-12-31 together with the pull from the view. Filed from the note of the inbox, its open choices kept as an open finding on the Story of the pull. The push is the one of the command, with the same rules, given to the view as a callable; the question before it answers R-0004, since a slip of a key must not reach the real account. Left out: a forced push, a choice of single changes to send, and a push that runs by itself."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-31 13:16:50+00:00
+started = 2027-01-02 13:23:53+00:00
+agent = "opus-s0067"
 depends_on = [
     "S-0066",
 ]
