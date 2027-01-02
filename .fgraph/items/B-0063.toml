@@ -1,0 +1,17 @@
+id = "B-0063"
+state = "backlog"
+title = "punch push keeps a change another punch saved while it was sending"
+description = "Found by the drafter sonnet-b0053 on 2027-01-02, run once for the command. By reading, not run: the push saves the store it holds in memory after each request, so the push from the view loses the save in the same way, the command loses also one made while it reads Google, and so does a push that has nothing to send. Left out: a lock on the store file, and the pull, which is B-0053."
+about = [
+    "push",
+    "store",
+]
+complexity = "high"
+created = 2027-01-02 14:15:31+00:00
+filed_during = "B-0053"
+
+[criterion]
+observed = "punch push prints ~ Alpha here (Errands) and Sent 1 change to Google. with the exit status 0; the store holds Bravo open, and punch status prints No change since the last pull."
+expected = "punch push prints the same two lines with the exit status 0; the store still holds Bravo done, and punch status prints ~ Bravo (Errands)"
+steps = "In a clone after make sync, with invented token, client and store files and a stand-in of Google on 127.0.0.1 that holds its answer to the first write back: pull once; change the title of Alpha in the store; start punch push; while it waits, mark Bravo done in a second punch over the same store; let the stand-in answer; read the store and run punch status"
+seen_on = "d605a03"
