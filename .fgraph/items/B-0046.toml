@@ -1,5 +1,5 @@
 id = "B-0046"
-state = "backlog"
+state = "removed"
 title = "A task moved keeps its place before the task added below it when a push stops after its move and a neighbour of it was deleted"
 description = "The largest group left in the random stopped pushes of the drafter sonnet-b0029: of 208 wrong orders left with the fix drafted for B-0029, 193 hold a task that stood above the one sent and ends below it, against 1716 wrong orders on main. Its report calls it the same cause as B-0029 on the other side: the task sent takes the position Google answered, and a task around it keeps a position made here that no longer sorts where the view drew it. The coordinator did not run it. The drafter of this item first names the general rule, not this one sequence, and measures it with the random runs kept beside the draft of B-0029. Only the order is touched. Left out: a push that runs through."
 about = [
@@ -9,6 +9,9 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-30 17:32:09+00:00
+removed = 2027-01-02 08:17:12+00:00
+reason = "B-0049 mended the same fault: the steps of this item no longer show it on main at 2008f36 (B-0046#1). Removed on the word of the developer on 2027-01-02 (drop b46), to the proposal of the coordinator."
+superseded_by = "B-0049"
 filed_during = "B-0029"
 
 [criterion]
