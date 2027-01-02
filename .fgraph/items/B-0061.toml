@@ -1,0 +1,18 @@
+id = "B-0061"
+state = "backlog"
+title = "A punch push interrupted while a task is being added does not lead to that task made twice at Google"
+description = "Reported by the drafter opus-s0067 on 2027-01-02 from its run, not repeated by the coordinator. The README already says that a lost answer can duplicate a task. How it is kept from happening is open: an interrupt that waits for the answer being awaited, or a pull that recognises the task, which a lost connection would need too. Left out: a process killed, and a power cut."
+about = [
+    "push",
+    "pull",
+    "store",
+]
+complexity = "medium"
+created = 2027-01-02 12:10:09+00:00
+filed_during = "S-0066"
+
+[criterion]
+observed = "punch push interrupted by Ctrl+C before the answer to the task it adds ends in a KeyboardInterrupt traceback; the next punch push is refused with one change not yet pulled, punch pull then ends with exit status 0, and the punch push after it makes the task a second time: Google holds Alpha, Delta, Delta"
+expected = "the interrupted punch push ends with no traceback, and after the same pull and push Google holds Alpha, Delta, the task once"
+steps = "In words, since the state needs a stand-in for Google that the functional tests hold: pull an account with the task Alpha from the stand-in; add the task Delta in the view; let the stand-in take the POST and hold its answer; run punch push and send it SIGINT while it waits; then run punch push, punch pull and punch push."
+seen_on = "652c236"
