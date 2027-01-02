@@ -44,7 +44,6 @@ def run_view(
     steps: Sequence[Step],
     extra: Mapping[str, str] | None = None,
     within: float = _WITHIN,
-    after_keys: float = _WITHIN,
 ) -> tuple[list[bool], int]:
     """Run `punch` over the store of the folder: for each step wait until its text is drawn after
     the keys of the step before, then send its keys. Whether each text was drawn, which is true
@@ -52,8 +51,7 @@ def run_view(
 
     Raises `AssertionError`, saying what was on the screen, where the view ended before a text
     was drawn, or where the text of the last step was not drawn within `within` seconds. Any
-    other wait, and the end of the view after the last keys, may take sixty seconds; `after_keys`
-    shortens those between the first step and the last, for tests expected to fail there. `extra`
+    other wait, and the end of the view after the last keys, may take sixty seconds. `extra`
     adds variables to the view's environment or replaces them; with no address of the tasks there,
     it is one of this machine where nothing listens."""
     state = folder / "state"
@@ -109,8 +107,7 @@ def run_view(
     since = 0
     try:
         for number, (text, keys) in enumerate(steps, start=1):
-            between = _WITHIN if number == 1 else after_keys
-            wait_for(text, since, within if number == len(steps) else between)
+            wait_for(text, since, within if number == len(steps) else _WITHIN)
             since = len(chunks)
             process.stdin.write((keys if isinstance(keys, str) else keys()).encode())
         try:

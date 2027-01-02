@@ -91,8 +91,7 @@ class _Machine:
         """Whether the view drew the text of every step, sent the keys of the one before it, and
         left with the status 0."""
         address = {"PUNCHLIST_TASKS_API_URL": f"http://127.0.0.1:{self.google.port}/tasks/v1"}
-        # Eight seconds while the tests below are expected to fail on a text that is never drawn.
-        drawn, status = run_view(self.folder, steps, address, after_keys=8.0)
+        drawn, status = run_view(self.folder, steps, address)
         return all(drawn) and status == 0
 
     def store_bytes(self) -> bytes:
@@ -132,7 +131,6 @@ def pushed(tmp_path_factory: pytest.TempPathFactory) -> Iterator[_Machine]:
         yield other
 
 
-@pytest.mark.xfail(strict=True)
 class TestTheQuestion:
     @pytest.mark.parametrize("number", range(3))
     def test_it_lists_each_change_as_punch_status_does(self, given: _Machine, number: int) -> None:
@@ -150,7 +148,6 @@ class TestTheQuestion:
         assert (drawn, before_the_yes) == (True, [0])
 
 
-@pytest.mark.xfail(strict=True)
 class TestAPushAgreed:
     def test_the_row_says_what_punch_push_says_last(
         self, given: _Machine, tmp_path_factory: pytest.TempPathFactory
@@ -192,7 +189,6 @@ class TestAPushAgreed:
         )
 
 
-@pytest.mark.xfail(strict=True)
 @pytest.mark.parametrize("key", ["n", "Y", "q", " ", "\r", "\x1b"], ids=repr)
 def test_any_other_answer_sends_nothing_and_the_view_is_as_it_was(
     given: _Machine, key: str
@@ -224,7 +220,6 @@ def held(given: _Machine) -> Iterator[_Held]:
     let_go.set()
 
 
-@pytest.mark.xfail(strict=True)
 class TestWhileChangesAreSent:
     def test_moving_goes_on(self, held: _Held) -> None:
         assert held.given.view(
@@ -270,7 +265,6 @@ class TestWhileChangesAreSent:
         )
 
 
-@pytest.mark.xfail(strict=True)
 class TestAPushThatStopsMidway:
     @pytest.fixture
     def stopped(self, given: _Machine) -> _Machine:
@@ -305,7 +299,6 @@ class TestAPushThatStopsMidway:
         )
 
 
-@pytest.mark.xfail(strict=True)
 class TestAPushThatSendsNothing:
     def test_while_google_holds_a_change_not_yet_pulled_the_row_says_to_pull_first(
         self, given: _Machine
