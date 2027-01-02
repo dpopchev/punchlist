@@ -33,3 +33,17 @@ about = [
     "push",
     "change",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The push from the view is built as the draft shows it: g then p opens a panel that lists the changes of this machine and asks, y sends them and any other key but the four that scroll sends nothing. Google is asked only after y, so the panel opens at once and a refusal for changes not yet pulled can come after the y, with nothing sent. Only the store that was shown is sent; leaving while it sends waits for the end, since a push cut off can make a task twice at Google; u takes back no change made before a push that sent something. Not taken: Google checked before the panel opens, which costs a wait at every press. Decided by the developer on 2027-01-02 with the word go, to the options the coordinator showed."
+noted = 2027-01-02 13:23:47+00:00
+side = "project"
+about = [
+    "view",
+    "push",
+    "change",
+]
+supersedes = [
+    "S-0067#1",
+]
