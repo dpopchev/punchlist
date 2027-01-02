@@ -1,5 +1,5 @@
 id = "B-0023"
-state = "backlog"
+state = "removed"
 title = "J and K leave where it is a subtask that is drawn at the top level because its parent is hidden"
 description = "Filed from the report of the drafter sonnet-s0057 on 2026-12-28 and not checked by the coordinator. The risk R-0003 says Google may never make an open task that is hidden, so the state may not occur with a real account. The expected is the lean of the coordinator, that such a task is not movable, for the developer to confirm when the item is ordered. Left out: where such a subtask is drawn, which S-0053 holds for a hidden completed parent, and any change of the push."
 about = [
@@ -9,6 +9,9 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-28 21:07:42+00:00
+removed = 2027-01-02 09:39:55+00:00
+reason = "The observed no longer holds since S-0053: J and K exchange such a subtask with no top-level task, and move it only among the shown subtasks of its own parent, as S-0053#2 gives (B-0023#2). Removed on the word of the developer on 2027-01-02 (safety first, drop four), to the proposal of the coordinator."
+superseded_by = "S-0053"
 filed_during = "S-0057"
 
 [criterion]
