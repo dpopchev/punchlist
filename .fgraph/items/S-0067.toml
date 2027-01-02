@@ -26,7 +26,7 @@ invariants = [
 
 [[tasks]]
 id = "T-0429"
-state = "started"
+state = "completed"
 title = "Add the functional tests of the push from the view"
 description = "The functional tests run the real view through a pipe against a stand-in of Google on this machine: the question, the answer, the sending, the refusals, a push that stops and leaving while it sends. Each holds a strict mark of an expected failure until the push is wired, but the test that p alone and a capital P after g do nothing, which passes already. The stand-in gains a hook called before it takes a write, so a test can hold an answer back. The runner of the view gains a shorter wait between two steps, for tests expected to fail; the wiring Task takes it out again with the marks.\nFiles it changes:\ntests/functional/test_push_in_view.py\ntests/functional/google_standin.py\ntests/functional/piped_view.py\nRead only: tests/functional/test_pull_in_view.py, tests/functional/test_push_sends.py, src/punchlist/view_app.py, src/punchlist/push.py\nOut of bounds: every file of the program, and the marks of any other test."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/functional/test_push_in_view.py tests/functional/test_pull_in_view.py tests/functional/test_push_sends.py -q; s=$?; rm -rf \"$D\"; exit $s'"
@@ -34,6 +34,8 @@ guard = true
 expected_output = "tests/functional/test_push_in_view.py, the tests of the three invariants over the real command and a stand-in, under strict marks of an expected failure"
 created = 2027-01-02 13:23:48+00:00
 started = 2027-01-02 13:25:15+00:00
+completed = 2027-01-02 13:33:41+00:00
+commit = "8b327a9efa1e759545ce81a24b1e6c7398ebcaa6"
 
 [[tasks]]
 id = "T-0430"
