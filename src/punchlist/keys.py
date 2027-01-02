@@ -11,6 +11,7 @@ class KeyGroup(Enum):
     TASK_LISTS = "Task lists"
     TASKS = "Tasks"
     DETAIL = "Detail"
+    GOOGLE = "Google"
     CONFLICTS = "Conflicts with Google, while one waits"
     UNDOING = "Undoing"
     QUITTING = "Quitting"
@@ -53,6 +54,7 @@ _ROWS = (
     KeyHelp(KeyGroup.DETAIL, ("Ctrl+u",), "Scroll the detail up by half a column"),
     KeyHelp(KeyGroup.DETAIL, ("Ctrl+e",), "Scroll the detail down by one row"),
     KeyHelp(KeyGroup.DETAIL, ("Ctrl+y",), "Scroll the detail up by one row"),
+    KeyHelp(KeyGroup.GOOGLE, ("gl",), "Pull from Google, as punch pull; your changes are kept"),
     KeyHelp(KeyGroup.CONFLICTS, ("c",), "Show the conflicts, one at a time, or close them"),
     KeyHelp(KeyGroup.CONFLICTS, ("j", "k"), "Show the next or the previous conflict"),
     KeyHelp(KeyGroup.CONFLICTS, ("m",), "Keep the version of this machine for the one shown"),

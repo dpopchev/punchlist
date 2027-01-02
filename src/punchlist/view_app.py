@@ -1,6 +1,7 @@
 """The Textual shell of the view -- the thin app that draws the columns of the pure view."""
 
 import gc
+import threading
 from collections.abc import Callable
 from contextlib import nullcontext
 from dataclasses import replace
@@ -36,7 +37,7 @@ from punchlist.keys import key_help_lines
 from punchlist.reading import LoadReading, no_reading, waiting_conflicts
 from punchlist.side import Side
 from punchlist.store import SaveStore, Store, StoreError
-from punchlist.sync import Sync, sync_line
+from punchlist.sync import RunSync, Sync, Synced, no_sync, sync_line, unpulled_line
 from punchlist.view import (
     TITLE_LIMIT,
     Arrangement,
@@ -64,6 +65,7 @@ from punchlist.view import (
     enter_edits,
     field_to_edit,
     focused_row,
+    followed_view,
     frame_titles,
     indent_selected_task,
     link_to_open,
@@ -548,6 +550,19 @@ _DIGITS = frozenset("0123456789")
 _COUNT_LIMIT = 1000
 
 
+# The keys that change the store, or open what does, as Textual names them; Enter is one where it
+# edits. While Google answers they do nothing but say so.
+_CHANGING_KEYS = frozenset(
+    {"x", "J", "K", "o", "O", "i", "d", "u", "c", "greater_than_sign", "less_than_sign"}
+)
+
+# The line under the columns while a pull waits for Google.
+_PULLING_LINE = "Google is being read: moving goes on, no change is taken until it answers."
+
+# The line under the columns after a key that changes something while Google answers.
+_NOT_DONE_LINE = "Not done: Google is being read. Press the key again once the pull has ended."
+
+
 # Does what is to be done once the first frame of the view is shown.
 AtReady = Callable[[], None]
 
@@ -628,7 +643,14 @@ class ViewApp(App[None]):
     http nor https, or that it was handed to no browser; nothing is saved. g then y asks the
     terminal to copy that link, with the same count and the same refusals; the line says that the
     terminal was asked, never that the address was copied, since nothing confirms it, and no program
-    is started. As after a first d, any other key after g ends it and does nothing else.
+    is started. As after a first d, any other key after g ends it and does nothing else, but the l
+    of a pull; with the focus on the task lists any other key after g acts as it does alone.
+    g then l, with the focus anywhere, pulls from Google beside the view, one pull at a time: the
+    line under the columns says that Google is being read, moving goes on, and a key that changes
+    the store, or shows the conflicts, is not done and the line says so. The end of the pull is
+    said there too; where the pull gives a store, it is drawn with the same task list, task, field
+    and scroll where they are still there, and u takes back no change made before a store that
+    differs. q leaves at once, whatever Google answers later. l alone moves the focus.
     ? opens, with the focus anywhere, a panel over the view that lists every key with what it does:
     ?, Esc and q close it, and the view comes back as it was, with its selections and its focus; no
     other key acts on the view behind it, but ctrl+q still leaves the app. The keys of the panel are
@@ -675,7 +697,7 @@ class ViewApp(App[None]):
         Binding("less_than_sign", "outdent", "Make top-level", priority=True),
         Binding("d", "delete", "Delete", priority=True),
         Binding("u", "undo", "Undo", priority=True),
-        Binding("g", "goto", "Link", show=False, priority=True),
+        Binding("g", "goto", "Link or pull", show=False, priority=True),
         Binding("h", "left", "Left", priority=True),
         Binding("l", "right", "Right", priority=True),
         Binding("enter", "enter", "Edit or right", show=False, priority=True),
@@ -687,6 +709,13 @@ class ViewApp(App[None]):
         Binding("ctrl+e", "scroll_row_down", "Row down", show=False, priority=True),
         Binding("ctrl+y", "scroll_row_up", "Row up", show=False, priority=True),
     ]
+
+    class PullEnded(Message):
+        """The end of the pull, sent by the thread it ran in."""
+
+        def __init__(self, synced: Synced) -> None:
+            super().__init__()
+            self.synced = synced
 
     def __init__(
         self,
@@ -701,8 +730,11 @@ class ViewApp(App[None]):
         reading: Store | None = None,
         at_ready: AtReady = nothing_at_ready,
         open_link: OpenLink = no_browser,
+        pull: RunSync = no_sync,
     ) -> None:
         super().__init__()
+        self._pull = pull
+        self._pulling = False
         self._at_ready = at_ready
         self._store = store
         self._sync = sync
@@ -720,6 +752,7 @@ class ViewApp(App[None]):
         self._asking = False
         self._open_link = open_link
         self._going = False
+        self._on_a_task = False
         self._count = 0
         self._past: Past = ()
 
@@ -816,9 +849,11 @@ class ViewApp(App[None]):
         no focus, Esc closes nothing, and the next key acts as always. The second d is let through
         after a first. The answer to the question that dd asks about a task list is y, which
         deletes the task list; any other key, Esc and d included, closes the question and keeps it,
-        and does nothing else. After a g, x opens the link, y asks for its copy and any other key
-        does nothing; x is read here, so it marks nothing done. A count lasts until the next key
-        that is no digit and is read by g then x and g then y alone.
+        and does nothing else. After a g, l pulls; on a task x opens the link, y asks for its copy
+        and any other key does nothing, x being read here, so it marks nothing done, and elsewhere
+        any other key acts as it does alone. A count lasts until the next key that is no digit and
+        is read by g then x and g then y alone. While a pull waits for Google, a key that changes
+        the store is used up too, and the line under the columns says that it was not done.
         """
         if isinstance(event, events.Key) and not event.is_forwarded:
             if self._asking:
@@ -833,28 +868,83 @@ class ViewApp(App[None]):
             if self._going:
                 self._going = False
                 number, self._count = self._count, 0
-                if event.key == "x":
-                    self._open(number or 1)
-                elif event.key == "y":
-                    self._copy(number or 1)
-                return
+                if event.key == "l":
+                    self._start_pull()
+                    return
+                if self._on_a_task:
+                    if event.key == "x":
+                        self._open(number or 1)
+                    elif event.key == "y":
+                        self._copy(number or 1)
+                    return
             if event.key in _DIGITS and self._reads_count():
                 self._count = (self._count * 10 + int(event.key)) % _COUNT_LIMIT
                 return
             if event.key != "g":
                 self._count = 0
+            if self._pulling and self._reads_count() and self._changes(event.key):
+                self._say(_NOT_DONE_LINE)
+                return
         await super().on_event(event)
 
     def _reads_count(self) -> bool:
         """Whether a digit is one of a count: no panel is over the view and no row takes text."""
         return len(self.screen_stack) == 1 and not self.query_one(TitleRow).is_open
 
+    def _changes(self, key: str) -> bool:
+        """Whether the key changes the store, or opens what does, where the focus is now."""
+        return key in _CHANGING_KEYS or (key == "enter" and enter_edits(self._view))
+
     def action_goto(self) -> None:
-        """Wait for the x of g then x or the y of g then y, with the focus on the tasks or on the
-        detail of a task; elsewhere the count typed is dropped."""
-        self._going = link_to_open(self._view, self._store, 1) is not None
-        if not self._going:
-            self._count = 0
+        """Wait for the key after g: the l that pulls and, with the focus on the tasks or on the
+        detail of a task, the x that opens a link or the y that copies it."""
+        self._going = True
+        self._on_a_task = link_to_open(self._view, self._store, 1) is not None
+
+    def _start_pull(self) -> None:
+        """Pull in a thread of its own and say so; while one waits for Google, start no other.
+
+        The thread ends with the process, so q waits for no answer. The store file is replaced
+        whole or not at all, so it is whole then too.
+        """
+        self._say(_PULLING_LINE)
+        if self._pulling:
+            return
+        self._pulling = True
+        threading.Thread(target=self._pull_beside, daemon=True).start()
+
+    def _pull_beside(self) -> None:
+        """Run the pull and send its end to the view; it runs in the thread of the pull.
+
+        Any error becomes the line of the end: with none sent, the keys that change the store
+        would wait for good.
+        """
+        try:
+            synced = self._pull()
+        except Exception as error:
+            synced = Synced(unpulled_line(error))
+        self.post_message(self.PullEnded(synced))
+
+    def on_view_app_pull_ended(self, event: PullEnded) -> None:
+        """Say the end of the pull and draw the store it gives, if any, with what was selected.
+
+        A store that differs drops the changes u takes back: each holds the store as it was before
+        the pull, which saved over the one pulled would lose what came from Google. An end that
+        comes while the app closes finds no column to draw in and is dropped.
+        """
+        if not self.is_running:
+            return
+        self._pulling = False
+        synced, before = event.synced, self._store
+        waiting = ""
+        if synced.store is not None:
+            if synced.store != before:
+                self._past = ()
+            self._store, self._reading = synced.store, synced.reading
+            self._sync = Sync.GOOGLE_TASKS
+            self._move(followed_view(self._view, before, synced.store), scrolled=True)
+            waiting = waiting_line(len(waiting_conflicts(self._store, self._reading)))
+        self._say(" ".join(part for part in (synced.line, waiting) if part))
 
     def _open(self, number: int) -> None:
         """Hand the link of that number of the selected task to the browser, and say under the
@@ -1160,6 +1250,7 @@ def show_view(
     show_completed: bool = True,
     load_reading: LoadReading = no_reading,
     open_link: OpenLink = no_browser,
+    pull: RunSync = no_sync,
 ) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
@@ -1174,7 +1265,8 @@ def show_view(
     editor; `show_completed` says whether the completed tasks are shown, those Google marks hidden
     included; `load_reading` gives the reading of Google a pull that met a conflict kept, read once
     as the view opens, against which the conflicts that wait are counted, shown and settled;
-    `open_link` hands the address of a link to a browser and says whether it was handed over.
+    `open_link` hands the address of a link to a browser and says whether it was handed over;
+    `pull` pulls from Google, in a thread of its own, and gives its end to say and draw.
 
     Once the first frame is shown, the objects alive are collected once and frozen
     (`freeze_the_start`), so no later full collection stalls a key.
@@ -1191,4 +1283,5 @@ def show_view(
         reading=load_reading(),
         at_ready=freeze_the_start,
         open_link=open_link,
+        pull=pull,
     ).run()
