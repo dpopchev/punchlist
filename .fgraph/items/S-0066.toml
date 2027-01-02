@@ -150,3 +150,14 @@ side = "process"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The pull from the view works for the developer: he said \"gl works\" on 2027-01-02, after the coordinator had given him the line that runs main on his own store and Google account. This speaks to the limit the verdict of S-0066 left, that real Google was not asked. Not said by him: what the pull held, and whether he saw a conflict."
+noted = 2027-01-02 11:35:00+00:00
+side = "project"
+about = [
+    "view",
+    "pull",
+    "account",
+]
