@@ -1,5 +1,5 @@
 id = "U-0039"
-state = "backlog"
+state = "removed"
 title = "The docstring and the tests of the setting of the editor say the same of when the variable EDITOR is read"
 description = "Filed during U-0030 by the coordinator on 2026-12-29 from the reading of the drafter haiku-u0030 on main at 70df7b9, never from a run that shows a wrong behavior: a test of the settings, named for the variable being read at each call, asserts that the function reads the environment each time it is called, while the docstring of that function says the entry point reads it once at the start of a run and no edit calls it again. Both can be true at once, the function reading at each call and the entry point calling it once, in which case the two texts only read as a contradiction and one sentence settles it; the drafter of this item shows first which it is, by a run. No behavior changes. Left out: any change of when the variable is read, and the variable VISUAL."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-29 06:01:54+00:00
+removed = 2027-01-02 09:39:53+00:00
+reason = "The premise does not hold: the docstring and the test of the setting of the editor do not disagree, the function reads EDITOR at each call and the entry point calls it once at the start of a run, as the docstring says since U-0019 (U-0039#1). Removed on the word of the developer on 2027-01-02 (safety first, drop four), to the proposal of the coordinator."
 filed_during = "U-0030"
 
 [criterion]
