@@ -51,12 +51,13 @@ commit = "2284b614460b759cedbc80afa22bf411b114fc06"
 
 [[tasks]]
 id = "T-0431"
-state = "backlog"
+state = "started"
 title = "Push beside the view with g then p"
 description = "g then p opens one panel that lists the changes and asks. y, once the lower edge names it, closes it and runs the callable of the push in a thread; any other key closes it and does nothing, but j, k, Ctrl+d and Ctrl+u, which scroll. One state now says what runs, a pull or a push, so the two never run together and each has its own line for a key it refuses. Leaving while a push runs waits for its end: the view leaves once all is sent and stays with the line where the push stopped. The thread of a push does not end with the process as that of a pull does. Afterwards the store given back is drawn with the same task selected, also where Google gave a task a new id, and the history of the undo is emptied after a push that sent something. The panel of the keys gains its row. The readme is changed in the last Task.\nFiles it changes:\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\ntests/view_app/test_push.py\ntests/keys/test_key_help.py\nRead only: src/punchlist/sync.py, src/punchlist/store.py, src/punchlist/conflict_panel.py, tests/view_app/test_pull.py\nOut of bounds: what a pull does, the links of a task, the scroll of the panel of the keys, and the keys p and P alone."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/view_app/test_push.py tests/view_app/test_pull.py tests/keys/test_key_help.py tests/view_app/test_open_link.py tests/view_app/test_copy_link.py tests/view_app/test_settle_conflicts.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "src/punchlist/view_app.py, the view that asks about a push and runs the one it was given beside itself"
 created = 2027-01-02 13:23:50+00:00
+started = 2027-01-02 13:38:22+00:00
 
 [[tasks]]
 id = "T-0432"
