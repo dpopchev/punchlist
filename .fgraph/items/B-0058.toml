@@ -14,6 +14,11 @@ commit = "68ca061"
 filed_during = "U-0052"
 amends = "U-0052"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0052 on 2027-01-02 in a clone pinned at 68ca061, in place of the shell loops of the steps beside two other whole suites and the work of another session, the load of one minute between 25 and 61 on 14 cores: make check ended three times with exit 0 and 5962 passed, the named test among them. Run alone with its file at a load of 24 to 46 it passed in 7.53 seconds, 3 passed, so a view that never draws the text is still reported at its short limit. Limit: the runs do not say how long a first frame took, so that one took more than 5 seconds is shown only by the draft, with a start made seven seconds slow (B-0058#1). Kept under gtasks.scratch, kept, run-u0052."
+on = 2027-01-02 11:13:44+00:00
+
 [criterion]
 observed = "make check landing ends with the exit status 2 and 1 failed, 5961 passed: tests/functional/test_piped_view.py::test_a_view_that_runs_and_never_draws_the_text_fails_at_the_limit, its message \"the view did not draw 'Alpha' within 5 seconds\" where \"the view did not draw 'a text the view never draws' within 5 seconds\" is awaited"
 expected = "the test passes whatever time the first frame of the view takes within the 60 seconds every other wait has, and still fails when a view that runs and never draws the text is not reported at its short limit"
