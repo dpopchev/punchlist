@@ -1,0 +1,16 @@
+id = "B-0060"
+state = "backlog"
+title = "punch push says in one line that Google gave no answer when the connection is closed during a write"
+description = "Reported by the drafter opus-s0067 on 2027-01-02 from its run, not repeated by the coordinator. B-0052 holds the same fault for the pull; the two may share one change. Left out: whether Google took the write whose answer was lost, and the push from the view, whose draft already ends such an error in a line."
+about = [
+    "push",
+]
+complexity = "low"
+created = 2027-01-02 12:10:08+00:00
+filed_during = "S-0066"
+
+[criterion]
+observed = "punch push prints the list of the changes, then a traceback that ends in \"http.client.RemoteDisconnected: Remote end closed connection without response\"; exit status 1"
+expected = "punch push prints the list of the changes, then the line of a push that stopped, which begins with \"Push stopped:\" and names the cause, with no traceback; exit status 1"
+steps = "In words, since the state needs a stand-in for Google that the functional tests hold: pull an account from the stand-in; add one task in the view; let the stand-in close the connection on the POST without an answer; run punch push."
+seen_on = "652c236"
