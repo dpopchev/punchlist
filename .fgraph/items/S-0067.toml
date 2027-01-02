@@ -17,6 +17,11 @@ depends_on = [
     "S-0066",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by the runner opus-s0067 on 2027-01-02 in a clone pinned at ea59a54, the real command at 80 by 24 in tmux on its own socket against a stand-in on 127.0.0.1. Sending: the panel lists the three lines punch status prints, no request before y, then POST, PATCH and DELETE, the row Sent 3 changes to Google., the view open, punch status with no change. Any other answer, n, Escape or q, and p, P and g P: no write, the store file and the frame equal. Refusals: Google changed since, no change, no token and HTTP 500 on the second write each say so in one row and j still moves; the next g p sends the two left alone, and only the write answered 500 is asked again. x while a write is held is refused; q leaves once all are sent and stays where a push stopped. make check: 6251 passed. Limits: real Google was not asked, a task list changed or a subtask moved was not run from the view, and the store was edited through its module, not by keys. Kept under gtasks.scratch, kept, run-s0067."
+on = 2027-01-02 14:13:07+00:00
+
 [criterion]
 given = "a store with changes made here since the last pull, Google holding what that pull stored, and a stored token"
 when = "punch runs, the push is asked for in the view and then agreed"
