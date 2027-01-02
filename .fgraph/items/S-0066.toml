@@ -135,3 +135,13 @@ about = [
 supersedes = [
     "S-0066#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The lane opus-s0066 handed S-0066 back on 2027-01-02 with its five Tasks completed at five commits, 39dcf6f, 5415b57, c0b5f80, d360b1c and f11be76, and it landed the same day at d092170. The coordinator read the whole change of the source and the README, and the merge with main had no conflict; the landing gate of the lane passed with 6080 tests in 241 seconds. Departures from the draft, for the review of the developer: the keys are g then l; with the focus on the task lists a key after g that is not l acts as it does alone, as on main before, where the draft used it up; u takes back no change made before a pull that changed the store. Limits: real Google was not asked; the store is read again just before the save, so a change another punch saves between the two can still be lost. Seen beside it and held by U-0054: two test files on main are not as the formatter writes them, tests/functional/test_pull_count_words.py and tests/pull/test_run.py."
+noted = 2027-01-02 11:20:55+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+]
