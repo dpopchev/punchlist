@@ -311,8 +311,8 @@ def pull_outcome(held: Store, read: Store, *, force: bool, side: Side | None = N
 _CHANGED_MEANWHILE = "The store was changed by another punch meanwhile, nothing pulled: gl again."
 
 
-# The row of a pull from the view with no usable client file, whose path would fill the row.
-_NO_CLIENT_ROW = "The client file is missing or unusable. Run punch login to make one."
+# The row of a sync from the view with no usable client file, whose path would fill the row.
+NO_CLIENT_ROW = "The client file is missing or unusable. Run punch login to make one."
 
 
 def _never_pulled_row(count: int) -> str:
@@ -381,7 +381,7 @@ def _read_sides(effects: PullEffects, *, force: bool) -> _BothSides | _PullEnd:
         out=lines.append,
     )
     if login is None:
-        row = NO_LOGIN if lines == [NO_LOGIN] else _NO_CLIENT_ROW
+        row = NO_LOGIN if lines == [NO_LOGIN] else NO_CLIENT_ROW
         return _PullEnd(tuple(lines), 1, Synced(row))
     held = _held_store(effects["store_path"], effects["read_text"])
     refusal = pull_refusal(held, force=force)
