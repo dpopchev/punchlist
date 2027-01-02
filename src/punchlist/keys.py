@@ -55,6 +55,7 @@ _ROWS = (
     KeyHelp(KeyGroup.DETAIL, ("Ctrl+e",), "Scroll the detail down by one row"),
     KeyHelp(KeyGroup.DETAIL, ("Ctrl+y",), "Scroll the detail up by one row"),
     KeyHelp(KeyGroup.GOOGLE, ("gl",), "Pull from Google, as punch pull; your changes are kept"),
+    KeyHelp(KeyGroup.GOOGLE, ("gp",), "Push to Google, as punch push; lists the changes and asks"),
     KeyHelp(KeyGroup.CONFLICTS, ("c",), "Show the conflicts, one at a time, or close them"),
     KeyHelp(KeyGroup.CONFLICTS, ("j", "k"), "Show the next or the previous conflict"),
     KeyHelp(KeyGroup.CONFLICTS, ("m",), "Keep the version of this machine for the one shown"),

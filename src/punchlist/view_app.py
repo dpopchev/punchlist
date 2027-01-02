@@ -4,7 +4,7 @@ import gc
 import threading
 from collections.abc import Callable
 from contextlib import nullcontext
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from functools import partial
 from typing import ClassVar, assert_never
 
@@ -36,8 +36,23 @@ from punchlist.editor import EditorError, EditText, no_editor
 from punchlist.keys import key_help_lines
 from punchlist.reading import LoadReading, no_reading, waiting_conflicts
 from punchlist.side import Side
-from punchlist.store import SaveStore, Store, StoreError
-from punchlist.sync import RunSync, Sync, Synced, no_sync, sync_line, unpulled_line
+from punchlist.store import SaveStore, Store, StoreError, local_changes
+from punchlist.sync import (
+    AskPush,
+    PushQuestion,
+    RunPush,
+    RunSync,
+    Sync,
+    Synced,
+    no_push,
+    no_push_question,
+    no_sync,
+    question_keys,
+    sending_line,
+    sync_line,
+    unpulled_line,
+    unpushed_line,
+)
 from punchlist.view import (
     TITLE_LIMIT,
     Arrangement,
@@ -80,6 +95,7 @@ from punchlist.view import (
     opens_list_title_row,
     opens_title_row,
     outdent_selected_task,
+    pushed_view,
     recorded_change,
     scrolled_view,
     selected_row,
@@ -486,6 +502,65 @@ class ConflictsScreen(ModalScreen[None]):
         self.dismiss()
 
 
+class PushScreen(ModalScreen[bool]):
+    """The question of a push: one screen over the view that lists the changes and gives True for
+    y, once it was drawn, and False for any other key, which closes it and sends nothing.
+
+    j and k scroll the list by one row, Ctrl+d and Ctrl+u by half its height, and leave the
+    question open whether the list fits or not. A y typed before the changes were drawn is used up
+    and agrees to nothing, so a push is never agreed to unseen. The first answer closes the
+    question, and a key that comes before it is gone does nothing.
+    """
+
+    CSS = """
+    PushScreen { align: center middle; background: $background; }
+    #push-scroll {
+        width: 76; max-width: 100%; height: auto; max-height: 100%;
+        border: round $panel; padding: 0 1; background: $surface;
+        border-subtitle-align: left;
+    }
+    """
+
+    def __init__(self, question: PushQuestion) -> None:
+        super().__init__()
+        self._question = question
+        self._is_drawn = False
+        self._is_answered = False
+
+    def compose(self) -> ComposeResult:
+        """Yield the box that scrolls, holding one line for each change."""
+        scroll = VerticalScroll(id="push-scroll", can_focus=False)
+        scroll.border_title = "Push to Google"
+        with scroll:
+            yield Static("\n".join(self._question.lines), id="push", markup=False)
+
+    def on_resize(self) -> None:
+        """Once the list is drawn at the size of the terminal, name the keys under it."""
+        self.call_after_refresh(self._name_keys)
+
+    def _name_keys(self) -> None:
+        """Name the keys on the bottom edge, those that scroll where the list is longer than its
+        box, and take a y from now on: the edge names it only once it acts."""
+        scroll = self.query_one("#push-scroll", VerticalScroll)
+        scroll.border_subtitle = question_keys(self._question, scrolls=scroll.max_scroll_y > 0)
+        self._is_drawn = True
+
+    def on_key(self, event: events.Key) -> None:
+        """Scroll the list, or answer the question, whatever the key."""
+        event.stop()
+        event.prevent_default()
+        scroll = self.query_one("#push-scroll", VerticalScroll)
+        half = max(scroll.content_size.height // 2, 1)
+        rows = {"j": 1, "k": -1, "ctrl+d": half, "ctrl+u": -half}.get(event.key)
+        if rows is not None:
+            scroll.scroll_relative(y=rows, animate=False, immediate=True)
+            return
+        if self._is_answered or (event.key == "y" and not self._is_drawn):
+            return
+        self._is_answered = True
+        self.dismiss(event.key == "y")
+
+
 # The actions of the keys of the view, which act only while the row of the title is closed.
 _VIEW_ACTIONS = frozenset(
     {"down", "up", "move_down", "move_up", "mark_done", "add_below", "add_above", "help"}
@@ -551,7 +626,7 @@ _COUNT_LIMIT = 1000
 
 
 # The keys that change the store, or open what does, as Textual names them; Enter is one where it
-# edits. While Google answers they do nothing but say so.
+# edits. While a pull or a push waits for Google they do nothing but say so.
 _CHANGING_KEYS = frozenset(
     {"x", "J", "K", "o", "O", "i", "d", "u", "c", "greater_than_sign", "less_than_sign"}
 )
@@ -561,6 +636,27 @@ _PULLING_LINE = "Google is being read: moving goes on, no change is taken until 
 
 # The line under the columns after a key that changes something while Google answers.
 _NOT_DONE_LINE = "Not done: Google is being read. Press the key again once the pull has ended."
+
+# The line under the columns after a key that changes something while changes are sent.
+_NOT_DONE_SENDING_LINE = (
+    "Not done: changes are being sent. Press the key again once the push has ended."
+)
+
+# The line under the columns after q while changes are sent.
+_LEAVING_LINE = "Leaving once the changes are sent; a push that stops is said here instead."
+
+
+@dataclass(frozen=True)
+class _UnderWay:
+    """A sync that waits for Google: the line that says so, the line of a key not done meanwhile,
+    the message that brings its end, the line of an error it has none for, and whether q waits for
+    its end, as it does for a push, which is never cut in the middle."""
+
+    line: str
+    not_done: str
+    ended: Callable[[Synced], Message]
+    failed: Callable[[object], str]
+    holds_q: bool
 
 
 # Does what is to be done once the first frame of the view is shown.
@@ -644,13 +740,21 @@ class ViewApp(App[None]):
     terminal to copy that link, with the same count and the same refusals; the line says that the
     terminal was asked, never that the address was copied, since nothing confirms it, and no program
     is started. As after a first d, any other key after g ends it and does nothing else, but the l
-    of a pull; with the focus on the task lists any other key after g acts as it does alone.
+    of a pull and the p of a push; with the focus on the task lists any other key after g acts as it
+    does alone.
     g then l, with the focus anywhere, pulls from Google beside the view, one pull at a time: the
     line under the columns says that Google is being read, moving goes on, and a key that changes
     the store, or shows the conflicts, is not done and the line says so. The end of the pull is
     said there too; where the pull gives a store, it is drawn with the same task list, task, field
     and scroll where they are still there, and u takes back no change made before a store that
     differs. q leaves at once, whatever Google answers later. l alone moves the focus.
+    g then p, with the focus anywhere, lists the changes made here in a panel over the view and asks
+    once: y sends them, j, k, Ctrl+d and Ctrl+u scroll the list, and any other key closes it and
+    sends nothing. With nothing to ask, as with no login, no change or a conflict that waits, the
+    line under the columns says why. The changes are sent beside the view as a pull runs, one of the
+    two at a time; the end is said and drawn as that of a pull, and where none was sent u takes back
+    what it did before. q meanwhile leaves once all are sent, and a push that stops keeps the view
+    open, since one cut in the middle could make a task at Google that the store does not know.
     ? opens, with the focus anywhere, a panel over the view that lists every key with what it does:
     ?, Esc and q close it, and the view comes back as it was, with its selections and its focus; no
     other key acts on the view behind it, but ctrl+q still leaves the app. The keys of the panel are
@@ -697,7 +801,7 @@ class ViewApp(App[None]):
         Binding("less_than_sign", "outdent", "Make top-level", priority=True),
         Binding("d", "delete", "Delete", priority=True),
         Binding("u", "undo", "Undo", priority=True),
-        Binding("g", "goto", "Link or pull", show=False, priority=True),
+        Binding("g", "goto", "Link, pull or push", show=False, priority=True),
         Binding("h", "left", "Left", priority=True),
         Binding("l", "right", "Right", priority=True),
         Binding("enter", "enter", "Edit or right", show=False, priority=True),
@@ -717,6 +821,13 @@ class ViewApp(App[None]):
             super().__init__()
             self.synced = synced
 
+    class PushEnded(Message):
+        """The end of the push, sent by the thread it ran in."""
+
+        def __init__(self, synced: Synced) -> None:
+            super().__init__()
+            self.synced = synced
+
     def __init__(
         self,
         store: Store,
@@ -731,10 +842,15 @@ class ViewApp(App[None]):
         at_ready: AtReady = nothing_at_ready,
         open_link: OpenLink = no_browser,
         pull: RunSync = no_sync,
+        ask_push: AskPush = no_push_question,
+        push: RunPush = no_push,
     ) -> None:
         super().__init__()
         self._pull = pull
-        self._pulling = False
+        self._ask_push = ask_push
+        self._push = push
+        self._under_way: _UnderWay | None = None
+        self._leaving = False
         self._at_ready = at_ready
         self._store = store
         self._sync = sync
@@ -849,11 +965,12 @@ class ViewApp(App[None]):
         no focus, Esc closes nothing, and the next key acts as always. The second d is let through
         after a first. The answer to the question that dd asks about a task list is y, which
         deletes the task list; any other key, Esc and d included, closes the question and keeps it,
-        and does nothing else. After a g, l pulls; on a task x opens the link, y asks for its copy
-        and any other key does nothing, x being read here, so it marks nothing done, and elsewhere
-        any other key acts as it does alone. A count lasts until the next key that is no digit and
-        is read by g then x and g then y alone. While a pull waits for Google, a key that changes
-        the store is used up too, and the line under the columns says that it was not done.
+        and does nothing else. After a g, l pulls and p asks about a push; on a task x opens the
+        link, y asks for its copy and any other key does nothing, x being read here, so it marks
+        nothing done, and elsewhere any other key acts as it does alone. A count lasts until the
+        next key that is no digit and is read by g then x and g then y alone. While a pull or a push
+        waits for Google, a key that changes the store is used up too, and the line under the
+        columns says that it was not done.
         """
         if isinstance(event, events.Key) and not event.is_forwarded:
             if self._asking:
@@ -871,6 +988,9 @@ class ViewApp(App[None]):
                 if event.key == "l":
                     self._start_pull()
                     return
+                if event.key == "p":
+                    self._question_push()
+                    return
                 if self._on_a_task:
                     if event.key == "x":
                         self._open(number or 1)
@@ -882,8 +1002,9 @@ class ViewApp(App[None]):
                 return
             if event.key != "g":
                 self._count = 0
-            if self._pulling and self._reads_count() and self._changes(event.key):
-                self._say(_NOT_DONE_LINE)
+            waits = self._under_way
+            if waits is not None and self._reads_count() and self._changes(event.key):
+                self._say(waits.not_done)
                 return
         await super().on_event(event)
 
@@ -896,53 +1017,115 @@ class ViewApp(App[None]):
         return key in _CHANGING_KEYS or (key == "enter" and enter_edits(self._view))
 
     def action_goto(self) -> None:
-        """Wait for the key after g: the l that pulls and, with the focus on the tasks or on the
-        detail of a task, the x that opens a link or the y that copies it."""
+        """Wait for the key after g: the l that pulls, the p that pushes and, with the focus on the
+        tasks or on the detail of a task, the x that opens a link or the y that copies it."""
         self._going = True
         self._on_a_task = link_to_open(self._view, self._store, 1) is not None
 
     def _start_pull(self) -> None:
-        """Pull in a thread of its own and say so; while one waits for Google, start no other.
+        """Pull beside the view and say so.
 
         The thread ends with the process, so q waits for no answer. The store file is replaced
         whole or not at all, so it is whole then too.
         """
-        self._say(_PULLING_LINE)
-        if self._pulling:
-            return
-        self._pulling = True
-        threading.Thread(target=self._pull_beside, daemon=True).start()
+        self._start(
+            _UnderWay(_PULLING_LINE, _NOT_DONE_LINE, self.PullEnded, unpulled_line, holds_q=False),
+            self._pull,
+        )
 
-    def _pull_beside(self) -> None:
-        """Run the pull and send its end to the view; it runs in the thread of the pull.
+    def _question_push(self) -> None:
+        """List the changes a push would send and ask, or say why there is nothing to ask: while
+        a sync waits for Google, what it does, and while conflicts wait, how many."""
+        if self._under_way is not None:
+            self._say(self._under_way.line)
+            return
+        asked = self._ask_push(self._store)
+        if isinstance(asked, str):
+            self._say(asked)
+            return
+        waiting = waiting_line(len(waiting_conflicts(self._store, self._reading)))
+        if waiting:
+            self._say(f"Nothing pushed. {waiting}")
+            return
+        self.push_screen(PushScreen(asked), partial(self._start_push, asked, self._store))
+
+    def _start_push(self, asked: PushQuestion, shown: Store, agreed: bool | None) -> None:
+        """Send the changes of the store shown beside the view once y agreed to them; with any
+        other answer do nothing."""
+        if not agreed:
+            return
+        self._start(
+            _UnderWay(
+                sending_line(asked),
+                _NOT_DONE_SENDING_LINE,
+                self.PushEnded,
+                unpushed_line,
+                holds_q=True,
+            ),
+            partial(self._push, shown),
+        )
+
+    def _start(self, sync: _UnderWay, run: RunSync) -> None:
+        """Run the sync in a thread of its own and say so; while one waits for Google, start no
+        other and say that one again. The process does not end before the thread of a push."""
+        if self._under_way is not None:
+            self._say(self._under_way.line)
+            return
+        self._under_way = sync
+        self._say(sync.line)
+        threading.Thread(target=self._run_beside, args=(sync, run), daemon=not sync.holds_q).start()
+
+    def _run_beside(self, sync: _UnderWay, run: RunSync) -> None:
+        """Run the sync and send its end to the view; it runs in the thread of the sync.
 
         Any error becomes the line of the end: with none sent, the keys that change the store
         would wait for good.
         """
         try:
-            synced = self._pull()
+            synced = run()
         except Exception as error:
-            synced = Synced(unpulled_line(error))
-        self.post_message(self.PullEnded(synced))
+            synced = Synced(sync.failed(error))
+        self.post_message(sync.ended(synced))
+
+    async def action_quit(self) -> None:
+        """Leave punch; while changes are sent, leave once they all are, and say so."""
+        if self._under_way is not None and self._under_way.holds_q:
+            self._leaving = True
+            self._say(_LEAVING_LINE)
+            return
+        await super().action_quit()
 
     def on_view_app_pull_ended(self, event: PullEnded) -> None:
-        """Say the end of the pull and draw the store it gives, if any, with what was selected.
+        """Say the end of the pull and draw the store it gives."""
+        self._ended(event.synced, followed_view)
+
+    def on_view_app_push_ended(self, event: PushEnded) -> None:
+        """Say the end of the push and draw the store it gives, or leave where q was pressed
+        meanwhile and nothing is left to send."""
+        self._ended(event.synced, pushed_view)
+        leaving, self._leaving = self._leaving, False
+        store = event.synced.store
+        if leaving and store is not None and not local_changes(store):
+            self.exit()
+
+    def _ended(self, synced: Synced, follow: Callable[[View, Store, Store], View]) -> None:
+        """Say the end of a sync and draw the store it gives, if any, with what was selected.
 
         A store that differs drops the changes u takes back: each holds the store as it was before
-        the pull, which saved over the one pulled would lose what came from Google. An end that
-        comes while the app closes finds no column to draw in and is dropped.
+        the sync, which saved over the one it left would lose what came from Google, or the ids
+        Google gave what was sent, so the next push would make it twice. An end that comes while
+        the app closes finds no column to draw in and is dropped.
         """
         if not self.is_running:
             return
-        self._pulling = False
-        synced, before = event.synced, self._store
-        waiting = ""
+        self._under_way = None
+        before, waiting = self._store, ""
         if synced.store is not None:
             if synced.store != before:
                 self._past = ()
             self._store, self._reading = synced.store, synced.reading
             self._sync = Sync.GOOGLE_TASKS
-            self._move(followed_view(self._view, before, synced.store), scrolled=True)
+            self._move(follow(self._view, before, synced.store), scrolled=True)
             waiting = waiting_line(len(waiting_conflicts(self._store, self._reading)))
         self._say(" ".join(part for part in (synced.line, waiting) if part))
 
@@ -1251,6 +1434,8 @@ def show_view(
     load_reading: LoadReading = no_reading,
     open_link: OpenLink = no_browser,
     pull: RunSync = no_sync,
+    ask_push: AskPush = no_push_question,
+    push: RunPush = no_push,
 ) -> None:
     """Run the app over the store and the sync set up until the user leaves it.
 
@@ -1266,7 +1451,9 @@ def show_view(
     included; `load_reading` gives the reading of Google a pull that met a conflict kept, read once
     as the view opens, against which the conflicts that wait are counted, shown and settled;
     `open_link` hands the address of a link to a browser and says whether it was handed over;
-    `pull` pulls from Google, in a thread of its own, and gives its end to say and draw.
+    `pull` pulls from Google, in a thread of its own, and gives its end to say and draw; `ask_push`
+    gives the changes a push lists before it asks, or the line that says why there is none to ask,
+    and `push` sends those of the store listed, run and ended as `pull` is.
 
     Once the first frame is shown, the objects alive are collected once and frozen
     (`freeze_the_start`), so no later full collection stalls a key.
@@ -1284,4 +1471,6 @@ def show_view(
         at_ready=freeze_the_start,
         open_link=open_link,
         pull=pull,
+        ask_push=ask_push,
+        push=push,
     ).run()
