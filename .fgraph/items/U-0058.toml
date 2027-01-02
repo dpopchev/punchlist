@@ -1,0 +1,17 @@
+id = "U-0058"
+state = "backlog"
+title = "The count of changes with its word is made in one place for the lines of a pull and of a push"
+description = "Found by the lane opus-s0067 on 2027-01-02: S-0067 made the wording of the count public in the module of the sync for the push, and the module of the pull keeps its private copy of the same wording, which was out of its bounds. Beside it, seen in a probe and held by no test: Ctrl+q in the panel of the push leaves punch with nothing sent; the test of it belongs in this item. Left out: any change of a printed line."
+about = [
+    "pull",
+    "push",
+    "sync",
+]
+complexity = "low"
+created = 2027-01-02 13:56:44+00:00
+filed_during = "S-0067"
+
+[criterion]
+given = "a pull and a push whose lines name one change, and a pull and a push whose lines name several"
+when = "punch pull and punch push run"
+then = "every line is printed as today, and the module of the pull holds no wording of its own for the count but calls the public function of the module of the sync that the push calls"
