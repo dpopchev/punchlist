@@ -13,6 +13,11 @@ agent = "sonnet-u0052"
 commit = "a3c5290"
 filed_during = "S-0052"
 
+[verified]
+answer = "yes"
+text = "Run by the runner sonnet-u0052 on 2027-01-02 in a clone pinned at 68ca061, which holds B-0058 too: make check three times in a row beside two other whole suites and the work of another session, the load of one minute between 25 and 61 on 14 cores. Each run ended with exit 0 and all checks passed, 5962 passed in 1319, 1142 and 1023 seconds, none skipped or deselected. The test of a view that never draws the text passed too, so such a view still fails at its limit. Of the tests of 2c9538b 11 ids are gone at 68ca061, all in files that neither U-0052 nor B-0058 changed, so neither removed them; 646 are new and no mark of a skip or an expected failure was added. Limit: why each of the 11 is gone was not looked up one by one. Kept under gtasks.scratch, kept, run-u0052."
+on = 2027-01-02 11:13:36+00:00
+
 [criterion]
 given = "a clone of main after make sync, on a machine whose load average stands above its count of cores, two other runs of the whole suite going beside it"
 when = "make check runs three times"
