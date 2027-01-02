@@ -75,12 +75,13 @@ commit = "8c6c56e484fb9aa0440bfebb489c55481bba7c5e"
 
 [[tasks]]
 id = "T-0433"
-state = "backlog"
+state = "started"
 title = "Describe the push from the view"
 description = "The readme gains a section after the one of the pull: the panel with its three lines, the keys that answer and scroll, what holds while it sends, what leaving does, every line a push ends in, and what u takes back. Three sentences that named the pull alone now name the push too: when the view reaches the network, which keys follow g, and what ends the undo. The files of the program and of the other tests are named for a failure of the landing gate alone.\nFiles it changes:\n./README.md\ntests/package/test_readme_push_in_view.py\ntests/package/test_readme_pull_in_view.py\ntests/package/test_readme_conflicts_in_view.py\nsrc/punchlist/push.py\nsrc/punchlist/sync.py\nsrc/punchlist/pull.py\nsrc/punchlist/view_app.py\nsrc/punchlist/view.py\nsrc/punchlist/keys.py\nsrc/punchlist/cli.py\ntests/push/test_push_in_view.py\ntests/sync/test_push_lines.py\ntests/view_app/test_push.py\ntests/keys/test_key_help.py\ntests/functional/test_push_in_view.py\ntests/functional/test_pull_in_view.py\ntests/functional/google_standin.py\ntests/functional/piped_view.py\nRead only: tests/package/test_readme_panel_keys.py\nOut of bounds: the sections of the commands, and the demo."
 check = "bash -c 'C=$(uv cache dir) && P=$(uv python dir) && D=$(mktemp -d) && export HOME=\"$D\" XDG_CONFIG_HOME=\"$D/xdg\" XDG_STATE_HOME=\"$D/xdgstate\" XDG_DATA_HOME=\"$D/xdgdata\" XDG_BIN_HOME=\"$D/bin\" UV_TOOL_DIR=\"$D/tools\" UV_TOOL_BIN_DIR=\"$D/bin\" PUNCHLIST_TOKEN_PATH=\"$D/token.json\" PUNCHLIST_CLIENT_PATH=\"$D/client.json\" PUNCHLIST_STORE_PATH=\"$D/store.json\" UV_CACHE_DIR=\"$C\" UV_PYTHON_INSTALL_DIR=\"$P\" UV_PYTHON_DOWNLOADS=never && uv run --locked pytest tests/package/test_readme_push_in_view.py tests/package/test_readme_pull_in_view.py tests/package/test_readme_conflicts_in_view.py tests/package/test_readme_panel_keys.py -q; s=$?; rm -rf \"$D\"; exit $s'"
 expected_output = "./README.md, a section on the push from the view with its keys and the lines it can end in"
 created = 2027-01-02 13:23:52+00:00
+started = 2027-01-02 13:49:49+00:00
 
 [[knowledge]]
 kind = "finding"
