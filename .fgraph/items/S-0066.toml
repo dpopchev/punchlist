@@ -1,5 +1,5 @@
 id = "S-0066"
-state = "started"
+state = "completed"
 title = "A pull is made from the view of punch, with no exit"
 description = "Asked by the developer on 2026-12-31: the menu of punch should have push and pull from the interface, with no need to exit and run the commands. Filed from the note of the inbox, its open choices kept as an open finding. The pull is the one of the command, with the same rules, given to the view as a callable. Left out: a login from the view, a pull that runs by itself, and the push, which is the next Story."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "high"
 created = 2026-12-31 13:16:47+00:00
 started = 2027-01-01 16:10:20+00:00
+completed = 2027-01-02 11:20:44+00:00
 agent = "opus-s0066"
+commit = "d092170"
 
 [criterion]
 given = "a store with changes made here, an account with changes made at Google since the last pull, and a stored token"
