@@ -20,6 +20,7 @@ from punchlist.http_json import get_json, post_form, send_json
 from punchlist.login import run
 from punchlist.loopback import open_loopback
 from punchlist.overview import run as run_overview
+from punchlist.pull import PullEffects, pull_in_view
 from punchlist.pull import run as run_pull
 from punchlist.push import run as run_push
 from punchlist.reading import load_reading, reading_path, remove_reading_file, save_reading
@@ -125,10 +126,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     date, makes a task a subtask or a top-level task again with > and <, deletes a task with its
     subtasks, adds a task list, naming it by `new_task_id` too, or deletes one with its tasks, and
     takes the last change of the run back with u; with no store file it first writes the demo, a
-    tour of the view, and opens the view on it. While what a pull kept of Google beside the store
-    holds a conflict, it says how many wait and shows them with c, one at a time, each settled with
-    m, which keeps the version of this machine, or t, which takes that of Google; with the last one
-    settled the other changes of Google are stored from there too.
+    tour of the view, and opens the view on it. With g then l the view pulls as `punch pull` does
+    with no option, its end said in one line and nothing printed.
+    While what a pull kept of Google beside the store holds a conflict, it says how many wait and
+    shows them with c, one at a time, each settled with m, which keeps the version of this machine,
+    or t, which takes that of Google; with the last one settled the other changes of Google are
+    stored from there too.
     `punch login` runs the login; `punch logout`
     disconnects the account; `punch pull` stores the task lists and tasks of the account, the task
     lists in the order the store holds, and replaces the demo by them; it keeps each change made on
@@ -170,26 +173,22 @@ def main(argv: Sequence[str] | None = None) -> None:
         write_text=write_store_text,
         remove_file=remove_reading_file,
     )
+    pull_effects: PullEffects = {
+        "client_path": settings.client_path,
+        "token_path": settings.token_path,
+        "store_path": settings.store_path,
+        "api_url": settings.tasks_api_url,
+        "read_text": read_text_file,
+        "post_form": post_form,
+        "get_json": get_json,
+        "write_token": write_token,
+        "remove_token": remove_token,
+        "write_text": write_store_text,
+        "now": time.time,
+        "keep_reading": keep_reading,
+    }
     if command == "pull":
-        sys.exit(
-            run_pull(
-                client_path=settings.client_path,
-                token_path=settings.token_path,
-                store_path=settings.store_path,
-                api_url=settings.tasks_api_url,
-                read_text=read_text_file,
-                post_form=post_form,
-                get_json=get_json,
-                write_token=write_token,
-                remove_token=remove_token,
-                write_text=write_store_text,
-                now=time.time,
-                out=out,
-                force=args.force,
-                side=args.side,
-                keep_reading=keep_reading,
-            )
-        )
+        sys.exit(run_pull(out=out, force=args.force, side=args.side, **pull_effects))
     if command == "push":
         sys.exit(
             run_push(
@@ -244,6 +243,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                     after_done=settings.after_done,
                     show_completed=settings.show_completed,
                     open_link=open_in_browser,
+                    pull=partial(pull_in_view, **pull_effects),
                     load_reading=partial(
                         load_reading,
                         reading_path(settings.store_path),

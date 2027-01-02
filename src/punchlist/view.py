@@ -752,8 +752,9 @@ def followed_view(view: View, before: Store, after: Store) -> View:
     version for a conflict. The selected task list and the selected task are followed by their ids
     to the rows where they stand; one that is gone leaves its row to the one that took it, or to
     the last one there is, a task list then with its first task, and another task with the title of
-    its detail selected. The focus is kept, but it goes left where its column has nothing left to
-    select: from the detail to the tasks with no task, and to the task lists with no task list.
+    its detail selected and no scroll of it. The focus is kept, but it goes left where its column
+    has nothing left to select: from the detail to the tasks with no task, and to the task lists
+    with no task list.
     """
     held, task = _stored_list(view, before), _selected_task(view, before)
     ids = [stored.task_list.id for stored in after.lists]
@@ -763,6 +764,7 @@ def followed_view(view: View, before: Store, after: Store) -> View:
             list_selected=min(view.list_selected, max(len(ids) - 1, 0)),
             task_selected=0,
             field_selected=DetailField.TITLE,
+            detail_top=None,
         )
     else:
         moved = replace(view, list_selected=ids.index(held.task_list.id))
@@ -770,7 +772,7 @@ def followed_view(view: View, before: Store, after: Store) -> View:
         moved = replace(moved, task_selected=row)
         now = _selected_task(moved, after)
         if task is None or now is None or now.id != task.id:
-            moved = replace(moved, field_selected=DetailField.TITLE)
+            moved = replace(moved, field_selected=DetailField.TITLE, detail_top=None)
     if not after.lists:
         return replace(moved, focus=Column.LISTS)
     if moved.focus is Column.DETAIL and _selected_task(moved, after) is None:

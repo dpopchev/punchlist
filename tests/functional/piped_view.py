@@ -1,10 +1,10 @@
 """The view of the real command run over the store of a folder, its keys sent through a pipe, shared
-by the functional tests of the conflicts in the view.
+by the functional tests of the conflicts in the view and of the pull from it.
 
 The keys go one write at a time, each sent once the text the one before it brings is drawn; what the
 view drew is read from its standard error with the escape sequences taken out. A wait is for that
 text and not for a time: the view may draw it in parts, with any pause between them. The folder is
-one `google_standin.machine` made; the view is given no address, and it reaches none.
+one `google_standin.machine` made; the view reaches no address but one of this machine.
 """
 
 import os
@@ -13,7 +13,7 @@ import subprocess
 import sys
 import threading
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
 _ESCAPES = re.compile(r"\x1b\[[0-9;?<>=]*[ -/]*[@-~]|\x1b[=>]")
@@ -35,9 +35,13 @@ def _screen(drawn: str) -> str:
     return "\n".join(rows.get(row, "").rstrip() for row in range(1, max(rows, default=0) + 1))
 
 
+# A text to wait for and the keys to send once it is drawn, or what is called then and gives them.
+Step = tuple[str, str | Callable[[], str]]
+
+
 def run_view(
     folder: Path,
-    steps: Sequence[tuple[str, str]],
+    steps: Sequence[Step],
     extra: Mapping[str, str] | None = None,
     within: float = _WITHIN,
 ) -> tuple[list[bool], int]:
@@ -48,7 +52,8 @@ def run_view(
     Raises `AssertionError`, saying what was on the screen, where the view ended before a text
     was drawn, or where the text of the last step was not drawn within `within` seconds. Any
     other wait, and the end of the view after the last keys, may take sixty seconds. `extra`
-    adds variables to the view's environment or replaces them."""
+    adds variables to the view's environment or replaces them; with no address of the tasks there,
+    it is one of this machine where nothing listens."""
     state = folder / "state"
     env = {
         "PATH": os.environ.get("PATH", ""),
@@ -56,6 +61,7 @@ def run_view(
         "PUNCHLIST_CLIENT_PATH": str(folder / "config" / "client.json"),
         "PUNCHLIST_TOKEN_PATH": str(state / "token.json"),
         "PUNCHLIST_STORE_PATH": str(state / "store.json"),
+        "PUNCHLIST_TASKS_API_URL": "http://127.0.0.1:9/tasks/v1",
         **(extra or {}),
     }
     process = subprocess.Popen(
@@ -103,7 +109,7 @@ def run_view(
         for number, (text, keys) in enumerate(steps, start=1):
             wait_for(text, since, within if number == len(steps) else _WITHIN)
             since = len(chunks)
-            process.stdin.write(keys.encode())
+            process.stdin.write((keys if isinstance(keys, str) else keys()).encode())
         try:
             status = process.wait(timeout=_WITHIN)
         except subprocess.TimeoutExpired:

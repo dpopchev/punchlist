@@ -46,10 +46,10 @@ def test_it_says_every_way_of_a_conflict_is_shown() -> None:
     assert "Every conflict a pull can meet is shown there" in _README
 
 
-def test_it_says_the_view_reaches_no_network_and_where_the_reading_is_kept() -> None:
+def test_it_says_when_the_view_reaches_the_network_and_where_the_reading_is_kept() -> None:
     assert (
-        "The view reaches no network. What Google lists is kept by the pull in the file "
-        "`store.google.json` beside the store file"
+        "The view reaches the network only when `g` then `l` asks for a pull. What Google lists is "
+        "kept by the pull in the file `store.google.json` beside the store file"
     ) in _README
 
 
@@ -97,7 +97,7 @@ def test_the_section_on_the_files_names_the_file_of_the_reading() -> None:
 
 
 def test_the_section_on_the_keys_names_the_group_of_the_conflicts() -> None:
-    assert "the detail, the conflicts, undoing, quitting and the keys of the panel itself" in (
+    assert "the detail, Google, the conflicts, undoing, quitting and the keys of the panel" in (
         _README
     )
 

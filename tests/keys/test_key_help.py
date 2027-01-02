@@ -28,10 +28,10 @@ def _bound(of: type[ViewApp | ConflictsScreen] = ViewApp) -> set[str]:
 
 
 def _named(group: KeyGroup | None = None) -> set[str]:
-    """The keys the rows name, a sequence of letters such as dd, gx or gy standing for its first
+    """The keys the rows name, a sequence of letters such as dd, gx, gy or gl standing for its first
     letter too."""
     names = {key for row in key_help() if group is None or row.group is group for key in row.keys}
-    return names | {name[0] for name in names if len(set(name)) == 1 or name in ("gx", "gy")}
+    return names | {name[0] for name in names if len(set(name)) == 1 or name in ("gx", "gy", "gl")}
 
 
 class TestEveryKeyHasARow:
@@ -41,7 +41,7 @@ class TestEveryKeyHasARow:
     def test_no_row_of_the_view_names_a_key_the_app_and_the_panel_of_the_conflicts_lack(
         self,
     ) -> None:
-        shown = _named() - _named(KeyGroup.PANEL) - {"dd", "gx", "gy"}
+        shown = _named() - _named(KeyGroup.PANEL) - {"dd", "gx", "gy", "gl"}
         assert sorted(shown - _bound() - _bound(ConflictsScreen)) == []
 
     def test_every_key_that_settles_a_conflict_has_a_row_of_the_conflicts(self) -> None:
@@ -63,6 +63,9 @@ class TestTheRows:
     @pytest.mark.parametrize("group", [KeyGroup.TASKS, KeyGroup.DETAIL])
     def test_gy_is_one_key_of_the_tasks_and_of_the_detail(self, group: KeyGroup) -> None:
         assert ("gy",) in [row.keys for row in key_help() if row.group is group]
+
+    def test_gl_is_the_one_key_of_google(self) -> None:
+        assert [row.keys for row in key_help() if row.group.value == "Google"] == [("gl",)]
 
     def test_dd_is_one_key_of_the_task_lists(self) -> None:
         keys = [row.keys for row in key_help() if row.group is KeyGroup.TASK_LISTS]
